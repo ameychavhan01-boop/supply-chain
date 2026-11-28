@@ -1,6 +1,6 @@
 {
- "name": "Supply Chain",
- "short_name": "Supply Chain",
+ "name": "Research Platform",
+ "short_name": "Research Platform",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",

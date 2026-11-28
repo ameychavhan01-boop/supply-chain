@@ -150,7 +150,13 @@ function showTab(t, keepChain) {
   if (t === "saved") renderSaved();
   if (t === "settings") renderSettings();
   if (t === "world") setTimeout(W.resize, 30);
+  updClean();
 }
+
+/* ================= CLEAN VIEW (round globe button) ================= */
+function onMapScreen() { return !$("#world").classList.contains("hide") || !$("#chainView").classList.contains("hide"); }
+function updClean() { var m = onMapScreen(); $("#cleanBtn").classList.toggle("hide", !m); if (!m) document.body.classList.remove("clean"); }
+$("#cleanBtn").onclick = function () { tapSound(); var on = document.body.classList.toggle("clean"); $("#results").classList.add("hide"); $("#cleanBtn").setAttribute("aria-pressed", on ? "true" : "false"); CV.reclamp(); };
 
 /* ================= SEARCH ================= */
 var sInp = $("#search"), sRes = $("#results");
@@ -312,8 +318,8 @@ var W = (function () {
   drawRisks();
   function fitHome() {
     var W_ = svg.clientWidth || 1000, H_ = svg.clientHeight || 600, ar = W_ / H_;
-    var h = MH * 1.02, w = h * ar; if (w < MW * 1.02) { w = MW * 1.02; h = w / ar; }
-    home = { x: (MW - w) / 2, y: (MH - h) / 2 - 4, w: w, h: h };
+    var h = MH, w = h * ar; if (w < MW) { w = MW; h = w / ar; }
+    home = { x: (MW - w) / 2, y: (MH - h) / 2, w: w, h: h };
     return home;
   }
   function animVB(to, ms, done) {
@@ -327,7 +333,20 @@ var W = (function () {
       if (t < 1) requestAnimationFrame(step); else { flying = false; settle(); if (done) done(); } }
   }
   function resize() { var h = fitHome(); lastBucket = null; if (!selected) setVB(h, true); else setVB(vb, true); }
-  function clampW(w) { return Math.max(6, Math.min(MW * 1.6, w)); }
+  function clampW(w) { return Math.max(6, Math.min(home ? home.w : MW, w)); }
+  /* keep the view inside the map grid: no zooming out past the whole world, no dragging into empty space.
+     extraR = screen pixels covered on the right (side panel), so the map can slide under it. */
+  function clampV(v, extraR, prev) {
+    var w = Math.min(v.w, home ? home.w : MW), h = w * v.h / v.w, x = v.x + (v.w - w) / 2, y = v.y + (v.h - h) / 2;
+    var ex = (extraR || 0) / (svg.clientWidth || 1000) * w, same = prev && Math.abs(prev.w - w) < 1e-9;
+    function ax(p, size, lo, hi, pp) {
+      if (size >= hi - lo) return lo + (hi - lo - size) / 2;
+      var a = lo, b = hi - size; if (pp != null) { a = Math.min(a, pp); b = Math.max(b, pp); }
+      return Math.max(a, Math.min(b, p));
+    }
+    return { x: ax(x, w, 0, MW + ex, same ? prev.x : null), y: ax(y, h, 0, MH, same ? prev.y : null), w: w, h: h };
+  }
+  function sideX() { return side.classList.contains("open") ? 436 : 0; }
   /* --- pan & pinch --- */
   var pts = {}, drag = null, moved = false, downT = null;
   function svgPt(cx, cy) { var r = box(); return [vb.x + (cx - r.left) / r.width * vb.w, vb.y + (cy - r.top) / r.height * vb.h]; }
@@ -337,14 +356,14 @@ var W = (function () {
     var ids = Object.keys(pts), r = box();
     if (ids.length === 1) {
       var s = drag.p[ids[0]]; if (!s) return; var dx = e.clientX - s[0], dy = e.clientY - s[1]; if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
-      if (moved) setVBraf({ x: drag.vb.x - dx / r.width * drag.vb.w, y: drag.vb.y - dy / r.height * drag.vb.h, w: drag.vb.w, h: drag.vb.h });
+      if (moved) setVBraf(clampV({ x: drag.vb.x - dx / r.width * drag.vb.w, y: drag.vb.y - dy / r.height * drag.vb.h, w: drag.vb.w, h: drag.vb.h }, sideX(), drag.vb));
     } else if (ids.length >= 2) {
       moved = true; var a0 = drag.p[ids[0]], b0 = drag.p[ids[1]], a1 = pts[ids[0]], b1 = pts[ids[1]]; if (!a0 || !b0) return;
       var d0 = Math.hypot(a0[0] - b0[0], a0[1] - b0[1]), d1 = Math.hypot(a1[0] - b1[0], a1[1] - b1[1]); var k = d0 / Math.max(1, d1);
       var m0x = (a0[0] + b0[0]) / 2, m0y = (a0[1] + b0[1]) / 2, m1x = (a1[0] + b1[0]) / 2, m1y = (a1[1] + b1[1]) / 2;
       var w = clampW(drag.vb.w * k), h = w * drag.vb.h / drag.vb.w;
       var fx = drag.vb.x + (m0x - r.left) / r.width * drag.vb.w, fy = drag.vb.y + (m0y - r.top) / r.height * drag.vb.h;
-      setVBraf({ x: fx - (m1x - r.left) / r.width * w, y: fy - (m1y - r.top) / r.height * h, w: w, h: h });
+      setVBraf(clampV({ x: fx - (m1x - r.left) / r.width * w, y: fy - (m1y - r.top) / r.height * h, w: w, h: h }, sideX()));
     }
   });
   function up(e) {
@@ -356,11 +375,11 @@ var W = (function () {
     var cc = t.getAttribute && t.getAttribute("data-cc");
     if (riskMode) { var q = svgPt(e.clientX, e.clientY), ll = inv(q[0], q[1]); return addRisk(ll[0], ll[1]); }
     if (cc) return zoomCountry(cc);
-    if (side.classList.contains("open")) { clearSel(); closeSide(); }
+    if (side.classList.contains("open")) { clearSel(); closeSide(); var cv = clampV(vb, 0); if (Math.abs(cv.x - vb.x) + Math.abs(cv.y - vb.y) > 0.01) animVB(cv, 500); }
   }
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", function (e) { delete pts[e.pointerId]; drag = null; });
-  svg.addEventListener("wheel", function (e) { e.preventDefault(); var k = e.deltaY > 0 ? 1.12 : 0.89, q = svgPt(e.clientX, e.clientY); var w = clampW(vb.w * k), h = w * vb.h / vb.w; setVB({ x: q[0] - (q[0] - vb.x) * w / vb.w, y: q[1] - (q[1] - vb.y) * h / vb.h, w: w, h: h }); }, { passive: false });
-  function zoomBy(k) { var cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2, w = clampW(vb.w / k), h = w * vb.h / vb.w; animVB({ x: cx - w / 2, y: cy - h / 2, w: w, h: h }, 350); }
+  svg.addEventListener("wheel", function (e) { e.preventDefault(); var k = e.deltaY > 0 ? 1.12 : 0.89, q = svgPt(e.clientX, e.clientY); var w = clampW(vb.w * k), h = w * vb.h / vb.w; setVB(clampV({ x: q[0] - (q[0] - vb.x) * w / vb.w, y: q[1] - (q[1] - vb.y) * h / vb.h, w: w, h: h }, sideX())); }, { passive: false });
+  function zoomBy(k) { var cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2, w = clampW(vb.w / k), h = w * vb.h / vb.w; animVB(clampV({ x: cx - w / 2, y: cy - h / 2, w: w, h: h }, sideX()), 350); }
 
   function clearSel() { $$(".ctry", gC).forEach(function (p) { p.classList.remove("dim", "sel"); }); gDep.innerHTML = ""; gR.style.opacity = showRoutes ? 1 : 0; selected = null; }
   function goHome() { closeSide(); animVB(fitHome(), 900); clearSel(); }
@@ -369,7 +388,7 @@ var W = (function () {
     var bw = (b[2] - b[0]) * 1.5, bh = (b[3] - b[1]) * 1.5; bw = Math.max(bw, 14); bh = Math.max(bh, 10);
     var w = Math.max(bw * r.width / visW, bh * ar), h = w / ar;
     var cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, upp = w / r.width, centerPx = (r.width - panelW) / 2;
-    animVB({ x: cx - centerPx * upp, y: cy - h / 2, w: w, h: h }, 1000, cb);
+    animVB(clampV({ x: cx - centerPx * upp, y: cy - h / 2, w: w, h: h }, panelW + 16), 1000, cb);
   }
   function zoomCountry(cc) {
     var c = WC[cc]; if (!c) return;
@@ -497,7 +516,7 @@ function toggleStar(kind, id) {
 /* ================= CHAIN VIEW ================= */
 var CV = (function () {
   var svg = $("#chainSvg"), scene = $("#scene"), wrap = $("#canvasWrap");
-  var st = { chain: null, view: ST.set.view || "tree", sel: null, pos: {}, bounds: null, t: { x: 0, y: 0, k: 1 }, wi: null };
+  var st = { chain: null, view: "tree", sel: null, pos: {}, bounds: null, t: { x: 0, y: 0, k: 1 }, wi: null };
   var NW = 210, NH = 80, GX = 26, PER = 9;
   var api = { chain: null };
 
@@ -608,43 +627,60 @@ var CV = (function () {
     drawMini();
   }
   /* ---- transform ---- */
+  var rafA = null, tAnim = 0;
   function apply() { scene.setAttribute("transform", "translate(" + st.t.x + "," + st.t.y + ") scale(" + st.t.k + ")"); updMini(); }
+  function applySoon() { if (rafA) return; rafA = requestAnimationFrame(function () { rafA = null; apply(); }); }
+  /* free screen area for the chain: below the top bar, above the bottom menu, left of an open panel */
+  function area(noSide) {
+    var W_ = wrap.clientWidth, H_ = wrap.clientHeight, cl = document.body.classList.contains("clean");
+    var top = cl ? 70 : Math.max(70, $("#chainBar").getBoundingClientRect().bottom - wrap.getBoundingClientRect().top + 6), bot = cl ? 20 : 96;
+    var right = !noSide && side.classList.contains("open") ? 452 : 20;
+    return { x: 20, y: top, w: Math.max(100, W_ - 20 - right), h: Math.max(100, H_ - top - bot) };
+  }
+  function fitK() { var b = st.bounds, a = area(true); return Math.min(a.w / b.w, a.h / b.h); }
+  /* never zoom out past the whole chain, never drag the boxes away from the screen edges */
+  function clampT(t) {
+    var b = st.bounds, a = area(), k = Math.max(fitK(), Math.min(3, t.k));
+    function ax(p, lo0, size, aLo, aSize) { var cs = size * k; if (cs <= aSize) return aLo + (aSize - cs) / 2 - lo0 * k; return Math.max(aLo + aSize - (lo0 + size) * k, Math.min(aLo - lo0 * k, p)); }
+    return { k: k, x: ax(t.x, b.x, b.w, a.x, a.w), y: ax(t.y, b.y, b.h, a.y, a.h) };
+  }
   function fit(anim) {
-    var b = st.bounds, W_ = wrap.clientWidth, H_ = wrap.clientHeight - 100; if (!W_ || !H_) return;
-    var k = Math.min(W_ / b.w, H_ / b.h) * 0.96, to = { k: k, x: W_ / 2 - (b.x + b.w / 2) * k, y: (H_ / 2) - (b.y + b.h / 2) * k + 10 };
-    if (anim) animT(to); else { st.t = to; apply(); }
+    if (!wrap.clientWidth || !st.bounds) return; var to = clampT({ k: fitK(), x: 0, y: 0 });
+    if (anim) animT(to); else { tAnim++; st.t = to; apply(); }
   }
   function animT(to, ms) {
-    var from = { x: st.t.x, y: st.t.y, k: st.t.k }, t0 = performance.now(); ms = ms || 650;
-    (function step(now) { var t = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - t, 3); st.t = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, k: from.k + (to.k - from.k) * e }; apply(); if (t < 1) requestAnimationFrame(step); })(t0);
+    to = clampT(to); var from = { x: st.t.x, y: st.t.y, k: st.t.k }, t0 = performance.now(), my = ++tAnim; ms = ms || 650;
+    (function step(now) { if (my !== tAnim) return; var t = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - t, 3); st.t = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, k: from.k + (to.k - from.k) * e }; apply(); if (t < 1) requestAnimationFrame(step); })(t0);
   }
   function centerOn(id, k) {
-    var p = st.pos[id]; if (!p) return; var W_ = wrap.clientWidth - (side.classList.contains("open") ? 420 : 0), H_ = wrap.clientHeight; k = k || Math.max(st.t.k, 0.9);
-    animT({ k: k, x: W_ / 2 - (p.x + p.w / 2) * k, y: H_ / 2 - (p.y + p.h / 2) * k });
+    var p = st.pos[id]; if (!p) return; var a = area(); k = k || Math.max(st.t.k, 0.9);
+    animT({ k: k, x: a.x + a.w / 2 - (p.x + p.w / 2) * k, y: a.y + a.h / 2 - (p.y + p.h / 2) * k });
   }
   function zoomBy(f, cx, cy) {
-    var W_ = wrap.clientWidth, H_ = wrap.clientHeight; cx = cx == null ? W_ / 2 : cx; cy = cy == null ? H_ / 2 : cy;
-    var k = Math.max(0.05, Math.min(3, st.t.k * f)); st.t = { k: k, x: cx - (cx - st.t.x) * k / st.t.k, y: cy - (cy - st.t.y) * k / st.t.k }; apply();
+    var a = area(); cx = cx == null ? a.x + a.w / 2 : cx; cy = cy == null ? a.y + a.h / 2 : cy;
+    var k = Math.max(fitK(), Math.min(3, st.t.k * f)); tAnim++;
+    st.t = clampT({ k: k, x: cx - (cx - st.t.x) * k / st.t.k, y: cy - (cy - st.t.y) * k / st.t.k }); apply();
   }
   /* ---- gestures ---- */
   var pts = {}, g0 = null, moved = false;
   var downT2 = null;
-  wrap.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest("#mini")) return; if (e.isPrimary) { pts = {}; downT2 = e.target; } try { wrap.setPointerCapture(e.pointerId); } catch (x) {} pts[e.pointerId] = [e.clientX, e.clientY]; moved = false; g0 = { t: Object.assign({}, st.t), p: Object.assign({}, pts) }; });
+  wrap.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest("#mini")) return; tAnim++; if (e.isPrimary) { pts = {}; downT2 = e.target; } try { wrap.setPointerCapture(e.pointerId); } catch (x) {} pts[e.pointerId] = [e.clientX, e.clientY]; moved = false; g0 = { t: Object.assign({}, st.t), p: Object.assign({}, pts) }; });
   wrap.addEventListener("pointermove", function (e) {
     if (!pts[e.pointerId] || !g0) return; pts[e.pointerId] = [e.clientX, e.clientY];
     var ids = Object.keys(pts), r = wrap.getBoundingClientRect();
-    if (ids.length === 1) { var s = g0.p[ids[0]]; if (!s) return; var dx = e.clientX - s[0], dy = e.clientY - s[1]; if (Math.abs(dx) + Math.abs(dy) > 6) moved = true; if (moved) { st.t = { k: g0.t.k, x: g0.t.x + dx, y: g0.t.y + dy }; apply(); } }
+    if (ids.length === 1) { var s = g0.p[ids[0]]; if (!s) return; var dx = e.clientX - s[0], dy = e.clientY - s[1]; if (Math.abs(dx) + Math.abs(dy) > 6) moved = true; if (moved) { st.t = clampT({ k: g0.t.k, x: g0.t.x + dx, y: g0.t.y + dy }); applySoon(); } }
     else { moved = true; var a0 = g0.p[ids[0]], b0 = g0.p[ids[1]], a1 = pts[ids[0]], b1 = pts[ids[1]]; if (!a0 || !b0) return;
-      var k = Math.max(0.05, Math.min(3, g0.t.k * Math.hypot(a1[0] - b1[0], a1[1] - b1[1]) / Math.hypot(a0[0] - b0[0], a0[1] - b0[1])));
+      var k = Math.max(fitK(), Math.min(3, g0.t.k * Math.hypot(a1[0] - b1[0], a1[1] - b1[1]) / Math.hypot(a0[0] - b0[0], a0[1] - b0[1])));
       var m0 = [(a0[0] + b0[0]) / 2 - r.left, (a0[1] + b0[1]) / 2 - r.top], m1 = [(a1[0] + b1[0]) / 2 - r.left, (a1[1] + b1[1]) / 2 - r.top];
-      var wx = (m0[0] - g0.t.x) / g0.t.k, wy = (m0[1] - g0.t.y) / g0.t.k; st.t = { k: k, x: m1[0] - wx * k, y: m1[1] - wy * k }; apply(); }
+      var wx = (m0[0] - g0.t.x) / g0.t.k, wy = (m0[1] - g0.t.y) / g0.t.k; st.t = clampT({ k: k, x: m1[0] - wx * k, y: m1[1] - wy * k }); applySoon(); }
   });
   wrap.addEventListener("pointerup", function (e) {
     delete pts[e.pointerId]; if (Object.keys(pts).length) { g0 = { t: Object.assign({}, st.t), p: Object.assign({}, pts) }; return; }
     g0 = null; if (moved) return;
     var tg = downT2 || e.target, nodeEl = tg.closest && tg.closest(".node");
     if (nodeEl) { var id = nodeEl.dataset.id; if (st.wiPick) { st.wiPick = false; $("#wiBanner").classList.add("hide"); askSeverity({ node: id }); } else select(id); }
-    else if (!st.wi) { clearSel(); closeSide(); }
+    else if (st.wi) { resetWI(); closeSide(); clearSel(); }
+    else { clearSel(); closeSide(); }
   });
   wrap.addEventListener("pointercancel", function (e) { delete pts[e.pointerId]; g0 = null; });
   wrap.addEventListener("wheel", function (e) { e.preventDefault(); var r = wrap.getBoundingClientRect(); zoomBy(e.deltaY > 0 ? 0.9 : 1.11, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
@@ -655,8 +691,16 @@ var CV = (function () {
     var b = st.bounds; mini.innerHTML = ""; miniSvg = el("svg", { viewBox: b.x + " " + b.y + " " + b.w + " " + b.h, preserveAspectRatio: "xMidYMid meet" }, mini);
     st.chain.nodes.forEach(function (n) { var p = st.pos[n.id]; el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: st.view === "spider" ? p.w / 2 : 12, fill: ROLES[n.r].color, opacity: 0.85 }, miniSvg); });
     miniVp = el("rect", { "class": "vp", rx: 20 }, miniSvg);
-    mini.onpointerdown = function (e) { e.stopPropagation(); var r = miniSvg.getBoundingClientRect(), sc = Math.max(b.w / r.width, b.h / r.height), ox = (r.width - b.w / sc) / 2, oy = (r.height - b.h / sc) / 2;
-      var wx = b.x + (e.clientX - r.left - ox) * sc, wy = b.y + (e.clientY - r.top - oy) * sc; animT({ k: st.t.k, x: wrap.clientWidth / 2 - wx * st.t.k, y: wrap.clientHeight / 2 - wy * st.t.k }, 400); };
+    /* drag on the mini map: the big view follows the finger */
+    var miniDrag = false;
+    function miniGo(e) {
+      var r = miniSvg.getBoundingClientRect(), sc = Math.max(b.w / r.width, b.h / r.height), ox = (r.width - b.w / sc) / 2, oy = (r.height - b.h / sc) / 2;
+      var wx = b.x + (e.clientX - r.left - ox) * sc, wy = b.y + (e.clientY - r.top - oy) * sc;
+      st.t = clampT({ k: st.t.k, x: wrap.clientWidth / 2 - wx * st.t.k, y: wrap.clientHeight / 2 - wy * st.t.k }); applySoon();
+    }
+    mini.onpointerdown = function (e) { e.stopPropagation(); e.preventDefault(); tAnim++; miniDrag = true; try { mini.setPointerCapture(e.pointerId); } catch (x) {} miniGo(e); };
+    mini.onpointermove = function (e) { if (miniDrag) { e.preventDefault(); miniGo(e); } };
+    mini.onpointerup = mini.onpointercancel = function () { miniDrag = false; };
     updMini();
   }
   function updMini() { if (!miniVp) return; var k = st.t.k; miniVp.setAttribute("x", -st.t.x / k); miniVp.setAttribute("y", -st.t.y / k); miniVp.setAttribute("width", wrap.clientWidth / k); miniVp.setAttribute("height", wrap.clientHeight / k); miniVp.setAttribute("stroke-width", 3 / k * 6); }
@@ -780,7 +824,6 @@ var CV = (function () {
   function bar() {
     var ch = st.chain, starred = ST.stars.chains.indexOf(ch.id) >= 0;
     $("#chainBar").innerHTML = '<button class="iconbtn" id="cbBack">' + icon("back") + '</button><span class="title">' + esc(ch.name) + '</span><button class="iconbtn" id="cbStar" style="color:' + (starred ? "var(--accent)" : "inherit") + '">' + starIcon(starred) + "</button>" +
-      '<div class="seg" style="margin-left:8px"><button data-v="tree" class="' + (st.view === "tree" ? "on" : "") + '">Top-down</button><button data-v="spider" class="' + (st.view === "spider" ? "on" : "") + '">Spider web</button></div>' +
       '<span style="flex:1"></span><button class="btn red" id="cbWI">' + icon("bolt") + 'What if?</button><button class="btn" id="cbHist">' + icon("clock") + 'History</button><button class="btn" id="cbKP">' + icon("list") + 'Key points</button><button class="btn" id="cbExp">' + icon("share") + "Export</button>";
     $("#cbBack").onclick = function () { resetWI(); closeSide(); api.chain = st.chain = null; showTab("chains", false); location.hash = "chains"; };
     $("#cbStar").onclick = function () { toggleStar("chains", ch.id); bar(); };
@@ -823,7 +866,7 @@ var CV = (function () {
     var ch = D[cid]; if (!ch) return; resetWI(); closeSide();
     api.chain = st.chain = ch; showTab("chains");
     if (!$("#chainView").classList.contains("hide")) {}
-    $("#chains").classList.add("hide"); $("#chainView").classList.remove("hide");
+    $("#chains").classList.add("hide"); $("#chainView").classList.remove("hide"); updClean();
     render(); bar();
     var usedR = []; ch.nodes.forEach(function (n) { if (usedR.indexOf(n.r) < 0) usedR.push(n.r); });
     $("#roleLegend").innerHTML = usedR.map(function (r) { return '<div class="i"><span class="d" style="background:' + ROLES[r].color + '"></span>' + ROLES[r].name + "</div>"; }).join("") + '<div class="i"><span class="d" style="background:var(--weak)"></span>Weak point</div><div class="i"><span class="d" style="background:var(--accent)"></span>Market share bar</div>';
@@ -834,6 +877,7 @@ var CV = (function () {
     location.hash = "chain=" + cid + (nodeId ? "&node=" + nodeId : "");
   }
   api.open = open; api.resize = function () { if (st.chain) { fit(false); } }; api.askSeverity = askSeverity;
+  api.reclamp = function () { if (st.chain && !$("#chainView").classList.contains("hide")) setTimeout(function () { animT(st.t, 350); }, 320); };
   window.addEventListener("resize", function () { if (st.chain && !$("#chainView").classList.contains("hide")) fit(false); });
   return api;
 })();
@@ -926,7 +970,7 @@ function renderSettings() {
     '<div class="setRow"><div><b>Message for Claude</b><div class="muted small">' + esc(UPDATE_MSG) + '</div></div><button class="btn" id="cpMsg">' + icon("copy") + "Copy</button></div></div>" +
     '<h2>Reset</h2><div class="card"><div class="setRow"><div><b>Reset to default</b><div class="muted small">Theme, colours, sound and view go back to default. Your notes stay.</div></div><button class="btn" id="rsSet">Reset</button></div>' +
     '<div class="setRow"><div><b>Erase my data</b><div class="muted small">Deletes notes, stars, folders and risk spots</div></div><button class="btn red" id="rsAll">Erase</button></div></div>' +
-    '<p class="muted small" style="margin:24px 0">Supply Chain · JSR Enterprises · Works offline. World map shapes are simplified. Numbers marked “approx” are estimates — tap any number to see its source. Not investment advice.</p>';
+    '<p class="muted small" style="margin:24px 0">Research Platform · JSR Enterprises · Works offline. World map shapes are simplified. Numbers marked “approx” are estimates — tap any number to see its source. Not investment advice.</p>';
   var b = $("#settingsBody"); b.innerHTML = h;
   $$("[data-th]", b).forEach(function (x) { x.onclick = function () { s.theme = x.dataset.th; save(); applyTheme(); renderSettings(); }; });
   $$("[data-md]", b).forEach(function (x) { x.onclick = function () { s.mode = x.dataset.md; if (s.theme === "custom") s.theme = "midnight"; save(); applyTheme(); renderSettings(); }; });

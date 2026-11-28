@@ -1,4 +1,4 @@
-# Supply Chain app — notes for Claude Code
+# Research Platform (Supply Chain app) — notes for Claude Code
 
 Owner: Amey (JSR Enterprises). He has no coding background. Explain things in very simple English, short answers, and use 12-hour AM/PM times.
 
@@ -6,6 +6,13 @@ Owner: Amey (JSR Enterprises). He has no coding background. Explain things in ve
 An offline iPad web app (PWA) that shows supply chains (who makes what, who depends on whom), a world map and "What if?" domino effects for stocks (India NSE + world).
 Live at: https://ameychavhan01-boop.github.io/supply-chain/
 Deep links: `#chain=chips`, `#chain=oil`, `#chain=power`, `#chain=wires`, and `&node=<id>`.
+Home-screen name: "Research Platform". Icon: round black "JSR" badge with gold ring (made by `scripts/mkicon.py`, stored in `app-source/assets/`).
+
+## Screen layout (keep it clean)
+- Top row: Liquid Glass search bar in the middle; round globe "Clean view" button + round "JSR" logo in the top-right corner (always visible).
+- Everything else sits in corners with 16px gaps. Clean view (`body.clean`) hides all overlays (Did you know, legend, tools, bottom menu, search, chain bar, mini map, zoom buttons) on the World map and in chains.
+- World map cannot zoom out past the whole world or be dragged off the map grid (`clampV` in app.js). Chains cannot zoom out past the whole chain or be dragged off the boxes (`clampT`).
+- Chains use only the Top-down view (Spider web was removed). Tapping empty space closes a What-if result.
 
 ## Folder layout
 - Repo root: the published files — `index.html`, `manifest.json`, `sw.js`, `icon-180.png`, `icon-512.png`. **Never edit `index.html` by hand.** It is generated.
@@ -15,11 +22,12 @@ Deep links: `#chain=chips`, `#chain=oil`, `#chain=power`, `#chain=wires`, and `&
   - `src/world.js` — generated world map shapes (Natural Earth, India's official borders). Do not edit by hand; rebuild with `scripts/mkmap.py` only if the map itself must change (needs the Natural Earth repo cloned).
   - `src/app.js` — all app logic (world map module `W`, chain view `CV`, what-if, saved, settings).
   - `src/style.css`, `src/index.template.html`.
-  - `build.py` — joins everything into the root `index.html` (+ manifest, service worker, icons).
+  - `build.py` — joins everything into the root `index.html` (+ manifest, service worker) and copies the icons from `assets/`.
+  - `assets/` — app icons. `scripts/mkicon.py` remakes them (needs Pillow) only if the icon design changes.
 
 ## How to make any update
 1. Edit files in `app-source/src/`.
-2. Run `python3 app-source/build.py` (needs Python + Pillow). It writes the files to the repo root.
+2. Run `python3 app-source/build.py` (needs Python only). It writes the files to the repo root.
 3. If anything cached changes, bump the cache name in `build.py` (`supply-chain-vN`) so iPads get the new version.
 4. Update `SC_DATA_VERSION` in `data.js` to today's date.
 5. Commit and push to `main`. GitHub Pages updates in about 1 minute.
