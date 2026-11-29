@@ -9,8 +9,8 @@ function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function
 function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
 /* ---------------- Country names ---------------- */
-var CNAME = { ZZ: "Sea route", BE: "Belgium", DE: "Germany", JP: "Japan", CN: "China", UA: "Ukraine", TW: "Taiwan", KR: "South Korea", US: "USA", IN: "India", NL: "Netherlands", GB: "UK", SA: "Saudi Arabia", RU: "Russia", AU: "Australia", AE: "UAE", MY: "Malaysia", TH: "Thailand", VN: "Vietnam" };
-function flag(cc) { if (!cc || cc === "ZZ") return "🌊"; if (cc.length !== 2) return "🏳️"; try { return String.fromCodePoint.apply(null, cc.toUpperCase().split("").map(function (c) { return 127397 + c.charCodeAt(0); })); } catch (e) { return ""; } }
+var CNAME = { ZZ: "Sea route", WW: "World", BE: "Belgium", DE: "Germany", JP: "Japan", CN: "China", UA: "Ukraine", TW: "Taiwan", KR: "South Korea", US: "USA", IN: "India", NL: "Netherlands", GB: "UK", SA: "Saudi Arabia", RU: "Russia", AU: "Australia", AE: "UAE", MY: "Malaysia", TH: "Thailand", VN: "Vietnam" };
+function flag(cc) { if (!cc || cc === "ZZ") return "🌊"; if (cc === "WW") return "🌍"; if (cc.length !== 2) return "🏳️"; try { return String.fromCodePoint.apply(null, cc.toUpperCase().split("").map(function (c) { return 127397 + c.charCodeAt(0); })); } catch (e) { return ""; } }
 
 /* ---------------- Index data ---------------- */
 var NODE = {}, NODE_CHAINS = {};

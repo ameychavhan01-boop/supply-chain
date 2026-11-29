@@ -1,5 +1,5 @@
 /* Supply Chain app data. Data version date is shown in Settings. */
-window.SC_DATA_VERSION = "29 Nov 2026 (v4: Banks & Finance chain)";
+window.SC_DATA_VERSION = "29 Nov 2026 (v5: + Cars & Auto Parts chain)";
 
 window.SC_ROLES = {
   raw:   { name: "Raw material",   color: "#B07A3B" },
@@ -389,7 +389,7 @@ window.SC_CHAINS = {
         d: "India's biggest carmaker.",
         w: "In Sept 2021 chip shortage, output fell 52% vs a year earlier; lost ~1.16 lakh cars in one quarter.",
         mc: "Large", cu: "Indian consumers", su: "Bosch, Denso, Renesas chips", needs: ["renesas", "infineon", "nexperia", "boschin"], alt: [] },
-      { id: "tatamotors", lv: "buyer", n: "Tata Motors (PV)", c: "IN", l: true, x: "NSE: TMPV (check: renamed after 2025 demerger)", nse: "TMPV", r: "buyer",
+      { id: "tatamotors", lv: "buyer", n: "Tata Motors (PV)", c: "IN", l: true, x: "NSE: TMPV", nse: "TMPV", r: "buyer",
         d: "Indian carmaker; owns Jaguar Land Rover.",
         w: "JLR cut its sales forecast in 2021 because of the chip shortage.",
         mc: "Large", cu: "Consumers", su: "Bosch, global chip firms", needs: ["infineon", "nxp", "nexperia", "boschin"], alt: [] },
