@@ -284,6 +284,7 @@ var W = (function () {
     function tryPlace(b) { for (var i = 0; i < placed.length; i++) { var p = placed[i]; if (b[0] < p[2] && b[2] > p[0] && b[1] < p[3] && b[3] > p[1]) return false; } placed.push(b); return true; }
     LBL.forEach(function (l) { if (l.e.classList.contains("hd")) return; var hw = l.wf * K / 2, hh = l.hf * K / 2; if (!tryPlace([l.x - hw, l.y - hh, l.x + hw, l.y + hh])) l.e.classList.add("hd"); });
     CAPL.forEach(function (c) { if (c.e.classList.contains("hd")) return; if (!tryPlace([c.x - 4 * K, c.y - 6 * K, c.x + c.wf * K, c.y + 6 * K])) c.e.classList.add("hd"); });
+    flowVis(wz, tryPlace);
     SEAL.forEach(function (s) { var need = s.r === 0 ? 0 : s.r === 1 ? 2.9 : s.r === 2 ? 3.7 : 4.5; s.e.classList.toggle("hd", wz < need || (s.r === 0 && wz > 5.2)); });
   }
   /* fast: while moving only the viewBox changes; sizes/labels settle when movement stops */
@@ -316,6 +317,179 @@ var W = (function () {
   }
   function setVBraf(v) { pendV = v; if (rafP) return; rafP = requestAnimationFrame(function () { rafP = null; if (pendV) setVB(pendV); }); }
   drawRisks();
+  /* ================= WORLD FLOW MAP (ships, flights, pipelines, rail, cables, India detail) ================= */
+  var FL = window.SC_FLOWS || null, IND = FL ? FL.india : null;
+  var LY = ST.layers = ST.layers || {};
+  var LDEF = { oil: 1, lng: 1, box: 1, bulk: 1, grain: 1, car: 1, pax: 1, cargo: 1, pipe: 1, rail: 1, cable: 0, ports: 1, aps: 1, india: 1, onlyIN: 0, colors: 0, links: 0, anim: 1 };
+  Object.keys(LDEF).forEach(function (k) { if (LY[k] === undefined) LY[k] = LDEF[k]; });
+  var AIRC = { pax: ["Passenger flights", "#E2E8F0"], cargo: ["Cargo flights", "#FCD34D"] };
+  var PIPEC = { oil: ["Oil pipeline", "#EAB308"], gas: ["Gas pipeline", "#2DD4BF"], dead: ["Not working", "#64748B"] };
+  var INFC = { oil: ["Crude oil pipeline", "#EAB308"], gas: ["Gas pipeline", "#2DD4BF"], rail: ["Freight railway", "#FB923C"], coal: ["Coal & ore route", "#FB923C"], road: ["Expressway", "#E2E8F0"] };
+  var FI = {}, gFl = null, gFlP = null, gInd = null, gIndP = null, SITEL = [], PORTL = [], CITYL = [], flSel = null;
+  function fItem(key) { return FI[key]; }
+  function ln(parent, key, d, color, w, kind, extra) {
+    var g = el("g", { "class": "ln " + kind, "data-k": key, style: "--c:" + color + ";--w:" + w }, parent);
+    el("path", { d: d, "class": "base" }, g);
+    if (kind !== "cable") el("path", { d: d, "class": "dots" }, g);
+    if (extra !== "nohit") el("path", { d: d, "class": "hit", "data-fl": key }, g);
+    return g;
+  }
+  function buildFlows() {
+    if (!FL) return;
+    gFl = el("g", { "class": "fl" }); svg.insertBefore(gFl, gR);
+    gFlP = el("g", { "class": "flp" }); svg.insertBefore(gFlP, gS);
+    var gCab = el("g", { "class": "fCab" }, gFl), gPipe = el("g", { "class": "fPipe" }, gFl), gRail = el("g", { "class": "fRail" }, gFl),
+        gAir = el("g", { "class": "fAir" }, gFl), gLane = el("g", { "class": "fLane" }, gFl);
+    gInd = el("g", { "class": "fInd" }); svg.insertBefore(gInd, gFl);
+    el("path", { d: IND.lines, "class": "inState" }, gInd);
+    var gIF = el("g", { "class": "inFlows" }, gInd);
+    FL.cables.forEach(function (c) { FI["cable:" + c.id] = { t: "cable", x: c }; c.g = ln(gCab, "cable:" + c.id, c.d, "#60A5FA", 1, "cable"); });
+    FL.pipes.forEach(function (p) { FI["pipe:" + p.id] = { t: "pipe", x: p }; p.g = ln(gPipe, "pipe:" + p.id, p.d, PIPEC[p.cat][1], 0.6 + p.w * 0.35, "pipe " + p.cat); });
+    FL.rails.forEach(function (r) { FI["rail:" + r.id] = { t: "rail", x: r }; r.g = ln(gRail, "rail:" + r.id, r.d, "#FB923C", 0.6 + r.w * 0.35, "rail"); });
+    FL.air.forEach(function (a) { FI["air:" + a.id] = { t: "air", x: a }; a.g = ln(gAir, "air:" + a.id, a.d, AIRC[a.cat][1], 0.35 + a.w * 0.18, "air " + a.cat, "nohit"); });
+    FL.lanes.forEach(function (l) { FI["lane:" + l.id] = { t: "lane", x: l }; l.g = ln(gLane, "lane:" + l.id, l.d, FL.cats[l.cat][1], 0.5 + l.w * 0.42, "sea " + l.cat); });
+    IND.flows.forEach(function (f) { FI["iflow:" + f.id] = { t: "iflow", x: f }; f.g = ln(gIF, "iflow:" + f.id, f.d, INFC[f.cat][1], f.cat === "road" ? 0.7 : 1, "inf " + f.cat); });
+    /* points: ports, airports, India cities & sites */
+    var gPort = el("g", { "class": "fPorts" }, gFlP), gAp = el("g", { "class": "fAps" }, gFlP), gCity = el("g", { "class": "fCity" }, gFlP), gSite = el("g", { "class": "fSites" }, gFlP);
+    gIndP = { city: gCity, site: gSite };
+    IND.states.forEach(function (s) { var t = el("text", { x: s.p[0], y: s.p[1], "text-anchor": "middle", "dominant-baseline": "central", "class": "inStateTxt" }, gInd); t.textContent = s.n.toUpperCase(); s.e = t; });
+    IND.cities.forEach(function (c) { var g = ptItem(gCity, c.p[0], c.p[1], { "class": "city r" + c.r }); el("circle", { r: c.r === 1 ? 2.6 : 2 }, g); var t = el("text", { x: 5, y: 3.5, "class": "cityTxt" }, g); t.textContent = c.n;
+      CITYL.push({ e: g, t: t, x: c.p[0], y: c.p[1], need: c.r === 1 ? 4.0 : c.r === 2 ? 4.7 : 5.4, wf: 8 + c.n.length * 5.6, hf: 12 }); });
+    IND.sites.forEach(function (s, i) { var col = IND.cats[s.cat][1], g = ptItem(gSite, s.p[0], s.p[1], { "class": "site c-" + s.cat, "data-site": i });
+      el("circle", { r: 11, "class": "hit" }, g); el("circle", { r: 4.2, "class": "o", style: "fill:" + col }, g); var t = el("text", { x: 7, y: 3.5, "class": "siteTxt" }, g); t.textContent = s.n;
+      SITEL.push({ e: g, t: t, x: s.p[0], y: s.p[1], wf: 10 + s.n.length * 5.4, hf: 12, cat: s.cat }); });
+    FL.airports.forEach(function (a) { var g = ptItem(gAp, a.p[0], a.p[1], { "class": "ap b" + a.big + (a.c === "IN" ? " in" : ""), "data-ap": a.id });
+      el("circle", { r: 11, "class": "hit" }, g); el("path", { d: "M0 -4.2L1 -1.2L4.2 0.4L4.2 1.4L1 0.6L0.7 3L1.8 3.8L1.8 4.4L0 3.9L-1.8 4.4L-1.8 3.8L-0.7 3L-1 0.6L-4.2 1.4L-4.2 0.4L-1 -1.2Z", "class": "pl", transform: "scale(" + (a.big >= 2 ? 1.15 : 0.95) + ")" }, g);
+      var t = el("text", { x: 7, y: 3.5, "class": "apTxt" }, g); t.textContent = a.n; PORTL.push({ e: g, t: t, x: a.p[0], y: a.p[1], need: a.big >= 3 ? 3.4 : a.big === 2 ? 4.2 : 5.0, wf: 10 + a.n.length * 5.6, hf: 12, ap: 1 }); });
+    FL.ports.forEach(function (p) { var g = ptItem(gPort, p.p[0], p.p[1], { "class": "port b" + p.big, "data-port": p.id });
+      el("circle", { r: 11, "class": "hit" }, g); el("circle", { r: p.big >= 3 ? 4.4 : p.big === 2 ? 3.6 : 2.8, "class": "o" }, g); el("circle", { r: p.big >= 3 ? 1.8 : 1.4, "class": "i" }, g);
+      var t = el("text", { x: 7, y: 3.5, "class": "portTxt" }, g); t.textContent = p.n; PORTL.push({ e: g, t: t, x: p.p[0], y: p.p[1], need: p.big >= 3 ? 2.9 : p.big === 2 ? 3.7 : 4.5, wf: 10 + p.n.length * 5.6, hf: 12 }); });
+    placePts(); applyLayers();
+  }
+  /* which items are visible right now */
+  function applyLayers() {
+    if (!FL) return;
+    svg.classList.toggle("flowmode", !LY.colors); svg.classList.toggle("noanim", !LY.anim);
+    gR.style.display = LY.links ? "" : "none";
+    FL.lanes.forEach(function (l) { l.g.style.display = LY[l.cat] && (!LY.onlyIN || l.ind) ? "" : "none"; });
+    FL.air.forEach(function (a) { var ia = a.a, ib = a.b, isIN = /^(DEL|BOM|BLR|HYD|MAA|CCU|AMD|COK)$/.test(ia) || /^(DEL|BOM|BLR|HYD|MAA|CCU|AMD|COK)$/.test(ib); a.g.style.display = LY[a.cat] && (!LY.onlyIN || isIN) ? "" : "none"; });
+    FL.pipes.forEach(function (p) { p.g.style.display = LY.pipe && !LY.onlyIN ? "" : "none"; });
+    FL.rails.forEach(function (r) { r.g.style.display = LY.rail && !LY.onlyIN ? "" : "none"; });
+    FL.cables.forEach(function (c) { c.g.style.display = LY.cable ? "" : "none"; });
+    gFlP.querySelector(".fPorts").style.display = LY.ports ? "" : "none";
+    gFlP.querySelector(".fAps").style.display = LY.aps ? "" : "none";
+    gInd.style.display = LY.india ? "" : "none"; gIndP.city.style.display = gIndP.site.style.display = LY.india ? "" : "none";
+    legend(); lastBucket = null; labelVis();
+  }
+  /* zoom-based detail: India layer, point labels (called from labelVis) */
+  function flowVis(wz, tryPlace) {
+    if (!FL) return;
+    var inView = vb.x < 720 && vb.x + vb.w > 640 && vb.y < 270 && vb.y + vb.h > 170;
+    gFl.classList.toggle("deep", wz >= 4.6);
+    gInd.classList.toggle("zIn", wz >= 3.3 && inView); gInd.classList.toggle("zIn2", wz >= 4.3 && inView);
+    var siteOn = LY.india && inView && (wz >= 3.7 || selected === "IN");
+    gIndP.site.classList.toggle("on", siteOn);
+    SITEL.forEach(function (s) { s.t.classList.add("hd"); });
+    CITYL.forEach(function (c) { var on = LY.india && inView && wz >= c.need - 0.6; c.e.classList.toggle("hd", !on); c.t.classList.add("hd"); if (on && wz >= c.need && tryPlace([c.x - 2 * K, c.y - 6 * K, c.x + c.wf * K, c.y + 6 * K])) c.t.classList.remove("hd"); });
+    PORTL.forEach(function (p) { p.t.classList.add("hd"); if (wz >= p.need && tryPlace([p.x - 3 * K, p.y - 6 * K, p.x + p.wf * K, p.y + 6 * K])) p.t.classList.remove("hd"); });
+    if (siteOn && wz >= 5.2) SITEL.forEach(function (s) { if (!s.e.classList.contains("off") && tryPlace([s.x - 3 * K, s.y - 6 * K, s.x + s.wf * K, s.y + 6 * K])) s.t.classList.remove("hd"); });
+  }
+  function clearFlowSel() { flSel = null; if (gFl) { gFl.classList.remove("focus"); $$(".ln.on", gFl).forEach(function (g) { g.classList.remove("on"); }); gInd.classList.remove("focus"); $$(".ln.on", gInd).forEach(function (g) { g.classList.remove("on"); }); } }
+  function focusFlow(key) {
+    clearFlowSel(); flSel = key; var it = FI[key]; if (!it) return;
+    var g = it.x.g; g.classList.add("on"); (it.t === "iflow" ? gInd : gFl).classList.add("focus"); if (it.t === "iflow") gFl.classList.add("focus");
+    g.style.display = "";
+  }
+  function coList(refs) { return (refs || []).map(function (k) { var p = k.split(":"); return D[p[0]] && D[p[0]].byId[p[1]] ? { cid: p[0], n: D[p[0]].byId[p[1]] } : null; }).filter(Boolean); }
+  function srcHtml(v, s) {
+    if (!v) return "";
+    return '<div class="fv"><div class="fvNum">' + esc(v) + "</div>" + (s ? '<a class="srcLink" href="' + esc(s.url) + '" target="_blank" rel="noopener">Source: ' + esc(s.src) + (s.date ? " · " + esc(s.date) : "") + " ↗</a>" : "") + "</div>";
+  }
+  var VIAN = { hormuz: "Strait of Hormuz", malacca_m: "Strait of Malacca", bab: "Bab el-Mandeb (Red Sea)", portsaid: "Suez Canal", cape: "Cape of Good Hope", panama_p: "Panama Canal", lombok: "Lombok Strait", taiwan_str: "Taiwan Strait", gib: "Strait of Gibraltar", bosporus: "Bosporus" };
+  var KIND = { lane: "Ship route", pipe: "Pipeline", rail: "Freight railway", cable: "Undersea internet cable", air: "Air route", iflow: "Inside India" };
+  function openFlow(key) {
+    var it = FI[key]; if (!it) return; var x = it.x; tapSound(); selected = "flow";
+    $$(".ctry", gC).forEach(function (p) { p.classList.remove("dim", "sel"); });
+    focusFlow(key); focusBox(x.bb);
+    var col = it.t === "lane" ? FL.cats[x.cat][1] : it.t === "pipe" ? PIPEC[x.cat][1] : it.t === "rail" ? "#FB923C" : it.t === "cable" ? "#60A5FA" : it.t === "air" ? AIRC[x.cat][1] : INFC[x.cat][1];
+    var sub = it.t === "lane" ? FL.cats[x.cat][0] : it.t === "pipe" ? PIPEC[x.cat][0] : it.t === "iflow" ? INFC[x.cat][0] : KIND[it.t];
+    var hd = '<div class="fIco" style="--c:' + col + '"></div><div class="t"><h2>' + esc(x.n) + '</h2><div class="muted small">' + esc(sub) + "</div></div><button class=\"iconbtn\" id=\"wHome\">" + icon("globe") + "</button>";
+    var cos = coList(x.co), bd = "<p>" + esc(x.what || "") + "</p>" + srcHtml(x.v, x.s);
+    if (x.via && x.via.length) bd += '<h3>Passes through</h3><div class="chips">' + x.via.map(function (v) { return '<span class="pill">' + esc(VIAN[v] || v) + "</span>"; }).join("") + "</div>";
+    if (x.km) bd += '<div class="kv" style="margin-top:12px"><div class="k">Sea distance</div><div>about ' + x.km.toLocaleString("en-IN") + ' km <span class="ap">approx</span></div></div>';
+    if (cos.length) bd += "<h3>Companies on this route</h3>" + companyButtons(cos);
+    bd += '<p class="small muted" style="margin-top:16px">Moving dots show the direction of trade, not live ship positions. Routes are drawn along typical sea lanes.</p>';
+    openSide(hd, bd); $("#wHome").onclick = goHome; wireNodes();
+  }
+  /* several routes under the finger → let the user choose */
+  function pickFlow(cx, cy, first) {
+    var keys = [];
+    (document.elementsFromPoint ? document.elementsFromPoint(cx, cy) : []).forEach(function (e) { var k = e.getAttribute && e.getAttribute("data-fl"); if (k && keys.indexOf(k) < 0 && e.parentNode.style.display !== "none") keys.push(k); });
+    if (keys.length <= 1) return openFlow(first);
+    tapSound();
+    openSide('<div style="font-size:30px;line-height:1">🧭</div><div class="t"><h2>' + keys.length + ' routes here</h2><div class="muted small">Pick one to see details</div></div><button class="iconbtn" id="wHome">' + icon("globe") + "</button>",
+      keys.map(function (k) { var it = FI[k], x = it.x, col = it.t === "lane" ? FL.cats[x.cat][1] : it.t === "pipe" ? PIPEC[x.cat][1] : it.t === "rail" ? "#FB923C" : it.t === "cable" ? "#60A5FA" : INFC[x.cat] ? INFC[x.cat][1] : "#fff";
+        return '<button class="cobtn" data-flk="' + k + '"><span class="fDot" style="background:' + col + '"></span>' + esc(x.n) + "</button>"; }).join(""));
+    $("#wHome").onclick = goHome; wireFlk();
+  }
+  function laneBtn(l) { return '<button class="cobtn" data-flk="lane:' + l.id + '"><span class="fDot" style="background:' + FL.cats[l.cat][1] + '"></span>' + esc(l.n) + "</button>"; }
+  function wireFlk() { $$("[data-flk]", side).forEach(function (b) { b.onclick = function () { openFlow(b.dataset.flk); }; }); }
+  function openPort(id) {
+    var p = FL.ports.filter(function (x) { return x.id === id; })[0]; if (!p) return; tapSound(); selected = "port";
+    clearFlowSel(); focusBox([p.p[0] - 22, p.p[1] - 13, p.p[0] + 22, p.p[1] + 13]);
+    var ls = FL.lanes.filter(function (l) { return p.lanes.indexOf(l.id) >= 0; }), cos = coList(p.co);
+    openSide('<div style="font-size:30px;line-height:1">⚓</div><div class="t"><h2>' + esc(p.n) + '</h2><div class="muted small">' + flag(p.c) + " " + esc(CNAME[p.c] || p.c) + " · Sea port</div></div><button class=\"iconbtn\" id=\"wHome\">" + icon("globe") + "</button>",
+      "<p>" + esc(p.d) + "</p>" + srcHtml(p.v, p.s) + (ls.length ? "<h3>Ship routes from here (" + ls.length + ")</h3>" + ls.map(laneBtn).join("") : "") + (cos.length ? "<h3>Companies</h3>" + companyButtons(cos) : ""));
+    $("#wHome").onclick = goHome; wireFlk(); wireNodes();
+  }
+  function openAirport(code) {
+    var a = FL.airports.filter(function (x) { return x.id === code; })[0]; if (!a) return; tapSound(); selected = "ap";
+    clearFlowSel(); focusBox([a.p[0] - 22, a.p[1] - 13, a.p[0] + 22, a.p[1] + 13]);
+    var rs = FL.air.filter(function (r) { return r.a === code || r.b === code; }), cos = coList(a.co);
+    if (rs.length) { gFl.classList.add("focus"); rs.forEach(function (r) { r.g.classList.add("on"); r.g.style.display = ""; }); }
+    openSide('<div style="font-size:30px;line-height:1">✈️</div><div class="t"><h2>' + esc(a.n) + '</h2><div class="muted small">' + flag(a.c) + " " + esc(CNAME[a.c] || a.c) + " · Airport " + esc(a.id) + "</div></div><button class=\"iconbtn\" id=\"wHome\">" + icon("globe") + "</button>",
+      (a.d ? "<p>" + esc(a.d) + "</p>" : "") + srcHtml(a.v, a.s) + (rs.length ? "<h3>Main routes (" + rs.length + ")</h3>" + rs.map(function (r) { return '<div class="fRow"><span class="fDot" style="background:' + AIRC[r.cat][1] + '"></span><div><b>' + esc(r.n) + "</b>" + (r.what ? '<div class="small muted">' + esc(r.what) + "</div>" : "") + (r.v ? '<div class="small">' + esc(r.v) + (r.s ? ' <a class="srcLink" href="' + esc(r.s.url) + '" target="_blank" rel="noopener">' + esc(r.s.src) + " ↗</a>" : "") + "</div>" : "") + "</div></div>"; }).join("") : "") + (cos.length ? "<h3>Companies</h3>" + companyButtons(cos) : ""));
+    $("#wHome").onclick = goHome; wireNodes();
+  }
+  function openSite(i) {
+    var s = IND.sites[i]; if (!s) return; tapSound(); selected = "site";
+    clearFlowSel(); focusBox([s.p[0] - 6, s.p[1] - 4, s.p[0] + 6, s.p[1] + 4]);
+    var c = IND.cats[s.cat], cos = coList(s.co), near = IND.sites.filter(function (o) { return o !== s && Math.hypot(o.p[0] - s.p[0], o.p[1] - s.p[1]) < 2.2; });
+    openSide('<div class="fIco dotc" style="--c:' + c[1] + '"></div><div class="t"><h2>' + esc(s.n) + '</h2><div class="muted small">🇮🇳 India · ' + esc(c[0]) + "</div></div><button class=\"iconbtn\" id=\"wHome\">" + icon("globe") + "</button>",
+      "<p>" + esc(s.d) + "</p>" + (cos.length ? "<h3>Companies</h3>" + companyButtons(cos) : "") +
+      (near.length ? "<h3>Nearby</h3>" + near.map(function (o) { return '<button class="cobtn" data-site2="' + IND.sites.indexOf(o) + '"><span class="fDot" style="background:' + IND.cats[o.cat][1] + '"></span>' + esc(o.n) + "</button>"; }).join("") : "") +
+      '<div class="sep"></div><button class="btn" id="backIN">🇮🇳 Back to India</button>');
+    $("#wHome").onclick = goHome; wireNodes(); $("#backIN").onclick = function () { zoomCountry("IN"); };
+    $$("[data-site2]", side).forEach(function (b) { b.onclick = function () { openSite(+b.dataset.site2); }; });
+  }
+  /* India section added to India's country panel */
+  function indiaPanelHtml() {
+    if (!IND) return "";
+    var cnt = {}; IND.sites.forEach(function (s) { cnt[s.cat] = (cnt[s.cat] || 0) + 1; });
+    return '<h3>Inside India — factories, mines & plants</h3><div class="muted small">Tap a type to show or hide it on the map. Zoom in to see names.</div><div class="chips inCats">' +
+      Object.keys(IND.cats).map(function (k) { var off = (LY.inOff || []).indexOf(k) >= 0; return '<button class="pill catChip' + (off ? " off" : "") + '" data-cat="' + k + '"><span class="fDot" style="background:' + IND.cats[k][1] + '"></span>' + esc(IND.cats[k][0]) + " · " + (cnt[k] || 0) + "</button>"; }).join("") +
+      '</div><h3>Pipelines & freight inside India</h3>' + IND.flows.map(function (f) { return '<button class="cobtn" data-flk="iflow:' + f.id + '"><span class="fDot" style="background:' + INFC[f.cat][1] + '"></span>' + esc(f.n) + "</button>"; }).join("") +
+      "<h3>India's sea routes</h3>" + FL.lanes.filter(function (l) { return l.ind; }).map(laneBtn).join("");
+  }
+  function applyCats() { var off = LY.inOff || []; SITEL.forEach(function (s) { s.e.classList.toggle("off", off.indexOf(s.cat) >= 0); }); lastBucket = null; labelVis(); }
+  function wireIndia() {
+    $$(".catChip", side).forEach(function (b) { b.onclick = function () { var off = LY.inOff = LY.inOff || [], k = b.dataset.cat, i = off.indexOf(k); if (i >= 0) off.splice(i, 1); else off.push(k); b.classList.toggle("off", i < 0); save(); applyCats(); }; });
+    wireFlk();
+  }
+  /* Layers panel */
+  function openLayers() {
+    function row(k, label, color, kind) { return '<label class="lyRow"><span class="lySw ' + (kind || "ln") + '" style="--c:' + (color || "var(--muted)") + '"></span><span class="lyT">' + label + '</span><input type="checkbox" data-ly="' + k + '"' + (LY[k] ? " checked" : "") + "><span class=\"tg\"></span></label>"; }
+    var bd = '<div class="muted small">Choose what moves on the map. Everything is offline, from public data (2025–26).</div>' +
+      "<h3>🚢 Ships</h3>" + Object.keys(FL.cats).map(function (k) { return row(k, FL.cats[k][0], FL.cats[k][1]); }).join("") +
+      "<h3>✈️ Flights</h3>" + row("pax", "Passenger routes", AIRC.pax[1]) + row("cargo", "Cargo flights", AIRC.cargo[1]) +
+      "<h3>🛢️ Pipelines, rail & cables</h3>" + row("pipe", "Oil & gas pipelines", "#EAB308", "dash") + row("rail", "Freight railways", "#FB923C") + row("cable", "Undersea internet cables", "#60A5FA", "dot") +
+      "<h3>📍 Places</h3>" + row("ports", "Sea ports", "#fff", "pt") + row("aps", "Airports", "#BFDBFE", "pt") + row("india", "India detail (factories, cities, pipelines)", "#F5B83D", "pt") +
+      "<h3>View</h3>" + row("onlyIN", "Only India's trade", "#F5B83D", "pt") + row("anim", "Moving dots", "#fff", "pt") + row("colors", "Colourful countries", "#B9DB9B", "pt") + row("links", "Simple country links (old view)", "#A78BFA");
+    openSide('<div style="font-size:30px;line-height:1">🗺️</div><div class="t"><h2>Map layers</h2><div class="muted small">World trade & transport</div></div><button class="iconbtn" id="wHome">' + icon("globe") + "</button>", bd);
+    $("#wHome").onclick = goHome;
+    $$("[data-ly]", side).forEach(function (c) { c.onchange = function () { LY[c.dataset.ly] = c.checked ? 1 : 0; save(); applyLayers(); }; });
+  }
+  buildFlows();
   function fitHome() {
     var W_ = svg.clientWidth || 1000, H_ = svg.clientHeight || 600, ar = W_ / H_;
     var h = MH, w = h * ar; if (w < MW) { w = MW; h = w / ar; }
@@ -372,6 +546,12 @@ var W = (function () {
     var t = downT || e.target;
     var risk = t.closest && t.closest("[data-risk]"); if (risk) return openRisk(risk.dataset.risk);
     var spot = t.closest && t.closest("[data-spot]"); if (spot && !riskMode) return openSpot(spot.dataset.spot);
+    if (!riskMode && t.closest) {
+      var fp = t.closest("[data-port]"); if (fp) return openPort(fp.dataset.port);
+      var fa = t.closest("[data-ap]"); if (fa) return openAirport(fa.dataset.ap);
+      var fs = t.closest("[data-site]"); if (fs) return openSite(+fs.dataset.site);
+      var ff = t.closest("[data-fl]"); if (ff) return pickFlow(e.clientX, e.clientY, ff.dataset.fl);
+    }
     var cc = t.getAttribute && t.getAttribute("data-cc");
     if (riskMode) { var q = svgPt(e.clientX, e.clientY), ll = inv(q[0], q[1]); return addRisk(ll[0], ll[1]); }
     if (cc) return zoomCountry(cc);
@@ -381,7 +561,7 @@ var W = (function () {
   svg.addEventListener("wheel", function (e) { e.preventDefault(); var k = e.deltaY > 0 ? 1.12 : 0.89, q = svgPt(e.clientX, e.clientY); var w = clampW(vb.w * k), h = w * vb.h / vb.w; setVB(clampV({ x: q[0] - (q[0] - vb.x) * w / vb.w, y: q[1] - (q[1] - vb.y) * h / vb.h, w: w, h: h }, sideX())); }, { passive: false });
   function zoomBy(k) { var cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2, w = clampW(vb.w / k), h = w * vb.h / vb.w; animVB(clampV({ x: cx - w / 2, y: cy - h / 2, w: w, h: h }, sideX()), 350); }
 
-  function clearSel() { $$(".ctry", gC).forEach(function (p) { p.classList.remove("dim", "sel"); }); gDep.innerHTML = ""; gR.style.opacity = showRoutes ? 1 : 0; selected = null; }
+  function clearSel() { $$(".ctry", gC).forEach(function (p) { p.classList.remove("dim", "sel"); }); gDep.innerHTML = ""; gR.style.opacity = showRoutes ? 1 : 0; selected = null; clearFlowSel(); lastBucket = null; labelVis(); }
   function goHome() { closeSide(); animVB(fitHome(), 900); clearSel(); }
   function focusBox(b, cb) {
     var r = box(), panelW = Math.min(420, r.width * 0.92), visW = Math.max(200, r.width - panelW - 40), ar = r.width / r.height;
@@ -399,7 +579,7 @@ var W = (function () {
     countryPanel(cc);
   }
   function drawDeps(cc) {
-    gDep.innerHTML = ""; if (!CO[cc] || selected !== cc) return; var a = ctr(cc);
+    gDep.innerHTML = ""; if (!CO[cc] || selected !== cc || (FL && !LY.colors)) return; var a = ctr(cc);
     (CO[cc].dependents || []).forEach(function (d, i) { var b = ctr(d); if (!b) return; el("path", { d: curve(a, b, 0.18), "class": "depArrow", "marker-end": "url(#ah)", pathLength: 300, style: "animation-delay:" + (i * 0.18) + "s" }, gDep); });
   }
   /* all companies (from every chain) based in a country */
@@ -439,7 +619,9 @@ var W = (function () {
         '<h3>Who depends on it</h3><div>' + (c.dependents || []).map(function (d) { return '<button class="cobtn" data-cc="' + d + '">' + flag(d) + " " + esc((CO[d] && CO[d].name) || CNAME[d] || d) + "</button>"; }).join("") + "</div>" : "") +
       "<h3>Its companies in the app (" + list.length + ")</h3>" + (list.length ? companyButtons(list) : '<span class="muted small">None yet — will come with more chains.</span>') +
       (list.length ? '<div class="sep"></div><button class="btn red" id="wWhatIf">' + icon("bolt") + "What if " + esc(name) + " stops exports?</button>" : "");
+    if (cc === "IN") bd = indiaPanelHtml() + '<div class="sep"></div>' + bd;
     openSide(hd, bd);
+    if (cc === "IN") { wireIndia(); lastBucket = null; labelVis(); }
     $("#wHome").onclick = goHome;
     $$("[data-cc]", side).forEach(function (b) { b.onclick = function () { zoomCountry(b.dataset.cc); }; });
     wireNodes();
@@ -473,14 +655,22 @@ var W = (function () {
   var fi = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % FACTS.length;
   $("#fact").innerHTML = '<div class="k">Did you know?</div><p>' + esc(FACTS[fi]) + "</p>";
   function legend() {
+    if (FL && !power && !LY.colors) {
+      var it = [];
+      Object.keys(FL.cats).forEach(function (k) { if (LY[k]) it.push([FL.cats[k][1], FL.cats[k][0], "ln"]); });
+      if (LY.pax) it.push([AIRC.pax[1], "Passenger flights", "ln thin"]); if (LY.cargo) it.push([AIRC.cargo[1], "Cargo flights", "ln thin"]);
+      if (LY.pipe) it.push(["#EAB308", "Oil / gas pipelines", "dash"]); if (LY.rail) it.push(["#FB923C", "Freight railways", "ln"]); if (LY.cable) it.push(["#60A5FA", "Internet cables", "dot"]);
+      $("#legend").innerHTML = '<div class="lgT">World trade' + (LY.onlyIN ? " · India" : "") + '</div><div class="lgG">' + it.map(function (x) { return '<div class="i"><span class="lySw ' + x[2] + '" style="--c:' + x[0] + '"></span>' + esc(x[1]) + "</div>"; }).join("") +
+        (LY.ports ? '<div class="i"><span class="lyPt port"></span>Sea port</div>' : "") + (LY.aps ? '<div class="i"><span class="lyPt ap">✈</span>Airport</div>' : "") + '<div class="i"><span class="chokeL"></span>Chokepoint</div></div><div class="i muted small" style="margin-top:6px">Tap a route, port or airport · Layers to change</div>';
+      return;
+    }
     var h = power ? [["tech", "#7C5CFF", "Technology power"], ["energy", "#F59E0B", "Energy power"], ["materials", "#14B8A6", "Materials power"], ["factory", "#EF6A3A", "Factory power"], ["mix", "#E9B43C", "Mixed"]].map(function (x) { return '<div class="i"><span class="d" style="background:' + x[1] + '"></span>' + x[2] + "</div>"; }).join("")
       : '<div class="i"><span class="capDotL">●</span>Capital city</div><div class="i"><span class="chokeL"></span>Sea chokepoint</div>' + [["#FBBF24", "Energy route"], ["#A78BFA", "Tech route"], ["#2DD4BF", "Materials route"], ["#FB923C", "Factory goods"]].map(function (x) { return '<div class="i"><span class="ln" style="background:' + x[0] + '"></span>' + x[1] + "</div>"; }).join("");
     $("#legend").innerHTML = h + '<div class="i muted small" style="margin-top:6px">Tap any country · pinch to zoom</div>';
   }
   legend();
-  $("#worldTools").innerHTML = '<button class="btn ghost" id="tRoutes">' + icon("routes") + 'Trade routes</button><button class="btn ghost" id="tPow">' + icon("star") + 'Top 10 powers</button><button class="btn ghost" id="tRisk">' + icon("pin") + 'Mark risk spot</button><button class="btn ghost" id="tIn">' + icon("plus") + '</button><button class="btn ghost" id="tOut">' + icon("minus") + '</button><button class="btn ghost" id="tHome">' + icon("fit") + "Full world</button>";
-  $("#tRoutes").classList.add("on");
-  $("#tRoutes").onclick = function () { showRoutes = !showRoutes; this.classList.toggle("on", showRoutes); gR.style.opacity = showRoutes ? 1 : 0; };
+  $("#worldTools").innerHTML = '<button class="btn ghost" id="tRoutes">' + icon("routes") + 'Layers</button><button class="btn ghost" id="tPow">' + icon("star") + 'Top 10 powers</button><button class="btn ghost" id="tRisk">' + icon("pin") + 'Mark risk spot</button><button class="btn ghost" id="tIn">' + icon("plus") + '</button><button class="btn ghost" id="tOut">' + icon("minus") + '</button><button class="btn ghost" id="tHome">' + icon("fit") + "Full world</button>";
+  $("#tRoutes").onclick = function () { tapSound(); openLayers(); };
   $("#tPow").onclick = function () { power = !power; this.classList.toggle("on", power); svg.classList.toggle("power", power); legend(); };
   $("#tRisk").onclick = function () { riskMode = !riskMode; this.classList.toggle("on", riskMode); $("#riskHint").classList.toggle("hide", !riskMode); };
   $("#tIn").onclick = function () { zoomBy(1.6); }; $("#tOut").onclick = function () { zoomBy(1 / 1.6); };

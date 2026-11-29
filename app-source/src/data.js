@@ -1,5 +1,5 @@
 /* Supply Chain app data. Data version date is shown in Settings. */
-window.SC_DATA_VERSION = "29 Nov 2026 (v23: all 23 chains ready — + EV Batteries)";
+window.SC_DATA_VERSION = "29 Nov 2026 (v24: world trade flow map + India detail)";
 
 window.SC_ROLES = {
   raw:   { name: "Raw material",   color: "#B07A3B" },
@@ -521,7 +521,9 @@ window.SC_SPOTS = [
   { id: "HORMUZ", name: "Strait of Hormuz", lon: 56.4, lat: 26.5, nodes: ["oil:hormuz"], note: "About 20 million barrels of oil a day passed here in 2024 — about 20% of world oil use (US EIA). Effectively closed after 28 Feb 2026." },
   { id: "REDSEA", name: "Bab el-Mandeb & Red Sea", lon: 43.4, lat: 12.6, nodes: ["oil:redsea"], note: "Short route between the Suez Canal and the Indian Ocean. Attacks on ships push tankers around Africa." },
   { id: "SUEZ", name: "Suez Canal", lon: 32.4, lat: 30.4, nodes: ["oil:redsea"], note: "Links the Mediterranean and the Red Sea — the short Europe–Asia route." },
-  { id: "MALACCA", name: "Strait of Malacca", lon: 100.2, lat: 3.6, nodes: [], note: "Main route for oil and LNG from the Gulf to China, Japan and Korea." },
+  { id: "MALACCA", name: "Strait of Malacca", lon: 100.2, lat: 3.6, nodes: [], note: "World's busiest oil chokepoint: about 23.2 million barrels a day in the first half of 2025 — 29% of all oil moved by sea (US EIA). Main route for Gulf oil and LNG to China, Japan and Korea." },
+  { id: "PANAMA", name: "Panama Canal", lon: -79.7, lat: 9.1, nodes: ["transport:maersk"], note: "Short cut between the Atlantic and Pacific — used by US LNG and soybeans going to Asia and Asian goods going to the US East Coast. Droughts in 2023–24 cut the number of ships allowed through." },
+  { id: "CAPE", name: "Cape of Good Hope", lon: 18.5, lat: -35.2, nodes: ["transport:maersk"], note: "The long way round Africa. Since Red Sea attacks began in late 2023, most Asia–Europe container ships and many tankers sail here instead of through Suez — a much longer and costlier trip." },
   { id: "TWSTRAIT", name: "Taiwan Strait", lon: 119.6, lat: 24.3, nodes: ["chips:tsmc"], note: "Between China and Taiwan, where most of the world's advanced chips are made." }
 ];
 
