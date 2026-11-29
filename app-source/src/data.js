@@ -1,5 +1,5 @@
 /* Supply Chain app data. Data version date is shown in Settings. */
-window.SC_DATA_VERSION = "29 Nov 2026 (v24: world trade flow map + India detail)";
+window.SC_DATA_VERSION = "30 Nov 2026 (v25: EQC research dashboard)";
 
 window.SC_ROLES = {
   raw:   { name: "Raw material",   color: "#B07A3B" },

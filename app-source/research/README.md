@@ -1,0 +1,50 @@
+# EQC research — daily playbook (8:01 PM India time)
+
+EQC = Equity Capital. It links real events to the app's 23 chains and shows which **Indian (NSE) companies may be helped or hurt**, why (domino path), how sure we are, and a **JSR Score**.
+It is an intelligence tool, **not stock tips**. Never write "buy", "sell", "target" or "recommend".
+
+## Golden rules (Amey: "do not add anything wrong")
+1. **Facts need sources.** Every news point needs ≥1 source with name, https URL and date. Prefer official sources (PIB, RBI, NSE/BSE filings, ministries), then Reuters, Business Standard, Economic Times, Mint, Bloomberg.
+2. **Numbers must be confirmed.** Use a number only if two independent sources agree, or it comes from an official source, TradingView data, or Amey's Drive files. If sources disagree, write the fact without the number (and say they differ). If you cannot confirm a story at all, **leave it out.** (Example 29 Nov 2026: a "₹54,000 cr urea projects" story appeared in one search only → left out.)
+3. **Facts vs possibilities.** `fact` = only what happened. `short`/`long` = possibilities, always with "may". Short term = 1–4 weeks, long term = 3–6 months.
+4. **Confidence:** `high` = official + clear, direct effect; `medium` = solid reporting, well-known effect; `low` = early/unsigned/unclear. The engine lowers confidence one step for each domino hop.
+5. **Dates matter.** Search results mix years. Check every source is from the right date (current year!).
+6. Simple English, short sentences. Times in 12-hour AM/PM.
+7. Companies outside the Nifty 500 do not appear in the lists. If one matters a lot, note it for Amey in the final message and ask him for its data.
+
+## Steps
+1. **Drive files** (folder "EQC Daily Data", id `1uAQJmfH63LaT3W7GlNispZjfG35zcjqx`). List files changed in the last 3 days. Read them and save as JSON in `app-source/research/drive/`:
+   - FII/DII → `<date>-fii-dii.json` `{ "date":"YYYY-MM-DD", "fii": <net ₹ cr, + buy / − sell>, "dii": <net ₹ cr>, "source":"NSE provisional (Amey's Drive)", "url":"<Drive file link>" }`
+   - Bulk/block deals → `<date>-deals.json` `{ "date":..., "rows":[{"nse":"TICKER","side":"BUY|SELL","value_cr":12.3,"client":"..."}] }` (value_cr = qty × price / 1e7)
+   - Screener export → `<date>-screener.json` `{ "date":..., "rows":[{ "NSE Code":..., "YOY Quarterly profit growth":..., "YOY Quarterly sales growth":..., "Return on capital employed":..., "Change in FII holding":..., "Change in DII holding":... }] }`
+   Only copy numbers exactly as in the file. If no new file, skip (the app shows "data file missing").
+2. **Prices (TradingView, max 2 calls — the daily limit is small):**
+   - Call 1: `mcp-tv-run-screener` market `india`, filters `{"exchange":"NSE","name":{"in":[all Nifty 500 tickers with & and - replaced by _]}}`, symbol_types `["stock"]`, columns `["name","close","Perf.1M","Perf.3M","Perf.6M","SMA200"]`, limit 600. The result is saved to a file → `python3 app-source/scripts/eqc/tvprices.py <file> <date> <nifty_close>`.
+   - Call 2: `mcp-tv-get-symbol-data-batch` for `NSE:M&M, NSE:GVT&D, NSE:M&MFIN, NSE:J&KBANK, NSE:ARE&M, NSE:NIFTY, FX_IDC:USDINR, TVC:GOLD, COMEX:HG1!` (+ any commodity in today's news) with columns `name, close, Perf.W, Perf.1M, Perf.3M, SMA200`; add the 5 stocks to the price file, use NIFTY close as `nifty`.
+3. **Research (WebSearch).** Find the 4–5 most important things for Indian stocks for the next 1–6 months: government policy, RBI, FII/DII flows, commodity prices (oil, gas, metals, grains, fertiliser), wars & tariffs, big company results/orders, global events (US Fed, China, big tech). Prefer new events; skip pure day-trading noise.
+4. **Link to chains.** For each event find the affected companies: `node app-source/scripts/eqc/find.js <chain> <words>` (no args = list chains). Add `impacts`:
+   - `price_up` / `price_down` — the company's product got dearer/cheaper (company ±, its buyers ∓). Use `skip` to block buyers of a *different* product (e.g. crude oil ≠ gas → `"skip":["gail"]`).
+   - `supply_cut` — company can't supply (it −, buyers −, rivals in `alt` +).
+   - `demand_up` / `demand_down` — more/less demand for the company (it ±, its suppliers ±).
+   - `direct_up` / `direct_down` — effect only on that company (policy, results, currency…).
+   - `size`: small / medium / big. `why`: one short sentence, true for that company.
+   Market-wide news (e.g. FII flows) may have no impacts.
+5. **Write** `app-source/research/days/<date>.json` (copy the format of the latest day file: date, updated (ISO, +05:30), market {}, next [{d,t}], nextSrc, news[{id,type,title,fact,short,long,conf,sources[],impacts[]}]).
+6. **Run** `node app-source/scripts/eqc/engine.js` — it refuses to write anything if a rule is broken (missing source, unknown id…). Fix and rerun. Look at the helped/hurt lists: does every name make sense? If a domino link is wrong, add `skip` or change the kind.
+7. **Build & check:** update `SC_DATA_VERSION` date in `src/data.js` only if chain data changed; run `python3 app-source/build.py`; open `index.html#eqc` with Playwright at 1376×1032, confirm no console errors.
+8. **Commit & push to `main`** (message: `EQC research <date>`). GitHub Pages updates in ~1 minute.
+9. **Tell Amey** in simple words: the 4–5 news points (one line each), top 5 helped/hurt names, any data file missing, anything that needs him.
+
+## Files
+- `research/days/*.json` — one file per day (kept; the last 30 days feed the score).
+- `research/prices/*.json` — TradingView price trend.
+- `research/drive/*.json` — Amey's Drive data, converted.
+- `research/calls.json` — report card: each day's top 5 with price; checked vs Nifty 50 after 4 weeks.
+- `src/eqc.js` — GENERATED by the engine. Never edit by hand.
+
+## JSR Score (0–100, 50 = neutral; average of parts that have data)
+1. News & domino — sum of event effects in the last 30 days (older news counts less, half every 10 days).
+2. Money flow — change in FII + DII holding (Screener export) and net bulk/block deals (Drive). "No data yet" until files exist.
+3. Results — profit growth, sales growth, ROCE, ranked inside the Nifty 500 (Screener export).
+4. Price trend — 3 and 6 month change ranked inside the Nifty 500, ±5 for above/below the 200-day average (TradingView).
+5. Risk (higher = safer) — from the chains: weak point (−20), China suppliers (−5 each, max −20), easy to replace (−10), profit fell >25% (−10).

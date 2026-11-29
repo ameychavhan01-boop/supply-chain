@@ -1,0 +1,226 @@
+/* EQC engine — turns research files into app data (src/eqc.js).
+   Run: node app-source/scripts/eqc/engine.js
+   Reads:  research/days/*.json   (daily news + linked chain impacts, written by the 8:01 PM research)
+           research/prices/*.json (TradingView price trend for Nifty 500, latest file used)
+           research/drive/*.json  (Amey's Drive data converted: fii-dii, bulk deals, screener export)
+           scripts/chaingen/nifty500_25nov2026.json (Screener.in export, fallback for results)
+   Writes: src/eqc.js and research/calls.json (report card of every call)
+   Stops with an error if any rule is broken (missing source link, unknown company id, etc.). */
+"use strict";
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const ROOT = path.resolve(__dirname, "..", ".."), SRC = path.join(ROOT, "src"), RES = path.join(ROOT, "research");
+const ERR = [];
+function fail(m) { ERR.push(m); }
+function rj(p) { return JSON.parse(fs.readFileSync(p, "utf8")); }
+function files(dir) { return fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}.*\.json$/.test(f)).sort() : []; }
+
+/* ---------- load chains exactly as the app does ---------- */
+const ctx = { window: {} }; vm.createContext(ctx);
+["data.js", "energy.js"].concat(fs.readdirSync(path.join(SRC, "chains")).filter(f => f.endsWith(".js")).sort().map(f => "chains/" + f))
+  .forEach(f => vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), ctx));
+const CH = ctx.window.SC_CHAINS;
+Object.keys(CH).forEach(cid => {
+  const ch = CH[cid]; ch.byId = {}; ch.down = {};
+  ch.nodes.forEach(n => { ch.byId[n.id] = n; ch.down[n.id] = []; });
+  ch.nodes.forEach(n => (n.needs || []).forEach(p => { if (ch.down[p]) ch.down[p].push(n.id); }));
+  ch.weakSet = new Set((ch.weak || []).concat(ch.hub ? [ch.hub] : []));
+});
+
+/* ---------- Nifty 500 universe (Screener.in export) ---------- */
+const N5 = rj(path.join(ROOT, "scripts", "chaingen", "nifty500_25nov2026.json"));
+const UNI = {}; N5.forEach(x => { UNI[x["NSE Code"]] = x; });
+// Newer Screener export from Drive replaces the old one when present
+const drv = files(path.join(RES, "drive"));
+const latestOf = kind => { const f = drv.filter(x => x.indexOf(kind) > 0).pop(); return f ? Object.assign(rj(path.join(RES, "drive", f)), { _file: f }) : null; };
+const SCR = latestOf("screener"), FLOWS = latestOf("fii-dii"), DEALS = latestOf("deals");
+const RESULTS = {}; let resultsSrc = { name: "Screener.in export", date: "25 Nov 2026" };
+N5.forEach(x => { RESULTS[x["NSE Code"]] = x; });
+if (SCR) { SCR.rows.forEach(r => { if (r["NSE Code"]) RESULTS[r["NSE Code"]] = r; }); resultsSrc = { name: "Screener.in export (Amey's Drive)", date: SCR.date }; }
+
+/* nse ticker -> list of {chain,node} */
+const BYNSE = {};
+Object.keys(CH).forEach(cid => CH[cid].nodes.forEach(n => { if (n.nse) (BYNSE[n.nse] = BYNSE[n.nse] || []).push({ cid, n }); }));
+// prefer the name used in the app's chains (Screener writes some names with spaces, e.g. "O N G C")
+function nameOf(t) { if (BYNSE[t]) return BYNSE[t][0].n.n.replace(/\s*\(.*\)$/, ""); const s = UNI[t] && UNI[t]["Nifty 500 Name"]; return s && !/^([A-Z&] )+[A-Z&]$/.test(s) ? s : t; }
+
+/* ---------- domino rules ----------
+   kind        source company   spreads to
+   supply_cut  -                customers (down the chain) -, rivals that gain (alt) +
+   price_up    +                customers - (their cost goes up)
+   price_down  -                customers + (cost goes down)
+   demand_up   +                suppliers (up the chain) +
+   demand_down -                suppliers -
+   direct_up   +                nobody (policy/news only for that company)
+   direct_down -                nobody                                           */
+const KINDS = { supply_cut: [-1, "down", -1], price_up: [1, "down", -1], price_down: [-1, "down", 1], demand_up: [1, "up", 1], demand_down: [-1, "up", -1], direct_up: [1, null, 0], direct_down: [-1, null, 0] };
+const SIZE = { small: 0.35, medium: 0.65, big: 1 };
+const CONF = ["low", "medium", "high"], CW = { high: 1, medium: 0.7, low: 0.4 };
+const MAXHOP = 2, MIN = 0.15;
+function dropConf(c, hops) { return CONF[Math.max(0, CONF.indexOf(c) - hops)]; }
+
+function spread(imp, news) {
+  const ch = CH[imp.chain]; const src = ch && ch.byId[imp.node]; const K = KINDS[imp.kind];
+  const out = []; // {node, sign, val, hops, path:[ids], conf}
+  const base = SIZE[imp.size];
+  out.push({ n: src, sign: K[0], val: base, hops: 0, path: [src.id], conf: news.conf, role: "source" });
+  if (K[1]) {
+    const seen = { [src.id]: base }; let q = [{ id: src.id, val: base, hops: 0, path: [src.id] }];
+    while (q.length) {
+      const u = q.shift(); if (u.hops >= MAXHOP) continue;
+      const nxt = K[1] === "down" ? ch.down[u.id] : (ch.byId[u.id].needs || []);
+      nxt.forEach(v => {
+        const vn = ch.byId[v]; if (!vn) return;
+        // shipping routes/ports carry goods but do not buy them, so a price change does not pass through them;
+        // "skip" lets the research leave out links for a different product (e.g. gas when crude oil moves)
+        if (/^price_/.test(imp.kind) && /route|port|ship/i.test(vn.lv)) return;
+        if ((imp.skip || []).indexOf(v) >= 0) return;
+        // more alternatives at the same level = smaller hit (same idea as the app's What-if)
+        const peers = K[1] === "down" ? (vn.needs || []).filter(p => ch.byId[p] && ch.byId[p].lv === ch.byId[u.id].lv).length : (ch.down[v] || []).length;
+        // a price change hits every buyer the same way (no dilution); a supply cut or demand change is shared among peers
+        const val = /^price_/.test(imp.kind) ? u.val * 0.8 : u.val * 0.92 / Math.sqrt(Math.max(1, peers));
+        if (val < MIN || val <= (seen[v] || 0) + 0.01) return;
+        seen[v] = val; const p = u.path.concat(v);
+        out.push({ n: vn, sign: K[2], val, hops: u.hops + 1, path: p, conf: dropConf(news.conf, u.hops + 1), role: K[1] === "down" ? "customer" : "supplier" });
+        q.push({ id: v, val, hops: u.hops + 1, path: p });
+      });
+    }
+  }
+  if (imp.kind === "supply_cut") (src.alt || []).forEach(a => { const an = ch.byId[a]; if (an) out.push({ n: an, sign: 1, val: base * 0.8, hops: 1, path: [src.id, a], conf: dropConf(news.conf, 1), role: "rival" }); });
+  return out;
+}
+
+/* ---------- read & check day files ---------- */
+const DAYS = files(path.join(RES, "days")).map(f => Object.assign(rj(path.join(RES, "days", f)), { _file: f }));
+if (!DAYS.length) { console.error("No research day files in research/days"); process.exit(1); }
+const okUrl = u => typeof u === "string" && /^https:\/\/[^\s]+\.[^\s]+/.test(u);
+DAYS.forEach(d => {
+  const at = d._file;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) fail(at + ": bad date");
+  (d.news || []).forEach((nw, i) => {
+    const w = at + " news " + (i + 1);
+    ["id", "title", "fact", "short", "long", "conf", "type"].forEach(k => { if (!nw[k]) fail(w + ": missing " + k); });
+    if (CONF.indexOf(nw.conf) < 0) fail(w + ": conf must be high/medium/low");
+    if (!nw.sources || !nw.sources.length) fail(w + ": needs at least one source");
+    (nw.sources || []).forEach(s => { if (!s.name || !okUrl(s.url) || !s.date) fail(w + ": source needs name, https url, date"); });
+    (nw.impacts || []).forEach((im, j) => {
+      const ww = w + " impact " + (j + 1);
+      if (!CH[im.chain]) return fail(ww + ": unknown chain " + im.chain);
+      if (!CH[im.chain].byId[im.node]) return fail(ww + ": unknown company id '" + im.node + "' in chain " + im.chain);
+      if (!KINDS[im.kind]) fail(ww + ": unknown kind " + im.kind);
+      if (!SIZE[im.size]) fail(ww + ": size must be small/medium/big");
+      if (!im.why) fail(ww + ": missing why");
+      (im.skip || []).forEach(x => { if (!CH[im.chain].byId[x]) fail(ww + ": unknown skip id " + x); });
+    });
+  });
+  if (d.market) Object.keys(d.market).forEach(k => { const m = d.market[k]; if (m && (!okUrl(m.url) || m.v == null)) fail(at + " market." + k + ": needs value and https url"); });
+});
+
+/* ---------- impacts per Indian company ---------- */
+const TODAY = DAYS[DAYS.length - 1];
+const dayIdx = d => Math.round((Date.parse(TODAY.date) - Date.parse(d.date)) / 864e5);
+const IMP = {}; // nse -> {score (decayed, 30 days), recent (last 7 days), reasons[]}
+DAYS.forEach(d => {
+  const age = dayIdx(d); if (age > 30 || age < 0) return;
+  const decay = Math.pow(0.5, age / 10);
+  (d.news || []).forEach(nw => {
+    const best = {}; // per event keep strongest effect per company
+    (nw.impacts || []).forEach(im => spread(im, nw).forEach(e => {
+      const t = e.n.nse; if (!t || e.n.c !== "IN") return;
+      const s = e.sign * e.val * CW[e.conf];
+      if (!best[t] || Math.abs(s) > Math.abs(best[t].s)) best[t] = { s, e, im };
+    }));
+    Object.keys(best).forEach(t => {
+      const b = best[t], ch = CH[b.im.chain];
+      const r = IMP[t] = IMP[t] || { score: 0, recent: 0, reasons: [] };
+      r.score += b.s * decay; if (age <= 7) r.recent += b.s * decay;
+      const prev = b.e.path.length > 1 ? ch.byId[b.e.path[b.e.path.length - 2]].n : null;
+      const WHY = { customer: { price_down: "Buys from " + prev + " — its input cost may go down", price_up: "Buys from " + prev + " — its input cost may go up", supply_cut: "Buys from " + prev + " — its supply may be cut" },
+        supplier: { demand_up: "Sells to " + prev + " — may get more orders", demand_down: "Sells to " + prev + " — may get fewer orders" }, rival: { supply_cut: "Can win customers while " + prev + " has problems" } };
+      const why = b.e.role === "source" ? b.im.why : ((WHY[b.e.role] || {})[b.im.kind] || "Linked to " + prev);
+      if (age <= 7) r.reasons.push({ news: nw.id, date: d.date, title: nw.title, dir: b.s > 0 ? "up" : "down", conf: b.e.conf, role: b.e.role, why: why, cause: b.e.role === "source" ? null : b.im.why,
+        path: b.e.path.map(id => ch.byId[id].n), chain: b.im.chain, chainName: ch.name, node: b.e.n.id, sources: nw.sources });
+    });
+  });
+});
+
+/* ---------- JSR Score parts (0-100, 50 = neutral) ---------- */
+function pctRank(map) { const ks = Object.keys(map).filter(k => map[k] != null && isFinite(map[k])); const s = ks.map(k => map[k]).sort((a, b) => a - b); const out = {}; ks.forEach(k => { let lo = 0, hi = s.length; while (lo < hi) { const m = (lo + hi) >> 1; if (s[m] < map[k]) lo = m + 1; else hi = m; } out[k] = s.length > 1 ? Math.round(100 * lo / (s.length - 1)) : 50; }); return out; }
+const num = v => { const x = parseFloat(v); return isFinite(x) ? x : null; };
+const T = Object.keys(UNI);
+
+// 1 News & domino
+const pNews = {}; T.forEach(t => { const r = IMP[t]; pNews[t] = r ? Math.round(50 + 50 * Math.tanh(r.score * 1.5)) : 50; });
+
+// 2 Money flow: change in FII + DII holding (Screener export) and net bulk/block deals (Drive)
+const pMoney = {}; let moneySrc = null;
+if (SCR && SCR.rows.some(r => r["Change in FII holding"] != null || r["Change in DII holding"] != null)) {
+  const raw = {}; SCR.rows.forEach(r => { const a = num(r["Change in FII holding"]), b = num(r["Change in DII holding"]); if (a != null || b != null) raw[r["NSE Code"]] = (a || 0) + (b || 0); });
+  Object.assign(pMoney, pctRank(raw)); moneySrc = resultsSrc;
+}
+if (DEALS && DEALS.rows) { const net = {}; DEALS.rows.forEach(r => { if (!UNI[r.nse]) return; net[r.nse] = (net[r.nse] || 0) + (r.side === "BUY" ? 1 : -1) * (num(r.value_cr) || 0); });
+  Object.keys(net).forEach(t => { const adj = Math.max(-15, Math.min(15, net[t] / 20)); pMoney[t] = Math.max(0, Math.min(100, Math.round((pMoney[t] != null ? pMoney[t] : 50) + adj))); }); moneySrc = moneySrc || { name: "Bulk/block deals (Amey's Drive)", date: DEALS.date }; }
+
+// 3 Results: profit growth, sales growth, ROCE (ranked inside the Nifty 500)
+const rP = {}, rS = {}, rR = {}; T.forEach(t => { const x = RESULTS[t] || {}; rP[t] = num(x["YOY Quarterly profit growth"]); rS[t] = num(x["YOY Quarterly sales growth"]); rR[t] = num(x["Return on capital employed"]); });
+const kP = pctRank(rP), kS = pctRank(rS), kR = pctRank(rR), pRes = {};
+T.forEach(t => { const v = [kP[t], kS[t], kR[t]].filter(x => x != null); pRes[t] = v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; });
+
+// 4 Price trend: 3 and 6 month change, above/below 200-day average (TradingView)
+const pf = files(path.join(RES, "prices")); const PR = pf.length ? rj(path.join(RES, "prices", pf[pf.length - 1])) : null;
+const pPrice = {};
+if (PR) { const a = {}, b = {}; PR.rows.forEach(r => { a[r.nse] = r.p3m; b[r.nse] = r.p6m; }); const ka = pctRank(a), kb = pctRank(b);
+  PR.rows.forEach(r => { if (ka[r.nse] == null && kb[r.nse] == null) return; const v = [ka[r.nse], kb[r.nse]].filter(x => x != null); let s = v.reduce((x, y) => x + y, 0) / v.length; if (r.vs200 != null) s += r.vs200 > 0 ? 5 : -5; pPrice[r.nse] = Math.max(0, Math.min(100, Math.round(s))); }); }
+
+// 5 Risk (higher = safer): chain weak points, China dependence, easy to replace
+const pRisk = {}, riskWhy = {};
+T.forEach(t => { const L = BYNSE[t]; if (!L) { pRisk[t] = null; return; } let s = 85; const why = [];
+  if (L.some(x => CH[x.cid].weakSet.has(x.n.id))) { s -= 20; why.push("is a weak point in a chain"); }
+  let cn = 0; L.forEach(x => (x.n.needs || []).forEach(p => { const pn = CH[x.cid].byId[p]; if (pn && pn.c === "CN") cn++; }));
+  if (cn) { s -= Math.min(20, cn * 5); why.push("depends on " + cn + " China supplier" + (cn > 1 ? "s" : "")); }
+  const alt = Math.max.apply(null, L.map(x => (x.n.alt || []).length)); if (alt >= 3) { s -= 10; why.push("customers have " + alt + " other options"); }
+  const x = RESULTS[t]; if (x && num(x["YOY Quarterly profit growth"]) != null && num(x["YOY Quarterly profit growth"]) < -25) { s -= 10; why.push("profit fell more than 25% last quarter"); }
+  pRisk[t] = Math.max(0, s); riskWhy[t] = why; });
+
+const PARTS = [
+  { k: "news", name: "News & domino", src: "Daily research (sources on each news point)" },
+  { k: "money", name: "Money flow", src: moneySrc ? moneySrc.name + ", " + moneySrc.date : null },
+  { k: "results", name: "Results", src: resultsSrc.name + ", " + resultsSrc.date },
+  { k: "price", name: "Price trend", src: PR ? "TradingView, " + PR.date : null },
+  { k: "risk", name: "Risk (higher = safer)", src: "Chain links in this app + results" }
+];
+const PV = { news: pNews, money: pMoney, results: pRes, price: pPrice, risk: pRisk };
+function jsr(t) { const parts = PARTS.map(p => (PV[p.k][t] != null ? PV[p.k][t] : null)); const have = parts.filter(x => x != null); return { s: have.length ? Math.round(have.reduce((a, b) => a + b, 0) / have.length) : null, p: parts, n: have.length }; }
+
+/* ---------- lists: likely helped / likely hurt (last 7 days, Indian NSE only) ---------- */
+const listed = Object.keys(IMP).filter(t => UNI[t] && Math.abs(IMP[t].recent) >= 0.08);
+const mk = t => { const j = jsr(t), r = IMP[t]; return { t, n: nameOf(t), v: +r.recent.toFixed(3), j: j.s, p: j.p, k: j.n, rw: riskWhy[t] || [], why: r.reasons.sort((a, b) => (b.date > a.date ? 1 : -1)).slice(0, 4) }; };
+const UP = listed.filter(t => IMP[t].recent > 0).map(mk).sort((a, b) => b.v - a.v || (b.j || 0) - (a.j || 0));
+const DOWN = listed.filter(t => IMP[t].recent < 0).map(mk).sort((a, b) => a.v - b.v || (a.j || 0) - (b.j || 0));
+
+/* ---------- report card: save each day's top 5 with the price on that day ---------- */
+const CALLS = path.join(RES, "calls.json");
+const calls = fs.existsSync(CALLS) ? rj(CALLS) : [];
+const priceNow = {}; if (PR) PR.rows.forEach(r => { priceNow[r.nse] = r.close; });
+if (!calls.some(c => c.date === TODAY.date)) {
+  calls.push({ date: TODAY.date, nifty: PR && PR.nifty, up: UP.slice(0, 5).map(x => ({ t: x.t, px: priceNow[x.t] || null })), down: DOWN.slice(0, 5).map(x => ({ t: x.t, px: priceNow[x.t] || null })) });
+}
+// check old calls once enough time has passed (vs Nifty 50, so only real out-performance counts)
+const card = { checked: 0, right: 0, after: "4 weeks" };
+calls.forEach(c => { const age = dayIdx(c); if (age < 28 || !PR || !c.nifty || !PR.nifty) return; const nx = PR.nifty / c.nifty - 1;
+  c.up.forEach(x => { if (x.px && priceNow[x.t]) { card.checked++; if (priceNow[x.t] / x.px - 1 > nx) card.right++; } });
+  c.down.forEach(x => { if (x.px && priceNow[x.t]) { card.checked++; if (priceNow[x.t] / x.px - 1 < nx) card.right++; } }); });
+
+if (ERR.length) { console.error("EQC CHECK FAILED — nothing written:\n - " + ERR.join("\n - ")); process.exit(1); }
+fs.writeFileSync(CALLS, JSON.stringify(calls, null, 1));
+
+// FII/DII from Amey's Drive file (same day) fills the market strip
+if (FLOWS && FLOWS.date === TODAY.date && !(TODAY.market && TODAY.market.fii)) {
+  TODAY.market = TODAY.market || {};
+  ["fii", "dii"].forEach(k => { if (FLOWS[k] != null) TODAY.market[k] = { v: FLOWS[k], src: FLOWS.source || "NSE (file in Amey's Drive)", url: FLOWS.url, d: FLOWS.date }; });
+}
+const OUT = {
+  date: TODAY.date, updated: TODAY.updated || null, market: TODAY.market || {}, next: TODAY.next || [], nextSrc: TODAY.nextSrc || null, news: (TODAY.news || []).map(n => ({ id: n.id, title: n.title, fact: n.fact, short: n.short, long: n.long, conf: n.conf, type: n.type, sources: n.sources, chains: Array.from(new Set((n.impacts || []).map(i => i.chain))) })),
+  up: UP, down: DOWN, parts: PARTS, card, missing: { flows: !FLOWS, deals: !DEALS, screener: !SCR }, days: DAYS.length
+};
+fs.writeFileSync(path.join(SRC, "eqc.js"), "/* GENERATED by scripts/eqc/engine.js — do not edit by hand */\nwindow.EQC = " + JSON.stringify(OUT) + ";\n");
+console.log("EQC ok:", TODAY.date, "news", OUT.news.length, "| helped", UP.length, "| hurt", DOWN.length, "| prices", PR ? PR.rows.length : 0, "| report card", card.checked ? card.right + "/" + card.checked : "starts after 4 weeks");

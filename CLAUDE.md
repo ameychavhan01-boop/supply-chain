@@ -22,7 +22,9 @@ Home-screen name: "Research Platform". Icon: round black "JSR" badge with gold r
   - `src/chains/*.js` — the other 19 chains (all 23 are ready; all 500 Nifty 500 companies are in the app). These files are GENERATED: edit the matching `scripts/chaingen/<id>.py`, then run `python3 app-source/scripts/chaingen/<id>.py app-source/src/chains/<id>.js` (it checks ids/needs/alt). `common.py` holds `N()/SH()/SR()` and reads the Nifty 500 list (size bands) from `nifty500_25nov2026.json`.
   - `src/flows.js` — GENERATED world trade flow map (ship lanes, ports, flights, airports, pipelines, rail, cables, India factories/plants and India pipelines/freight). Edit the data in `scripts/flowgen/` (`sea.py` ship routes & ports, `land.py` flights/pipelines/rail/cables, `india.py` India sites & internal flows, `src.py` sources, `geo.py` sea-lane network), then run `python3 app-source/scripts/flowgen/mkflows.py`. Ship routes follow a hand-made sea-lane network (`geo.py`) so they never cross land; check new nodes visually. Map layers are toggled in the app's "Layers" panel (saved in `ST.layers`). Every number needs a source key from `src.py`.
   - `src/world.js` — generated world map shapes (Natural Earth, India's official borders). Do not edit by hand; rebuild with `scripts/mkmap.py` only if the map itself must change (needs the Natural Earth repo cloned).
-  - `src/app.js` — all app logic (world map module `W`, chain view `CV`, what-if, saved, settings).
+  - `src/app.js` — all app logic (EQC dashboard `EQ`, world map module `W`, chain view `CV`, what-if, saved, settings).
+  - `src/eqc.js` — GENERATED EQC data. Made by `node app-source/scripts/eqc/engine.js` from `app-source/research/` (daily news + chain impacts, TradingView prices, Amey's Drive files). Never edit by hand.
+  - `research/README.md` — the daily EQC playbook (rules, file formats, steps). Read it before any EQC work.
   - `src/style.css`, `src/index.template.html`.
   - `build.py` — joins everything into the root `index.html` (+ manifest, service worker) and copies the icons from `assets/`.
   - `assets/` — app icons. `scripts/mkicon.py` remakes them (needs Pillow) only if the icon design changes.
@@ -53,5 +55,12 @@ Node: `id, lv (level id), n (name), c (2-letter country code), l (listed true/fa
 - Open the built `index.html` in a browser (Playwright if available) at 1376×1032 and confirm no console errors.
 - Tell Amey in simple words what changed, then give him "Key points" to copy into Apple Notes.
 
+## EQC (Equity Capital) — research dashboard (first tab in the bottom menu)
+- Clean dashboard: left top "Likely helped", left bottom "Likely hurt" (Indian NSE stocks only, top 5 + More), right "Today's news" (4–5 points, short term 1–4 weeks, long term 3–6 months, sources). Tap a name = why (domino path + sources + Screener link). Tap the JSR badge = animated JSR Score breakdown.
+- Amey said: NOT stock tips — never "buy/sell/recommend". Facts with sources; effects are "may" possibilities with confidence.
+- Updated automatically every day at 8:01 PM India time by a scheduled task that follows `app-source/research/README.md` and pushes to `main`.
+- Amey adds FII/DII, bulk/block deals and Screener exports to Google Drive folder "EQC Daily Data" (id 1uAQJmfH63LaT3W7GlNispZjfG35zcjqx). Keep it manual — he does not want extra websites allowed in the environment.
+- TradingView connector: daily call limit is small; EQC uses 2 calls, the 9:20 AM market task uses up to 3.
+
 ## Linked things
-- Notion database "🌐 Supply Chain Daily News" (Amey OS) is filled every day at 6:36 AM by a scheduled task. Its "Today's chain" links open chains in this app. If a new chain is added, tell Amey so the daily task's chain links can be updated.
+- Notion database "🌐 Supply Chain Daily News" (Amey OS) — its 6:36 AM scheduled task was turned OFF on 30 Nov 2026 (Amey's choice; EQC replaces it).

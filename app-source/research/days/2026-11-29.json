@@ -1,0 +1,103 @@
+{
+ "date": "2026-11-29",
+ "updated": "2026-11-30T01:15:00+05:30",
+ "note": "First day. Markets closed (Sunday); uses the past week's news. FII/DII exact numbers left out because news sources disagree.",
+ "market": {},
+ "next": [
+  {"d": "30 Nov", "t": "India GDP data (Jul–Sep quarter)"},
+  {"d": "1 Dec", "t": "Auto sales, factory PMI, GST collections"},
+  {"d": "4 Dec", "t": "RBI interest rate decision"}
+ ],
+ "nextSrc": {"name": "The Reader (Dalal Street week ahead)", "url": "https://thereader.ai/news/market/dalal-street-week-ahead-nifty-faces-crucial-26000-26300-hurdle-eyes-further-consolidation-6b0abc763f95164111506c00", "date": "2026-11-29"},
+ "news": [
+  {
+   "id": "crude-fall",
+   "type": "price",
+   "title": "Crude oil fell sharply in November",
+   "fact": "Brent crude dropped about 3.6% on 16 Nov to $92.44 as oil exports through the Strait of Hormuz recovered, and slipped to about $91.64 on 17 Nov. The IEA now expects more oil supply than demand in Oct–Dec. OPEC+ meets on 29 Nov to decide 2027 output.",
+   "short": "Oil sellers (ONGC, Oil India) may earn less per barrel. Refiners and fuel sellers (IOC, BPCL, HPCL) may get cheaper crude, then airlines, paint and tyre makers may see lower costs.",
+   "long": "If oil stays near $90 or lower, India's import bill and inflation may ease, which may help the rupee and the RBI. The OPEC+ decision can change this.",
+   "conf": "medium",
+   "sources": [
+    {"name": "The Nation (Thailand)", "url": "https://www.nationthailand.com/news/40073582", "date": "2026-11-16"},
+    {"name": "5paisa", "url": "https://www.5paisa.com/blog/brent-crude-slips-below-92-iea-q4-oil-surplus-view", "date": "2026-11-17"},
+    {"name": "Devdiscourse (Reuters)", "url": "https://www.devdiscourse.com/article/international/4000316-opec-keeps-december-oil-output-targets-steady-ahead-of-tougher-call-for-2027", "date": "2026-11-02"}
+   ],
+   "impacts": [
+    {"chain": "oil", "node": "aramco", "kind": "price_down", "size": "medium", "skip": ["gail"], "why": "Cheaper Gulf crude lowers the raw material cost for Indian refiners"},
+    {"chain": "oil", "node": "ongc", "kind": "price_down", "size": "medium", "skip": ["gail"], "why": "ONGC sells its crude at prices linked to world oil prices"},
+    {"chain": "oil", "node": "oilindia", "kind": "price_down", "size": "medium", "skip": ["gail"], "why": "Oil India sells its crude at prices linked to world oil prices"}
+   ]
+  },
+  {
+   "id": "fii-buying",
+   "type": "flows",
+   "title": "Foreign investors kept buying Indian shares",
+   "fact": "Foreign investors (FIIs) were net buyers of Indian shares for several weeks in a row in November, after a long selling run. News reports give different weekly totals, so exact numbers are not shown.",
+   "short": "Big companies that foreign investors own most may stay supported while the buying lasts.",
+   "long": "If foreign buying continues, it may keep supporting the rupee and large companies. Flows can turn quickly if world markets fall.",
+   "conf": "medium",
+   "sources": [
+    {"name": "NewKerala (IANS)", "url": "https://www.newkerala.com/news/a/strong-fii-buying-extends-third-week-as-nifty-321.htm", "date": "2026-11-14"},
+    {"name": "Telangana Today", "url": "https://telanganatoday.com/fii-buying-in-india-continues-for-third-week-even-as-nifty-dips-over-crude-volatility", "date": "2026-11-27"}
+   ],
+   "impacts": []
+  },
+  {
+   "id": "rupee-up",
+   "type": "global",
+   "title": "Rupee got stronger against the dollar",
+   "fact": "The rupee gained about 2.3% against the US dollar in the last month. 1 US dollar = ₹92.98 on 27 Nov close.",
+   "short": "IT companies earn mostly in dollars, so a stronger rupee may lower their earnings in rupees a little.",
+   "long": "Imports such as oil and electronics get cheaper in rupees, which may help inflation.",
+   "conf": "medium",
+   "sources": [
+    {"name": "TradingView (USD/INR)", "url": "https://www.tradingview.com/symbols/USDINR/", "date": "2026-11-29"}
+   ],
+   "impacts": [
+    {"chain": "it", "node": "tcs", "kind": "direct_down", "size": "small", "why": "Most revenue is in US dollars; a stronger rupee means fewer rupees per dollar"},
+    {"chain": "it", "node": "infy", "kind": "direct_down", "size": "small", "why": "Most revenue is in US dollars; a stronger rupee means fewer rupees per dollar"},
+    {"chain": "it", "node": "hcltech", "kind": "direct_down", "size": "small", "why": "Most revenue is in US dollars; a stronger rupee means fewer rupees per dollar"},
+    {"chain": "it", "node": "wipro", "kind": "direct_down", "size": "small", "why": "Most revenue is in US dollars; a stronger rupee means fewer rupees per dollar"},
+    {"chain": "it", "node": "techm", "kind": "direct_down", "size": "small", "why": "Most revenue is in US dollars; a stronger rupee means fewer rupees per dollar"}
+   ]
+  },
+  {
+   "id": "us-deal-wait",
+   "type": "tariff",
+   "title": "US–India trade deal still not signed",
+   "fact": "The February framework planned an 18% US tariff on most Indian goods, including textiles. In November the deal was still not signed; India's Commerce Secretary said India is waiting for clarity on US tariff rules. Textile exporters say tariffs, shipping costs and buyer discounts are squeezing margins.",
+   "short": "Home-textile exporters that sell a lot to the US may stay under margin pressure while the deal waits.",
+   "long": "If the deal is signed at 18%, exporters may get clearer orders. More delay keeps them uncertain.",
+   "conf": "low",
+   "sources": [
+    {"name": "White House (US–India joint statement)", "url": "https://www.whitehouse.gov/briefings-statements/2026/02/united-states-india-joint-statement", "date": "2026-02"},
+    {"name": "Swarajya", "url": "https://swarajyamag.com/news-brief/india-awaits-clarity-on-washingtons-tariff-architecture-before-signing-bilateral-trade-agreement-says-commerce-secretary", "date": "2026-11"},
+    {"name": "NewKerala (IANS)", "url": "https://www.newkerala.com/news/a/us-tariff-shock-prompts-indian-textile-exporters-diversify-698.htm", "date": "2026-11-18"}
+   ],
+   "impacts": [
+    {"chain": "textile", "node": "welspunliv", "kind": "direct_down", "size": "small", "why": "Sells a large share of its towels and bed linen to US buyers"},
+    {"chain": "textile", "node": "trident", "kind": "direct_down", "size": "small", "why": "Sells home textiles to US retailers"},
+    {"chain": "textile", "node": "kprmill", "kind": "direct_down", "size": "small", "why": "Exports garments to US and EU buyers"}
+   ]
+  },
+  {
+   "id": "metals-fall",
+   "type": "price",
+   "title": "Copper and gold prices fell",
+   "fact": "Copper (COMEX) fell about 15% in the last month. Gold fell about 20% in the last 3 months (TradingView prices, 27 Nov close).",
+   "short": "Hindustan Copper may earn less, because its selling price follows world copper prices. Gold-loan companies may lend less per gram of gold.",
+   "long": "Cheaper copper may lower raw-material costs for wire and cable makers over time.",
+   "conf": "medium",
+   "sources": [
+    {"name": "TradingView (COMEX copper)", "url": "https://www.tradingview.com/symbols/COMEX-HG1!/", "date": "2026-11-29"},
+    {"name": "TradingView (Gold)", "url": "https://www.tradingview.com/symbols/TVC-GOLD/", "date": "2026-11-29"}
+   ],
+   "impacts": [
+    {"chain": "wires", "node": "hindcopper", "kind": "direct_down", "size": "medium", "why": "Sells copper at prices linked to world (LME) copper prices"},
+    {"chain": "banks", "node": "muthootfin", "kind": "direct_down", "size": "small", "why": "Lends against gold; lower gold value means smaller loans per gram"},
+    {"chain": "banks", "node": "manappuram", "kind": "direct_down", "size": "small", "why": "Lends against gold; lower gold value means smaller loans per gram"}
+   ]
+  }
+ ]
+}
