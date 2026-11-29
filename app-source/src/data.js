@@ -1,5 +1,5 @@
 /* Supply Chain app data. Data version date is shown in Settings. */
-window.SC_DATA_VERSION = "29 Nov 2026 (v3: all Nifty 500 energy companies)";
+window.SC_DATA_VERSION = "29 Nov 2026 (v4: Banks & Finance chain)";
 
 window.SC_ROLES = {
   raw:   { name: "Raw material",   color: "#B07A3B" },
@@ -16,18 +16,27 @@ window.SC_ROLES = {
 window.SC_CHAIN_LIST = [
   { id: "chips", name: "Chips / Semiconductors", group: "Technology", icon: "chip", ready: true },
   { id: "oil", name: "Oil & Gas", group: "Energy", icon: "drop", ready: false },
-  { id: "power", name: "Power", group: "Energy", icon: "bolt", ready: false },
+  { id: "power", name: "Power & Electrical Equipment", group: "Energy", icon: "bolt", ready: false },
   { id: "wires", name: "Wires & Cables", group: "Energy", icon: "cable", ready: false },
+  { id: "banks", name: "Banks & Finance", group: "Finance", icon: "box", ready: false },
+  { id: "cars", name: "Cars & Auto Parts", group: "Auto", icon: "car", ready: false },
+  { id: "pharma", name: "Pharma & Healthcare", group: "Health", icon: "pill", ready: false },
+  { id: "consumer", name: "Consumer & Retail", group: "Consumer", icon: "cart", ready: false },
+  { id: "machinery", name: "Industrial Machinery", group: "Industrials", icon: "gear", ready: false },
+  { id: "food", name: "Food & FMCG", group: "Farm & Food", icon: "leaf", ready: false },
+  { id: "construction", name: "Construction & Real Estate", group: "Real Estate", icon: "cube", ready: false },
+  { id: "it", name: "IT Services", group: "Technology", icon: "phone", ready: false },
   { id: "steel", name: "Steel & Metals", group: "Metals", icon: "factory", ready: false },
-  { id: "rare", name: "Rare Earths", group: "Metals", icon: "gem", ready: false },
-  { id: "pharma", name: "Pharma", group: "Health", icon: "pill", ready: false },
-  { id: "cars", name: "Cars", group: "Auto", icon: "car", ready: false },
-  { id: "ev", name: "EV Batteries", group: "Auto", icon: "battery", ready: false },
-  { id: "fert", name: "Fertilizer", group: "Farm & Food", icon: "leaf", ready: false },
-  { id: "food", name: "Food & FMCG", group: "Farm & Food", icon: "cart", ready: false },
-  { id: "textile", name: "Textiles", group: "Materials", icon: "thread", ready: false },
+  { id: "chem", name: "Chemicals", group: "Materials", icon: "flask", ready: false },
   { id: "cement", name: "Cement", group: "Materials", icon: "cube", ready: false },
-  { id: "chem", name: "Chemicals", group: "Materials", icon: "flask", ready: false }
+  { id: "telecom", name: "Telecom", group: "Technology", icon: "phone", ready: false },
+  { id: "transport", name: "Transport & Logistics", group: "Transport", icon: "routes", ready: false },
+  { id: "fert", name: "Fertilizer & Agrochemicals", group: "Farm & Food", icon: "leaf", ready: false },
+  { id: "defence", name: "Defence", group: "Industrials", icon: "star", ready: false },
+  { id: "services", name: "Business Services", group: "Services", icon: "list", ready: false },
+  { id: "textile", name: "Textiles", group: "Materials", icon: "thread", ready: false },
+  { id: "rare", name: "Rare Earths", group: "Metals", icon: "gem", ready: false },
+  { id: "ev", name: "EV Batteries", group: "Auto", icon: "battery", ready: false }
 ];
 
 /* Source shortcuts */
@@ -398,7 +407,7 @@ window.SC_CHAINS = {
         mc: "Mega", cu: "Indian armed forces", su: "Global & Indian chip firms", needs: ["infineon", "renesas", "nxp"], alt: [] }
     ],
     history: [
-      { date: "Sep 1999", title: "Taiwan Chi-Chi earthquake", what: "A big earthquake cut power to Taiwan's chip parks. Memory chip prices jumped worldwide. First big lesson that Taiwan is a single point of failure.", moves: [] },
+      { date: "21 Sep 1999", title: "Taiwan Chi-Chi earthquake", what: "A magnitude ~7.4 earthquake cut power to Hsinchu Science Park, where TSMC and UMC fabs stopped for days; analysts warned memory (DRAM) prices could rise. First big lesson that Taiwan is a single point of failure.", moves: [], src: "CNN Money", url: "https://money.cnn.com/1999/09/22/technology/chip_quake/" },
       { date: "Mar 2011", title: "Japan earthquake & tsunami", what: "Renesas (then over 40% of car microcontrollers) lost its Naka plant for about 3 months. Japan made over 60% of silicon wafers then. Car factories around the world slowed.", moves: [], src: "WardsAuto / eWeek", url: "https://wardsauto.com/industry-news/march-11-2011-day-world-stopped-japanese-auto-industry" },
       { date: "Oct 2011", title: "Thailand floods — hard-drive shortage", what: "Thailand made 40–45% of hard drives. Western Digital (60% of its capacity in Thailand) stopped production. PC makers cut output.", moves: [{ n: "Western Digital", p: -15, t: "in about a week" }], src: "AP via Washington Times", url: "https://m.washingtontimes.com/news/2011/oct/19/thailand-flooding-smacks-hard-drive-industry/" },
       { date: "Jul 2019", title: "Japan limits chemical exports to Korea", what: "Japan restricted photoresist, hydrogen fluoride and fluorinated polyimide to South Korea. Korea got about 92% of its photoresist from Japan. Korea rushed to build local suppliers.", moves: [], src: "DHL / IHS Markit", url: "https://lot.dhl.com/japan-south-korea-trade-row-triggers-rethink-of-supply-chains/" },
