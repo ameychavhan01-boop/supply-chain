@@ -1,5 +1,5 @@
 /* Supply Chain app data. Data version date is shown in Settings. */
-window.SC_DATA_VERSION = "27 Nov 2026 (v2: energy chains + world map)";
+window.SC_DATA_VERSION = "29 Nov 2026 (v3: all Nifty 500 energy companies)";
 
 window.SC_ROLES = {
   raw:   { name: "Raw material",   color: "#B07A3B" },
