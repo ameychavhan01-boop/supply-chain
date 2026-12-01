@@ -32,6 +32,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (
 
 /* ---------------- Icons ---------------- */
 var P = {
+  learn: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M9 7h7M9 11h5"/>',
   eqc: '<path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -137,19 +138,20 @@ function applyTheme() {
 applyTheme();
 
 /* ---------------- Tabs & routing ---------------- */
-var TABS = [["eqc", "EQC", "eqc"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["saved", "Saved", "star"], ["settings", "Settings", "gear"]];
+var TABS = [["eqc", "EQC", "eqc"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["saved", "Saved", "star"], ["settings", "Settings", "gear"]];
 var curTab = "world";
 $("#tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + icon(t[2]) + t[1] + "</button>"; }).join("");
 $$("#tabs button").forEach(function (b) { b.onclick = function () { tapSound(); showTab(b.dataset.t); }; });
 function showTab(t, keepChain) {
   curTab = t; closeSide();
   $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
-  ["eqc", "world", "chains", "chainView", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
+  ["eqc", "world", "chains", "chainView", "learn", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
   else { $("#" + t).classList.remove("hide"); }
   if (t === "chains" && (!CV.chain || keepChain === false)) renderChains();
   if (t === "saved") renderSaved();
   if (t === "eqc") EQ.render();
+  if (t === "learn") LN.render();
   if (t === "settings") renderSettings();
   if (t === "world") setTimeout(W.resize, 30);
   updClean();
@@ -1297,11 +1299,85 @@ var EQ = (function () {
   return { render: render };
 })();
 
+
+/* ================= LEARN — self-education (Sectors) ================= */
+var LN = (function () {
+  var L = window.SC_LEARN || { sectors: [], pages: {} }, cur = null;
+  ST.learn = ST.learn || {};
+  function prog(id) { var p = L.pages[id], s = ST.learn[id] || {}; if (!p) return 0; return Math.round(100 * ((s.done || []).length) / p.sections.length); }
+  function md(s, P) { var keys = Object.keys(P.sources || {});
+    return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\{([a-z0-9_]+)\}/gi, function (m, k) { var i = keys.indexOf(k); return i < 0 ? "" : '<button class="cite" data-cite="' + k + '">' + (i + 1) + "</button>"; }); }
+  function home() {
+    var ready = L.sectors.filter(function (s) { return s.ready; }).length;
+    $("#learnBody").innerHTML = '<div class="scroll lnScroll"><h1>Learn</h1><p class="muted">Teach yourself, one topic at a time. Every fact has a source.</p>' +
+      '<div class="lnTopics"><button class="lnTopic" id="lnSec"><span class="lnTI">' + icon("list") + '</span><b>Sectors</b><small>How each industry works, the numbers that matter, risks, real Indian companies and a quiz.</small><span class="pill a">' + ready + " of " + L.sectors.length + " ready</span></button></div></div>";
+    $("#lnSec").onclick = function () { tapSound(); sectors(); };
+  }
+  function sectors() {
+    cur = null; var groups = {}; L.sectors.forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
+    $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Sectors</h1><p class="muted">Every sector works differently. Pick one and read it from top to bottom.</p>' +
+      Object.keys(groups).map(function (g) { return '<h3 class="lnG">' + esc(g) + '</h3><div class="lnGrid">' + groups[g].map(function (s) { var p = prog(s.id);
+        return '<button class="lnSector' + (s.ready ? "" : " soon") + '" data-sec="' + s.id + '"><span class="lnIc">' + icon(s.icon) + "</span><span class=\"lnSt\"><b>" + esc(s.name) + "</b><small>" + (s.ready ? (p ? p + "% read" : "Ready to read") : "Coming soon") + "</small></span>" + (s.ready ? '<span class="lnBar"><i style="width:' + p + '%"></i></span>' : "") + "</button>"; }).join("") + "</div>"; }).join("") + "</div>";
+    $("#lnBack").onclick = home;
+    $$("[data-sec]", $("#learnBody")).forEach(function (b) { b.onclick = function () { var s = b.dataset.sec; if (!L.pages[s]) { toast("Coming soon — after you OK the 3 sample pages"); return; } tapSound(); page(s); }; });
+  }
+  function block(b, P) {
+    if (b.t === "p") return "<p>" + md(b.x, P) + "</p>";
+    if (b.t === "note") return '<div class="lnNote">' + md(b.x, P) + "</div>";
+    if (b.t === "list") return '<ul class="lnList">' + b.items.map(function (x) { return "<li>" + md(x, P) + "</li>"; }).join("") + "</ul>";
+    if (b.t === "kpis") return '<div class="lnKpis">' + b.items.map(function (x) { return '<div class="lnKpi"><b>' + esc(x.v) + "</b><span>" + esc(x.l) + "</span>" + md("{" + x.s + "}", P) + "</div>"; }).join("") + "</div>";
+    if (b.t === "players") return '<div class="lnPlayers">' + b.groups.map(function (g) { return '<div class="lnPG"><h4>' + esc(g.g) + "</h4>" + g.items.map(function (x) { return '<div class="lnP"><b>' + esc(x.n) + "</b><p>" + md(x.d, P) + "</p></div>"; }).join("") + "</div>"; }).join("") + "</div>";
+    if (b.t === "flow") return '<div class="lnFlow">' + b.steps.map(function (x, i) { return '<div class="lnStep"><span class="lnSN">' + (i + 1) + "</span><b>" + esc(x.h) + "</b><p>" + md(x.d, P) + "</p></div>"; }).join('<span class="lnArrow">→</span>') + "</div>";
+    if (b.t === "rules") return '<div class="lnRules">' + b.items.map(function (x) { return '<div class="lnRule"><b>' + esc(x.n) + '</b><div class="lnRw"><span class="pill">Usual rule</span><p>' + md(x.w, P) + '</p></div><div class="lnRb"><span class="pill a">In this sector</span><p>' + md(x.b, P) + "</p></div></div>"; }).join("") + "</div>";
+    if (b.t === "metrics") return '<div class="lnTblW"><table class="lnTbl"><thead><tr><th>Number</th><th>How to calculate</th><th>Good sign (rule of thumb)</th><th>Why it matters</th></tr></thead><tbody>' + b.items.map(function (x) { return "<tr><td><b>" + esc(x.n) + "</b></td><td>" + esc(x.f) + "</td><td>" + esc(x.g) + "</td><td>" + md(x.w, P) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    if (b.t === "timeline") return '<div class="lnTime">' + b.items.map(function (x) { return '<div class="lnTI2"><span class="lnY">' + esc(x.y) + '</span><div><b>' + esc(x.h) + "</b><p>" + esc(x.d) + (x.s ? " " + md("{" + x.s + "}", P) : "") + "</p></div></div>"; }).join("") + "</div>";
+    if (b.t === "flags") return '<div class="lnFlags"><div class="lnFR"><h4>' + icon("warn") + "Red flags</h4><ul>" + b.red.map(function (x) { return "<li>" + md(x, P) + "</li>"; }).join("") + '</ul></div><div class="lnFG"><h4>' + icon("check") + "Green flags</h4><ul>" + b.green.map(function (x) { return "<li>" + md(x, P) + "</li>"; }).join("") + "</ul></div></div>";
+    if (b.t === "terms") return '<div class="lnTerms">' + b.items.map(function (x) { return "<div><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>";
+    if (b.t === "companies") { var C = { mcap: ["Market cap (₹ cr)", function (v) { return Math.round(v).toLocaleString("en-IN"); }], pe: ["P/E", function (v) { return v.toFixed(1); }], sg: ["Sales growth (qtr, YoY)", pct], pg: ["Profit growth (qtr, YoY)", pct], roce: ["ROCE", function (v) { return v.toFixed(1) + "%"; }], price6m: ["Price, 6 months", pct] };
+      function pct(v) { return '<span class="' + (v >= 0 ? "pos" : "neg") + '">' + (v >= 0 ? "+" : "") + v.toFixed(1) + "%</span>"; }
+      return '<div class="lnTblW"><table class="lnTbl lnCo"><thead><tr><th>Company</th>' + b.cols.map(function (c) { return "<th>" + C[c][0] + "</th>"; }).join("") + "</tr></thead><tbody>" + b.rows.map(function (r) { return '<tr data-co="' + esc(r.t) + '"><td><b>' + esc(r.n) + "</b><small>" + esc(r.t) + "</small></td>" + b.cols.map(function (c) { return "<td>" + (r[c] == null ? "–" : C[c][1](r[c])) + "</td>"; }).join("") + "</tr>"; }).join("") + '</tbody></table></div><p class="small muted">Source: ' + esc(b.src.scr) + (b.src.tv ? " · price change: " + esc(b.src.tv) : "") + ". Tap a company to see it in its chain.</p>"; }
+    if (b.t === "quiz") return '<div class="lnQuiz" data-quiz="1">' + b.items.map(function (q, i) { var ord = q.a.map(function (_, j) { return j; }).sort(function () { return Math.random() - 0.5; });
+      return '<div class="lnQ" data-qi="' + i + '"><b>' + (i + 1) + ". " + esc(q.q) + '</b><div class="lnOpts">' + ord.map(function (j) { return '<button data-qa="' + j + '">' + esc(q.a[j]) + "</button>"; }).join("") + '</div><p class="lnWhy hide">' + esc(q.w) + "</p></div>"; }).join("") + '<div class="lnScore hide"></div></div>';
+    return "";
+  }
+  function page(id) {
+    var P = L.pages[id], st = ST.learn[id] = ST.learn[id] || { done: [] }; cur = id;
+    var keys = Object.keys(P.sources);
+    $("#learnBody").innerHTML = '<div class="lnPage"><aside class="lnSide"><button class="btn" id="lnBack2">' + icon("back") + 'Sectors</button><div class="lnTitle"><span class="lnIc">' + icon(P.icon) + "</span><b>" + esc(P.name) + '</b></div><div class="lnProg"><i></i></div><small class="muted lnPT"></small><nav>' +
+      P.sections.map(function (s, i) { return '<button data-go="' + s.id + '"><span class="lnChk"></span>' + (i + 1) + ". " + esc(s.title) + "</button>"; }).join("") + '<button data-go="srcs"><span class="lnChk"></span>All sources</button></nav>' +
+      (P.chain ? '<button class="btn" id="lnChain">' + icon("link") + "Open the chain</button>" : "") + '</aside><div class="lnMain" id="lnMain"><header class="lnHero"><h1>' + esc(P.name) + "</h1><p>" + md(P.tagline, P) + "</p></header>" +
+      P.sections.map(function (s, i) { return '<section class="lnSec" id="ln-' + s.id + '" data-sid="' + s.id + '"><h2><span>' + (i + 1) + "</span>" + esc(s.title) + "</h2>" + s.blocks.map(function (b) { return block(b, P); }).join("") + '<div class="lnEnd" data-end="' + s.id + '"></div></section>'; }).join("") +
+      '<section class="lnSec" id="ln-srcs"><h2><span>' + icon("list") + "</span>All sources</h2><ol class=\"lnSrcs\">" + keys.map(function (k) { var s = P.sources[k]; return "<li><b>" + esc(s.n) + '</b> <span class="muted small">' + esc(s.d) + (s.ap ? ' <span class="ap">approx</span>' : "") + '</span> <a class="srcLink" href="' + esc(s.u) + '" target="_blank" rel="noopener">Open ↗</a></li>'; }).join("") + '</ol><p class="small muted">Numbers marked approx differ slightly between sources. Concepts and formulas are standard finance knowledge; every number has a source. This is learning material, not advice.</p></section></div></div>';
+    $("#lnBack2").onclick = sectors;
+    var ch = $("#lnChain"); if (ch) ch.onclick = function () { openChain(P.chain); };
+    var main = $("#lnMain");
+    $$("[data-go]", $("#learnBody")).forEach(function (b) { b.onclick = function () { var t = $("#ln-" + b.dataset.go); if (t) main.scrollTo({ top: t.offsetTop - 8, behavior: "smooth" }); }; });
+    $$("[data-cite]", main).forEach(function (b) { b.onclick = function () { var s = P.sources[b.dataset.cite]; openModal("Source " + (keys.indexOf(b.dataset.cite) + 1), '<p style="font-size:18px;font-weight:700">' + esc(s.n) + '</p><p class="muted">Date: ' + esc(s.d) + "</p>" + (s.ap ? '<p class="small muted"><span class="ap">approx</span> Sources give slightly different numbers.</p>' : "") + '<a class="srcLink" href="' + esc(s.u) + '" target="_blank" rel="noopener">Open source ↗</a>'); }; });
+    $$("[data-co]", main).forEach(function (r) { r.onclick = function () { var t = r.dataset.co, ch = D[P.chain], n = ch && ch.nodes.filter(function (x) { return x.nse === t; })[0];
+      if (n) openChain(P.chain, n.id); else { var any = null; Object.keys(D).some(function (c) { var m = D[c].nodes.filter(function (x) { return x.nse === t; })[0]; if (m) { any = [c, m.id]; return true; } }); if (any) openChain(any[0], any[1]); } }; });
+    $$(".lnQ", main).forEach(function (q) { var qi = +q.dataset.qi, Q = P.sections.filter(function (s) { return s.id === "quiz"; })[0].blocks[0].items[qi];
+      $$("[data-qa]", q).forEach(function (b) { b.onclick = function () { if (q.classList.contains("ans")) return; q.classList.add("ans"); var ok = +b.dataset.qa === Q.c; b.classList.add(ok ? "ok" : "bad"); $('[data-qa="' + Q.c + '"]', q).classList.add("ok"); $(".lnWhy", q).classList.remove("hide"); q.dataset.ok = ok ? 1 : 0; ok ? beep(880, .08, "sine", .05) : beep(200, .12, "triangle", .06);
+        var all = $$(".lnQ", main), done = all.filter(function (x) { return x.classList.contains("ans"); }); if (done.length === all.length) { var sc = done.filter(function (x) { return x.dataset.ok === "1"; }).length; st.quiz = Math.max(st.quiz || 0, sc); save();
+          var el = $(".lnScore", main); el.innerHTML = "<b>Score: " + sc + " / " + all.length + "</b><span>" + (sc === all.length ? "Perfect — you know this sector." : sc >= all.length * 0.7 ? "Good. Re-read the parts you missed." : "Read the page again, then retry.") + " Best: " + st.quiz + "/" + all.length + '</span><button class="btn" id="lnRetry">Try again</button>'; el.classList.remove("hide"); $("#lnRetry").onclick = function () { page(id); setTimeout(function () { var t = $("#ln-quiz"); main.scrollTo({ top: t.offsetTop - 8 }); }, 30); }; } }; }); });
+    function mark() { var n = st.done.length, tot = P.sections.length; $(".lnProg i").style.width = Math.round(100 * n / tot) + "%"; $(".lnPT").textContent = n + " of " + tot + " parts read" + (st.quiz != null ? " · quiz best " + st.quiz : "");
+      $$("[data-go]", $("#learnBody")).forEach(function (b) { b.classList.toggle("done", st.done.indexOf(b.dataset.go) >= 0); }); }
+    mark();
+    // a part counts as read only when the reader stops scrolling with its end on screen (not while flying past)
+    var idle = null; main.addEventListener("scroll", function () { clearTimeout(idle); idle = setTimeout(function () { var r = main.getBoundingClientRect(), ch = false;
+      $$(".lnEnd", main).forEach(function (x) { var y = x.getBoundingClientRect().top; if (y >= r.top && y <= r.bottom && st.done.indexOf(x.dataset.end) < 0) { st.done.push(x.dataset.end); ch = true; } });
+      if (ch) { save(); mark(); } }, 700); }, { passive: true });
+    var act = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) $$("[data-go]", $("#learnBody")).forEach(function (b) { b.classList.toggle("on", "ln-" + b.dataset.go === e.target.id); }); }); }, { root: main, rootMargin: "-20% 0px -70% 0px" });
+    $$(".lnSec", main).forEach(function (x) { act.observe(x); });
+  }
+  return { render: function () { if (cur && L.pages[cur]) page(cur); else home(); }, open: page, sectors: sectors };
+})();
+
 /* ================= Start ================= */
 function route() {
   var h = location.hash.replace(/^#/, ""), q = {}; h.split("&").forEach(function (p) { var kv = p.split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); });
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
-  if (h === "eqc" || h === "chains" || h === "saved" || h === "settings") { showTab(h); return; }
+  if (h === "eqc" || h === "chains" || h === "learn" || h === "saved" || h === "settings") { showTab(h); return; }
+  if (q.learn && window.SC_LEARN && window.SC_LEARN.pages[q.learn]) { showTab("learn"); LN.open(q.learn); return; }
   showTab("world");
 }
 route();

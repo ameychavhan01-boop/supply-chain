@@ -13,6 +13,7 @@ html = rd("index.template.html")
 html = html.replace("/*CSS*/", rd("style.css"))
 html = html.replace("/*DATA*/", rd("data.js"))
 # EQC research data (made by scripts/eqc/engine.js)
+html = html.replace("/*LEARN*/", rd("learn.js") if os.path.exists(os.path.join(SRC, "learn.js")) else "")
 html = html.replace("/*EQC*/", rd("eqc.js") if os.path.exists(os.path.join(SRC, "eqc.js")) else "")
 # extra chains live in src/chains/*.js (one file per chain)
 CH = sorted(f for f in os.listdir(os.path.join(SRC, "chains")) if f.endswith(".js")) if os.path.isdir(os.path.join(SRC, "chains")) else []
@@ -31,7 +32,7 @@ manifest = {
 with open(os.path.join(OUT, "manifest.json"), "w") as f:
     json.dump(manifest, f, indent=1)
 
-sw = """const C='supply-chain-v31';
+sw = """const C='supply-chain-v32';
 const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});

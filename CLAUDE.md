@@ -25,6 +25,7 @@ Home-screen name: "Research Platform". Icon: round black "JSR" badge with gold r
   - `src/app.js` — all app logic (EQC dashboard `EQ`, world map module `W`, chain view `CV`, what-if, saved, settings).
   - `src/eqc.js` — GENERATED EQC data. Made by `node app-source/scripts/eqc/engine.js` from `app-source/research/` (daily news + chain impacts, TradingView prices, Amey's Drive files). Never edit by hand.
   - `research/README.md` — the daily EQC playbook (rules, file formats, steps). Read it before any EQC work.
+  - `learn/<id>.js` — Learn > Sectors pages (one file per sector: sources, sections, blocks). `node app-source/scripts/learn/mklearn.js` checks them (every number needs a `{source}`; tickers must be in the Nifty 500) and writes the GENERATED `src/learn.js`. The 22-sector list lives in `mklearn.js`.
   - `src/style.css`, `src/index.template.html`.
   - `build.py` — joins everything into the root `index.html` (+ manifest, service worker) and copies the icons from `assets/`.
   - `assets/` — app icons. `scripts/mkicon.py` remakes them (needs Pillow) only if the icon design changes.
@@ -61,6 +62,11 @@ Node: `id, lv (level id), n (name), c (2-letter country code), l (listed true/fa
 - Updated automatically every day at 8:01 PM India time by a scheduled task that follows `app-source/research/README.md` and pushes to `main`.
 - Amey adds FII/DII, bulk/block deals and Screener exports to Google Drive folder "EQC Daily Data" (id 1uAQJmfH63LaT3W7GlNispZjfG35zcjqx). Keep it manual — he does not want extra websites allowed in the environment.
 - TradingView connector: daily call limit is small; EQC uses 2 calls, the 9:20 AM market task uses up to 3.
+
+## Learn (bottom menu) — self-education
+- Learn > Sectors: 22 investor sectors. Each page, top to bottom: big picture, who is involved, how the money flows, numbers that matter (incl. "usual rule vs this sector" and how to value it), what moves the stocks (+ timeline), red/green flags, real Nifty 500 companies (Screener export + TradingView 6-month), words to know, quiz. Progress and quiz scores are saved in `ST.learn`.
+- Built so far: Banks, Auto, IT (samples). Amey must OK the style before the other 19 are written. Deep research, sources for every number, simple English, "top 1%" depth.
+- Deep link: `#learn=<id>`.
 
 ## Linked things
 - Notion database "🌐 Supply Chain Daily News" (Amey OS) — its 6:36 AM scheduled task was turned OFF on 30 Nov 2026 (Amey's choice; EQC replaces it).
