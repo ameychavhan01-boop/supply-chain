@@ -27,12 +27,12 @@ var LOCK = (function () {
   function done() { gate.classList.add("off"); setTimeout(function () { gate.classList.add("hide"); }, 400); }
   function show() {
     gate.innerHTML = '<div class="lkBox"><div class="lkLogo">JSR</div><h1>Research Platform</h1><p class="muted">Private app. Type your password to open it.</p>' +
-      '<form id="lkF" autocomplete="off"><div class="lkIn"><input id="lkP" type="password" placeholder="Password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="lkEye">Show</button></div><button class="btn acc" id="lkGo">Unlock</button></form><p class="lkErr" id="lkE"></p>' +
-      '<p class="small muted">Small or capital letters and spaces or dashes don\u2019t matter. This iPad remembers it after the first time. Settings › Privacy › Lock locks it again.</p></div>';
+      '<form id="lkF" autocomplete="off"><div class="lkIn"><input id="lkP" type="password" inputmode="numeric" pattern="[0-9]*" placeholder="6-digit password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="lkEye">Show</button></div><button class="btn acc" id="lkGo">Unlock</button></form><p class="lkErr" id="lkE"></p>' +
+      '<p class="small muted">This iPad remembers it after the first time. Settings › Privacy › Lock locks it again.</p></div>';
     var f = $("#lkF"), p = $("#lkP"), e = $("#lkE");
     $("#lkEye").onclick = function () { var sh = p.type === "password"; p.type = sh ? "text" : "password"; this.textContent = sh ? "Hide" : "Show"; p.focus(); };
     setTimeout(function () { p.focus(); }, 200);
-    f.onsubmit = function (ev) { ev.preventDefault(); if (!p.value) return; e.textContent = "Checking…"; $("#lkGo").disabled = true;
+    f.onsubmit = function (ev) { ev.preventDefault(); if (!p.value) return; e.textContent = "Checking… (takes 1–2 seconds)"; $("#lkGo").disabled = true;
       fromPass(p.value).then(function () { tapSound(); done(); }).catch(function () { e.textContent = "Wrong password. Try again."; $("#lkGo").disabled = false; p.select(); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); }); };
   }
   function start() {
@@ -44,7 +44,7 @@ var LOCK = (function () {
   function lockNow() { try { localStorage.removeItem(KEYD); } catch (e) {} pk = null; location.reload(); }
   function open(buf) { if (!pk) return Promise.reject(new Error("locked")); return openBytes(buf, pk); }
   return { start: start, open: open, lockNow: lockNow, unlocked: function () { return !!pk; }, askPass: function (cb) {
-    openModal("Unlock data", '<form id="ulF"><p>Type your app password to open this data.</p><div class="row"><input id="ulP" type="text" class="dtIn" placeholder="Password" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn acc">Unlock</button></div><p class="lkErr" id="ulE"></p></form>');
+    openModal("Unlock data", '<form id="ulF"><p>Type your app password to open this data.</p><div class="row"><input id="ulP" type="password" inputmode="numeric" pattern="[0-9]*" class="dtIn" placeholder="6-digit password" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn acc">Unlock</button></div><p class="lkErr" id="ulE"></p></form>');
     $("#ulF").onsubmit = function (ev) { ev.preventDefault(); fromPass($("#ulP").value).then(function () { closeModal(); cb(); }).catch(function () { $("#ulE").textContent = "Wrong password."; }); }; } };
 })();
 

@@ -4,8 +4,9 @@
 const crypto = require("crypto"), fs = require("fs");
 const { LOCK, b64u, keyFromPassword, lockBytes, unlockBytes } = require("./crypt.js");
 const pass = process.env.SC_PASS;
-if (!pass || pass.length < 8) { console.error("Set SC_PASS (8+ characters)"); process.exit(1); }
-const iter = 310000, salt = crypto.randomBytes(16).toString("base64");
+if (!pass || pass.length < 6) { console.error("Set SC_PASS (6+ characters)"); process.exit(1); }
+// Amey chose a 6-digit number, so make every guess slow: 2,000,000 rounds (about 1-2 s on the iPad, once).
+const iter = 2000000, salt = crypto.randomBytes(16).toString("base64");
 const d = keyFromPassword(pass, salt, iter);
 const e = crypto.createECDH("prime256v1"); e.setPrivateKey(d);
 const pub = e.getPublicKey();

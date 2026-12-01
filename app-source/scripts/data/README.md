@@ -16,7 +16,7 @@ Amey downloads the Nifty 500 watchlist from Screener.in in parts (Screener limit
 No password is needed to make a card: `lock.json` holds only the public key.
 
 ## How the lock works
-- Password → PBKDF2-SHA256 (310,000 rounds, salt in lock.json) → P-256 private key. Only the public key is stored.
+- Password → PBKDF2-SHA256 (2,000,000 rounds — the password is 6 digits, so each guess must be slow, salt in lock.json) → P-256 private key. Only the public key is stored.
 - Each card: one-time ECDH key + AES-256-GCM over the gzipped JSON (`crypt.js`). The app does the same with WebCrypto (`src/datatab/ui.js`).
 - The app front door (lock screen) checks the password by opening `check` in lock.json. The iPad keeps the private key in localStorage after the first unlock; Settings › Lock app forgets it.
 - Local test copies (file:// or localhost) skip the front door so app checks work; Data cards still need the password.
