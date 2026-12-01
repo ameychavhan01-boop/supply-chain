@@ -1,0 +1,23 @@
+# Data tab — locked Screener tables
+
+Amey downloads the Nifty 500 watchlist from Screener.in in parts (Screener limits columns per export).
+`mkdata.py` joins the parts into one table and LOCKS it. The repo is public, so:
+
+- **Never commit the CSV files** (`.gitignore` blocks `*.csv`). Keep them in Drive.
+- Only the locked file `app-source/datasets/<id>.bin` and the public card list are committed.
+
+## Add a new quarter card (every quarter)
+1. Put all CSV parts of the quarter in one folder outside the repo (e.g. the scratchpad).
+2. `python3 app-source/scripts/data/mkdata.py <folder> --id 2026-12 --quarter "Dec 2026 quarter (Q3 FY27)" --date "5 Feb 2027"`
+   - It stops if two files disagree on a value (parts downloaded at different times) and lists Screener columns still missing.
+   - Same `--id` again = replace that card (e.g. after adding missing columns).
+3. `python3 app-source/build.py`, check, commit, push.
+
+No password is needed to make a card: `lock.json` holds only the public key.
+
+## How the lock works
+- Password → PBKDF2-SHA256 (310,000 rounds, salt in lock.json) → P-256 private key. Only the public key is stored.
+- Each card: one-time ECDH key + AES-256-GCM over the gzipped JSON (`crypt.js`). The app does the same with WebCrypto (`src/datatab/ui.js`).
+- The app front door (lock screen) checks the password by opening `check` in lock.json. The iPad keeps the private key in localStorage after the first unlock; Settings › Lock app forgets it.
+- Local test copies (file:// or localhost) skip the front door so app checks work; Data cards still need the password.
+- Change password: `SC_PASS='new password' node app-source/scripts/data/mklock.js`, then re-make every card from its CSVs (old cards will not open).

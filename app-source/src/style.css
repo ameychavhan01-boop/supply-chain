@@ -771,3 +771,57 @@ html.light .scWrap{--sc-card:#ffffff;--sc-cell:#f3f5fa;--sc-line:rgba(15,23,42,.
 .bsChs button.on b{background:var(--accent);color:var(--accent-ink)}
 @media (max-width:900px){.bsVid{grid-template-columns:1fr}}
 .bsVidBtns a.btn{color:var(--text);text-decoration:none}
+
+/* ---------- App lock ---------- */
+#lock{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .35s}
+#lock.off{opacity:0;pointer-events:none}
+.lkBox{width:min(420px,90vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lkLogo{width:84px;height:84px;border-radius:50%;background:#0A0A0A;border:3px solid #D4A72C;color:#fff;font-weight:800;font-size:22px;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.lkBox form{display:flex;gap:8px;width:100%;margin-top:12px}
+.lkBox input{flex:1;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);padding:0 18px;font-size:17px;outline:none}
+.lkBox input:focus{border-color:var(--accent)}
+.lkBox .btn{height:44px}
+.lkErr{color:#F87171;min-height:20px;margin:6px 0 0;font-size:14px}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ---------- Data tab ---------- */
+#dataBody{height:100%}
+.dtLoad{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dtWrap{height:100%;display:flex;flex-direction:column;padding:8px 16px 14px}
+a.btn{color:var(--text);text-decoration:none}
+.dtBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dtTitle{display:flex;flex-direction:column;margin-right:auto}.dtTitle b{font-size:20px}.dtTitle small{color:var(--muted);font-size:12.5px}
+.dtIn{height:40px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);padding:0 14px;outline:none;font-size:15px}
+.dtIn:focus{border-color:var(--accent)}
+#dtQ{width:230px}#dtIg{max-width:230px}
+.dtTabs,.dtSub{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.dtTabs::-webkit-scrollbar,.dtSub::-webkit-scrollbar{display:none}
+.dtTabs button{padding:8px 14px;border-radius:12px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;background:var(--panel);border:1px solid var(--line)}
+.dtTabs button.on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.dtSub:empty{display:none}
+.dtSub button{padding:5px 12px;border-radius:999px;font-size:13px;color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.dtSub button.on{color:var(--text);border-color:var(--accent)}
+.dtSub small{opacity:.7}
+.dtRules{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.dtRules:empty{display:none}
+.dtRule button{display:inline-flex;margin-left:4px}.dtRule svg{width:14px;height:14px}
+.dtTbl{flex:1;min-height:0;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);-webkit-overflow-scrolling:touch}
+.dtTbl table{border-collapse:separate;border-spacing:0;font-size:13.5px;font-variant-numeric:tabular-nums}
+.dtTbl th,.dtTbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.dtTbl th{position:sticky;top:0;z-index:2;background:var(--panel-solid);font-size:12px;font-weight:650;color:var(--muted);vertical-align:bottom;white-space:normal;min-width:96px;max-width:150px;line-height:1.25;cursor:pointer}
+.dtTbl th span{display:block}
+.dtStar{font-size:15px;color:var(--muted);margin-top:4px;padding:0}.dtStar.on{color:var(--accent)}
+.dtTbl .dtNm{position:sticky;left:0;z-index:1;background:var(--panel-solid);text-align:left;min-width:190px;max-width:220px;white-space:normal;border-right:1px solid var(--line)}
+.dtTbl th.dtNm{z-index:3}
+.dtTbl td.dtNm b{display:block;font-size:14px}.dtTbl td.dtNm small{color:var(--muted);font-size:11.5px}
+.dtTbl .dtNo{color:var(--muted);font-size:12px;min-width:44px}
+.dtTbl tbody tr{cursor:pointer}
+.dtTbl tbody tr:active td{background:var(--panel2)}
+.dtRuleF{display:flex;gap:8px;flex-wrap:wrap}.dtRuleF select:first-child{flex:1;min-width:240px}#frV{width:130px}
+.dtCo{max-width:1200px;margin:0 auto}
+.dtH{border-bottom:1px solid var(--line);padding-bottom:8px;margin-top:28px}
+.dtKV{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.dtKV div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.dtKV span{color:var(--muted)}.dtKV b{font-variant-numeric:tabular-nums;white-space:nowrap}

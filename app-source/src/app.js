@@ -67,6 +67,7 @@ var P = {
   cube: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
   flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
   rock: '<path d="M3 18l3-8 5-4 6 2 4 6-2 4z"/>',
+  table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16"/>',
   box: '<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
   phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
   pin: '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
@@ -138,20 +139,21 @@ function applyTheme() {
 applyTheme();
 
 /* ---------------- Tabs & routing ---------------- */
-var TABS = [["eqc", "EQC", "eqc"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["saved", "Saved", "star"], ["settings", "Settings", "gear"]];
+var TABS = [["eqc", "EQC", "eqc"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["saved", "Saved", "star"], ["settings", "Settings", "gear"]];
 var curTab = "world";
 $("#tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + icon(t[2]) + t[1] + "</button>"; }).join("");
 $$("#tabs button").forEach(function (b) { b.onclick = function () { tapSound(); showTab(b.dataset.t); }; });
 function showTab(t, keepChain) {
   curTab = t; closeSide(); if (typeof SCR !== "undefined") SCR.close();
   $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
-  ["eqc", "world", "chains", "chainView", "learn", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
+  ["eqc", "world", "chains", "chainView", "learn", "data", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
   else { $("#" + t).classList.remove("hide"); }
   if (t === "chains" && (!CV.chain || keepChain === false)) renderChains();
   if (t === "saved") renderSaved();
   if (t === "eqc") EQ.render();
   if (t === "learn") LN.render();
+  if (t === "data") DT.render();
   if (t === "settings") renderSettings();
   if (t === "world") setTimeout(W.resize, 30);
   updClean();
@@ -1162,6 +1164,7 @@ function renderSettings() {
     '<div class="setRow"><div><b>Restore from backup</b><div class="muted small">Pick a backup file from Files</div></div><label class="btn">' + icon("up") + 'Restore<input type="file" id="bkFile" accept=".json,application/json" class="hide"></label></div></div>' +
     '<h2>Data updates</h2><div class="card"><div class="setRow"><div><b>Data version</b><div class="muted small">' + esc(window.SC_DATA_VERSION) + " · Monthly reminder to refresh numbers with Claude</div></div><span class=\"pill a\">" + Math.max(0, 30 - Math.floor((Date.now() - ST.lastUpdateAck) / 864e5)) + ' days left</span></div>' +
     '<div class="setRow"><div><b>Message for Claude</b><div class="muted small">' + esc(UPDATE_MSG) + '</div></div><button class="btn" id="cpMsg">' + icon("copy") + "Copy</button></div></div>" +
+    '<h2>Privacy</h2><div class="card"><div class="setRow"><div><b>Lock app</b><div class="muted small">The app and your Data cards are locked with your password. This iPad remembers it — tap Lock to forget it here until you type it again.</div></div><button class="btn" id="lkNow">' + icon("x") + 'Lock</button></div></div>' +
     '<h2>Reset</h2><div class="card"><div class="setRow"><div><b>Reset to default</b><div class="muted small">Theme, colours, sound and view go back to default. Your notes stay.</div></div><button class="btn" id="rsSet">Reset</button></div>' +
     '<div class="setRow"><div><b>Erase my data</b><div class="muted small">Deletes notes, stars, folders and risk spots</div></div><button class="btn red" id="rsAll">Erase</button></div></div>' +
     '<p class="muted small" style="margin:24px 0">Research Platform · JSR Enterprises · Works offline. World map shapes are simplified. Numbers marked “approx” are estimates — tap any number to see its source. Not investment advice.</p>';
@@ -1174,6 +1177,7 @@ function renderSettings() {
   $("#bkNow").onclick = backupNow;
   $("#bkFile").onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { try { var d = JSON.parse(r.result); if (!d.stars) throw 0; var keepSet = ST.set; ST = d; ST.set = d.set || keepSet; save(); applyTheme(); renderSettings(); toast("Backup restored"); } catch (e) { toast("Not a valid backup file"); } }; r.readAsText(f); };
   $("#cpMsg").onclick = function () { copyText(UPDATE_MSG); };
+  $("#lkNow").onclick = function () { LOCK.lockNow(); };
   $("#rsSet").onclick = function () { ST.set = defaults().set; save(); applyTheme(); renderSettings(); toast("Settings reset"); };
   $("#rsAll").onclick = function () { openModal("Erase all my data?", '<p>This deletes all notes, stars, folders and risk spots. Make a backup first if you want to keep them.</p><div class="row"><button class="btn red" id="rsYes">Yes, erase</button><button class="btn" id="rsNo">Cancel</button></div>'); $("#rsNo").onclick = closeModal; $("#rsYes").onclick = function () { var keep = ST.set; ST = defaults(); ST.set = keep; save(); closeModal(); renderSettings(); toast("Data erased"); }; };
 }
@@ -1393,11 +1397,14 @@ var LN = (function () {
 /*LEARNX_UI*/
 /*BS_UI*/
 /*COMPARISON_UI*/
+/*DATA_UI*/
+LOCK.start();
 /* ================= Start ================= */
 function route() {
   var h = location.hash.replace(/^#/, ""), q = {}; h.split("&").forEach(function (p) { var kv = p.split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); });
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
-  if (h === "eqc" || h === "chains" || h === "learn" || h === "saved" || h === "settings") { showTab(h); return; }
+  if (h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "saved" || h === "settings") { showTab(h); return; }
+  if (q.data) { showTab("data"); DT.open(q.data); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
   if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
   if (q.learn && window.SC_LEARN && window.SC_LEARN.pages[q.learn]) { showTab("learn"); LN.open(q.learn); return; }

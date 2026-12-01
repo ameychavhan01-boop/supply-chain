@@ -78,5 +78,11 @@ Node: `id, lv (level id), n (name), c (2-letter country code), l (listed true/fa
 - Learn > Balance sheet school (`#learn=balancesheet`): 14 lessons, real balance-sheet explorer (values / % of total / change, calculated ratios), unlimited drills (calculate, year-to-year events, compare, which company type, spot the year, concepts). Code `src/learnx/bs.js` (module `BSS`, injected at `/*BS_UI*/`). Data `src/learnx/bsdata.js` = REAL Screener.in numbers for HDFC Bank, Bajaj Finance, SBI Life, Maruti, TCS, UltraTech, Reliance (from Amey's screenshots, 1 Dec 2026; every column checked to add up). All lesson/drill numbers are calculated from that data — never type numbers by hand. Year-to-year events each have a source. Progress in `ST.learn.bs`.
   - Video course (first tab, "▶ Video course"): a 37-min fully animated MP4 with 8 chapters, recaps and quizzes, made by `videos/bs1/` (see its README). Voice Kokoro am_michael 0.97; original lo-fi music; −15 LUFS. Files in `video/` (MP4 must stay under 100 MB). Chapter times in GENERATED `src/learnx/bsvideo.js` (by `videos/bs1/publish.py`). The service worker does not cache .mp4/.m4a (too big; needs internet). Resume point saved in `ST.learn.bs.vt`.
 
+## Data tab (bottom menu) + app lock
+- Data = Amey's Screener.in exports (Nifty 500, all columns, downloaded in parts) joined into one table: one card per quarter, full table with Screener's tabs (Most Used, Annual P&L, Quarter P&L, Balance Sheet, Cash Flow, Ratios, Price, User Ratios + "My columns"), search, sector, filters, sort, company page. Code `src/datatab/ui.js` (modules `LOCK`, `DT`, injected at `/*DATA_UI*/`). Deep link `#data=<id>`.
+- The data is LOCKED with Amey's password (repo is public). Make cards with `scripts/data/mkdata.py` — read `scripts/data/README.md`. NEVER commit CSVs; never write the password into any file.
+- Whole app has a lock screen on the real website; local test copies (file://, localhost) skip it, so Playwright checks still work.
+- Card 2026-09: Sep 2026 quarter, downloaded 1 Dec 2026, 501 companies, 322 columns; 63 Screener columns still to add (mostly Balance Sheet "Recent", Quarter P&L "Historical", Annual P&L growth history).
+
 ## Linked things
 - Notion database "🌐 Supply Chain Daily News" (Amey OS) — its 6:36 AM scheduled task was turned OFF on 30 Nov 2026 (Amey's choice; EQC replaces it).
