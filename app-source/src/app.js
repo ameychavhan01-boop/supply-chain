@@ -143,7 +143,7 @@ var curTab = "world";
 $("#tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + icon(t[2]) + t[1] + "</button>"; }).join("");
 $$("#tabs button").forEach(function (b) { b.onclick = function () { tapSound(); showTab(b.dataset.t); }; });
 function showTab(t, keepChain) {
-  curTab = t; closeSide();
+  curTab = t; closeSide(); if (typeof SCR !== "undefined") SCR.close();
   $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
   ["eqc", "world", "chains", "chainView", "learn", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
@@ -1310,8 +1310,10 @@ var LN = (function () {
   function home() {
     var ready = L.sectors.filter(function (s) { return s.ready; }).length;
     $("#learnBody").innerHTML = '<div class="scroll lnScroll"><h1>Learn</h1><p class="muted">Teach yourself, one topic at a time. Every fact has a source.</p>' +
-      '<div class="lnTopics"><button class="lnTopic" id="lnSec"><span class="lnTI">' + icon("list") + '</span><b>Sectors</b><small>How each industry works, the numbers that matter, risks, real Indian companies and a quiz.</small><span class="pill a">' + ready + " of " + L.sectors.length + " ready</span></button></div></div>";
+      '<div class="lnTopics"><button class="lnTopic" id="lnSec"><span class="lnTI">' + icon("list") + '</span><b>Sectors</b><small>How each industry works, the numbers that matter, risks, real Indian companies and a quiz.</small><span class="pill a">' + ready + " of " + L.sectors.length + " ready</span></button>" +
+      '<button class="lnTopic" id="lnScr"><span class="lnTI">' + icon("search") + '</span><b>Screener</b><small>A practice company page laid out like Screener.in — tap any word or number to learn exactly what it means and how to read it. 7 company types.</small><span class="pill a">Practice data</span></button></div></div>';
     $("#lnSec").onclick = function () { tapSound(); sectors(); };
+    $("#lnScr").onclick = function () { tapSound(); SCR.render(); };
   }
   function sectors() {
     cur = null; var groups = {}; L.sectors.forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
@@ -1375,11 +1377,13 @@ var LN = (function () {
   return { render: function () { if (cur && L.pages[cur]) page(cur); else home(); }, open: page, sectors: sectors };
 })();
 
+/*SCREENER_UI*/
 /* ================= Start ================= */
 function route() {
   var h = location.hash.replace(/^#/, ""), q = {}; h.split("&").forEach(function (p) { var kv = p.split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); });
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
   if (h === "eqc" || h === "chains" || h === "learn" || h === "saved" || h === "settings") { showTab(h); return; }
+  if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
   if (q.learn && window.SC_LEARN && window.SC_LEARN.pages[q.learn]) { showTab("learn"); LN.open(q.learn); return; }
   showTab("world");
 }

@@ -68,6 +68,7 @@ Node: `id, lv (level id), n (name), c (2-letter country code), l (listed true/fa
 - Block types: p, note, list, kpis, players, flow, rules, metrics, timeline, flags, checklist, cases, track, terms, companies, quiz. mklearn.js fails the build if a number in text has no `{source}`.
 - Amey wants "top 0.1%" depth and 100% correct facts: research before adding; leave out anything unconfirmed.
 - Deep link: `#learn=<id>`.
+- Learn > Screener: a practice company page laid out like Screener.in (Company box, chart, pros/cons, peers with sector Key Insights, quarters, P&L, balance sheet, cash flow, ratios, insights, shareholding, documents). 7 types: auto (normal), bank, nbfc, insurance, cement, it, cong (conglomerate) — each with Screener's own row/column differences. Every word and number is tappable (`data-t` = term key) and opens a slide-in panel: simple meaning, how it works + live formula with the page's numbers, how to read it, sector differences, pro tips, red flags, related terms. Files: `src/screener/terms1-3.js` (explanations), `data.js` (made-up but internally consistent numbers), `ui.js` (injected into app.js at `/*SCREENER_UI*/` by build.py). All numbers are PRACTICE DATA (clearly labelled); no Screener logo. Deep link `#learn=screener&type=bank`.
 
 ## Linked things
 - Notion database "🌐 Supply Chain Daily News" (Amey OS) — its 6:36 AM scheduled task was turned OFF on 30 Nov 2026 (Amey's choice; EQC replaces it).

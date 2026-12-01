@@ -19,7 +19,9 @@ html = html.replace("/*EQC*/", rd("eqc.js") if os.path.exists(os.path.join(SRC, 
 CH = sorted(f for f in os.listdir(os.path.join(SRC, "chains")) if f.endswith(".js")) if os.path.isdir(os.path.join(SRC, "chains")) else []
 READY = "(window.SC_CHAIN_LIST || []).forEach(function (c) { if (window.SC_CHAINS[c.id]) c.ready = true; });"
 html = html.replace("/*GEO*/", rd("energy.js") + "\n" + "\n".join(rd(os.path.join("chains", f)) for f in CH) + "\n" + READY + "\n" + rd("world.js") + "\n" + rd("flows.js"))
-html = html.replace("/*APP*/", rd("app.js"))
+SCRD = os.path.join(SRC, "screener")
+html = html.replace("/*SCR*/", "\n".join(rd(os.path.join("screener", f)) for f in ["terms1.js", "terms2.js", "terms3.js", "data.js"]))
+html = html.replace("/*APP*/", rd("app.js").replace("/*SCREENER_UI*/", rd(os.path.join("screener", "ui.js"))))
 with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
     f.write(html)
 
@@ -32,7 +34,7 @@ manifest = {
 with open(os.path.join(OUT, "manifest.json"), "w") as f:
     json.dump(manifest, f, indent=1)
 
-sw = """const C='supply-chain-v33';
+sw = """const C='supply-chain-v34';
 const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
