@@ -201,7 +201,7 @@
   /* ---------- timing ---------- */
   function beatAt(sc, lt) { let k = -1; for (let i = 0; i < sc.beats.length; i++) if (lt >= sc.beats[i].t - 0.001) k = i; return k; }
   function timer(sc, lt) {
-    const bt = i => (i < sc.beats.length ? sc.beats[i].t : (i === 1e9 ? sc.dur : sc.dur + 99));
+    const bt = i => (i < 0 ? 0 : i < sc.beats.length ? sc.beats[i].t : (i === 1e9 ? sc.dur : sc.dur + 99));
     return {
       lt, dur: sc.dur, k: beatAt(sc, lt),
       at: i => lt - bt(i),                       // seconds since beat i began (negative before)

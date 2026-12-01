@@ -50,6 +50,11 @@ async function worker(browser, f0, f1, fps, file) {
 
 (async () => {
   if (process.argv[3] === "still") return stills(process.argv[4].split(",").map(Number));
+  if (process.argv[3] === "check") { // draw every frame at 10 fps (no encoding) to catch errors fast
+    const browser = await chromium.launch(), p = await page(browser);
+    const n = await p.evaluate(total => { let k = 0; for (let t = 0; t < total; t += 0.1) { BSV.frame(ctx, t); k++; } return k; }, TL.total);
+    console.log("checked", n, "frames, errors:", p._errs.length ? p._errs : "none"); await browser.close(); return;
+  }
   const fps = +(process.argv[3] || 30), N = +(process.argv[4] || 4);
   const from = +(process.argv[5] || 0), to = +(process.argv[6] || TL.total);
   const F0 = Math.round(from * fps), F1 = Math.floor(to * fps);
