@@ -21,7 +21,7 @@ READY = "(window.SC_CHAIN_LIST || []).forEach(function (c) { if (window.SC_CHAIN
 html = html.replace("/*GEO*/", rd("energy.js") + "\n" + "\n".join(rd(os.path.join("chains", f)) for f in CH) + "\n" + READY + "\n" + rd("world.js") + "\n" + rd("flows.js"))
 SCRD = os.path.join(SRC, "screener")
 html = html.replace("/*SCR*/", "\n".join(rd(os.path.join("screener", f)) for f in ["terms1.js", "terms2.js", "terms3.js", "data.js"]) + "\n" + rd(os.path.join("learnx", "content.js")) + "\n" + rd(os.path.join("learnx", "bsdata.js")))
-html = html.replace("/*APP*/", rd("app.js").replace("/*SCREENER_UI*/", rd(os.path.join("screener", "ui.js"))).replace("/*LEARNX_UI*/", rd(os.path.join("learnx", "ui.js"))).replace("/*BS_UI*/", rd(os.path.join("learnx", "bs.js"))))
+html = html.replace("/*APP*/", rd("app.js").replace("/*SCREENER_UI*/", rd(os.path.join("screener", "ui.js"))).replace("/*LEARNX_UI*/", rd(os.path.join("learnx", "ui.js"))).replace("/*BS_UI*/", rd(os.path.join("learnx", "bs.js"))).replace("/*COMPARISON_UI*/", rd("learnx/comparison.js")))
 with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
     f.write(html)
 
@@ -34,7 +34,7 @@ manifest = {
 with open(os.path.join(OUT, "manifest.json"), "w") as f:
     json.dump(manifest, f, indent=1)
 
-sw = """const C='supply-chain-v36';
+sw = """const C='supply-chain-v37';
 const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});

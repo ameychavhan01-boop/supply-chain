@@ -1318,6 +1318,7 @@ var LN = (function () {
     $$("[data-lx]", $("#learnBody")).forEach(function (b) { b.onclick = function () { tapSound(); go(b.dataset.lx); }; });
   }
   var X = [["balancesheet", "box", "Balance sheet school", "Become a professional balance-sheet reader: 14 lessons, 7 real balance sheets to explore and unlimited drills.", false, "Real data"],
+    ["comparison", "compare", "Company Comparison Lab", "Study two companies with their names hidden. Make your call and check it against the next year.", false, "Blind cases"],
     ["economy", "eqc", "Economy dashboard", "GDP, inflation, repo rate, FII/DII, rupee, crude, bond yield — latest values and which sectors each one moves.", false, "Live values"],
     ["annual", "note", "Annual report reader", "A practice annual report — tap any line to learn MD&A, the auditor's report, notes, related parties and contingent liabilities.", true, "Practice data"],
     ["concall", "sound", "Concall reader", "A practice earnings-call transcript with guidance, tone and red-flag words highlighted.", true, "Practice data"],
@@ -1325,7 +1326,7 @@ var LN = (function () {
     ["fraud", "warn", "Fraud & red-flag school", "Satyam, Yes Bank, IL&FS, DHFL, Manpasand, Gensol — the warning signs that were public before the crash.", false, "Real cases"],
     ["cases", "check", "Case quizzes", "Look at a company's numbers — strong, careful or danger? Then see the expert view.", true, "Practice data"],
     ["checklist", "list", "My research checklist", "A step-by-step checklist for any company. Saved on this iPad; copy to Apple Notes.", false, "Your notebook"]];
-  function go(id) { if (id === "balancesheet") BSS.render("learn"); else if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
+  function go(id) { if (id === "comparison") ComparisonLab.home(); else if (id === "balancesheet") BSS.render("learn"); else if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
   function sectors() {
     cur = null; var groups = {}; L.sectors.forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
     $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Sectors</h1><p class="muted">Every sector works differently. Pick one and read it from top to bottom.</p>' +
@@ -1391,13 +1392,14 @@ var LN = (function () {
 /*SCREENER_UI*/
 /*LEARNX_UI*/
 /*BS_UI*/
+/*COMPARISON_UI*/
 /* ================= Start ================= */
 function route() {
   var h = location.hash.replace(/^#/, ""), q = {}; h.split("&").forEach(function (p) { var kv = p.split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); });
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
   if (h === "eqc" || h === "chains" || h === "learn" || h === "saved" || h === "settings") { showTab(h); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
-  if (["balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
+  if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
   if (q.learn && window.SC_LEARN && window.SC_LEARN.pages[q.learn]) { showTab("learn"); LN.open(q.learn); return; }
   showTab("world");
 }

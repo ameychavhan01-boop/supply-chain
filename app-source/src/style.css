@@ -738,3 +738,21 @@ html.light .scWrap{--sc-card:#ffffff;--sc-cell:#f3f5fa;--sc-line:rgba(15,23,42,.
 .bsIn{display:flex;gap:10px;margin-top:12px}.bsIn input{flex:1;max-width:260px;font-size:18px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
 .bsOpts{flex-direction:column;align-items:stretch}.bsOpts button{text-align:left;justify-content:flex-start}
 @media (max-width:900px){.bsLearn,.bsTwo{grid-template-columns:1fr}}
+
+/* Learn > Company Comparison Lab */
+.cmp p {line-height:1.5;max-width:76ch}
+.cmp .cmpTable {padding:0;overflow:hidden}
+.cmpTable th,.cmpTable td {white-space:normal;text-align:right;font-variant-numeric:tabular-nums}
+.cmpTable th:first-child {text-align:left;width:48%}
+.cmpTable tbody th {font-weight:500}
+.cmp .cmpCall,.cmp .cmpVerdict {margin-top:18px}
+.cmpCall {display:grid;gap:12px;justify-items:start}
+.cmpCall fieldset {border:0;margin:0;padding:0}
+.cmpCall legend,.cmpCall>label {font-weight:600;margin-bottom:6px}
+.cmpCall fieldset label {display:inline-flex;align-items:center;min-height:44px;margin-right:8px}
+.cmpCall input {accent-color:var(--accent)}
+.cmpCall textarea {width:100%;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;resize:vertical}
+.cmpCall button:disabled {opacity:.48;cursor:default}
+.cmp blockquote {white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--accent);padding-left:12px;margin:12px 0}
+.cmp a {color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.cmp li {line-height:1.8}

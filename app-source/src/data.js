@@ -1,5 +1,5 @@
 /* Supply Chain app data. Data version date is shown in Settings. */
-window.SC_DATA_VERSION = "1 Dec 2026 (v30: Learn — Balance sheet school with real data)";
+window.SC_DATA_VERSION = "1 Dec 2026 (v31: Learn — Company Comparison Lab)";
 
 window.SC_ROLES = {
   raw:   { name: "Raw material",   color: "#B07A3B" },
