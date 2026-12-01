@@ -218,13 +218,13 @@ var SCR = (function () {
   }
   function parseCtx(c) { if (!c) return null; var m = /^([qy]):(\d+):(.*)$/.exec(c); return m ? { q: m[1] === "q", i: +m[2], p: m[3] } : { who: c }; }
   function openTerm(key, c, el, fromBack) {
-    var T = TERMS[key]; if (!T) { toast("No explanation yet for this item"); return; }
+    var T = typeof key === "object" ? key : TERMS[key] || (window.SC_LX_T || {})[key]; if (!T) { toast("No explanation yet for this item"); return; }
     ensurePanel();
     var vEl = el && el.classList.contains("scRI") ? el.querySelector("b") : el, ctx = parseCtx(c), val = vEl ? vEl.textContent.trim() : "";
     if (ctx && ctx.i != null && !ctx.q && ctx.i >= 10 && !/^total/.test(key)) ctx.i = null; // TTM / half-year column: no row formula
     hist.push({ k: key, c: c });
     $$(".tkHit").forEach(function (x) { x.classList.remove("tkHit"); }); if (el) { el.classList.add("tkHit"); }
-    var calc = CALC[key] ? CALC[key](ctx) : "";
+    var calc = ""; try { calc = T.calc || (typeof key === "string" && CALC[key] && d ? CALC[key](ctx) : ""); } catch (e) { calc = ""; }
     var tapped = el && val && val.length < 60 && val !== T.n && /\d/.test(val) ? '<div class="trTap"><span>You tapped</span><b>' + esc(val) + "</b>" + (ctx && ctx.p ? "<small>" + esc(ctx.p) + "</small>" : ctx && ctx.who ? "<small>" + esc(ctx.who) + "</small>" : "") + "</div>" : "";
     var sec = function (ic, h, body, cls) { return body ? '<section class="trS' + (cls ? " " + cls : "") + '"><h5>' + ic + " " + h + "</h5>" + body + "</section>" : ""; };
     var html = tapped + '<p class="trSimple">' + esc(T.s) + "</p>" +
@@ -233,12 +233,12 @@ var SCR = (function () {
       sec("🏭", "Different sectors", T.sec ? "<p>" + esc(T.sec) + "</p>" : "") +
       sec("💡", "Pro tips", T.p ? "<p>" + esc(T.p) + "</p>" : "", "tip") +
       sec("🚩", "Red flags", T.f ? "<p>" + esc(T.f) + "</p>" : "", "flag") +
-      (T.rel && T.rel.length ? '<section class="trS"><h5>🔗 Related terms</h5><div class="trRel">' + T.rel.filter(function (r) { return TERMS[r]; }).map(function (r) { return '<button data-rel="' + r + '">' + esc(TERMS[r].n) + "</button>"; }).join("") + "</div></section>" : "");
+      (T.rel && T.rel.length ? '<section class="trS"><h5>🔗 Related terms</h5><div class="trRel">' + T.rel.filter(function (r) { return TERMS[r] || (window.SC_LX_T || {})[r]; }).map(function (r) { return '<button data-rel="' + r + '">' + esc((TERMS[r] || window.SC_LX_T[r]).n) + "</button>"; }).join("") + "</div></section>" : "");
     var p = $("#trm"); $(".trT", p).innerHTML = "<small>Learn</small><b>" + esc(T.n) + "</b>"; $("#trBack").style.visibility = hist.length > 1 ? "visible" : "hidden";
     var b = $(".trB", p); b.innerHTML = html; b.scrollTop = 0;
     $$(".trB > *", p).forEach(function (x, i) { x.style.setProperty("--i", i); });
     if (!p.classList.contains("on")) { p.classList.add("on"); $("#trmVeil").classList.add("on"); } else { b.classList.remove("swap"); void b.offsetWidth; b.classList.add("swap"); }
   }
   function closeTerm() { var p = $("#trm"); if (!p) return; p.classList.remove("on"); $("#trmVeil").classList.remove("on"); hist = []; $$(".tkHit").forEach(function (x) { x.classList.remove("tkHit"); }); }
-  return { render: render, close: closeTerm };
+  return { render: render, close: closeTerm, term: function (k, ctx, el) { openTerm(k, ctx, el); }, use: function (t) { d = DATA.build(t); } };
 })();

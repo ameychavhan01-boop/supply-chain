@@ -70,5 +70,11 @@ Node: `id, lv (level id), n (name), c (2-letter country code), l (listed true/fa
 - Deep link: `#learn=<id>`.
 - Learn > Screener: a practice company page laid out like Screener.in (Company box, chart, pros/cons, peers with sector Key Insights, quarters, P&L, balance sheet, cash flow, ratios, insights, shareholding, documents). 7 types: auto (normal), bank, nbfc, insurance, cement, it, cong (conglomerate) — each with Screener's own row/column differences. Every word and number is tappable (`data-t` = term key) and opens a slide-in panel: simple meaning, how it works + live formula with the page's numbers, how to read it, sector differences, pro tips, red flags, related terms. Files: `src/screener/terms1-3.js` (explanations), `data.js` (made-up but internally consistent numbers), `ui.js` (injected into app.js at `/*SCREENER_UI*/` by build.py). All numbers are PRACTICE DATA (clearly labelled); no Screener logo. Deep link `#learn=screener&type=bank`.
 
+- Learn extras (cards on Learn home): Economy dashboard, Annual report reader, Concall reader, Valuation lab (DCF, P/E, P/B for banks, Reverse DCF), Fraud & red-flag school, Case quizzes, My research checklist. Deep links `#learn=economy|annual|concall|valuation|cases|checklist`, `#learn=fraud`.
+  - Code: `src/learnx/ui.js` (module `LX`, injected into app.js at `/*LEARNX_UI*/` by build.py) and `src/learnx/content.js` (window.SC_LX + SC_LX_T term explanations; text markup `[[key|words|g/t/r/j]]`, `{{num}}` filled from SC_SCR_DATA so practice docs match the Screener practice page). Tap-to-learn reuses the Screener side panel (`SCR.term`).
+  - Economy values live in `research/macro.json` (every value needs src + https url + asOf; `ap` if approx). `engine.js` checks it and writes `window.SC_MACRO` into `src/eqc.js`. The 8:01 PM task updates it (README step 2b). DII comes from Amey's FII/DII Drive file.
+  - Fraud school is a normal Learn page `learn/fraud.js` (listed in TOPICS in mklearn.js, not a sector). Real cases only, with sources; allegations called allegations.
+  - Checklist is saved in `ST.rc`; case-quiz answers in `ST.learn.cq`.
+
 ## Linked things
 - Notion database "🌐 Supply Chain Daily News" (Amey OS) — its 6:36 AM scheduled task was turned OFF on 30 Nov 2026 (Amey's choice; EQC replaces it).

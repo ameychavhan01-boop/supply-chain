@@ -1,5 +1,5 @@
 /* Supply Chain app data. Data version date is shown in Settings. */
-window.SC_DATA_VERSION = "1 Dec 2026 (v28: Learn > Screener practice page)";
+window.SC_DATA_VERSION = "1 Dec 2026 (v29: Learn — economy, annual report, concall, valuation lab, fraud school, case quizzes, checklist)";
 
 window.SC_ROLES = {
   raw:   { name: "Raw material",   color: "#B07A3B" },

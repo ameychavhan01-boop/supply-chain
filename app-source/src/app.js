@@ -1311,10 +1311,20 @@ var LN = (function () {
     var ready = L.sectors.filter(function (s) { return s.ready; }).length;
     $("#learnBody").innerHTML = '<div class="scroll lnScroll"><h1>Learn</h1><p class="muted">Teach yourself, one topic at a time. Every fact has a source.</p>' +
       '<div class="lnTopics"><button class="lnTopic" id="lnSec"><span class="lnTI">' + icon("list") + '</span><b>Sectors</b><small>How each industry works, the numbers that matter, risks, real Indian companies and a quiz.</small><span class="pill a">' + ready + " of " + L.sectors.length + " ready</span></button>" +
-      '<button class="lnTopic" id="lnScr"><span class="lnTI">' + icon("search") + '</span><b>Screener</b><small>A practice company page laid out like Screener.in — tap any word or number to learn exactly what it means and how to read it. 7 company types.</small><span class="pill a">Practice data</span></button></div></div>';
+      '<button class="lnTopic" id="lnScr"><span class="lnTI">' + icon("search") + '</span><b>Screener</b><small>A practice company page laid out like Screener.in — tap any word or number to learn exactly what it means and how to read it. 7 company types.</small><span class="pill a">Practice data</span></button>' +
+      X.map(function (x) { var p = x[0] === "fraud" && L.pages.fraud ? prog("fraud") : null; return '<button class="lnTopic" data-lx="' + x[0] + '"><span class="lnTI">' + icon(x[1]) + "</span><b>" + x[2] + "</b><small>" + x[3] + '</small><span class="pill' + (x[4] ? " a" : "") + '">' + (p ? p + "% read" : x[5]) + "</span></button>"; }).join("") + "</div></div>";
     $("#lnSec").onclick = function () { tapSound(); sectors(); };
     $("#lnScr").onclick = function () { tapSound(); SCR.render(); };
+    $$("[data-lx]", $("#learnBody")).forEach(function (b) { b.onclick = function () { tapSound(); go(b.dataset.lx); }; });
   }
+  var X = [["economy", "eqc", "Economy dashboard", "GDP, inflation, repo rate, FII/DII, rupee, crude, bond yield — latest values and which sectors each one moves.", false, "Live values"],
+    ["annual", "note", "Annual report reader", "A practice annual report — tap any line to learn MD&A, the auditor's report, notes, related parties and contingent liabilities.", true, "Practice data"],
+    ["concall", "sound", "Concall reader", "A practice earnings-call transcript with guidance, tone and red-flag words highlighted.", true, "Practice data"],
+    ["valuation", "compare", "Valuation lab", "Move sliders, watch fair value change: DCF, P/E based, P/B for banks and Reverse DCF.", true, "Practice data"],
+    ["fraud", "warn", "Fraud & red-flag school", "Satyam, Yes Bank, IL&FS, DHFL, Manpasand, Gensol — the warning signs that were public before the crash.", false, "Real cases"],
+    ["cases", "check", "Case quizzes", "Look at a company's numbers — strong, careful or danger? Then see the expert view.", true, "Practice data"],
+    ["checklist", "list", "My research checklist", "A step-by-step checklist for any company. Saved on this iPad; copy to Apple Notes.", false, "Your notebook"]];
+  function go(id) { if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
   function sectors() {
     cur = null; var groups = {}; L.sectors.forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
     $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Sectors</h1><p class="muted">Every sector works differently. Pick one and read it from top to bottom.</p>' +
@@ -1348,12 +1358,12 @@ var LN = (function () {
   function page(id) {
     var P = L.pages[id], st = ST.learn[id] = ST.learn[id] || { done: [] }; cur = id;
     var keys = Object.keys(P.sources);
-    $("#learnBody").innerHTML = '<div class="lnPage"><aside class="lnSide"><button class="btn" id="lnBack2">' + icon("back") + 'Sectors</button><div class="lnTitle"><span class="lnIc">' + icon(P.icon) + "</span><b>" + esc(P.name) + '</b></div><div class="lnProg"><i></i></div><small class="muted lnPT"></small><nav>' +
+    $("#learnBody").innerHTML = '<div class="lnPage"><aside class="lnSide"><button class="btn" id="lnBack2">' + icon("back") + (P.topic ? "Learn" : "Sectors") + '</button><div class="lnTitle"><span class="lnIc">' + icon(P.icon) + "</span><b>" + esc(P.name) + '</b></div><div class="lnProg"><i></i></div><small class="muted lnPT"></small><nav>' +
       P.sections.map(function (s, i) { return '<button data-go="' + s.id + '"><span class="lnChk"></span>' + (i + 1) + ". " + esc(s.title) + "</button>"; }).join("") + '<button data-go="srcs"><span class="lnChk"></span>All sources</button></nav>' +
       (P.chain ? '<button class="btn" id="lnChain">' + icon("link") + "Open the chain</button>" : "") + '</aside><div class="lnMain" id="lnMain"><header class="lnHero"><h1>' + esc(P.name) + "</h1><p>" + md(P.tagline, P) + "</p></header>" +
       P.sections.map(function (s, i) { return '<section class="lnSec" id="ln-' + s.id + '" data-sid="' + s.id + '"><h2><span>' + (i + 1) + "</span>" + esc(s.title) + "</h2>" + s.blocks.map(function (b) { return block(b, P); }).join("") + '<div class="lnEnd" data-end="' + s.id + '"></div></section>'; }).join("") +
       '<section class="lnSec" id="ln-srcs"><h2><span>' + icon("list") + "</span>All sources</h2><ol class=\"lnSrcs\">" + keys.map(function (k) { var s = P.sources[k]; return "<li><b>" + esc(s.n) + '</b> <span class="muted small">' + esc(s.d) + (s.ap ? ' <span class="ap">approx</span>' : "") + '</span> <a class="srcLink" href="' + esc(s.u) + '" target="_blank" rel="noopener">Open ↗</a></li>'; }).join("") + '</ol><p class="small muted">Numbers marked approx differ slightly between sources. Concepts and formulas are standard finance knowledge; every number has a source. This is learning material, not advice.</p></section></div></div>';
-    $("#lnBack2").onclick = sectors;
+    $("#lnBack2").onclick = function () { if (P.topic) { cur = null; home(); } else sectors(); };
     var ch = $("#lnChain"); if (ch) ch.onclick = function () { openChain(P.chain); };
     var main = $("#lnMain");
     $$("[data-go]", $("#learnBody")).forEach(function (b) { b.onclick = function () { var t = $("#ln-" + b.dataset.go); if (t) main.scrollTo({ top: t.offsetTop - 8, behavior: "smooth" }); }; });
@@ -1374,16 +1384,18 @@ var LN = (function () {
     var act = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) $$("[data-go]", $("#learnBody")).forEach(function (b) { b.classList.toggle("on", "ln-" + b.dataset.go === e.target.id); }); }); }, { root: main, rootMargin: "-20% 0px -70% 0px" });
     $$(".lnSec", main).forEach(function (x) { act.observe(x); });
   }
-  return { render: function () { if (cur && L.pages[cur]) page(cur); else home(); }, open: page, sectors: sectors };
+  return { render: function () { if (cur && L.pages[cur]) page(cur); else home(); }, open: page, sectors: sectors, home: function () { cur = null; home(); }, go: go };
 })();
 
 /*SCREENER_UI*/
+/*LEARNX_UI*/
 /* ================= Start ================= */
 function route() {
   var h = location.hash.replace(/^#/, ""), q = {}; h.split("&").forEach(function (p) { var kv = p.split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); });
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
   if (h === "eqc" || h === "chains" || h === "learn" || h === "saved" || h === "settings") { showTab(h); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
+  if (["economy", "annual", "concall", "valuation", "cases", "checklist"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
   if (q.learn && window.SC_LEARN && window.SC_LEARN.pages[q.learn]) { showTab("learn"); LN.open(q.learn); return; }
   showTab("world");
 }
