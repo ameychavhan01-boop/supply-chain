@@ -1420,6 +1420,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     });
     navigator.serviceWorker.addEventListener("controllerchange", function () {
       if (!hadCtl) { hadCtl = true; return; }
+      var lk = $("#lock"); if (lk && !lk.classList.contains("hide")) { location.reload(); return; } // new version while the lock screen is up: load it at once
       var bn = $("#banner"); bn.innerHTML = '<div class="card row" style="justify-content:space-between;box-shadow:var(--shadow)"><div class="row">' + icon("down", ' width="22" height="22"') + '<div><b>New version ready</b><div class="muted small">Tap Update to load the latest app</div></div></div><button class="btn acc" id="bnUp">Update</button></div>';
       bn.classList.remove("hide"); $("#bnUp").onclick = function () { location.reload(); };
     });
