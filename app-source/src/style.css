@@ -532,3 +532,11 @@ html.light .eqTag.s{color:#2563EB}html.light .eqTag.l{color:#6D4AE0}
 .lnScore{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--accent) 14%,transparent)}.lnScore b{font-size:20px}
 .lnSrcs{padding-left:22px}.lnSrcs li{margin:8px 0;font-size:14.5px;line-height:1.5}
 @media (max-width:900px){.lnSide{display:none}.lnFlags{grid-template-columns:1fr}.lnOpts{grid-template-columns:1fr}}
+.lnCheck{counter-reset:k;list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;max-width:900px}
+.lnCheck li{counter-increment:k;position:relative;padding:12px 14px 12px 52px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:15px;line-height:1.5}
+.lnCheck li:before{content:counter(k);position:absolute;left:14px;top:11px;width:26px;height:26px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.lnCases{display:grid;gap:12px;margin:12px 0}
+.lnCase{padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.lnCaseH{display:flex;gap:12px;align-items:baseline}.lnCaseH b{font-size:16px}
+.lnCase>p{margin:8px 0;font-size:15px!important;line-height:1.55!important}
+.lnLesson{display:flex;gap:10px;align-items:flex-start;padding-top:8px;border-top:1px solid var(--line)}.lnLesson p{margin:0;font-size:14.5px!important;line-height:1.5!important}.lnLesson .pill{flex:none}

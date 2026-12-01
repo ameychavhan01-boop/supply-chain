@@ -1332,6 +1332,9 @@ var LN = (function () {
     if (b.t === "metrics") return '<div class="lnTblW"><table class="lnTbl"><thead><tr><th>Number</th><th>How to calculate</th><th>Good sign (rule of thumb)</th><th>Why it matters</th></tr></thead><tbody>' + b.items.map(function (x) { return "<tr><td><b>" + esc(x.n) + "</b></td><td>" + esc(x.f) + "</td><td>" + esc(x.g) + "</td><td>" + md(x.w, P) + "</td></tr>"; }).join("") + "</tbody></table></div>";
     if (b.t === "timeline") return '<div class="lnTime">' + b.items.map(function (x) { return '<div class="lnTI2"><span class="lnY">' + esc(x.y) + '</span><div><b>' + esc(x.h) + "</b><p>" + esc(x.d) + (x.s ? " " + md("{" + x.s + "}", P) : "") + "</p></div></div>"; }).join("") + "</div>";
     if (b.t === "flags") return '<div class="lnFlags"><div class="lnFR"><h4>' + icon("warn") + "Red flags</h4><ul>" + b.red.map(function (x) { return "<li>" + md(x, P) + "</li>"; }).join("") + '</ul></div><div class="lnFG"><h4>' + icon("check") + "Green flags</h4><ul>" + b.green.map(function (x) { return "<li>" + md(x, P) + "</li>"; }).join("") + "</ul></div></div>";
+    if (b.t === "checklist") return '<ol class="lnCheck">' + b.items.map(function (x) { return "<li>" + md(x, P) + "</li>"; }).join("") + "</ol>";
+    if (b.t === "cases") return '<div class="lnCases">' + b.items.map(function (x) { return '<div class="lnCase"><div class="lnCaseH"><span class="lnY">' + esc(x.y) + "</span><b>" + esc(x.h) + "</b></div><p>" + md(x.d, P) + (x.s ? " " + md("{" + x.s + "}", P) : "") + '</p><div class="lnLesson"><span class="pill a">Lesson</span><p>' + md(x.l, P) + "</p></div></div>"; }).join("") + "</div>";
+    if (b.t === "track") return '<div class="lnTblW"><table class="lnTbl"><thead><tr><th>What to track</th><th>Where to find it</th><th>How often</th><th>What it tells you</th></tr></thead><tbody>' + b.items.map(function (x) { return "<tr><td><b>" + esc(x.w) + "</b></td><td>" + esc(x.f) + "</td><td>" + esc(x.o) + "</td><td>" + md(x.why, P) + "</td></tr>"; }).join("") + "</tbody></table></div>";
     if (b.t === "terms") return '<div class="lnTerms">' + b.items.map(function (x) { return "<div><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>";
     if (b.t === "companies") { var C = { mcap: ["Market cap (₹ cr)", function (v) { return Math.round(v).toLocaleString("en-IN"); }], pe: ["P/E", function (v) { return v.toFixed(1); }], sg: ["Sales growth (qtr, YoY)", pct], pg: ["Profit growth (qtr, YoY)", pct], roce: ["ROCE", function (v) { return v.toFixed(1) + "%"; }], price6m: ["Price, 6 months", pct] };
       function pct(v) { return '<span class="' + (v >= 0 ? "pos" : "neg") + '">' + (v >= 0 ? "+" : "") + v.toFixed(1) + "%</span>"; }
@@ -1355,7 +1358,7 @@ var LN = (function () {
     $$("[data-cite]", main).forEach(function (b) { b.onclick = function () { var s = P.sources[b.dataset.cite]; openModal("Source " + (keys.indexOf(b.dataset.cite) + 1), '<p style="font-size:18px;font-weight:700">' + esc(s.n) + '</p><p class="muted">Date: ' + esc(s.d) + "</p>" + (s.ap ? '<p class="small muted"><span class="ap">approx</span> Sources give slightly different numbers.</p>' : "") + '<a class="srcLink" href="' + esc(s.u) + '" target="_blank" rel="noopener">Open source ↗</a>'); }; });
     $$("[data-co]", main).forEach(function (r) { r.onclick = function () { var t = r.dataset.co, ch = D[P.chain], n = ch && ch.nodes.filter(function (x) { return x.nse === t; })[0];
       if (n) openChain(P.chain, n.id); else { var any = null; Object.keys(D).some(function (c) { var m = D[c].nodes.filter(function (x) { return x.nse === t; })[0]; if (m) { any = [c, m.id]; return true; } }); if (any) openChain(any[0], any[1]); } }; });
-    $$(".lnQ", main).forEach(function (q) { var qi = +q.dataset.qi, Q = P.sections.filter(function (s) { return s.id === "quiz"; })[0].blocks[0].items[qi];
+    $$(".lnQ", main).forEach(function (q) { var qi = +q.dataset.qi, Q = P.sections.filter(function (s) { return s.id === "quiz"; })[0].blocks.filter(function (b) { return b.t === "quiz"; })[0].items[qi];
       $$("[data-qa]", q).forEach(function (b) { b.onclick = function () { if (q.classList.contains("ans")) return; q.classList.add("ans"); var ok = +b.dataset.qa === Q.c; b.classList.add(ok ? "ok" : "bad"); $('[data-qa="' + Q.c + '"]', q).classList.add("ok"); $(".lnWhy", q).classList.remove("hide"); q.dataset.ok = ok ? 1 : 0; ok ? beep(880, .08, "sine", .05) : beep(200, .12, "triangle", .06);
         var all = $$(".lnQ", main), done = all.filter(function (x) { return x.classList.contains("ans"); }); if (done.length === all.length) { var sc = done.filter(function (x) { return x.dataset.ok === "1"; }).length; st.quiz = Math.max(st.quiz || 0, sc); save();
           var el = $(".lnScore", main); el.innerHTML = "<b>Score: " + sc + " / " + all.length + "</b><span>" + (sc === all.length ? "Perfect — you know this sector." : sc >= all.length * 0.7 ? "Good. Re-read the parts you missed." : "Read the page again, then retry.") + " Best: " + st.quiz + "/" + all.length + '</span><button class="btn" id="lnRetry">Try again</button>'; el.classList.remove("hide"); $("#lnRetry").onclick = function () { page(id); setTimeout(function () { var t = $("#ln-quiz"); main.scrollTo({ top: t.offsetTop - 8 }); }, 30); }; } }; }); });
@@ -1381,5 +1384,18 @@ function route() {
   showTab("world");
 }
 route();
-if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  try {
+    var hadCtl = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js").then(function (reg) {
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reg.update().catch(function () {}); });
+      setInterval(function () { reg.update().catch(function () {}); }, 30 * 60e3);
+    });
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadCtl) { hadCtl = true; return; }
+      var bn = $("#banner"); bn.innerHTML = '<div class="card row" style="justify-content:space-between;box-shadow:var(--shadow)"><div class="row">' + icon("down", ' width="22" height="22"') + '<div><b>New version ready</b><div class="muted small">Tap Update to load the latest app</div></div></div><button class="btn acc" id="bnUp">Update</button></div>';
+      bn.classList.remove("hide"); $("#bnUp").onclick = function () { location.reload(); };
+    });
+  } catch (e) {}
+}
 })();

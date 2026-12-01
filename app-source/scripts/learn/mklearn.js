@@ -56,7 +56,11 @@ fs.readdirSync(DIR).filter(f => f.endsWith(".js")).sort().forEach(f => {
       else if (b.t === "rules") b.items.forEach(x => { checkText(w, x.w, K); checkText(w, x.b, K); });
       else if (b.t === "metrics") b.items.forEach(x => checkText(w + " " + x.n, x.w, K));
       else if (b.t === "timeline") b.items.forEach(x => { if (x.s && !K[x.s]) fail(w + ": unknown source " + x.s); if (!x.s && NUMRE.test(x.d + " " + x.h)) fail(w + ": timeline '" + x.h + "' has a number but no source"); });
-      else if (b.t === "flags" || b.t === "terms") {}
+      else if (b.t === "flags") { b.red.forEach(x => checkText(w, x, K)); b.green.forEach(x => checkText(w, x, K)); }
+      else if (b.t === "terms") {}
+      else if (b.t === "checklist") b.items.forEach(x => checkText(w, x, K));
+      else if (b.t === "cases") b.items.forEach(x => { if (x.s && !K[x.s]) fail(w + ": unknown source " + x.s); checkText(w + " " + x.h, x.d + (x.s ? " {" + x.s + "}" : ""), K); checkText(w + " lesson", x.l, K); });
+      else if (b.t === "track") b.items.forEach(x => checkText(w, x.why, K));
       else if (b.t === "quiz") b.items.forEach((q, j) => { if (!(q.c >= 0 && q.c < q.a.length)) fail(w + ": quiz " + (j + 1) + " bad answer index"); });
       else if (b.t === "companies") {
         b.rows = b.tickers.map(t => { const x = N5[t]; if (!x) { fail(w + ": ticker not in Nifty 500 list: " + t); return null; }

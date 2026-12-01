@@ -17,7 +17,9 @@ module.exports = {
     reset: { n: "Deccan Herald — Indian IT faces AI reset (FY26)", u: "https://www.deccanherald.com/amp/story/business/indian-it-faces-ai-reset-top-5-firms-post-mixed-fy26-amid-macro-headwinds-3981617", d: "Apr 2026", ap: true },
     attr: { n: "Angel One — attrition & headcount Q1 FY26", u: "https://www.angelone.in/news/share-market/tcs-infosys-hcl-tech-wipro-a-quick-look-at-attrition-rates-and-headcount-in-q1fy26", d: "Jul 2025" },
     infyh: { n: "Business Today — Infosys headcount Q4 FY26", u: "https://www.businesstoday.in/technology/story/infosys-headcount-falls-by-over-8400-in-q4-workforce-at-328594-527161-2026-04-23", d: "23 Apr 2026" },
-    usd: { n: "TradingView — USD/INR", u: "https://www.tradingview.com/symbols/USDINR/", d: "27 Nov 2026" }
+    usd: { n: "TradingView — USD/INR", u: "https://www.tradingview.com/symbols/USDINR/", d: "27 Nov 2026" },
+    satyam: { n: "Computerworld — Satyam to merge with Tech Mahindra after scandal", u: "https://www.computerworld.com/article/1444634/satyam-computer-services-to-be-merged-with-tech-mahindra.html", d: "2012" },
+    tcsrev: { n: "Deccan Herald — top IT firms' FY26 results", u: "https://www.deccanherald.com/amp/story/business/indian-it-faces-ai-reset-top-5-firms-post-mixed-fy26-amid-macro-headwinds-3981617", d: "Apr 2026", ap: true }
   },
   sections: [
     { id: "big", title: "The big picture", blocks: [
@@ -30,6 +32,26 @@ module.exports = {
         { v: "$10–12 bn", l: "AI-related revenue, FY26", s: "nasys" }
       ] },
       { t: "note", x: "One-line summary: **IT is an export business that grows with clients' tech budgets.** Today the big question is whether AI shrinks the work (fewer people needed) faster than it creates new work." }
+    ] },
+    { id: "types", title: "Types of IT businesses", blocks: [
+      { t: "players", groups: [
+        { g: "Services (sell people & projects)", items: [
+          { n: "Application development & maintenance", d: "Build and run business software. The oldest, biggest and most exposed to AI automation." },
+          { n: "Infrastructure & cloud management", d: "Run data centres, networks, cloud. Long contracts, steady revenue." },
+          { n: "Digital, data & AI", d: "Cloud migration, data platforms, AI projects. Fastest growing; needs new skills." },
+          { n: "Consulting", d: "Strategy and design work; higher prices, smaller in Indian firms than in Accenture." },
+          { n: "BPM / BPO", d: "Back-office work (claims, customer support); also exposed to AI." }
+        ] },
+        { g: "Other models", items: [
+          { n: "Engineering R&D services", d: "Design for cars, chips, medical devices (KPIT, Tata Elxsi, Tata Technologies, LTTS). Tied to clients' R&D budgets." },
+          { n: "Software products", d: "Own software sold by licence/subscription (Oracle Financial Services, Intellect). Higher margins, lumpy deals." },
+          { n: "Platforms & SaaS", d: "Subscription software; valued on recurring revenue growth." }
+        ] },
+        { g: "By size", items: [
+          { n: "Tier-1", d: "Win the largest multi-year deals; slower growth, very stable." },
+          { n: "Mid-tier", d: "Faster growth from focused industries and big wins; more client concentration risk." }
+        ] }
+      ] }
     ] },
     { id: "players", title: "Who is involved", blocks: [
       { t: "players", groups: [
@@ -89,6 +111,20 @@ module.exports = {
         { n: "ROCE / RoE", f: "Profit ÷ capital", g: "Very high (often 30%+) for leaders", w: "Asset-light model; falls if cash piles up unused." }
       ] }
     ] },
+    { id: "value", title: "How to value an IT company", blocks: [
+      { t: "p", x: "IT companies are valued mainly on **P/E** and **free cash flow**, because profits turn into cash and there is little debt. The P/E the market pays depends almost entirely on **expected growth and its stability**." },
+      { t: "checklist", items: [
+        "**Growth sets the multiple:** compare constant-currency growth with peers. Faster, steadier growth earns a higher P/E; a guidance cut usually cuts the P/E too ('de-rating').",
+        "**Check cash conversion:** free cash flow ÷ net profit. When almost all profit turns into cash, profits are real.",
+        "**Add back cash:** large cash piles support valuation and buybacks.",
+        "**FCF yield:** free cash flow ÷ market value — compare with bond yields.",
+        "**Margin outlook:** a company that can hold margins while growing is worth more.",
+        "**For products/SaaS:** use EV/sales with recurring revenue growth and retention."
+      ] },
+      { t: "rules", items: [
+        { n: "Big buybacks are not growth", w: "Buybacks often signal confidence.", b: "In IT, buybacks mainly return surplus cash. They support the share price but don't replace revenue growth." }
+      ] }
+    ] },
     { id: "moves", title: "What moves IT stocks", blocks: [
       { t: "list", items: [
         "**US economy and client budgets.** When US banks, retailers and tech firms cut spending, Indian IT growth slows first. US data (jobs, Fed rates) moves IT stocks.",
@@ -106,6 +142,23 @@ module.exports = {
         { y: "Sep 2025", h: "$100,000 H-1B fee", d: "New H-1B petitions get a large fee; more local hiring in the US.", s: "h1b" },
         { y: "FY26", h: "AI reset", d: "Industry still grows to $315 bn, but hiring slows; big firms post mixed results.", s: "nas" },
         { y: "FY27", h: "Guidance cuts", d: "Infosys guides only 1–2% growth as AI deflation and client cuts bite.", s: "infyg" }
+      ] }
+    ] },
+    { id: "rules", title: "Rules & regulators", blocks: [
+      { t: "list", items: [
+        "**US visas:** H-1B and L-1 rules decide onsite costs; a $100,000 fee on new H-1B petitions was announced in September 2025 {h1b}.",
+        "**Data protection laws:** EU GDPR, US state privacy laws and India's DPDP Act shape how data work is done.",
+        "**Tax:** Special Economic Zone benefits (mostly phased out), transfer pricing between Indian and foreign units.",
+        "**Labour codes:** India's new labour codes changed some employee-cost calculations.",
+        "**Client-industry rules:** banking and healthcare regulations in the US/EU drive tech spending (compliance projects)."
+      ] }
+    ] },
+    { id: "cases", title: "Real case studies", blocks: [
+      { t: "cases", items: [
+        { y: "Jan 2009", h: "Satyam fraud", d: "Founder Ramalinga Raju admitted the accounts had been falsified; the company was sold to Tech Mahindra and later merged into it.", s: "satyam", l: "Check cash on the balance sheet against interest income, auditor quality and promoter pledges. Fake cash is the classic IT fraud." },
+        { y: "2020–2022", h: "Covid digital boom", d: "Clients rushed to cloud and digital. Revenue growth and hiring hit records, then attrition spiked and margins fell.", l: "Booms in IT come with wage inflation. Peak growth years are not the best time to pay peak P/E." },
+        { y: "Sep 2025", h: "H-1B fee shock", d: "The US announced a $100,000 fee on new H-1B petitions; IT shares fell and companies sped up local US hiring.", s: "h1b", l: "Political risk in the main market (US) can change cost structures overnight." },
+        { y: "FY26–FY27", h: "AI deflation", d: "Industry still grew to $315 bn in FY26 {nas}, but large firms posted mixed results {tcsrev} and Infosys guided only 1–2% growth for FY27 {infyg}.", l: "Technology shifts can shrink old revenue faster than new revenue grows. Watch AI revenue share and revenue per employee." }
       ] }
     ] },
     { id: "risks", title: "Risks & red flags", blocks: [
@@ -126,9 +179,33 @@ module.exports = {
         "Diversified clients, industries and geographies."
       ] }
     ] },
+    { id: "check", title: "Checklist: how a pro analyses an IT company", blocks: [
+      { t: "checklist", items: [
+        "**Growth:** constant-currency growth, quarter by quarter, vs peers and vs guidance.",
+        "**Mix:** revenue by industry, by country, by service line (how much is old maintenance vs digital/AI).",
+        "**Deals:** TCV, book-to-bill, net-new vs renewals, large deal count, deal ramp-up timelines.",
+        "**Clients:** share of the top 5 and top 10 clients, number of very large clients, any big client lost.",
+        "**People:** headcount trend, utilisation, attrition, fresher hiring, revenue per employee.",
+        "**Margins:** EBIT margin and the bridge (wage hikes, currency, utilisation, pricing).",
+        "**Cash:** cash conversion, receivable days, cash on books, dividend + buyback payout.",
+        "**AI position:** AI revenue, partnerships, own platforms, how much revenue is at risk of automation.",
+        "**Governance:** auditor, related-party deals, promoter pledges, acquisitions at high prices.",
+        "**Valuation:** P/E and FCF yield vs peers and the company's history, given expected growth."
+      ] }
+    ] },
     { id: "companies", title: "Real Indian examples", blocks: [
       { t: "p", x: "Listed IT and engineering-services companies from the Nifty 500. Numbers from your Screener.in export; 6-month price change from TradingView." },
       { t: "companies", tickers: ["TCS", "INFY", "HCLTECH", "WIPRO", "TECHM", "LTM", "PERSISTENT", "COFORGE", "MPHASIS", "OFSS", "HEXT", "KPITTECH", "TATAELXSI", "TATATECH", "LTTS", "CYIENT"], cols: ["mcap", "pe", "sg", "pg", "roce", "price6m"] }
+    ] },
+    { id: "track", title: "Where to track the sector", blocks: [
+      { t: "track", items: [
+        { w: "Company results & guidance", f: "Quarterly results, investor presentations, earnings calls", o: "Quarterly (TCS starts the season)", why: "Growth, deals, margins, headcount, guidance." },
+        { w: "Industry size & jobs", f: "Nasscom Strategic Review", o: "Yearly (February)", why: "Whole-industry growth, exports, employment, AI revenue." },
+        { w: "US economy & tech spend", f: "US jobs data, Fed decisions, Gartner IT spending forecasts", o: "Monthly / quarterly", why: "Client budgets follow the US economy." },
+        { w: "Global peers", f: "Accenture, Cognizant, Capgemini results", o: "Quarterly", why: "Early read on global demand (Accenture reports before Indian firms)." },
+        { w: "Rupee", f: "USD/INR (TradingView)", o: "Daily", why: "Currency tailwind or headwind." },
+        { w: "Visas & policy", f: "US government announcements", o: "Any time", why: "Onsite cost shocks." }
+      ] }
     ] },
     { id: "words", title: "Words to know", blocks: [
       { t: "terms", items: [
@@ -147,7 +224,11 @@ module.exports = {
         ["ER&D", "Engineering research & design services (cars, chips, devices)."],
         ["Hyperscaler", "Huge cloud provider: AWS, Microsoft Azure, Google Cloud."],
         ["AI deflation", "Clients paying less for the same work because AI makes it faster."],
-        ["H-1B", "US work visa for skilled workers, used for onsite staff."]
+        ["H-1B", "US work visa for skilled workers, used for onsite staff."],
+        ["De-rating", "When the market pays a lower P/E for the same profits, usually because growth slowed."],
+        ["FCF yield", "Free cash flow ÷ market value."],
+        ["Ramp-up / ramp-down", "A project adding or removing people over time."],
+        ["Vendor consolidation", "Clients cutting the number of IT suppliers — winners gain share, losers lose clients."]
       ] }
     ] },
     { id: "quiz", title: "Quiz", blocks: [
@@ -160,6 +241,8 @@ module.exports = {
         { q: "Why are GCCs both clients and competitors?", a: ["They buy chips", "They buy some services but also take work in-house that IT firms used to do", "They are owned by TCS", "They only do sales"], c: 1, w: "Global firms' own Indian centres keep growing — 2,117 GCCs in FY26." },
         { q: "Why do IT firms pay big dividends and buybacks?", a: ["Government forces them", "Asset-light model: little capex, profits turn into cash", "They have large debt", "To avoid tax"], c: 1, w: "No factories or inventory → high cash conversion." },
         { q: "Book-to-bill below 1 for a long time means…", a: ["Future revenue pipeline is weakening", "Margins are rising", "Rupee is weak", "Dividends will rise"], c: 0, w: "New deals are smaller than what is being billed now." },
+        { q: "What is the classic warning sign of an IT accounting fraud like Satyam?", a: ["High attrition", "Huge reported cash that earns very little interest", "Many clients", "Low P/E"], c: 1, w: "Fake cash balances don't earn real interest. Compare cash with interest income." },
+        { q: "What mostly decides the P/E an IT company gets?", a: ["Its number of offices", "Expected growth and how stable it is", "The CEO's age", "Its share price"], c: 1, w: "IT valuations rise and fall with growth expectations." },
         { q: "What did the US announce in September 2025?", a: ["Ban on Indian IT", "$100,000 fee on new H-1B petitions", "Free visas", "Tax cut for IT"], c: 1, w: "It raised the cost of sending new staff onsite." }
       ] }
     ] }

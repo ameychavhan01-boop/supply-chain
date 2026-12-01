@@ -18,7 +18,9 @@ module.exports = {
     cafe: { n: "Deccan Chronicle — CAFE-III notified from April 2027", u: "https://www.deccanchronicle.com/amp/business/autos/government-notifies-cafe-iii-fuel-efficiency-norms-from-april-2027-eases-targets-for-lighter-vehicles-1991944", d: "2026" },
     cafe3x: { n: "Autocar India — CAFE 3: EVs get 3x credit", u: "https://www.autocarindia.com/industry/new-cafe-3-norms-revealed-evs-get-3x-credit-440884", d: "2026" },
     nbfc19: { n: "Business Today (Reuters) — NBFC crisis hit auto sales", u: "https://www.businesstoday.in/amp/auto/story/how-a-shadow-banking-crisis-sent-india-auto-sector-into-a-tailspin-220134-2019-08-04", d: "Aug 2019" },
-    covid: { n: "Entrepreneur India — auto sales in March 2020 lockdown", u: "https://india.entrepreneur.com/en-in/growth-strategies/reverse-gear-of-indian-automobile-sector/349464", d: "Apr 2020" }
+    covid: { n: "Entrepreneur India — auto sales in March 2020 lockdown", u: "https://india.entrepreneur.com/en-in/growth-strategies/reverse-gear-of-indian-automobile-sector/349464", d: "Apr 2020" },
+    ola: { n: "Free Press Journal — Ola Electric share falls in 2025", u: "https://www.freepressjournal.in/tech/ola-electrics-market-share-plummets-as-tvs-bajaj-gain-ground-in-2025-ev-two-wheeler-market", d: "Jan 2026", ap: true },
+    nano: { n: "Business Today — Ratan Tata on Nano's marketing misfire", u: "https://www.businesstoday.in/latest/corporate/story/not-the-car-i-envisioned-when-ratan-tata-opened-up-about-nanos-marketing-misfire-449454-2024-10-10", d: "Oct 2024" }
   },
   sections: [
     { id: "big", title: "The big picture", blocks: [
@@ -33,6 +35,24 @@ module.exports = {
         { v: "67%", l: "Share of SUVs/MPVs in car sales, FY26", s: "uv" }
       ] },
       { t: "note", x: "One-line summary: **autos are a cycle stock.** Sales follow people's income, loan rates, fuel prices, taxes and new models. Buying when the cycle is low and everyone is gloomy has historically worked better than buying at record sales." }
+    ] },
+    { id: "types", title: "Types of auto businesses", blocks: [
+      { t: "p", x: "‘Auto’ is really six or seven different businesses. Each has its own customers, cycle and profit level — never judge a tractor maker like a luxury-bike maker." },
+      { t: "players", groups: [
+        { g: "Vehicle makers", items: [
+          { n: "Two-wheelers", d: "Mass commuters (rural & small towns), scooters (cities, women riders), premium bikes (high margins). Driven by rural income, fuel prices and loans." },
+          { n: "Passenger vehicles", d: "Hatchbacks, sedans, SUVs. Driven by urban income, interest rates, new launches. SUVs now dominate." },
+          { n: "Commercial vehicles", d: "Trucks (goods), buses, light commercial vehicles. Driven by GDP, infrastructure spending, freight rates and fleet owners' profits — the most cyclical part." },
+          { n: "Tractors & farm equipment", d: "Driven by monsoon, crop prices and government farm support." },
+          { n: "Three-wheelers", d: "Autos and e-rickshaws; quickly moving to CNG and electric." }
+        ] },
+        { g: "Parts makers", items: [
+          { n: "OEM suppliers", d: "Sell to vehicle makers for new vehicles — follow the vehicle cycle." },
+          { n: "Replacement (after-market)", d: "Tyres, batteries, filters, brakes sold for repairs — steady, higher margin, less cyclical." },
+          { n: "Exporters", d: "Supply global carmakers; diversify away from India's cycle but add currency and tariff risk." },
+          { n: "EV & electronics", d: "Batteries, motors, controllers, chargers, sensors — the fastest-growing part, but also the most competitive." }
+        ] }
+      ] }
     ] },
     { id: "players", title: "Who is involved", blocks: [
       { t: "players", groups: [
@@ -87,6 +107,21 @@ module.exports = {
         { n: "Order book (parts makers)", f: "Signed future business", g: "Growing, many customers", w: "Shows wins from new models, EVs and exports." }
       ] }
     ] },
+    { id: "value", title: "How to value an auto company", blocks: [
+      { t: "p", x: "Auto profits move in cycles, so the key skill is to **value the company on normal (mid-cycle) profits**, not on a peak or a trough year." },
+      { t: "checklist", items: [
+        "**Find the cycle position:** are industry volumes near a record (late cycle) or after a long fall (early cycle)? Compare with the last 10 years.",
+        "**Use mid-cycle margins:** take the average EBITDA margin across a full cycle and apply it to today's sales.",
+        "**EV/EBITDA for comparison:** it removes the effect of cash and debt. Cash-rich two-wheeler makers often look more expensive on P/E than they are.",
+        "**P/E on normalised earnings** for leaders with steady market share.",
+        "**Sum-of-the-parts** for groups: Mahindra (autos, farm, financial services, tech), Tata Motors PV (Indian cars + Jaguar Land Rover), Bajaj Auto (its KTM stake).",
+        "**Parts makers:** value the order book, content per vehicle and customer spread; premium P/E only for those growing faster than vehicle volumes (EV, electronics, exports)."
+      ] },
+      { t: "rules", items: [
+        { n: "Peak margins don't last", w: "Recent profits are a good guide.", b: "In autos, record margins usually come with record volumes, low discounts and cheap metals — all of which reverse. Assume margins return to normal." },
+        { n: "Capex timing", w: "New capacity means growth.", b: "Capacity added at the top of a cycle often runs half-empty later, crushing returns (operating leverage in reverse)." }
+      ] }
+    ] },
     { id: "moves", title: "What moves auto stocks", blocks: [
       { t: "list", items: [
         "**Taxes.** From 22 September 2025, GST on small cars (petrol up to 1,200cc / diesel up to 1,500cc, under 4 metres) and bikes up to 350cc fell from 28% to 18% {gstac}. Bigger cars and bikes moved to 40% with no extra cess {gstac}; EVs stay at 5% {gstev}. FY26 then became a record year {siam26}.",
@@ -107,6 +142,26 @@ module.exports = {
         { y: "Apr 2027", h: "CAFE-III starts", d: "Stricter fuel-efficiency targets until 2032.", s: "cafe" }
       ] }
     ] },
+    { id: "rules", title: "Rules & regulators", blocks: [
+      { t: "list", items: [
+        "**GST:** small cars and bikes up to 350cc at 18%, bigger vehicles at 40%, EVs at 5% since 22 September 2025 {gstac} {gstev}.",
+        "**Emission norms (BS-VI):** strict exhaust standards since April 2020 raised vehicle costs.",
+        "**Fuel efficiency (CAFE-III):** fleet-average limits from April 2027 to March 2032, with extra credit for EVs {cafe} {cafe3x}.",
+        "**Safety rules:** airbags, crash tests (Bharat NCAP) and ABS rules raise costs but also content per vehicle for suppliers.",
+        "**EV support:** central and state subsidies, PLI schemes for advanced batteries and auto parts, lower GST on EVs.",
+        "**Scrappage & fitness rules:** old vehicles must pass fitness tests — can push replacement demand, especially trucks.",
+        "**Trade:** import duties on cars and parts; export markets face foreign tariffs."
+      ] }
+    ] },
+    { id: "cases", title: "Real case studies", blocks: [
+      { t: "cases", items: [
+        { y: "2008–2018", h: "Tata Nano — the ₹1 lakh car", d: "Launched as the world's cheapest car, it was seen as a 'poor man's car'; Ratan Tata later said its marketing was not what he had envisioned, and production ended in 2018.", s: "nano", l: "Indian buyers buy aspiration, not just price. Brand positioning can kill even a brilliant engineering product." },
+        { y: "2018–2019", h: "Loan squeeze hits sales", d: "After IL&FS collapsed, NBFCs cut vehicle loans and car sales fell month after month.", s: "nbfc19", l: "Auto demand depends on easy loans. Watch NBFC and bank lending to vehicle buyers." },
+        { y: "2020", h: "BS-VI + COVID", d: "The costly switch to BS-VI and the lockdown together pushed volumes to multi-year lows; Maruti's domestic PV sales fell 47.4% in March 2020.", s: "covid", l: "The best time to study auto stocks is when sales are terrible and everyone is gloomy — the cycle turned sharply in 2021." },
+        { y: "2025", h: "Ola Electric loses the lead", d: "Ola's share of electric two-wheelers fell to about 16% in 2025 from about 37% in 2024, as TVS (about 24%) and Bajaj (about 22%) took over, amid service complaints {ola}.", l: "In autos, distribution and after-sales service matter as much as technology. Old leaders with dealer networks can win the EV race." },
+        { y: "Sep 2025–FY26", h: "GST 2.0 boom", d: "GST cuts on small cars and bikes {gstac} were followed by record FY26 sales in every segment {siam26}.", l: "Tax changes are among the strongest demand triggers in Indian autos." }
+      ] }
+    ] },
     { id: "risks", title: "Risks & red flags", blocks: [
       { t: "flags", red: [
         "Wholesale (dispatches) growing much faster than retail — dealers are overstocked.",
@@ -125,10 +180,35 @@ module.exports = {
         "Parts makers adding new customers and higher content per vehicle."
       ] }
     ] },
+    { id: "check", title: "Checklist: how a pro analyses an auto company", blocks: [
+      { t: "checklist", items: [
+        "**Segment exposure:** % of sales from 2W / PV / CV / tractors / exports / spares. Which cycles drive this company?",
+        "**Monthly volumes & market share** for the last 24 months — gaining or losing? In which segment?",
+        "**Product pipeline:** launches in the next 12–18 months, especially SUVs, premium bikes, EVs and hybrids.",
+        "**Pricing power:** realisation per vehicle, discounts, and how fast cost increases were passed on.",
+        "**Margins vs raw materials:** EBITDA margin against steel, aluminium and rubber prices.",
+        "**Capacity & utilisation:** is new capacity coming just as demand slows?",
+        "**Balance sheet:** net cash or debt, working capital, cash flow after capex.",
+        "**EV readiness:** share of EV/hybrid sales, battery sourcing, investment plans, losses in EV subsidiaries.",
+        "**Dealers & finance:** dealer inventory levels, financing partners, rural vs urban mix.",
+        "**Valuation:** EV/EBITDA and P/E on mid-cycle profits; sum-of-the-parts for groups."
+      ] }
+    ] },
     { id: "companies", title: "Real Indian examples", blocks: [
       { t: "p", x: "Listed vehicle and parts makers from the Nifty 500. Numbers from your Screener.in export; 6-month price change from TradingView." },
       { t: "companies", tickers: ["MARUTI", "M&M", "TMPV", "HYUNDAI", "BAJAJ-AUTO", "TVSMOTOR", "EICHERMOT", "HEROMOTOCO", "ASHOKLEY", "TMCV", "ESCORTS", "BOSCHLTD", "MOTHERSON", "UNOMINDA", "SONACOMS", "BHARATFORG", "MRF", "BALKRISIND", "APOLLOTYRE", "EXIDEIND"], names: { TMPV: "Tata Motors PV (cars)", TMCV: "Tata Motors CV (trucks)" }, cols: ["mcap", "pe", "sg", "pg", "roce", "price6m"] },
       { t: "p", x: "FY26 car market shares (one count): Maruti 39.71%, Mahindra 13.42%, Tata 13.04%, Hyundai 12.29% {pvshare}. Other counts differ slightly (wholesale vs retail)." }
+    ] },
+    { id: "track", title: "Where to track the sector", blocks: [
+      { t: "track", items: [
+        { w: "Company monthly sales", f: "Company stock-exchange filings / press releases", o: "Monthly (1st of month)", why: "First signal of demand and market share." },
+        { w: "Industry wholesale", f: "SIAM data", o: "Monthly (mid-month)", why: "Total dispatches by segment; production and exports." },
+        { w: "Retail registrations", f: "FADA retail data; Vahan dashboard", o: "Monthly / daily", why: "Real customer demand — compare with wholesale to spot dealer overstocking." },
+        { w: "EV sales", f: "Vahan dashboard (EV registrations)", o: "Daily / monthly", why: "Who is winning the EV shift." },
+        { w: "Parts industry", f: "ACMA reviews", o: "Twice a year", why: "Component growth, exports and imports." },
+        { w: "Raw material prices", f: "Steel, aluminium, rubber prices (TradingView / commodity sites)", o: "Daily", why: "Margin pressure or relief." },
+        { w: "Monsoon & rural signals", f: "IMD rainfall updates; tractor sales", o: "Weekly in season", why: "Rural demand for 2W, tractors, small cars." }
+      ] }
     ] },
     { id: "words", title: "Words to know", blocks: [
       { t: "terms", items: [
@@ -146,7 +226,12 @@ module.exports = {
         ["Operating leverage", "Fixed costs make profits rise and fall faster than sales."],
         ["Replacement market", "Parts, tyres, batteries sold after the first sale, for repairs."],
         ["Content per vehicle", "Value of one supplier's parts inside each vehicle."],
-        ["PLI", "Production Linked Incentive — government payments for making advanced parts/EVs in India."]
+        ["PLI", "Production Linked Incentive — government payments for making advanced parts/EVs in India."],
+        ["FADA", "Federation of Automobile Dealers Associations — publishes monthly retail sales."],
+        ["SIAM", "Society of Indian Automobile Manufacturers — publishes industry wholesale data."],
+        ["Bharat NCAP", "India's car crash-test safety rating programme."],
+        ["Mid-cycle margin", "Average margin across a full up-and-down cycle."],
+        ["Dealer inventory", "Unsold vehicles sitting with dealers."]
       ] }
     ] },
     { id: "quiz", title: "Quiz", blocks: [
@@ -159,6 +244,8 @@ module.exports = {
         { q: "Why do big OEMs often have negative working capital?", a: ["They are losing money", "Dealers pay them quickly while they pay suppliers later", "They have no inventory", "Banks force it"], c: 1, w: "Suppliers effectively fund the OEM — a sign of bargaining power." },
         { q: "Roughly what share of India's passenger vehicles were SUVs/MPVs in FY26?", a: ["About 20%", "About 40%", "About 67%", "About 95%"], c: 2, w: "Utility vehicles reached about 67% of PV sales in FY26." },
         { q: "What happened in 2018-19 that hurt auto sales?", a: ["GST cut", "NBFCs cut vehicle loans after IL&FS collapsed", "Chip shortage", "EV subsidy"], c: 1, w: "Loan availability is critical for vehicle demand." },
+        { q: "Why did Ola Electric lose its lead in electric two-wheelers in 2025?", a: ["EVs were banned", "Service complaints and strong competition from TVS, Bajaj and Ather with wide dealer networks", "It stopped making scooters", "GST went up"], c: 1, w: "Distribution and after-sales service decide winners in autos." },
+        { q: "Which valuation approach is best for a cyclical auto company?", a: ["P/E on peak earnings", "EV/EBITDA or P/E on mid-cycle (normal) profits", "Price to sales only", "Dividend yield only"], c: 1, w: "Normalise profits to avoid buying at the peak." },
         { q: "Which data do auto investors watch first each month?", a: ["Annual report", "Monthly sales volumes on the 1st", "Dividend history", "CEO interviews"], c: 1, w: "Monthly volumes and market share move auto stocks before quarterly results." }
       ] }
     ] }
