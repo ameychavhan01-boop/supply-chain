@@ -770,3 +770,4 @@ html.light .scWrap{--sc-card:#ffffff;--sc-cell:#f3f5fa;--sc-line:rgba(15,23,42,.
 .bsChs button.on{background:rgba(245,184,61,.16)}
 .bsChs button.on b{background:var(--accent);color:var(--accent-ink)}
 @media (max-width:900px){.bsVid{grid-template-columns:1fr}}
+.bsVidBtns a.btn{color:var(--text);text-decoration:none}

@@ -1326,7 +1326,7 @@ var LN = (function () {
     ["fraud", "warn", "Fraud & red-flag school", "Satyam, Yes Bank, IL&FS, DHFL, Manpasand, Gensol — the warning signs that were public before the crash.", false, "Real cases"],
     ["cases", "check", "Case quizzes", "Look at a company's numbers — strong, careful or danger? Then see the expert view.", true, "Practice data"],
     ["checklist", "list", "My research checklist", "A step-by-step checklist for any company. Saved on this iPad; copy to Apple Notes.", false, "Your notebook"]];
-  function go(id) { if (id === "comparison") ComparisonLab.home(); else if (id === "balancesheet") BSS.render("learn"); else if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
+  function go(id) { if (id === "comparison") ComparisonLab.home(); else if (id === "balancesheet") BSS.render(); else if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
   function sectors() {
     cur = null; var groups = {}; L.sectors.forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
     $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Sectors</h1><p class="muted">Every sector works differently. Pick one and read it from top to bottom.</p>' +
