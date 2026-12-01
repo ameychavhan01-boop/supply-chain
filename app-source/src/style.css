@@ -778,7 +778,8 @@ html.light .scWrap{--sc-card:#ffffff;--sc-cell:#f3f5fa;--sc-line:rgba(15,23,42,.
 .lkBox{width:min(420px,90vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 .lkLogo{width:84px;height:84px;border-radius:50%;background:#0A0A0A;border:3px solid #D4A72C;color:#fff;font-weight:800;font-size:22px;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .lkBox form{display:flex;gap:8px;width:100%;margin-top:12px}
-.lkBox input{flex:1;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);padding:0 18px;font-size:17px;outline:none}
+.lkIn{flex:1;position:relative;display:flex}.lkIn button{position:absolute;right:6px;top:6px;height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);background:var(--panel)}
+.lkBox input{flex:1;padding-right:70px!important;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);padding:0 18px;font-size:17px;outline:none}
 .lkBox input:focus{border-color:var(--accent)}
 .lkBox .btn{height:44px}
 .lkErr{color:#F87171;min-height:20px;margin:6px 0 0;font-size:14px}
