@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const LOCK = path.join(__dirname, "lock.json");
 const b64u = (b) => Buffer.from(b).toString("base64url");
-// Forgiving password: small/capital letters, spaces and any dash all count the same ("Cedar Comet" = "cedar-comet").
+// Forgiving password: small/capital letters, spaces and any dash all count the same.
 // The app uses the SAME rule (src/datatab/ui.js norm()).
 const norm = (p) => p.normalize("NFKC").toLowerCase().replace(/[\s\u2010-\u2015\u2212_-]+/g, "-").replace(/^-+|-+$/g, "");
 function keyFromPassword(pass, saltB64, iter) {
