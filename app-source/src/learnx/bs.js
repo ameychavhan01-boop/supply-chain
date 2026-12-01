@@ -90,7 +90,7 @@ var BSS = (function () {
       return "<p>A bank's raw material is money. Its biggest liability is " + tk("deposits", "deposits") + " (your savings), and its biggest asset is loans (inside Other assets) and investments (mostly government bonds).</p>" +
         "<p>HDFC Bank, " + c.y[i] + " (₹ crore): Deposits " + F(v(c, "dep", i)) + " = " + P(v(c, "dep", i) / v(c, "tot", i) * 100, 0) + " of the total. Net worth " + F(v(c, "nw", i)) + " = only " + P(v(c, "nw", i) / v(c, "tot", i) * 100, 1) + ". Leverage " + fm("lev", val("lev", c, i)) + ".</p>" +
         '<div class="bsWarn"><b>Why this matters:</b> with leverage near ' + F(val("lev", c, i), 0) + "×, if loans worth about " + P(100 / val("lev", c, i), 0) + " of assets went bad and were never repaid, the whole net worth would be gone. So for banks you read asset quality (" + tk("gnpa", "GNPA") + ", " + tk("nnpa", "NNPA") + ", " + tk("pcr", "provision cover") + ") and " + tk("crar", "capital adequacy") + ", not debt/equity.</div>" +
-        "<p><b>Real event:</b> total assets went from " + F(v(c, "tot", j)) + " (Mar 2023) to " + F(v(c, "tot", k)) + " (Mar 2024) because HDFC Ltd merged into HDFC Bank on 1 July 2023." + cite("hdfc_merger") + " Borrowings jumped from " + F(v(c, "bor", j)) + " to " + F(v(c, "bor", k)) + " because HDFC Ltd was funded by bonds and loans, not deposits.</p>" +
+        "<p><b>Real event:</b> total assets went from " + F(v(c, "tot", j)) + " (Mar 2023) to " + F(v(c, "tot", k)) + " (Mar 2024) because HDFC Ltd merged into HDFC Bank on 1 July 2023." + cite("hdfc_merger") + " Borrowings jumped from " + F(v(c, "bor", j)) + " to " + F(v(c, "bor", k)) + " because HDFC Ltd was funded mostly by bonds and loans rather than deposits.</p>" +
         '<p class="bsNote">Bank cash flow from operations swings wildly (deposits in, loans out) — do not judge a bank by CFO. Screener\'s Debt/Equity for banks includes deposits, so it always looks huge; ignore it.</p>'; } },
     { id: "nbfc", t: "NBFCs: borrowed money lent again (Bajaj Finance)", h: function () { var c = L("baj"), i = last(c), neg = c.pl.cfo.filter(function (x) { return x != null && x < 0; }).length, tot = c.pl.cfo.filter(function (x) { return x != null; }).length;
       return "<p>An NBFC borrows (bank loans, bonds, and for some NBFCs public deposits) and lends at a higher rate. Bajaj Finance " + c.y[i] + ": Borrowing " + F(v(c, "bor", i)) + " = " + P(v(c, "bor", i) / v(c, "tot", i) * 100, 0) + " of the total; loans sit in Other assets (" + P(v(c, "oa", i) / v(c, "tot", i) * 100, 0) + "). Leverage " + fm("lev", val("lev", c, i)) + " — lower than a bank, because NBFCs must hold more capital per rupee lent.</p>" +
@@ -115,14 +115,31 @@ var BSS = (function () {
     return '<div class="bsEqn"><div><small>Came from</small>' + [["Equity", b.eq[i]], ["Reserves", b.res[i]]].concat(d ? [["Deposits", d]] : []).concat([["Borrowings", b.bor[i]], ["Other liab.", b.oth[i]]]).map(function (x) { return "<span>" + x[0] + " <b>" + F(x[1]) + "</b></span>"; }).join("+") + '<em>= ' + F(b.tot[i]) + '</em></div><div><small>Is now in</small>' + [["Fixed", b.fa[i]], ["CWIP", b.cwip[i]], ["Investments", b.inv[i]], ["Other", b.oa[i]]].map(function (x) { return "<span>" + x[0] + " <b>" + F(x[1]) + "</b></span>"; }).join("+") + "<em>= " + F(b.tot[i]) + "</em></div></div>"; }
 
   /* ---------- page shell ---------- */
-  var tab = "learn", lesson = "what", exCo = "mar", exMode = "v", mode = "mix";
+  var tab = "video", lesson = "what", exCo = "mar", exMode = "v", mode = "mix";
   function render(t) { if (t) tab = t; var S = st();
     var head = '<button class="btn" id="lxBack">' + icon("back") + 'Learn</button><div class="lxHead"><div><h1>Balance sheet school</h1><p class="muted">From zero to professional: lessons, 7 real balance sheets to explore, and unlimited drills. All numbers are real (Screener.in).</p></div><span class="pill a" id="bsPill"></span></div>' +
-      seg("bsTab", [["learn", "Lessons"], ["explore", "Explore real balance sheets"], ["drill", "Drills"]], tab);
+      seg("bsTab", [["video", "▶ Video course"], ["learn", "Lessons"], ["explore", "Explore real balance sheets"], ["drill", "Drills"]], tab);
     $("#learnBody").innerHTML = '<div class="scroll lnScroll lxWrap">' + head + '<div id="bsBody"></div><p class="small muted">Data: Screener.in company pages as on 1 Dec 2026 (screenshots shared by Amey) — ₹ crore. Every total was checked to add up. Learning material, not advice.</p></div>';
     $("#lxBack").onclick = function () { tapSound(); SCR.close(); LN.home(); };
     $$("#bsTab button").forEach(function (b) { b.onclick = function () { tapSound(); render(b.dataset.v); }; });
-    wireTerms(); pill(); ({ learn: learn, explore: explore, drill: drill })[tab]();
+    wireTerms(); pill(); ({ video: video, learn: learn, explore: explore, drill: drill })[tab]();
+  }
+  /* ---------- video course (MP4 made by videos/bs1 — chapter times in window.SC_BSV) ---------- */
+  function mmss(t) { t = Math.round(t); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }
+  function video() {
+    var V = window.SC_BSV, S = st();
+    if (!V) { $("#bsBody").innerHTML = '<p class="muted">The video is not available in this version.</p>'; return; }
+    $("#bsBody").innerHTML = '<div class="bsVid"><div class="bsVidMain"><video id="bsV" controls playsinline preload="metadata" poster="' + V.poster + '" src="' + V.src + '"></video>' +
+      '<p class="small muted">' + Math.round(V.dur / 60) + ' minutes · fully animated · real Screener numbers · every chapter ends with a recap and a quiz (answer before the timer ends). It needs internet to play: the video is too big to keep offline.</p>' +
+      '<div class="bsVidBtns"><a class="btn" href="' + V.src + '" download>Save video</a><a class="btn" href="' + V.audio + '" download>Voice only (for listening)</a></div></div>' +
+      '<aside class="bsChs"><h3>Chapters</h3>' + V.ch.map(function (c, i) { return '<button data-i="' + i + '"><b>' + (c.n || "▶") + "</b><span>" + esc(c.title) + "</span><small>" + mmss(c.t) + "</small></button>"; }).join("") + "</aside></div>";
+    var v = $("#bsV"), lastT = 0, btns = $$(".bsChs button");
+    function mark() { var k = 0; V.ch.forEach(function (c, i) { if (v.currentTime >= c.t - 0.5) k = i; }); btns.forEach(function (b, i) { b.classList.toggle("on", i === k); }); }
+    if (S.vt && S.vt < V.dur - 10) v.addEventListener("loadedmetadata", function () { v.currentTime = S.vt; mark(); }, { once: true });
+    v.addEventListener("timeupdate", function () { mark(); if (Math.abs(v.currentTime - lastT) > 10) { lastT = v.currentTime; S.vt = Math.floor(v.currentTime); save(); } });
+    v.addEventListener("ended", function () { S.vt = 0; S.vdone = true; save(); });
+    btns.forEach(function (b) { b.onclick = function () { tapSound(); v.currentTime = V.ch[+b.dataset.i].t; v.play(); mark(); }; });
+    mark();
   }
   function pill() { var S = st(), p = $("#bsPill"); if (p) p.textContent = S.read.length + " / " + LES.length + " lessons read · best drill streak " + S.best; }
   function seg(id, o, cur) { return '<div class="lxSeg" id="' + id + '">' + o.map(function (x) { return '<button data-v="' + x[0] + '" class="' + (x[0] === cur ? "on" : "") + '">' + esc(x[1]) + "</button>"; }).join("") + "</div>"; }

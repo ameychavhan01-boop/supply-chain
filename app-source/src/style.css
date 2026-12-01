@@ -756,3 +756,17 @@ html.light .scWrap{--sc-card:#ffffff;--sc-cell:#f3f5fa;--sc-line:rgba(15,23,42,.
 .cmp blockquote {white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--accent);padding-left:12px;margin:12px 0}
 .cmp a {color:var(--text);text-decoration:underline;text-underline-offset:3px}
 .cmp li {line-height:1.8}
+
+/* Balance sheet school — video course */
+.bsVid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start;margin-top:12px}
+.bsVid video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;display:block;border:1px solid var(--line)}
+.bsVidBtns{display:flex;flex-wrap:wrap;gap:8px}
+.bsChs{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.bsChs h3{margin:4px 8px 6px;font-size:15px}
+.bsChs button{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:12px;font-size:14px;font-weight:600}
+.bsChs button b{width:26px;height:26px;border-radius:50%;background:var(--panel2);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.bsChs button span{flex:1}
+.bsChs button small{color:var(--muted);font-variant-numeric:tabular-nums}
+.bsChs button.on{background:rgba(245,184,61,.16)}
+.bsChs button.on b{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:900px){.bsVid{grid-template-columns:1fr}}
