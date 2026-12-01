@@ -75,6 +75,7 @@ Node: `id, lv (level id), n (name), c (2-letter country code), l (listed true/fa
   - Economy values live in `research/macro.json` (every value needs src + https url + asOf; `ap` if approx). `engine.js` checks it and writes `window.SC_MACRO` into `src/eqc.js`. The 8:01 PM task updates it (README step 2b). DII comes from Amey's FII/DII Drive file.
   - Fraud school is a normal Learn page `learn/fraud.js` (listed in TOPICS in mklearn.js, not a sector). Real cases only, with sources; allegations called allegations.
   - Checklist is saved in `ST.rc`; case-quiz answers in `ST.learn.cq`.
+- Learn > Balance sheet school (`#learn=balancesheet`): 14 lessons, real balance-sheet explorer (values / % of total / change, calculated ratios), unlimited drills (calculate, year-to-year events, compare, which company type, spot the year, concepts). Code `src/learnx/bs.js` (module `BSS`, injected at `/*BS_UI*/`). Data `src/learnx/bsdata.js` = REAL Screener.in numbers for HDFC Bank, Bajaj Finance, SBI Life, Maruti, TCS, UltraTech, Reliance (from Amey's screenshots, 1 Dec 2026; every column checked to add up). All lesson/drill numbers are calculated from that data — never type numbers by hand. Year-to-year events each have a source. Progress in `ST.learn.bs`.
 
 ## Linked things
 - Notion database "🌐 Supply Chain Daily News" (Amey OS) — its 6:36 AM scheduled task was turned OFF on 30 Nov 2026 (Amey's choice; EQC replaces it).
