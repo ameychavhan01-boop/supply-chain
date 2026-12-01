@@ -1319,7 +1319,7 @@ var LN = (function () {
       Object.keys(groups).map(function (g) { return '<h3 class="lnG">' + esc(g) + '</h3><div class="lnGrid">' + groups[g].map(function (s) { var p = prog(s.id);
         return '<button class="lnSector' + (s.ready ? "" : " soon") + '" data-sec="' + s.id + '"><span class="lnIc">' + icon(s.icon) + "</span><span class=\"lnSt\"><b>" + esc(s.name) + "</b><small>" + (s.ready ? (p ? p + "% read" : "Ready to read") : "Coming soon") + "</small></span>" + (s.ready ? '<span class="lnBar"><i style="width:' + p + '%"></i></span>' : "") + "</button>"; }).join("") + "</div>"; }).join("") + "</div>";
     $("#lnBack").onclick = home;
-    $$("[data-sec]", $("#learnBody")).forEach(function (b) { b.onclick = function () { var s = b.dataset.sec; if (!L.pages[s]) { toast("Coming soon — after you OK the 3 sample pages"); return; } tapSound(); page(s); }; });
+    $$("[data-sec]", $("#learnBody")).forEach(function (b) { b.onclick = function () { var s = b.dataset.sec; if (!L.pages[s]) { toast("Coming soon"); return; } tapSound(); page(s); }; });
   }
   function block(b, P) {
     if (b.t === "p") return "<p>" + md(b.x, P) + "</p>";

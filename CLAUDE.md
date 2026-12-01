@@ -64,8 +64,9 @@ Node: `id, lv (level id), n (name), c (2-letter country code), l (listed true/fa
 - TradingView connector: daily call limit is small; EQC uses 2 calls, the 9:20 AM market task uses up to 3.
 
 ## Learn (bottom menu) — self-education
-- Learn > Sectors: 22 investor sectors. Each page, top to bottom: big picture, who is involved, how the money flows, numbers that matter (incl. "usual rule vs this sector" and how to value it), what moves the stocks (+ timeline), red/green flags, real Nifty 500 companies (Screener export + TradingView 6-month), words to know, quiz. Progress and quiz scores are saved in `ST.learn`.
-- Built so far: Banks, Auto, IT (samples). Amey must OK the style before the other 19 are written. Deep research, sources for every number, simple English, "top 1%" depth.
+- Learn > Sectors: all 22 investor sectors are built. Each page has 15 parts: big picture, types of business, who is involved, money flow, numbers that matter (incl. "usual rule vs this sector"), how to value it, what moves it (+ timeline), rules & regulators, real case studies (with lessons), red/green flags, pro checklist, real Nifty 500 companies (Screener export + TradingView 6-month), where to track it, words, quiz. Progress and quiz scores are saved in `ST.learn`.
+- Block types: p, note, list, kpis, players, flow, rules, metrics, timeline, flags, checklist, cases, track, terms, companies, quiz. mklearn.js fails the build if a number in text has no `{source}`.
+- Amey wants "top 0.1%" depth and 100% correct facts: research before adding; leave out anything unconfirmed.
 - Deep link: `#learn=<id>`.
 
 ## Linked things
