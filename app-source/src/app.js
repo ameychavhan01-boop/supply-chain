@@ -128,14 +128,17 @@ var THEMES = {
   ocean: { name: "Ocean", dark: "#04171C", light: "#EEF7F8", accent: "#22D3EE" },
   sunrise: { name: "Sunrise", dark: "#1A0F0A", light: "#FFF6EE", accent: "#FB7A3C" },
   forest: { name: "Forest", dark: "#08140D", light: "#F1F7F1", accent: "#4ADE80" },
-  royal: { name: "Royal", dark: "#120B22", light: "#F5F1FC", accent: "#C084FC" }
+  royal: { name: "Royal", dark: "#120B22", light: "#F5F1FC", accent: "#C084FC" },
+  noir: { name: "Noir Gold", dark: "#070605", light: "#070605", accent: "#E8A24A", skin: "noir", fixed: "dark" },
+  swiss: { name: "Swiss Editorial", dark: "#F3EEE3", light: "#F3EEE3", accent: "#E8432E", skin: "swiss", fixed: "light" }
 };
 function lum(hex) { var h = hex.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255; return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
 function applyTheme() {
   var s = ST.set, bg, acc, light;
   if (s.theme === "custom") { bg = s.bg; acc = s.accent; light = lum(bg) > 0.55; }
-  else { var t = THEMES[s.theme] || THEMES.midnight; light = s.mode === "light"; bg = light ? t.light : t.dark; acc = t.accent; }
+  else { var t = THEMES[s.theme] || THEMES.midnight; light = t.fixed ? t.fixed === "light" : s.mode === "light"; bg = light ? t.light : t.dark; acc = t.accent; }
   document.documentElement.classList.toggle("light", light);
+  var skin = (THEMES[s.theme] || {}).skin || ""; ["noir", "swiss"].forEach(function (k) { document.documentElement.classList.toggle("skin-" + k, skin === k); }); // whole-look themes (fonts, surfaces, lines)
   var r = document.documentElement.style; r.setProperty("--bg", bg); r.setProperty("--accent", acc); r.setProperty("--accent-ink", lum(acc) > 0.5 ? "#111111" : "#FFFFFF");
   var mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", bg);
 }
@@ -1156,9 +1159,9 @@ function renderSaved() {
 var UPDATE_MSG = "Please update my Supply Chain app (GitHub repo: supply-chain). Refresh market caps, revenues and market shares with sources, add new history events, and keep my design the same. Current data version: " + window.SC_DATA_VERSION + ".";
 function renderSettings() {
   var s = ST.set;
-  var h = '<h1>Settings</h1><div id="savedBox"></div><h2>Colour theme</h2><div class="swatches">' + Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<button class="sw ' + (s.theme === k ? "on" : "") + '" data-th="' + k + '"><div class="pv" style="background:' + (s.mode === "light" ? t.light : t.dark) + '"><i style="background:' + t.accent + '"></i></div><b>' + t.name + "</b></button>"; }).join("") +
+  var h = '<h1>Settings</h1><div id="savedBox"></div><h2>Colour theme</h2><div class="swatches">' + Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<button class="sw ' + (s.theme === k ? "on" : "") + (t.skin ? " skin pv-" + t.skin : "") + '" data-th="' + k + '"><div class="pv" style="background:' + (t.fixed ? t.dark : s.mode === "light" ? t.light : t.dark) + '">' + (t.skin ? "<em>Aa</em>" : "") + '<i style="background:' + t.accent + '"></i></div><b>' + t.name + "</b>" + (t.skin ? '<small class="muted">New look</small>' : "") + "</button>"; }).join("") +
     '<button class="sw ' + (s.theme === "custom" ? "on" : "") + '" data-th="custom"><div class="pv" style="background:' + s.bg + '"><i style="background:' + s.accent + '"></i></div><b>Custom</b></button></div>' +
-    '<div class="card" style="margin-top:14px"><div class="setRow"><div><b>Mode</b><div class="muted small">Dark or light</div></div><div class="seg"><button data-md="dark" class="' + (s.mode === "dark" ? "on" : "") + '">Dark</button><button data-md="light" class="' + (s.mode === "light" ? "on" : "") + '">Light</button></div></div>' +
+    '<div class="card" style="margin-top:14px"><div class="setRow' + ((THEMES[s.theme] || {}).fixed ? " hide" : "") + '"><div><b>Mode</b><div class="muted small">Dark or light</div></div><div class="seg"><button data-md="dark" class="' + (s.mode === "dark" ? "on" : "") + '">Dark</button><button data-md="light" class="' + (s.mode === "light" ? "on" : "") + '">Light</button></div></div>' +
     '<div class="setRow"><div><b>Custom background colour</b><div class="muted small">Used when theme is Custom</div></div><input type="color" id="cBg" value="' + s.bg + '"></div>' +
     '<div class="setRow"><div><b>Custom main accent colour</b><div class="muted small">Buttons, highlights, bars</div></div><input type="color" id="cAc" value="' + s.accent + '"></div>' +
     '<div class="setRow"><div><b>Sound effects</b><div class="muted small">Taps and domino falls</div></div><button class="toggle ' + (s.sound ? "on" : "") + '" id="tSnd"></button></div></div>' +

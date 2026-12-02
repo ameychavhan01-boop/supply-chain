@@ -1095,3 +1095,72 @@ body.wshow #cleanBtn{background:#fff;color:#0A0A0A;border-color:#fff}
 .rqWhy b{font-size:16px}.rqWhy b.ok,.rqRev .ok{color:var(--win)}.rqWhy b.bad{color:#F87171}.rqWhy p{margin:6px 0 12px;line-height:1.55}
 .rqDone{text-align:center;margin:24px 0}.rqScore{font-size:64px;font-weight:800;color:var(--accent)}.rqScore small{font-size:22px;color:var(--muted)}
 .rqRev{display:flex;flex-direction:column;gap:8px}.rqRevI{padding:12px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}.rqRevI p{margin:5px 0 0;font-size:14px;line-height:1.5}
+
+/* =====================================================================
+   WHOLE-LOOK THEMES (Settings › Colour theme). They change surfaces, lines, type and the glass bar —
+   not only the colour. System serif fonts only (works offline, no downloads).
+   ===================================================================== */
+.sw.skin .pv{position:relative}.sw.skin .pv em{position:absolute;left:10px;top:6px;font-style:normal;font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-size:24px}
+.sw.pv-noir .pv{background:radial-gradient(120% 120% at 80% 0%,rgba(232,162,74,.45),#0b0907 60%)!important;border:1px solid rgba(232,162,74,.4)}.sw.pv-noir .pv em{color:#f5ead8}
+.sw.pv-swiss .pv{background:#F3EEE3!important;border:1px solid #111}.sw.pv-swiss .pv em{color:#111}
+.sw small{display:block;font-size:11px;margin-top:2px}
+
+/* ---------- Noir Gold ---------- */
+html.skin-noir{
+  --bg:#070605; --panel:rgba(22,18,14,.78); --panel-solid:#14110D; --panel2:#1E1913; --line:rgba(232,162,74,.16);
+  --text:#F4EBDD; --muted:#A8998A; --accent:#E8A24A; --accent-ink:#1A0F04; --win:#7BC67E; --lose:#E5604D;
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
+  --shadow:0 18px 50px rgba(0,0,0,.6);
+}
+html.skin-noir body{background:radial-gradient(1200px 600px at 75% -10%,rgba(232,162,74,.14),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(180,90,30,.10),transparent 60%),#070605}
+html.skin-noir h1,html.skin-noir h2,html.skin-noir h3,html.skin-noir .lnTopic b,html.skin-noir .coHero h1,html.skin-noir .rpHero h1,html.skin-noir .rpBoxT b,
+html.skin-noir .coSN b,html.skin-noir .dtTitle b,html.skin-noir .dykHero p,html.skin-noir .rqQ,html.skin-noir .dpHead h2,html.skin-noir .rpCoHero h1,html.skin-noir .eqH,html.skin-noir .wlNm b,html.skin-noir .rqTopic b{font-family:var(--serif);font-weight:500;letter-spacing:-.005em}
+html.skin-noir h1{font-size:40px}
+html.skin-noir .card,html.skin-noir .lnTopic,html.skin-noir .coSec,html.skin-noir .rqTopic,html.skin-noir .wlOpen,html.skin-noir .rpRow,html.skin-noir .coCard,html.skin-noir .dpCard,html.skin-noir .rpCard,html.skin-noir .coKP div,html.skin-noir .coKpis div{background:linear-gradient(180deg,rgba(32,26,19,.82),rgba(16,13,10,.88));border-color:var(--line)}
+html.skin-noir .lnTopic:hover,html.skin-noir .coSec:hover,html.skin-noir .rpRow:hover,html.skin-noir .wlOpen:hover{border-color:rgba(232,162,74,.5)}
+html.skin-noir .lnTI,html.skin-noir .coSI{background:transparent;border:1px solid rgba(232,162,74,.35);color:var(--accent)}
+html.skin-noir .btn{background:rgba(30,25,19,.9);border-color:rgba(232,162,74,.22)}
+html.skin-noir .btn.acc{background:linear-gradient(180deg,#F0B566,#D98A2F);color:#1A0F04;border-color:transparent}
+html.skin-noir #tabs{--tab-tint:rgba(28,22,16,.62);border-color:rgba(232,162,74,.28);box-shadow:0 18px 50px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,220,170,.10)}
+html.skin-noir #tabs button{font-family:var(--serif);font-size:13px;letter-spacing:.01em}
+html.skin-noir #tabs button.on{background:linear-gradient(180deg,rgba(232,162,74,.32),rgba(160,90,25,.30));color:#F6C27A;border:1px solid rgba(232,162,74,.45)}
+html.skin-noir #logo{border-color:rgba(232,162,74,.7);box-shadow:0 0 0 2px rgba(232,162,74,.12),0 6px 20px rgba(0,0,0,.5)}
+html.skin-noir #search{background:linear-gradient(180deg,rgba(40,32,24,.72),rgba(18,15,11,.62));border-color:rgba(232,162,74,.25);font-family:var(--serif)}
+html.skin-noir .pill.a{background:rgba(232,162,74,.16);color:#F3B76A}
+html.skin-noir .dtTbl th,html.skin-noir .coT th,html.skin-noir .coT td:first-child{background:#120F0B}
+
+/* ---------- Swiss Editorial ---------- */
+html.skin-swiss{
+  --bg:#F3EEE3; --panel:#F7F3EA; --panel-solid:#FBF8F1; --panel2:#ECE5D6; --line:rgba(17,17,17,.16);
+  --text:#111111; --muted:#6B655B; --accent:#E8432E; --accent-ink:#FFFFFF; --win:#1E7A3C; --lose:#D12D1A;
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
+  --shadow:0 1px 0 rgba(17,17,17,.06);
+}
+html.skin-swiss body{background:#F3EEE3}
+html.skin-swiss h1,html.skin-swiss h2,html.skin-swiss .lnTopic b,html.skin-swiss .coHero h1,html.skin-swiss .rpHero h1,html.skin-swiss .rpBoxT b,html.skin-swiss .coSN b,
+html.skin-swiss .dtTitle b,html.skin-swiss .dykHero p,html.skin-swiss .rqQ,html.skin-swiss .dpHead h2,html.skin-swiss .rpCoHero h1,html.skin-swiss .wlNm b,html.skin-swiss .rqTopic b{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
+html.skin-swiss h1{font-size:44px;line-height:1.05}
+html.skin-swiss h1::after{content:"";display:block;width:56px;height:3px;background:var(--accent);margin-top:10px}
+html.skin-swiss h2{border-top:1px solid #111;padding-top:10px}
+html.skin-swiss h3,html.skin-swiss .rpKick,html.skin-swiss .dpKick,html.skin-swiss .coT th,html.skin-swiss .dtTbl th{text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;font-weight:700}
+html.skin-swiss .card,html.skin-swiss .lnTopic,html.skin-swiss .coSec,html.skin-swiss .rqTopic,html.skin-swiss .wlOpen,html.skin-swiss .rpRow,html.skin-swiss .coCard,html.skin-swiss .dpCard,html.skin-swiss .rpCard,
+html.skin-swiss .coKP div,html.skin-swiss .coKpis div,html.skin-swiss .rpHero,html.skin-swiss .rpBox,html.skin-swiss .rpCoHero,html.skin-swiss .dykHero,html.skin-swiss .rqLesHero,html.skin-swiss .rqCard,html.skin-swiss .dtTbl,html.skin-swiss .coTW,html.skin-swiss .rpF,html.skin-swiss .dpSum,html.skin-swiss .coCk{border-radius:4px;background:var(--panel);border:1px solid rgba(17,17,17,.85);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.skin-swiss .rpHero,html.skin-swiss .rpBox,html.skin-swiss .rpCoHero{background:#FBF8F1}
+html.skin-swiss .rpHeroGlow{display:none}
+html.skin-swiss .lnTI,html.skin-swiss .coSI,html.skin-swiss .rpBoxI{background:transparent;border:1px solid #111;color:var(--accent);border-radius:4px}
+html.skin-swiss .btn{border-radius:2px;background:transparent;border:1px solid #111;color:#111}
+html.skin-swiss .btn.acc{background:var(--accent);border-color:var(--accent);color:#fff}
+html.skin-swiss .pill{border-radius:2px}
+html.skin-swiss #tabs{--tab-tint:rgba(251,248,241,.86);border:1px solid #111;border-radius:6px;box-shadow:0 10px 30px rgba(17,17,17,.12)}
+html.skin-swiss #tabs button{border-radius:3px;color:#5c574f}
+html.skin-swiss #tabs button.on{background:#111;color:#F3EEE3}
+html.skin-swiss #logo{background:#111;border-color:#111}
+html.skin-swiss #search{background:#FBF8F1;border:1px solid #111;border-radius:4px;box-shadow:none}
+html.skin-swiss .dtTabs button,html.skin-swiss .coNav button,html.skin-swiss .dtSub button,html.skin-swiss .rpSecC{border-radius:2px;background:transparent;border-color:#111}
+html.skin-swiss .dtTabs button.on,html.skin-swiss .coNav button.on{background:#111;color:#F3EEE3}
+html.skin-swiss .coChart .coBar{fill:rgba(17,17,17,.35)}html.skin-swiss .coChart .coBarL,html.skin-swiss .coChart .coDot{fill:var(--accent)}html.skin-swiss .coChart .coLine{stroke:#111}
+html.skin-swiss .rpRing .fg{stroke:var(--accent)}html.skin-swiss .rpRk{color:var(--accent)}
+html.skin-swiss .dtTbl th,html.skin-swiss .coT th,html.skin-swiss .coT td:first-child,html.skin-swiss .dtTbl .dtNm{background:#EFE9DC}
+html.skin-swiss .modal,html.skin-swiss .side{border-radius:4px;background:#FBF8F1;border:1px solid #111}
+html.skin-noir{--sea:#0A0807;--seaTxt:#7A6650}
+html.skin-noir #world,html.skin-noir #chainView{background:radial-gradient(1100px 600px at 70% 0%,rgba(232,162,74,.10),transparent 60%),#070605}
