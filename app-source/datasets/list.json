@@ -47,5 +47,14 @@
   "companies": 772,
   "columns": 295,
   "missing": 90
+ },
+ {
+  "id": "deep-2026-12",
+  "kind": "deep",
+  "order": 99,
+  "title": "Deep reports",
+  "date": "3 Dec 2026",
+  "file": "data/deep-2026-12.bin",
+  "companies": 14
  }
 ]
