@@ -77,7 +77,7 @@ var DT = (function () {
       return '<button class="lnTopic dtCard" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("table") + "</span><b>" + esc(m.title) + "</b></button>";
     }
     body().innerHTML = '<div class="scroll lnScroll"><h1>Data</h1>' +
-      (LIST.length ? '<div class="lnTopics">' + repCard() + LIST.filter(function (m) { return m.kind !== "report" && m.kind !== "deep"; }).map(card).join("") + "</div>"
+      (LIST.length ? '<div class="lnTopics">' + repCard() + LIST.filter(function (m) { return m.kind !== "report" && m.kind !== "deep" && m.kind !== "letters"; }).map(card).join("") + "</div>"
         : '<div class="card" style="margin-top:16px">No data yet.</div>') + "</div>";
     $$("[data-ds]", body()).forEach(function (b) { b.onclick = function () { tapSound(); var m = LIST.filter(function (x) { return x.id === b.dataset.ds; })[0]; if (b.dataset.ds === "reports") RP.home(); else if (m && m.kind === "companies") CO.open(m.id); else openDs(b.dataset.ds); }; });
     function repCard() { var R = LIST.filter(function (m) { return m.kind === "report"; }); if (!R.length) return "";

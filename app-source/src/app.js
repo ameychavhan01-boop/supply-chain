@@ -1337,13 +1337,14 @@ var LN = (function () {
     ["valuation", "compare", "Valuation lab", "Move sliders, watch fair value change: DCF, P/E based, P/B for banks and Reverse DCF.", true, "Practice data"],
     ["fraud", "warn", "Fraud & red-flag school", "Satyam, Yes Bank, IL&FS, DHFL, Manpasand, Gensol — the warning signs that were public before the crash.", false, "Real cases"],
     ["realq", "check", "Real company practice", "", false, ""],
+    ["letters", "note", "Shareholder letters", "", false, ""],
     ["checklist", "list", "My research checklist", "A step-by-step checklist for any company. Saved on this iPad; copy to Apple Notes.", false, "Your notebook"]];
-  function go(id) { if (id === "comparison") ComparisonLab.home(); else if (id === "balancesheet") BSS.render(); else if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "realq") RQ.render(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
+  function go(id) { if (id === "comparison") ComparisonLab.home(); else if (id === "balancesheet") BSS.render(); else if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "realq") RQ.render(); else if (id === "letters") LT.render(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
   function sectors() {
     cur = null; var groups = {}; L.sectors.forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
     $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Sectors</h1>' +
       Object.keys(groups).map(function (g) { return '<h3 class="lnG">' + esc(g) + '</h3><div class="lnGrid">' + groups[g].map(function (s) { var p = prog(s.id);
-        return '<button class="lnSector' + (s.ready ? "" : " soon") + '" data-sec="' + s.id + '"><span class="lnIc">' + icon(s.icon) + "</span><span class=\"lnSt\"><b>" + esc(s.name) + "</b><small>" + (s.ready ? (p ? p + "% read" : "Ready to read") : "Coming soon") + "</small></span>" + (s.ready ? '<span class="lnBar"><i style="width:' + p + '%"></i></span>' : "") + "</button>"; }).join("") + "</div>"; }).join("") + "</div>";
+        return '<button class="lnSector' + (s.ready ? "" : " soon") + '" data-sec="' + s.id + '"><span class="lnIc">' + icon(s.icon) + "</span><span class=\"lnSt\"><b>" + esc(s.name) + "</b>" + (s.ready ? "" : "<small>Coming soon</small>") + "</span></button>"; }).join("") + "</div>"; }).join("") + "</div>";
     $("#lnBack").onclick = home;
     $$("[data-sec]", $("#learnBody")).forEach(function (b) { b.onclick = function () { var s = b.dataset.sec; if (!L.pages[s]) { toast("Coming soon"); return; } tapSound(); page(s); }; });
   }
@@ -1381,8 +1382,8 @@ var LN = (function () {
   function page(id) {
     var P = L.pages[id], st = ST.learn[id] = ST.learn[id] || { done: [] }; cur = id;
     var keys = Object.keys(P.sources);
-    $("#learnBody").innerHTML = '<div class="lnPage"><aside class="lnSide"><button class="btn" id="lnBack2">' + icon("back") + (P.topic ? "Learn" : "Sectors") + '</button><div class="lnTitle"><span class="lnIc">' + icon(P.icon) + "</span><b>" + esc(P.name) + '</b></div><div class="lnProg"><i></i></div><small class="muted lnPT"></small><nav>' +
-      P.sections.map(function (s, i) { return '<button data-go="' + s.id + '"><span class="lnChk"></span>' + (i + 1) + ". " + esc(s.title) + "</button>"; }).join("") + '<button data-go="srcs"><span class="lnChk"></span>All sources</button></nav>' +
+    $("#learnBody").innerHTML = '<div class="lnPage"><aside class="lnSide"><button class="btn" id="lnBack2">' + icon("back") + (P.topic ? "Learn" : "Sectors") + '</button><div class="lnTitle"><span class="lnIc">' + icon(P.icon) + "</span><b>" + esc(P.name) + '</b></div><nav>' +
+      P.sections.map(function (s, i) { return '<button data-go="' + s.id + '">' + (i + 1) + ". " + esc(s.title) + "</button>"; }).join("") + '<button data-go="srcs">All sources</button></nav>' +
       (P.chain ? '<button class="btn" id="lnChain">' + icon("link") + "Open the chain</button>" : "") + '</aside><div class="lnMain" id="lnMain"><header class="lnHero"><h1>' + esc(P.name) + "</h1><p>" + md(P.tagline, P) + "</p></header>" +
       P.sections.map(function (s, i) { return '<section class="lnSec" id="ln-' + s.id + '" data-sid="' + s.id + '"><h2><span>' + (i + 1) + "</span>" + esc(s.title) + "</h2>" + s.blocks.map(function (b) { return block(b, P); }).join("") + '<div class="lnEnd" data-end="' + s.id + '"></div></section>'; }).join("") +
       '<section class="lnSec" id="ln-srcs"><h2><span>' + icon("list") + "</span>All sources</h2><ol class=\"lnSrcs\">" + keys.map(function (k) { var s = P.sources[k]; return "<li><b>" + esc(s.n) + '</b> <span class="muted small">' + esc(s.d) + (s.ap ? ' <span class="ap">approx</span>' : "") + '</span> <a class="srcLink" href="' + esc(s.u) + '" target="_blank" rel="noopener">Open ↗</a></li>'; }).join("") + '</ol><p class="small muted">Numbers marked approx differ slightly between sources. Concepts and formulas are standard finance knowledge; every number has a source. This is learning material, not advice.</p></section></div></div>';
@@ -1397,13 +1398,7 @@ var LN = (function () {
       $$("[data-qa]", q).forEach(function (b) { b.onclick = function () { if (q.classList.contains("ans")) return; q.classList.add("ans"); var ok = +b.dataset.qa === Q.c; b.classList.add(ok ? "ok" : "bad"); $('[data-qa="' + Q.c + '"]', q).classList.add("ok"); $(".lnWhy", q).classList.remove("hide"); q.dataset.ok = ok ? 1 : 0; ok ? beep(880, .08, "sine", .05) : beep(200, .12, "triangle", .06);
         var all = $$(".lnQ", main), done = all.filter(function (x) { return x.classList.contains("ans"); }); if (done.length === all.length) { var sc = done.filter(function (x) { return x.dataset.ok === "1"; }).length; st.quiz = Math.max(st.quiz || 0, sc); save();
           var el = $(".lnScore", main); el.innerHTML = "<b>Score: " + sc + " / " + all.length + "</b><span>" + (sc === all.length ? "Perfect — you know this sector." : sc >= all.length * 0.7 ? "Good. Re-read the parts you missed." : "Read the page again, then retry.") + " Best: " + st.quiz + "/" + all.length + '</span><button class="btn" id="lnRetry">Try again</button>'; el.classList.remove("hide"); $("#lnRetry").onclick = function () { page(id); setTimeout(function () { var t = $("#ln-quiz"); main.scrollTo({ top: t.offsetTop - 8 }); }, 30); }; } }; }); });
-    function mark() { var n = st.done.length, tot = P.sections.length; $(".lnProg i").style.width = Math.round(100 * n / tot) + "%"; $(".lnPT").textContent = n + " of " + tot + " parts read" + (st.quiz != null ? " · quiz best " + st.quiz : "");
-      $$("[data-go]", $("#learnBody")).forEach(function (b) { b.classList.toggle("done", st.done.indexOf(b.dataset.go) >= 0); }); }
-    mark();
-    // a part counts as read only when the reader stops scrolling with its end on screen (not while flying past)
-    var idle = null; main.addEventListener("scroll", function () { clearTimeout(idle); idle = setTimeout(function () { var r = main.getBoundingClientRect(), ch = false;
-      $$(".lnEnd", main).forEach(function (x) { var y = x.getBoundingClientRect().top; if (y >= r.top && y <= r.bottom && st.done.indexOf(x.dataset.end) < 0) { st.done.push(x.dataset.end); ch = true; } });
-      if (ch) { save(); mark(); } }, 700); }, { passive: true });
+    // Amey (3 Dec 2026): index only — no automatic "read" marks or progress bars
     var act = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) $$("[data-go]", $("#learnBody")).forEach(function (b) { b.classList.toggle("on", "ln-" + b.dataset.go === e.target.id); }); }); }, { root: main, rootMargin: "-20% 0px -70% 0px" });
     $$(".lnSec", main).forEach(function (x) { act.observe(x); });
   }
@@ -1424,7 +1419,7 @@ function route() {
   if (q.learn === "dyk") { showTab("learn"); LN.dyk(); return; }
   if (q.data) { showTab("data"); var dm = (window.SC_DATASETS || []).filter(function (x) { return x.id === q.data; })[0]; if (dm && dm.kind === "companies") CO.open(q.data, q.co); else if (dm && dm.kind === "report") RP.open(q.data, q.co); else DT.open(q.data, q.co); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
-  if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist", "realq"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
+  if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist", "realq", "letters"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
   if (q.learn && window.SC_LEARN && window.SC_LEARN.pages[q.learn]) { showTab("learn"); LN.open(q.learn); return; }
   showTab("world");
 }
