@@ -27,3 +27,7 @@ No password is needed to make a card: `lock.json` holds only the public key.
 - File names must stay as Screener gives them (short name). The iPad's " 2"/" 3" endings are fine. Duplicates: the one with the newest quarter wins.
 - Sectors: edit `sectors.py` (Screener Industry Group → one of 16 sectors).
 - Normal Screener differences are shown, not hidden: "Exceptional / other" (PBT not explained by expense lines) and "Minority, associates & other" (net profit − (PBT − tax)).
+
+## Reports (research)
+`python3 app-source/scripts/data/mkreport.py --csv <table CSVs> --xlsx <Excel zip/folder> --id report-mbh-2026-12 --companies companies-2026-09 --date "2 Dec 2026" [--pass-score N] [--dump report.json]`
+- Method is written at the top of mkreport.py and shown inside the report. All text about a company is generated from its numbers.

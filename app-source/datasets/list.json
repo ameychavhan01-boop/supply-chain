@@ -1,5 +1,17 @@
 [
  {
+  "id": "report-mbh-2026-12",
+  "kind": "report",
+  "order": 5,
+  "title": "Reports",
+  "date": "2 Dec 2026",
+  "file": "data/report-mbh-2026-12.bin",
+  "count": 1,
+  "head": "Multibagger Hunt",
+  "picked": 52,
+  "companies": "companies-2026-09"
+ },
+ {
   "id": "companies-2026-09",
   "kind": "companies",
   "order": 10,

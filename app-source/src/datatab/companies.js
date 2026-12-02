@@ -30,6 +30,7 @@ var CO = (function () {
       .then(function (t) { var d = JSON.parse(t); d.by = {}; d.cos.forEach(function (c) { d.by[c.i] = c; calc(c); }); cache[m.id] = d; return d; });
   }
   function open(id, isin) {
+    if (typeof RP !== "undefined") RP.off();
     var m = (window.SC_DATASETS || []).filter(function (x) { return x.id === id; })[0]; if (!m) { DT.home(); return; }
     if (!LOCK.unlocked()) { LOCK.askPass(function () { open(id, isin); }); return; }
     body().innerHTML = '<div class="dtLoad"><div class="spin"></div><p class="muted">Opening ' + esc(m.title) + "…</p></div>";

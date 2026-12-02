@@ -39,11 +39,13 @@ var LOCK = (function () {
     if (!LK || !subtle) { done(); return; }
     var d = null; try { d = localStorage.getItem(KEYD); } catch (e) {}
     var local = location.protocol === "file:" || location.hostname === "localhost"; // local test copies (app checks) skip the front door; Data cards still need the password
-    (d ? tryD(d) : Promise.reject()).then(done).catch(function () { try { localStorage.removeItem(KEYD); } catch (e) {} if (local) done(); else show(); });
+    pend = (d ? tryD(d) : Promise.reject()); pend.then(done).catch(function () { try { localStorage.removeItem(KEYD); } catch (e) {} if (local) done(); else show(); });
   }
   function lockNow() { try { localStorage.removeItem(KEYD); } catch (e) {} pk = null; location.reload(); }
   function open(buf) { if (!pk) return Promise.reject(new Error("locked")); return openBytes(buf, pk); }
+  var pend = null;
   return { start: start, open: open, lockNow: lockNow, unlocked: function () { return !!pk; }, askPass: function (cb) {
+    if (pend && !pk) { var w = pend; pend = null; w.then(function () { cb(); }, function () { LOCK.askPass(cb); }); return; } // saved key still being checked at app start
     openModal("Unlock data", '<form id="ulF"><p>Type your app password to open this data.</p><div class="row"><input id="ulP" type="password" inputmode="numeric" pattern="[0-9]*" class="dtIn" placeholder="6-digit password" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn acc">Unlock</button></div><p class="lkErr" id="ulE"></p></form>');
     $("#ulF").onsubmit = function (ev) { ev.preventDefault(); fromPass($("#ulP").value).then(function () { closeModal(); cb(); }).catch(function () { $("#ulE").textContent = "Wrong password."; }); }; } };
 })();
@@ -69,16 +71,18 @@ var DT = (function () {
   }
   /* ---------- Home: one card per quarter ---------- */
   function home() {
-    view = "home"; cur = null; if (typeof CO !== "undefined") CO.off();
+    view = "home"; cur = null; if (typeof CO !== "undefined") CO.off(); if (typeof RP !== "undefined") RP.off();
     function card(m) {
       if (m.kind === "companies") return '<button class="lnTopic dtCard dtCo1" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("building") + "</span><b>" + esc(m.title) + "</b><small>" + esc(m.source) + " · by sector · 10 years of results, quarters, balance sheet, cash flow, charts and checks for every company</small>" +
         '<span class="row" style="gap:6px;flex-wrap:wrap"><span class="pill a">' + m.companies + ' companies</span><span class="pill">' + m.sectors + ' sectors</span><span class="pill">' + esc(m.quarter.split(" (")[0]) + "</span></span></button>";
       return '<button class="lnTopic dtCard" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("table") + "</span><b>" + esc(m.title) + "</b><small>" + esc(m.quarter) + " · downloaded " + esc(m.date) + '</small><span class="row" style="gap:6px;flex-wrap:wrap"><span class="pill a">' + m.companies + ' companies</span><span class="pill">' + m.columns + " columns</span>" + (m.missing ? '<span class="pill">' + m.missing + " columns to add</span>" : "") + "</span></button>";
     }
     body().innerHTML = '<div class="scroll lnScroll"><h1>Data</h1><p class="muted">Your Screener downloads, joined into tables and company pages. Locked — only your password opens them. New cards are added every quarter.</p>' +
-      (LIST.length ? '<div class="lnTopics">' + LIST.map(card).join("") + "</div>"
+      (LIST.length ? '<div class="lnTopics">' + repCard() + LIST.filter(function (m) { return m.kind !== "report"; }).map(card).join("") + "</div>"
         : '<div class="card" style="margin-top:16px">No data yet.</div>') + '<p class="small muted" style="margin-top:22px">Numbers are exactly as downloaded from Screener.in on the date shown. Money values (sales, profit, debt, market cap) are in ₹ crore, as on Screener. Facts only — not advice.</p></div>';
-    $$("[data-ds]", body()).forEach(function (b) { b.onclick = function () { tapSound(); var m = LIST.filter(function (x) { return x.id === b.dataset.ds; })[0]; if (m && m.kind === "companies") CO.open(m.id); else openDs(b.dataset.ds); }; });
+    $$("[data-ds]", body()).forEach(function (b) { b.onclick = function () { tapSound(); var m = LIST.filter(function (x) { return x.id === b.dataset.ds; })[0]; if (b.dataset.ds === "reports") RP.home(); else if (m && m.kind === "companies") CO.open(m.id); else openDs(b.dataset.ds); }; });
+    function repCard() { var R = LIST.filter(function (m) { return m.kind === "report"; }); if (!R.length) return "";
+      return '<button class="lnTopic dtCard dtRep" data-ds="reports"><span class="lnTI">' + icon("star") + "</span><b>Reports</b><small>" + R.map(function (m) { return esc(m.head) + " · " + m.picked + " companies · " + esc(m.date); }).join("<br>") + '</small><span class="row" style="gap:6px;flex-wrap:wrap"><span class="pill a">' + R.length + " report" + (R.length > 1 ? "s" : "") + "</span></span></button>"; }
   }
   function openDs(id, co) {
     var m = LIST.filter(function (x) { return x.id === id; })[0]; if (!m) { home(); return; }
@@ -169,6 +173,6 @@ var DT = (function () {
     var ch = $("#dtCh"); if (ch) ch.onclick = function () { openChain(chain[0], chain[1]); };
   }
   function coCard() { return cur && LIST.filter(function (x) { return x.kind === "companies" && x.table === cur.meta.id; })[0]; }
-  function render() { if (typeof CO !== "undefined" && CO.active()) { CO.render(); return; } if (view === "co" && cur) company(S.co); else if (view === "table" && cur) table(); else home(); }
+  function render() { if (typeof RP !== "undefined" && RP.active()) { RP.render(); return; } if (typeof CO !== "undefined" && CO.active()) { CO.render(); return; } if (view === "co" && cur) company(S.co); else if (view === "table" && cur) table(); else home(); }
   return { render: render, open: openDs, home: home };
 })();
