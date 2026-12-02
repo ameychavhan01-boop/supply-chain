@@ -6,6 +6,7 @@ var NS = "http://www.w3.org/2000/svg";
 function $(s, el) { return (el || document).querySelector(s); }
 function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function wlA(n, nse, isin, bse) { return ' data-wl="' + esc([n || "", nse || "", isin || "", bse || ""].join("|")) + '"'; } // long-press -> Watchlist (datatab/watchlist.js)
 function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
 /* ---------------- Country names ---------------- */
@@ -141,14 +142,14 @@ function applyTheme() {
 applyTheme();
 
 /* ---------------- Tabs & routing ---------------- */
-var TABS = [["eqc", "EQC", "eqc"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["settings", "Settings", "gear"]];
+var TABS = [["eqc", "EQC", "eqc"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["watch", "Watchlist", "star"], ["settings", "Settings", "gear"]];
 var curTab = "world";
 $("#tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + icon(t[2]) + t[1] + "</button>"; }).join("");
 $$("#tabs button").forEach(function (b) { b.onclick = function () { tapSound(); showTab(b.dataset.t); }; });
 function showTab(t, keepChain) {
   curTab = t; closeSide(); if (typeof SCR !== "undefined") SCR.close();
   $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
-  ["eqc", "world", "chains", "chainView", "learn", "data", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
+  ["eqc", "world", "chains", "chainView", "learn", "data", "watch", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
   else { $("#" + t).classList.remove("hide"); }
   if (t === "chains" && (!CV.chain || keepChain === false)) renderChains();
@@ -156,6 +157,7 @@ function showTab(t, keepChain) {
   if (t === "eqc") EQ.render();
   if (t === "learn") LN.render();
   if (t === "data") DT.render();
+  if (t === "watch") WL.render();
   if (t === "settings") renderSettings();
   if (t === "world") setTimeout(W.resize, 30);
   updClean();
@@ -184,7 +186,7 @@ var sItems = [];
 sInp.addEventListener("input", function () {
   sItems = searchAll(sInp.value);
   if (!sInp.value.trim()) { sRes.classList.add("hide"); return; }
-  sRes.innerHTML = sItems.length ? sItems.map(function (r, i) { return '<div class="r' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + esc(r.label) + "<small>" + esc(r.sub) + "</small></div>"; }).join("") : '<div class="r muted">No match</div>';
+  sRes.innerHTML = sItems.length ? sItems.map(function (r, i) { return '<div class="r' + (i === 0 ? " on" : "") + '" data-i="' + i + '"' + (r.t === "node" && NODE[r.id] ? wlA(NODE[r.id].n, NODE[r.id].nse) : "") + ">" + esc(r.label) + "<small>" + esc(r.sub) + "</small></div>"; }).join("") : '<div class="r muted">No match</div>';
   sRes.classList.remove("hide");
   $$(".r[data-i]", sRes).forEach(function (d) { d.onclick = function () { pickSearch(sItems[+d.dataset.i]); }; });
 });
@@ -782,7 +784,7 @@ var CV = (function () {
     /* nodes */
     ch.nodes.forEach(function (n) {
       var p = st.pos[n.id], weak = ch.weak.indexOf(n.id) >= 0, starred = ST.stars.companies.indexOf(n.id) >= 0;
-      var g = el("g", { "class": "node" + (weak ? " weakN" : ""), "data-id": n.id, transform: "translate(" + p.x + "," + p.y + ")" }, gNode);
+      var g = el("g", { "class": "node" + (weak ? " weakN" : ""), "data-id": n.id, "data-wl": [n.n, n.nse || "", "", ""].join("|"), transform: "translate(" + p.x + "," + p.y + ")" }, gNode);
       var f = el("g", { "class": "fall" }, g);
       if (st.view === "spider") {
         var r0 = CW / 2;
@@ -872,7 +874,7 @@ var CV = (function () {
   });
   wrap.addEventListener("pointerup", function (e) {
     delete pts[e.pointerId]; if (Object.keys(pts).length) { g0 = { t: Object.assign({}, st.t), p: Object.assign({}, pts) }; return; }
-    g0 = null; if (moved) return;
+    g0 = null; if (moved) return; if (typeof WL !== "undefined" && WL.recent()) return; // a long-press opened the Watchlist menu
     var tg = downT2 || e.target, nodeEl = tg.closest && tg.closest(".node");
     if (nodeEl) { var id = nodeEl.dataset.id; if (st.wiPick) { st.wiPick = false; $("#wiBanner").classList.add("hide"); askSeverity({ node: id }); } else select(id); }
     else if (st.wi) { resetWI(); closeSide(); clearSel(); }
@@ -1213,7 +1215,7 @@ var EQ = (function () {
   function bestConf(x) { var o = { high: 3, medium: 2, low: 1 }, b = "low"; (x.why || []).forEach(function (r) { if (o[r.conf] > o[b]) b = r.conf; }); return b; }
   function row(x, i, side) {
     var c = bestConf(x);
-    return '<div class="eqRow" style="--i:' + i + '"><button class="eqName" data-eqs="' + side + ':' + i + '"><span class="eqN">' + (i + 1) + '</span><span class="eqT"><b>' + esc(x.n) + "</b><small>" + esc(x.t) + ' · <span class="eqC ' + c + '">' + CONFN[c] + " confidence</span></small></span></button>" +
+    return '<div class="eqRow" style="--i:' + i + '"><button class="eqName" data-eqs="' + side + ':' + i + '"' + wlA(x.n, x.t) + '><span class="eqN">' + (i + 1) + '</span><span class="eqT"><b>' + esc(x.n) + "</b><small>" + esc(x.t) + ' · <span class="eqC ' + c + '">' + CONFN[c] + " confidence</span></small></span></button>" +
       '<button class="eqJ ' + side + '" data-eqj="' + side + ':' + i + '" aria-label="EQ Score ' + (x.j == null ? "not ready" : x.j) + '"><i>EQ</i>' + (x.j == null ? "–" : x.j) + "</button></div>";
   }
   function list(side) {
@@ -1368,7 +1370,7 @@ var LN = (function () {
     if (b.t === "terms") return '<div class="lnTerms">' + b.items.map(function (x) { return "<div><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>";
     if (b.t === "companies") { var C = { mcap: ["Market cap (₹ cr)", function (v) { return Math.round(v).toLocaleString("en-IN"); }], pe: ["P/E", function (v) { return v.toFixed(1); }], sg: ["Sales growth (qtr, YoY)", pct], pg: ["Profit growth (qtr, YoY)", pct], roce: ["ROCE", function (v) { return v.toFixed(1) + "%"; }], price6m: ["Price, 6 months", pct] };
       function pct(v) { return '<span class="' + (v >= 0 ? "pos" : "neg") + '">' + (v >= 0 ? "+" : "") + v.toFixed(1) + "%</span>"; }
-      return '<div class="lnTblW"><table class="lnTbl lnCo"><thead><tr><th>Company</th>' + b.cols.map(function (c) { return "<th>" + C[c][0] + "</th>"; }).join("") + "</tr></thead><tbody>" + b.rows.map(function (r) { return '<tr data-co="' + esc(r.t) + '"><td><b>' + esc(r.n) + "</b><small>" + esc(r.t) + "</small></td>" + b.cols.map(function (c) { return "<td>" + (r[c] == null ? "–" : C[c][1](r[c])) + "</td>"; }).join("") + "</tr>"; }).join("") + '</tbody></table></div><p class="small muted">Source: ' + esc(b.src.scr) + (b.src.tv ? " · price change: " + esc(b.src.tv) : "") + ". Tap a company to see it in its chain.</p>"; }
+      return '<div class="lnTblW"><table class="lnTbl lnCo"><thead><tr><th>Company</th>' + b.cols.map(function (c) { return "<th>" + C[c][0] + "</th>"; }).join("") + "</tr></thead><tbody>" + b.rows.map(function (r) { return '<tr data-co="' + esc(r.t) + '"' + wlA(r.n, r.t) + '><td><b>' + esc(r.n) + "</b><small>" + esc(r.t) + "</small></td>" + b.cols.map(function (c) { return "<td>" + (r[c] == null ? "–" : C[c][1](r[c])) + "</td>"; }).join("") + "</tr>"; }).join("") + '</tbody></table></div><p class="small muted">Source: ' + esc(b.src.scr) + (b.src.tv ? " · price change: " + esc(b.src.tv) : "") + ". Tap a company to see it in its chain.</p>"; }
     if (b.t === "quiz") return '<div class="lnQuiz" data-quiz="1">' + b.items.map(function (q, i) { var ord = q.a.map(function (_, j) { return j; }).sort(function () { return Math.random() - 0.5; });
       return '<div class="lnQ" data-qi="' + i + '"><b>' + (i + 1) + ". " + esc(q.q) + '</b><div class="lnOpts">' + ord.map(function (j) { return '<button data-qa="' + j + '">' + esc(q.a[j]) + "</button>"; }).join("") + '</div><p class="lnWhy hide">' + esc(q.w) + "</p></div>"; }).join("") + '<div class="lnScore hide"></div></div>';
     return "";
@@ -1415,7 +1417,7 @@ LOCK.start();
 function route() {
   var h = location.hash.replace(/^#/, ""), q = {}; h.split("&").forEach(function (p) { var kv = p.split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); });
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
-  if (h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "saved" || h === "settings") { showTab(h); return; }
+  if (h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "watch" || h === "saved" || h === "settings") { showTab(h); return; }
   if (q.learn === "dyk") { showTab("learn"); LN.dyk(); return; }
   if (q.data) { showTab("data"); var dm = (window.SC_DATASETS || []).filter(function (x) { return x.id === q.data; })[0]; if (dm && dm.kind === "companies") CO.open(q.data, q.co); else if (dm && dm.kind === "report") RP.open(q.data, q.co); else DT.open(q.data, q.co); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }

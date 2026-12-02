@@ -1010,6 +1010,29 @@ body.wshow #cleanBtn{background:#fff;color:#0A0A0A;border-color:#fff}
 .dykI{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .dykI b{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:13px}
 .dykI p{margin:2px 0 0;font-size:15px;line-height:1.45}
+
+/* ---------- Watchlist ---------- */
+[data-wl]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.wlMenu{position:fixed;z-index:150;min-width:220px;padding:6px;border-radius:16px;background:color-mix(in srgb,var(--panel-solid) 92%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line);box-shadow:var(--shadow);animation:wlIn .18s ease}
+@keyframes wlIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+.wlMh{padding:8px 12px 6px}.wlMh b{display:block;font-size:15px}.wlMh small{color:var(--muted);font-size:12px}
+.wlMb{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:11px;font-weight:650;font-size:15px;text-align:left}
+.wlMb:hover,.wlMb:active{background:var(--panel2)}.wlMb svg{width:20px;height:20px;color:var(--accent)}
+.wlBtn.on{background:color-mix(in srgb,var(--accent) 18%,var(--panel2));border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}.wlBtn.on svg{color:var(--accent);fill:var(--accent)}
+.wlN{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 9px;border-radius:999px;background:var(--panel2);font-size:15px;vertical-align:middle;margin-left:6px}
+.wlEmpty{margin:40px auto;max-width:420px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted)}.wlEmpty svg{width:44px;height:44px;color:var(--accent)}.wlEmpty b{color:var(--text);font-size:18px}.wlEmpty p{margin:0;line-height:1.5}
+.wlList{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.wlRow{display:flex;align-items:center;gap:8px}
+.wlOpen{flex:1;display:grid;grid-template-columns:minmax(200px,1.4fr) 2fr auto;align-items:center;gap:14px;text-align:left;padding:14px 18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:transform .12s,border-color .2s}
+.wlOpen:active{transform:scale(.99)}.wlOpen:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.wlNm b{display:block;font-size:16px}.wlNm small{color:var(--muted);font-size:12px}
+.wlK{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-variant-numeric:tabular-nums}.wlK i{font-style:normal;color:var(--muted);font-size:11.5px;margin-right:4px}.wlSec{color:var(--muted);font-size:12px}
+.wlTag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.wlTag.rep{background:rgba(245,184,61,.18);color:var(--accent)}.wlTag svg{width:13px;height:13px}
+.wlNo{max-width:640px;margin:30px auto;text-align:center}.wlNo h1{font-size:30px}
+.wlNoR{margin:22px 0;padding:26px;border-radius:22px;background:var(--panel);border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;gap:6px}.wlNoR svg{width:36px;height:36px;color:var(--muted)}.wlNoR b{font-size:19px}.wlNoR p{margin:0;color:var(--muted)}
+@media (max-width:900px){.wlOpen{grid-template-columns:1fr auto}.wlK{grid-column:1/-1;order:3}}
+#tabs button{min-width:86px}
 </style>
 </head>
 <body>
@@ -1043,6 +1066,7 @@ body.wshow #cleanBtn{background:#fff;color:#0A0A0A;border-color:#fff}
 
 <section id="learn" class="screen hide"><div id="learnBody"></div></section>
 <section id="data" class="screen hide"><div id="dataBody"></div></section>
+<section id="watch" class="screen hide"><div id="watchBody"></div></section>
 <section id="saved" class="screen hide"><div class="scroll" id="savedBody"></div></section>
 <section id="settings" class="screen hide"><div class="scroll" id="settingsBody"></div></section>
 
@@ -4023,6 +4047,7 @@ var NS = "http://www.w3.org/2000/svg";
 function $(s, el) { return (el || document).querySelector(s); }
 function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function wlA(n, nse, isin, bse) { return ' data-wl="' + esc([n || "", nse || "", isin || "", bse || ""].join("|")) + '"'; } // long-press -> Watchlist (datatab/watchlist.js)
 function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
 /* ---------------- Country names ---------------- */
@@ -4158,14 +4183,14 @@ function applyTheme() {
 applyTheme();
 
 /* ---------------- Tabs & routing ---------------- */
-var TABS = [["eqc", "EQC", "eqc"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["settings", "Settings", "gear"]];
+var TABS = [["eqc", "EQC", "eqc"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["watch", "Watchlist", "star"], ["settings", "Settings", "gear"]];
 var curTab = "world";
 $("#tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + icon(t[2]) + t[1] + "</button>"; }).join("");
 $$("#tabs button").forEach(function (b) { b.onclick = function () { tapSound(); showTab(b.dataset.t); }; });
 function showTab(t, keepChain) {
   curTab = t; closeSide(); if (typeof SCR !== "undefined") SCR.close();
   $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
-  ["eqc", "world", "chains", "chainView", "learn", "data", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
+  ["eqc", "world", "chains", "chainView", "learn", "data", "watch", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
   else { $("#" + t).classList.remove("hide"); }
   if (t === "chains" && (!CV.chain || keepChain === false)) renderChains();
@@ -4173,6 +4198,7 @@ function showTab(t, keepChain) {
   if (t === "eqc") EQ.render();
   if (t === "learn") LN.render();
   if (t === "data") DT.render();
+  if (t === "watch") WL.render();
   if (t === "settings") renderSettings();
   if (t === "world") setTimeout(W.resize, 30);
   updClean();
@@ -4201,7 +4227,7 @@ var sItems = [];
 sInp.addEventListener("input", function () {
   sItems = searchAll(sInp.value);
   if (!sInp.value.trim()) { sRes.classList.add("hide"); return; }
-  sRes.innerHTML = sItems.length ? sItems.map(function (r, i) { return '<div class="r' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + esc(r.label) + "<small>" + esc(r.sub) + "</small></div>"; }).join("") : '<div class="r muted">No match</div>';
+  sRes.innerHTML = sItems.length ? sItems.map(function (r, i) { return '<div class="r' + (i === 0 ? " on" : "") + '" data-i="' + i + '"' + (r.t === "node" && NODE[r.id] ? wlA(NODE[r.id].n, NODE[r.id].nse) : "") + ">" + esc(r.label) + "<small>" + esc(r.sub) + "</small></div>"; }).join("") : '<div class="r muted">No match</div>';
   sRes.classList.remove("hide");
   $$(".r[data-i]", sRes).forEach(function (d) { d.onclick = function () { pickSearch(sItems[+d.dataset.i]); }; });
 });
@@ -4799,7 +4825,7 @@ var CV = (function () {
     /* nodes */
     ch.nodes.forEach(function (n) {
       var p = st.pos[n.id], weak = ch.weak.indexOf(n.id) >= 0, starred = ST.stars.companies.indexOf(n.id) >= 0;
-      var g = el("g", { "class": "node" + (weak ? " weakN" : ""), "data-id": n.id, transform: "translate(" + p.x + "," + p.y + ")" }, gNode);
+      var g = el("g", { "class": "node" + (weak ? " weakN" : ""), "data-id": n.id, "data-wl": [n.n, n.nse || "", "", ""].join("|"), transform: "translate(" + p.x + "," + p.y + ")" }, gNode);
       var f = el("g", { "class": "fall" }, g);
       if (st.view === "spider") {
         var r0 = CW / 2;
@@ -4889,7 +4915,7 @@ var CV = (function () {
   });
   wrap.addEventListener("pointerup", function (e) {
     delete pts[e.pointerId]; if (Object.keys(pts).length) { g0 = { t: Object.assign({}, st.t), p: Object.assign({}, pts) }; return; }
-    g0 = null; if (moved) return;
+    g0 = null; if (moved) return; if (typeof WL !== "undefined" && WL.recent()) return; // a long-press opened the Watchlist menu
     var tg = downT2 || e.target, nodeEl = tg.closest && tg.closest(".node");
     if (nodeEl) { var id = nodeEl.dataset.id; if (st.wiPick) { st.wiPick = false; $("#wiBanner").classList.add("hide"); askSeverity({ node: id }); } else select(id); }
     else if (st.wi) { resetWI(); closeSide(); clearSel(); }
@@ -5230,7 +5256,7 @@ var EQ = (function () {
   function bestConf(x) { var o = { high: 3, medium: 2, low: 1 }, b = "low"; (x.why || []).forEach(function (r) { if (o[r.conf] > o[b]) b = r.conf; }); return b; }
   function row(x, i, side) {
     var c = bestConf(x);
-    return '<div class="eqRow" style="--i:' + i + '"><button class="eqName" data-eqs="' + side + ':' + i + '"><span class="eqN">' + (i + 1) + '</span><span class="eqT"><b>' + esc(x.n) + "</b><small>" + esc(x.t) + ' · <span class="eqC ' + c + '">' + CONFN[c] + " confidence</span></small></span></button>" +
+    return '<div class="eqRow" style="--i:' + i + '"><button class="eqName" data-eqs="' + side + ':' + i + '"' + wlA(x.n, x.t) + '><span class="eqN">' + (i + 1) + '</span><span class="eqT"><b>' + esc(x.n) + "</b><small>" + esc(x.t) + ' · <span class="eqC ' + c + '">' + CONFN[c] + " confidence</span></small></span></button>" +
       '<button class="eqJ ' + side + '" data-eqj="' + side + ':' + i + '" aria-label="EQ Score ' + (x.j == null ? "not ready" : x.j) + '"><i>EQ</i>' + (x.j == null ? "–" : x.j) + "</button></div>";
   }
   function list(side) {
@@ -5385,7 +5411,7 @@ var LN = (function () {
     if (b.t === "terms") return '<div class="lnTerms">' + b.items.map(function (x) { return "<div><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>";
     if (b.t === "companies") { var C = { mcap: ["Market cap (₹ cr)", function (v) { return Math.round(v).toLocaleString("en-IN"); }], pe: ["P/E", function (v) { return v.toFixed(1); }], sg: ["Sales growth (qtr, YoY)", pct], pg: ["Profit growth (qtr, YoY)", pct], roce: ["ROCE", function (v) { return v.toFixed(1) + "%"; }], price6m: ["Price, 6 months", pct] };
       function pct(v) { return '<span class="' + (v >= 0 ? "pos" : "neg") + '">' + (v >= 0 ? "+" : "") + v.toFixed(1) + "%</span>"; }
-      return '<div class="lnTblW"><table class="lnTbl lnCo"><thead><tr><th>Company</th>' + b.cols.map(function (c) { return "<th>" + C[c][0] + "</th>"; }).join("") + "</tr></thead><tbody>" + b.rows.map(function (r) { return '<tr data-co="' + esc(r.t) + '"><td><b>' + esc(r.n) + "</b><small>" + esc(r.t) + "</small></td>" + b.cols.map(function (c) { return "<td>" + (r[c] == null ? "–" : C[c][1](r[c])) + "</td>"; }).join("") + "</tr>"; }).join("") + '</tbody></table></div><p class="small muted">Source: ' + esc(b.src.scr) + (b.src.tv ? " · price change: " + esc(b.src.tv) : "") + ". Tap a company to see it in its chain.</p>"; }
+      return '<div class="lnTblW"><table class="lnTbl lnCo"><thead><tr><th>Company</th>' + b.cols.map(function (c) { return "<th>" + C[c][0] + "</th>"; }).join("") + "</tr></thead><tbody>" + b.rows.map(function (r) { return '<tr data-co="' + esc(r.t) + '"' + wlA(r.n, r.t) + '><td><b>' + esc(r.n) + "</b><small>" + esc(r.t) + "</small></td>" + b.cols.map(function (c) { return "<td>" + (r[c] == null ? "–" : C[c][1](r[c])) + "</td>"; }).join("") + "</tr>"; }).join("") + '</tbody></table></div><p class="small muted">Source: ' + esc(b.src.scr) + (b.src.tv ? " · price change: " + esc(b.src.tv) : "") + ". Tap a company to see it in its chain.</p>"; }
     if (b.t === "quiz") return '<div class="lnQuiz" data-quiz="1">' + b.items.map(function (q, i) { var ord = q.a.map(function (_, j) { return j; }).sort(function () { return Math.random() - 0.5; });
       return '<div class="lnQ" data-qi="' + i + '"><b>' + (i + 1) + ". " + esc(q.q) + '</b><div class="lnOpts">' + ord.map(function (j) { return '<button data-qa="' + j + '">' + esc(q.a[j]) + "</button>"; }).join("") + '</div><p class="lnWhy hide">' + esc(q.w) + "</p></div>"; }).join("") + '<div class="lnScore hide"></div></div>';
     return "";
@@ -6391,7 +6417,7 @@ var DT = (function () {
     if (!cols.length) { $("#dtTbl").innerHTML = '<div class="card" style="margin:16px">' + (S.tab >= cur.groups.length ? "No columns here yet. Tap the ☆ on any column heading to add it to My columns." : "No columns.") + "</div>"; return; }
     var h = '<table><thead><tr><th class="dtNo">#</th><th class="dtNm" data-sort="name">Name' + arrow("name") + "</th>" + cols.map(function (i) { var c = cur.cols[i], on = mine.indexOf(c.n) >= 0;
       return '<th data-sort="' + i + '"><span>' + esc(c.n) + (c.u ? " %" : "") + arrow(i) + '</span><button class="dtStar' + (on ? " on" : "") + '" data-star="' + esc(c.n) + '" aria-label="My columns">' + (on ? "★" : "☆") + "</button></th>"; }).join("") + "</tr></thead><tbody>";
-    h += rows.map(function (r, k) { return '<tr data-co="' + esc(r[3]) + '"><td class="dtNo">' + (k + 1) + '</td><td class="dtNm"><b>' + esc(r[0]) + "</b><small>" + esc(r[2] || ("BSE " + r[1])) + "</small></td>" + cols.map(function (i) { return "<td>" + nf(r[off + i], cur.cols[i]) + "</td>"; }).join("") + "</tr>"; }).join("");
+    h += rows.map(function (r, k) { return '<tr data-co="' + esc(r[3]) + '"' + wlA(r[0], r[2], r[3], r[1]) + '><td class="dtNo">' + (k + 1) + '</td><td class="dtNm"><b>' + esc(r[0]) + "</b><small>" + esc(r[2] || ("BSE " + r[1])) + "</small></td>" + cols.map(function (i) { return "<td>" + nf(r[off + i], cur.cols[i]) + "</td>"; }).join("") + "</tr>"; }).join("");
     $("#dtTbl").innerHTML = h + "</tbody></table>" + (rows.length ? "" : '<div class="card" style="margin:16px">No company matches. Change the search or filters.</div>');
     $$("[data-sort]", $("#dtTbl")).forEach(function (th) { th.onclick = function (e) { if (e.target.closest("[data-star]")) return; var k = th.dataset.sort === "name" ? "name" : +th.dataset.sort; if (S.sort === k) S.desc = !S.desc; else { S.sort = k; S.desc = k !== "name"; } grid(); }; });
     $$("[data-star]", $("#dtTbl")).forEach(function (b) { b.onclick = function () { var n = b.dataset.star, j = mine.indexOf(n); if (j >= 0) mine.splice(j, 1); else mine.push(n); save(); toast(j >= 0 ? "Removed from My columns" : "Added to My columns"); grid(); }; });
@@ -6411,7 +6437,7 @@ var DT = (function () {
     var off = cur.off, nse = r[2];
     var chain = null; Object.keys(D).some(function (c) { var n = D[c].nodes.filter(function (x) { return nse && x.nse === nse; })[0]; if (n) { chain = [c, n.id]; return true; } });
     var scr = "https://www.screener.in/company/" + encodeURIComponent(nse || r[1]) + "/consolidated/";
-    var h = '<div class="scroll dtCo"><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" id="dtBk2">' + icon("back") + 'Table</button><a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + "Open on Screener ↗</a>" + (chain ? '<button class="btn" id="dtCh">' + icon("link") + "See in its chain</button>" : "") + (coCard() ? '<button class="btn acc" id="dtFull">' + icon("building") + "Full company page</button>" : "") + "</div>" +
+    var h = '<div class="scroll dtCo"><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" id="dtBk2">' + icon("back") + 'Table</button><a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + "Open on Screener ↗</a>" + (chain ? '<button class="btn" id="dtCh">' + icon("link") + "See in its chain</button>" : "") + WL.btn(r[0], r[2], r[3], r[1]) + (coCard() ? '<button class="btn acc" id="dtFull">' + icon("building") + "Full company page</button>" : "") + "</div>" +
       "<h1>" + esc(r[0]) + '</h1><p class="muted">' + [nse && "NSE: " + nse, r[1] && "BSE: " + r[1], r[3] && "ISIN: " + r[3]].filter(Boolean).map(esc).join(" · ") + "<br>" + esc(r[4]) + (r[5] ? " › " + esc(r[5]) : "") + " · " + esc(cur.meta.quarter) + ", downloaded " + esc(cur.meta.date) + "</p>";
     cur.groups.forEach(function (g) {
       h += '<h2 class="dtH">' + esc(g[0]) + "</h2>";
@@ -6459,7 +6485,9 @@ var CO = (function () {
       .then(LOCK.open).then(function (z) { return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text(); })
       .then(function (t) { var d = JSON.parse(t); d.by = {}; d.cos.forEach(function (c) { d.by[c.i] = c; calc(c); }); cache[m.id] = d; return d; });
   }
-  function open(id, isin) {
+  var back = null;
+  function open(id, isin, bk) {
+    back = bk || null;
     if (typeof RP !== "undefined") RP.off();
     var m = (window.SC_DATASETS || []).filter(function (x) { return x.id === id; })[0]; if (!m) { DT.home(); return; }
     if (!LOCK.unlocked()) { LOCK.askPass(function () { open(id, isin); }); return; }
@@ -6565,7 +6593,7 @@ var CO = (function () {
   function finder(inp, out) {
     inp.oninput = function () { var q = inp.value.trim().toLowerCase(); if (!q) { out.classList.add("hide"); return; }
       var r = ds.cos.filter(function (c) { return (c.n + " " + c.f + " " + c.nse + " " + c.bse).toLowerCase().indexOf(q) >= 0; }).slice(0, 12);
-      out.innerHTML = r.length ? r.map(function (c) { return '<button data-c="' + c.i + '"><b>' + esc(c.n) + "</b><small>" + esc(c.nse || "BSE " + c.bse) + " · " + esc(secOf(c.s).name) + "</small></button>"; }).join("") : '<p class="muted small" style="padding:10px">No match</p>';
+      out.innerHTML = r.length ? r.map(function (c) { return '<button data-c="' + c.i + '"' + wlA(c.n, c.nse, c.i, c.bse) + '><b>' + esc(c.n) + "</b><small>" + esc(c.nse || "BSE " + c.bse) + " · " + esc(secOf(c.s).name) + "</small></button>"; }).join("") : '<p class="muted small" style="padding:10px">No match</p>';
       out.classList.remove("hide"); $$("[data-c]", out).forEach(function (b) { b.onclick = function () { tapSound(); company(b.dataset.c); }; }); };
   }
   /* ---------- Screen 2: one sector ---------- */
@@ -6594,7 +6622,7 @@ var CO = (function () {
     L.sort(function (a, b) { if (S.sort === "name") return d * a.n.localeCompare(b.n); var x = T(a, col[2]), y = T(b, col[2]); if (!isN(x) && !isN(y)) return 0; if (!isN(x)) return 1; if (!isN(y)) return -1; return d * (x - y); });
     var ar = function (k) { return S.sort === k ? (S.desc ? " ↓" : " ↑") : ""; };
     var h = '<table><thead><tr><th class="dtNo">#</th><th class="dtNm" data-s="name">Company' + ar("name") + '</th><th class="coSpH">Sales, 10 yrs</th>' + COLS.map(function (x) { return '<th data-s="' + x[0] + '">' + x[1] + (x[3] === "cr" ? " ₹ Cr" : "") + ar(x[0]) + "</th>"; }).join("") + "</tr></thead><tbody>";
-    h += L.map(function (c, i) { return '<tr data-c="' + c.i + '"><td class="dtNo">' + (i + 1) + '</td><td class="dtNm"><b>' + esc(c.n) + "</b><small>" + esc(c.ind || c.ig) + '</small></td><td class="coSpC">' + spark(c.y.sales) + "</td>" +
+    h += L.map(function (c, i) { return '<tr data-c="' + c.i + '"' + wlA(c.n, c.nse, c.i, c.bse) + '><td class="dtNo">' + (i + 1) + '</td><td class="dtNm"><b>' + esc(c.n) + "</b><small>" + esc(c.ind || c.ig) + '</small></td><td class="coSpC">' + spark(c.y.sales) + "</td>" +
       COLS.map(function (x) { var v = T(c, x[2]); return "<td" + (x[3] === "%c" ? ' class="' + cls(v) + '"' : "") + ">" + (x[3] === "cr" ? fmt(v, 0) : x[3].charAt(0) === "%" ? pct(v) : fmt(v)) + "</td>"; }).join("") + "</tr>"; }).join("");
     $("#coList").innerHTML = h + "</tbody></table>" + (L.length ? "" : '<div class="card" style="margin:16px">No company matches.</div>');
     $$("[data-s]", $("#coList")).forEach(function (th) { th.onclick = function () { var k = th.dataset.s; if (S.sort === k) S.desc = !S.desc; else { S.sort = k; S.desc = k !== "name"; } rows(list); }; });
@@ -6648,7 +6676,7 @@ var CO = (function () {
       ["Latest qtr sales", pct(T(c, "YOY Quarterly sales growth")), "vs same qtr last year"], ["Dividend yield", pct(T(c, "Dividend yield"), 2)]];
     var NAV = [["ov", "Overview"], ["ch", "Charts"], ["qt", "Quarters"], ["pl", "Profit & Loss"], ["bs", "Balance sheet"], ["cf", "Cash flow"], ["ra", "Ratios"], ["gr", "Growth"], ["pe", "Peers"]];
     var h = '<div class="coPage" id="coPage"><div class="coHdr"><button class="btn" id="coBk">' + icon("back") + esc(sc.name) + '</button><span class="coPos">' + (pos + 1) + " of " + sib.length + ' by size</span><button class="iconbtn" id="coPrev" aria-label="Previous">' + icon("back") + '</button><button class="iconbtn coNext" id="coNext" aria-label="Next">' + icon("back") + "</button>" +
-      '<span style="flex:1"></span><a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + 'Screener ↗</a>' + (ds.table ? '<button class="btn" id="coAll">' + icon("table") + "All ratios</button>" : "") + (chain ? '<button class="btn" id="coCh">' + icon("link") + "In its chain</button>" : "") + "</div>";
+      '<span style="flex:1"></span>' + WL.btn(c.n, c.nse, c.i, c.bse) + '<a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + 'Screener ↗</a>' + (ds.table ? '<button class="btn" id="coAll">' + icon("table") + "All ratios</button>" : "") + (chain ? '<button class="btn" id="coCh">' + icon("link") + "In its chain</button>" : "") + "</div>";
     h += '<header class="coHero"><div><h1>' + esc(c.f) + '</h1><p class="muted">' + esc(c.n) + (c.nse ? " · NSE: " + esc(c.nse) : "") + (c.bse ? " · BSE: " + esc(c.bse) : "") + "<br>" + esc(sc.name) + " › " + esc(c.ind || c.ig) + "</p></div>" +
       '<div class="coPx"><b>' + (isN(T(c, "Current Price")) ? "₹" + fmt(T(c, "Current Price")) : "–") + '</b><span class="' + cls(T(c, "Return over 1year")) + '">' + (isN(T(c, "Return over 1year")) ? (T(c, "Return over 1year") > 0 ? "+" : "") + pct(T(c, "Return over 1year")) + " in 1 year" : "") + '</span><small class="muted">Price on ' + esc(ds.date) + "</small></div></header>";
     h += '<nav class="coNav" id="coNav">' + NAV.map(function (x) { return '<button data-go="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</nav>";
@@ -6686,11 +6714,12 @@ var CO = (function () {
     var peers = ds.cos.filter(function (x) { return x.ind && x.ind === c.ind; }).sort(function (a, b) { return (T(b, "Market Capitalization") || 0) - (T(a, "Market Capitalization") || 0); });
     if (peers.length < 3) peers = sib;
     h += '<section id="co-pe"><h2>Peers <small class="muted">' + esc(peers === sib ? sc.name : c.ind) + " · " + peers.length + ' companies in this list</small></h2><div class="dtTbl coPeers"><table><thead><tr><th class="dtNm">Company</th>' + COLS.map(function (x) { return "<th>" + x[1] + "</th>"; }).join("") + "</tr></thead><tbody>" +
-      peers.slice(0, 25).map(function (p) { return '<tr data-c="' + p.i + '" class="' + (p === c ? "me" : "") + '"><td class="dtNm"><b>' + esc(p.n) + "</b><small>" + esc(p.nse || "BSE " + p.bse) + "</small></td>" + COLS.map(function (x) { var v = T(p, x[2]); return "<td" + (x[3] === "%c" ? ' class="' + cls(v) + '"' : "") + ">" + (x[3] === "cr" ? fmt(v, 0) : x[3].charAt(0) === "%" ? pct(v) : fmt(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" + (peers.length > 25 ? '<p class="small muted">Showing the 25 largest.</p>' : "") + "</section>";
+      peers.slice(0, 25).map(function (p) { return '<tr data-c="' + p.i + '"' + wlA(p.n, p.nse, p.i, p.bse) + ' class="' + (p === c ? "me" : "") + '"><td class="dtNm"><b>' + esc(p.n) + "</b><small>" + esc(p.nse || "BSE " + p.bse) + "</small></td>" + COLS.map(function (x) { var v = T(p, x[2]); return "<td" + (x[3] === "%c" ? ' class="' + cls(v) + '"' : "") + ">" + (x[3] === "cr" ? fmt(v, 0) : x[3].charAt(0) === "%" ? pct(v) : fmt(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" + (peers.length > 25 ? '<p class="small muted">Showing the 25 largest.</p>' : "") + "</section>";
     h += '<p class="small muted coFoot">Source: Screener.in table + “Export to Excel” for ' + esc(c.n) + ", downloaded " + esc(ds.date) + ". All money in ₹ crore. Every calculated number shows its formula. Facts only — not advice.</p></div>";
     body().innerHTML = h;
     var pg = $("#coPage"); pg.scrollTop = 0;
-    $("#coBk").onclick = function () { tapSound(); sector(c.s); };
+    if (back) { $("#coBk").innerHTML = icon("back") + esc(back.label); }
+    $("#coBk").onclick = function () { tapSound(); if (back) { var b = back; back = null; b.fn(); } else sector(c.s); };
     $("#coPrev").onclick = function () { tapSound(); company(sib[(pos - 1 + sib.length) % sib.length].i); };
     $("#coNext").onclick = function () { tapSound(); company(sib[(pos + 1) % sib.length].i); };
     var all = $("#coAll"); if (all) all.onclick = function () { tapSound(); DT.open(ds.table, c.i); };
@@ -6703,7 +6732,8 @@ var CO = (function () {
   }
   function card(t, svg) { return '<div class="coCard"><h4>' + esc(t) + "</h4>" + svg + "</div>"; }
   function render() { if (!ds) { DT.home(); return; } if (view === "co" && S.co) company(S.co); else if (view === "sector" && S.sec) sector(S.sec); else sectors(); }
-  return { open: open, render: render, active: function () { return !!ds && view !== "off"; }, off: function () { view = "off"; } };
+  function data(id) { var m = (window.SC_DATASETS || []).filter(function (x) { return x.id === id; })[0]; return m ? load(m) : Promise.reject(); }
+  return { open: open, render: render, data: data, active: function () { return !!ds && view !== "off"; }, off: function () { view = "off"; } };
 })();
 
 /* ================= REPORTS (Data tab card) =================
@@ -6736,7 +6766,9 @@ var RP = (function () {
     $("#rpBk").onclick = function () { tapSound(); DT.home(); };
     $$("[data-r]", body()).forEach(function (b) { b.onclick = function () { tapSound(); open(b.dataset.r); }; });
   }
-  function open(id, isin) {
+  var back = null;
+  function open(id, isin, bk) {
+    back = bk || null;
     var m = reports().filter(function (x) { return x.id === id; })[0]; if (!m) { home(); return; }
     if (!LOCK.unlocked()) { LOCK.askPass(function () { open(id, isin); }); return; }
     body().innerHTML = '<div class="dtLoad"><div class="spin"></div><p class="muted">Opening the report…</p></div>';
@@ -6769,13 +6801,13 @@ var RP = (function () {
     $$(".rpMini [data-c]", body()).forEach(function (b) { b.onclick = function () { tapSound(); company(b.dataset.c); }; });
     rows();
   }
-  function section(k, t, sub) { if (!R[k].length) return ""; return '<h2 class="rpH2">' + t + '</h2><p class="muted small">' + sub + '</p><div class="rpMini">' + R[k].map(function (c) { return '<button data-c="' + c.i + '">' + ring(c.score) + "<span><b>" + esc(c.n) + "</b><small>" + esc(c.ind) + "</small></span></button>"; }).join("") + "</div>"; }
+  function section(k, t, sub) { if (!R[k].length) return ""; return '<h2 class="rpH2">' + t + '</h2><p class="muted small">' + sub + '</p><div class="rpMini">' + R[k].map(function (c) { return '<button data-c="' + c.i + '"' + wlA(c.n, c.nse, c.i, c.bse) + '>' + ring(c.score) + "<span><b>" + esc(c.n) + "</b><small>" + esc(c.ind) + "</small></span></button>"; }).join("") + "</div>"; }
   function rows() {
     var L = R.picks.filter(function (c) { return (!S.conf || c.conf === S.conf) && (!S.sec || c.s === S.sec); });
     var by = { rank: function (a, b) { return a.rank - b.rank; }, mcap: function (a, b) { return (a.k.mcap || 0) - (b.k.mcap || 0); }, pe: function (a, b) { return (a.k.pe || 1e9) - (b.k.pe || 1e9); }, growth: function (a, b) { return (b.k.sg3 || -1e9) - (a.k.sg3 || -1e9); } };
     L = L.slice().sort(by[S.sort]);
     $("#rpRows").innerHTML = '<div class="rpHead"><span>#</span><span>Company</span><span>Score</span><span class="rpPBh">Growth · Quality · Cash · Value · Owners</span><span>Market cap</span><span>P/E</span><span>ROCE / ROE</span><span>Sales 3Y</span><span>Sales 12M</span><span>Confidence</span></div>' +
-      L.map(function (c) { var k = c.k; return '<button class="rpRow" data-c="' + c.i + '"><span class="rpRk">' + c.rank + '</span><span class="rpNm"><b>' + esc(c.n) + "</b><small>" + esc(c.ind) + " · " + esc(sec(c.s).name) + "</small></span>" + ring(c.score) + pillarBars(c) +
+      L.map(function (c) { var k = c.k; return '<button class="rpRow" data-c="' + c.i + '"' + wlA(c.n, c.nse, c.i, c.bse) + '><span class="rpRk">' + c.rank + '</span><span class="rpNm"><b>' + esc(c.n) + "</b><small>" + esc(c.ind) + " · " + esc(sec(c.s).name) + "</small></span>" + ring(c.score) + pillarBars(c) +
         '<span class="rpVals"><span data-l="Mcap">₹' + fmt(k.mcap, 0) + "<small> Cr</small></span><span data-l=\"P/E\">" + fmt(k.pe, 1) + '</span><span data-l="' + (c.fin ? "ROE" : "ROCE") + '">' + pct(c.fin ? k.roe : k.roce) + '</span><span data-l="Sales 3Y" class="' + cls(k.sg3) + '">' + sg(k.sg3) + '</span><span data-l="Sales 12M" class="' + cls(k.ttm_sg) + '">' + sg(k.ttm_sg) + '</span><span><span class="rpCf ' + c.conf + '">' + c.conf + "</span>" + (c.risks.length ? '<small class="rpRisk">' + c.risks.length + " to check</small>" : "") + "</span></span></button>"; }).join("") +
       (L.length ? "" : '<div class="card" style="margin-top:10px">No company matches these filters.</div>');
     $$("#rpRows [data-c]").forEach(function (b) { b.onclick = function () { tapSound(); company(b.dataset.c); }; });
@@ -6797,7 +6829,7 @@ var RP = (function () {
       ["Sales growth 3Y", sg(k.sg3), "CAGR"], ["Sales growth 12M", sg(k.ttm_sg), "last 4 qtrs vs 4 before"], ["Profit growth 12M", sg(k.ttm_pg)], [c.fin ? "Promoter" : "Cash ÷ profit, 5Y", c.fin ? pct(k.prom, 1) : (isN(k.conv) ? Math.round(100 * k.conv) + "%" : "–")],
       ["Promoter holding", pct(k.prom, 1), isN(k.pledge) && k.pledge > 0 ? pct(k.pledge, 1) + " pledged" : "No pledge"], ["FII + DII", pct(k.inst, 1), "lower = less discovered"]];
     var h = '<div class="scroll rpWrap"><div class="coHdr"><button class="btn" id="rpBk">' + icon("back") + 'Report</button>' + (c.list === "picks" ? '<span class="coPos">Rank ' + c.rank + " of " + R.picks.length + "</span>" : '<span class="coPos">' + (c.list === "near" ? "Close behind" : "Too new to judge") + "</span>") +
-      '<button class="iconbtn" id="rpPrev" aria-label="Previous">' + icon("back") + '</button><button class="iconbtn coNext" id="rpNext" aria-label="Next">' + icon("back") + '</button><span style="flex:1"></span><a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + "Screener ↗</a>" +
+      '<button class="iconbtn" id="rpPrev" aria-label="Previous">' + icon("back") + '</button><button class="iconbtn coNext" id="rpNext" aria-label="Next">' + icon("back") + '</button><span style="flex:1"></span>' + WL.btn(c.n, c.nse, c.i, c.bse) + '<a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + "Screener ↗</a>" +
       '<button class="btn acc" id="rpFull">' + icon("building") + "Full company page</button></div>";
     h += '<header class="rpCoHero">' + ring(c.score, 1) + '<div><span class="rpCf ' + c.conf + '">' + c.conf + " confidence</span><h1>" + esc(c.f) + '</h1><p class="muted">' + esc(c.n) + (c.nse ? " · NSE: " + esc(c.nse) : "") + (c.bse ? " · BSE: " + esc(c.bse) : "") + " · " + esc(sec(c.s).name) + "</p><p class=\"rpStory\">" + esc(c.story) + "</p></div></header>";
     h += '<div class="coKP rpKP">' + kp.map(function (x) { return '<div><span>' + x[0] + "</span><b>" + x[1] + "</b>" + (x[2] ? "<small>" + esc(x[2]) + "</small>" : "") + "</div>"; }).join("") + "</div>";
@@ -6808,13 +6840,106 @@ var RP = (function () {
       c.pillars.map(function (p) { return '<div class="rpPi"><div class="rpPiH"><b>' + esc(p.n) + '</b><span>' + p.w + ' points · <em>' + p.s + "</em>/100</span></div>" + p.items.map(function (it) { return '<div class="rpIt"><span>' + esc(it.l) + '</span><span class="rpIb"><i class="' + (it.r == null ? "na" : it.r >= 70 ? "hi" : it.r >= 45 ? "mid" : "lo") + '" style="width:' + (it.r == null ? 35 : Math.max(3, it.r)) + '%"></i></span><em>' + (it.r == null ? "n/a" : it.r) + "</em></div>"; }).join("") + "</div>"; }).join("") + "</div>";
     h += '<p class="small muted coFoot">Generated from Screener.in numbers of ' + esc(R.date) + ". Not a recommendation to buy or sell — study the annual report and concalls first.</p></div>";
     body().innerHTML = h; body().firstChild.scrollTop = 0;
-    $("#rpBk").onclick = function () { tapSound(); report(); };
+    if (back) $("#rpBk").innerHTML = icon("back") + esc(back.label);
+    $("#rpBk").onclick = function () { tapSound(); if (back) { var b = back; back = null; view = "off"; b.fn(); } else report(); };
     $("#rpPrev").onclick = function () { tapSound(); company(list[(pos - 1 + list.length) % list.length].i); };
     $("#rpNext").onclick = function () { tapSound(); company(list[(pos + 1) % list.length].i); };
     $("#rpFull").onclick = function () { tapSound(); view = "off"; CO.open(compId, c.i); };
   }
   function render() { if (view === "co" && R && S.co) company(S.co); else if (view === "report" && R) report(); else home(); }
-  return { home: home, open: open, render: render, active: function () { return view !== "off"; }, off: function () { view = "off"; } };
+  function data(id) { var m = reports().filter(function (x) { return x.id === id; })[0]; return m ? load(m) : Promise.reject(); }
+  return { home: home, open: open, render: render, data: data, active: function () { return view !== "off"; }, off: function () { view = "off"; } };
+})();
+
+/* ================= WATCHLIST =================
+   Long-press (or right-click) any company name anywhere in the app -> "Add to Watchlist".
+   Any element with data-wl="name|nse|isin|bse" is a company (see wlA() in app.js).
+   Saved in ST.watch on this device. Tapping a watched company opens its research report page
+   (Reports) when one exists; otherwise a "No report yet" page. */
+var WL = (function () {
+  ST.watch = ST.watch || [];
+  function keyOf(e) { return e.isin || (e.nse ? "NSE:" + e.nse : "N:" + e.n.toLowerCase()); }
+  function parse(s) { var p = String(s || "").split("|"); return { n: p[0] || "", nse: p[1] || "", isin: p[2] || "", bse: p[3] || "" }; }
+  function idx(e) { var k = keyOf(e); for (var i = 0; i < ST.watch.length; i++) { var w = ST.watch[i]; if (keyOf(w) === k || (e.isin && w.isin === e.isin) || (e.nse && w.nse === e.nse)) return i; } return -1; }
+  function has(e) { return idx(e) >= 0; }
+  function add(e) { if (has(e)) return; e.t = Date.now(); ST.watch.unshift(e); save(); toast("★ Added to Watchlist"); beep(880, 0.06, "sine", 0.04); paint(); }
+  function remove(e) { var i = idx(e); if (i < 0) return; ST.watch.splice(i, 1); save(); toast("Removed from Watchlist"); paint(); }
+  function toggle(e) { if (has(e)) remove(e); else add(e); }
+  function paint() { $$("[data-wlbtn]").forEach(function (b) { var on = has(parse(b.dataset.wlbtn)); b.classList.toggle("on", on); b.innerHTML = icon("star") + (on ? "In Watchlist" : "Watchlist"); }); if (!$("#watch").classList.contains("hide")) render(); }
+  function btn(n, nse, isin, bse) { var d = [n || "", nse || "", isin || "", bse || ""].join("|"); return '<button class="btn wlBtn" data-wlbtn="' + esc(d) + '">' + icon("star") + "Watchlist</button>"; }
+  document.addEventListener("click", function (ev) { var b = ev.target.closest && ev.target.closest("[data-wlbtn]"); if (b) { ev.stopPropagation(); tapSound(); toggle(parse(b.dataset.wlbtn)); } }, true);
+  /* ---------- long-press menu ---------- */
+  var timer = null, sx = 0, sy = 0, blockClick = 0, menu = null;
+  function close() { if (menu) { menu.remove(); menu = null; } }
+  function openMenu(target, x, y) {
+    var e = parse(target.dataset.wl); if (!e.n) return; close(); blockClick = Date.now();
+    if (navigator.vibrate) try { navigator.vibrate(12); } catch (er) {}
+    var on = has(e); menu = document.createElement("div"); menu.className = "wlMenu";
+    menu.innerHTML = '<div class="wlMh"><b>' + esc(e.n) + "</b><small>" + esc(e.nse || (e.bse ? "BSE " + e.bse : "")) + '</small></div><button class="wlMb">' + icon("star") + (on ? "Remove from Watchlist" : "Add to Watchlist") + "</button>";
+    document.body.appendChild(menu);
+    var w = menu.offsetWidth, h = menu.offsetHeight; menu.style.left = Math.max(10, Math.min(innerWidth - w - 10, x - w / 2)) + "px"; menu.style.top = Math.max(10, Math.min(innerHeight - h - 10, y - h - 14)) + "px";
+    $(".wlMb", menu).onclick = function (ev) { ev.stopPropagation(); toggle(e); close(); };
+  }
+  document.addEventListener("pointerdown", function (ev) {
+    if (menu && !menu.contains(ev.target)) close();
+    var t = ev.target.closest && ev.target.closest("[data-wl]"); if (!t) return;
+    sx = ev.clientX; sy = ev.clientY; clearTimeout(timer);
+    timer = setTimeout(function () { openMenu(t, sx, sy); }, 520);
+  }, true);
+  document.addEventListener("pointermove", function (ev) { if (timer && (Math.abs(ev.clientX - sx) > 10 || Math.abs(ev.clientY - sy) > 10)) { clearTimeout(timer); timer = null; } }, true);
+  ["pointerup", "pointercancel"].forEach(function (k) { document.addEventListener(k, function () { clearTimeout(timer); timer = null; }, true); });
+  document.addEventListener("click", function (ev) { if (menu && menu.contains(ev.target)) return; if (Date.now() - blockClick < 700) { blockClick = 0; ev.stopPropagation(); ev.preventDefault(); } }, true);
+  document.addEventListener("contextmenu", function (ev) { var t = ev.target.closest && ev.target.closest("[data-wl]"); if (t) { ev.preventDefault(); clearTimeout(timer); openMenu(t, ev.clientX, ev.clientY); } }, true);
+  /* ---------- find a report / company data for an entry ---------- */
+  function reports() { return (window.SC_DATASETS || []).filter(function (x) { return x.kind === "report"; }); }
+  function lookup() {
+    if (!LOCK.unlocked()) return Promise.resolve({ rep: {}, co: {} });
+    var R = reports(), C = (window.SC_DATASETS || []).filter(function (x) { return x.kind === "companies"; });
+    return Promise.all(R.map(function (m) { return RP.data(m.id).then(function (d) { return [m, d]; }, function () { return null; }); }).concat(C.map(function (m) { return CO.data(m.id).then(function (d) { return [m, d]; }, function () { return null; }); })))
+      .then(function (all) {
+        var rep = {}, co = {};
+        all.forEach(function (x) { if (!x) return; var m = x[0], d = x[1];
+          if (m.kind === "report") Object.keys(d.all).forEach(function (i) { var c = d.all[i]; var v = { id: m.id, i: c.i, deep: !!c.deep, list: c.list }; rep[c.i] = rep[c.i] || v; if (c.nse) rep["NSE:" + c.nse] = rep["NSE:" + c.nse] || v; });
+          else d.cos.forEach(function (c) { var v = { id: m.id, c: c, d: d }; co[c.i] = v; if (c.nse) co["NSE:" + c.nse] = v; }); });
+        return { rep: rep, co: co };
+      });
+  }
+  function find(map, e) { return (e.isin && map[e.isin]) || (e.nse && map["NSE:" + e.nse]) || null; }
+  /* ---------- Watchlist screen ---------- */
+  var sub = null;
+  function render() {
+    var b = $("#watchBody"); sub = null;
+    if (!ST.watch.length) { b.innerHTML = '<div class="scroll lnScroll"><h1>Watchlist</h1><div class="wlEmpty">' + icon("star") + "<b>No companies yet</b><p>Long-press any company name — in chains, EQC, Data, Companies or Reports — and tap “Add to Watchlist”.</p></div></div>"; return; }
+    b.innerHTML = '<div class="scroll lnScroll"><h1>Watchlist <span class="wlN">' + ST.watch.length + '</span></h1><div class="wlList" id="wlList">' + ST.watch.map(row).join("") + "</div></div>";
+    wire();
+    lookup().then(function (L) {
+      ST.watch.forEach(function (e, i) { var r = find(L.rep, e), c = find(L.co, e), el = $('[data-wi="' + i + '"]', b); if (!el) return;
+        if (c && !e.isin) { e.isin = c.c.i; e.bse = e.bse || c.c.bse; }
+        var T = function (n) { var k = c && c.d.snap.indexOf(n); return c && k >= 0 ? c.c.t[k] : null; };
+        $(".wlS", el).innerHTML = r ? '<span class="wlTag rep">' + icon("check") + (r.deep ? "Deep report" : "Report") + "</span>" : '<span class="wlTag">No report yet</span>';
+        if (c) $(".wlK", el).innerHTML = [["Mcap", T("Market Capitalization") != null ? "₹" + Math.round(T("Market Capitalization")).toLocaleString("en-IN") + " Cr" : "–"], ["P/E", T("Price to Earning") != null ? T("Price to Earning").toFixed(1) : "–"], ["ROCE", T("Return on capital employed") != null ? T("Return on capital employed").toFixed(0) + "%" : "–"]].map(function (k) { return "<span><i>" + k[0] + "</i>" + k[1] + "</span>"; }).join("") + '<span class="wlSec">' + esc(c.c.ind || c.c.ig) + "</span>";
+        el.dataset.rep = r ? r.id + "|" + r.i : ""; el.dataset.co = c ? c.id + "|" + c.c.i : "";
+      });
+      save();
+    });
+  }
+  function row(e, i) { return '<div class="wlRow" data-wi="' + i + '"><button class="wlOpen"><span class="wlNm"><b>' + esc(e.n) + "</b><small>" + esc([e.nse, e.bse && "BSE " + e.bse].filter(Boolean).join(" · ")) + '</small></span><span class="wlK"></span><span class="wlS"><span class="wlTag">…</span></span></button><button class="iconbtn wlX" aria-label="Remove">' + icon("x") + "</button></div>"; }
+  function wire() {
+    $$(".wlRow", $("#watchBody")).forEach(function (r) { var e = ST.watch[+r.dataset.wi];
+      $(".wlX", r).onclick = function () { tapSound(); remove(e); };
+      $(".wlOpen", r).onclick = function () { tapSound(); open(e, r.dataset.rep, r.dataset.co); }; });
+  }
+  function open(e, rep, co) {
+    var back = { label: "Watchlist", fn: function () { showTab("watch"); } };
+    if (rep) { var p = rep.split("|"); showTab("data"); RP.open(p[0], p[1], back); return; }
+    var c = co ? co.split("|") : null, scr = "https://www.screener.in/company/" + encodeURIComponent(e.nse || e.bse || e.n) + "/consolidated/";
+    $("#watchBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="wlBk">' + icon("back") + 'Watchlist</button><div class="wlNo"><h1>' + esc(e.n) + '</h1><p class="muted">' + esc([e.nse && "NSE: " + e.nse, e.bse && "BSE: " + e.bse].filter(Boolean).join(" · ")) + '</p><div class="wlNoR">' + icon("note") + '<b>No report yet</b><p>This company has not been researched yet.</p></div><div class="row" style="gap:10px;flex-wrap:wrap;justify-content:center">' +
+      (c ? '<button class="btn acc" id="wlFull">' + icon("building") + "Full company page</button>" : "") + '<a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + 'Screener ↗</a><button class="btn" id="wlRm">' + icon("x") + "Remove</button></div></div></div>";
+    $("#wlBk").onclick = function () { tapSound(); render(); };
+    $("#wlRm").onclick = function () { remove(e); render(); };
+    var f = $("#wlFull"); if (f) f.onclick = function () { tapSound(); showTab("data"); CO.open(c[0], c[1], back); };
+  }
+  return { render: render, btn: btn, has: has, paint: paint, recent: function () { return !!menu || Date.now() - blockClick < 700; } };
 })();
 
 LOCK.start();
@@ -6822,7 +6947,7 @@ LOCK.start();
 function route() {
   var h = location.hash.replace(/^#/, ""), q = {}; h.split("&").forEach(function (p) { var kv = p.split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); });
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
-  if (h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "saved" || h === "settings") { showTab(h); return; }
+  if (h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "watch" || h === "saved" || h === "settings") { showTab(h); return; }
   if (q.learn === "dyk") { showTab("learn"); LN.dyk(); return; }
   if (q.data) { showTab("data"); var dm = (window.SC_DATASETS || []).filter(function (x) { return x.id === q.data; })[0]; if (dm && dm.kind === "companies") CO.open(q.data, q.co); else if (dm && dm.kind === "report") RP.open(q.data, q.co); else DT.open(q.data, q.co); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }

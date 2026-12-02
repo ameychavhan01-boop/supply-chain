@@ -29,7 +29,9 @@ var CO = (function () {
       .then(LOCK.open).then(function (z) { return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text(); })
       .then(function (t) { var d = JSON.parse(t); d.by = {}; d.cos.forEach(function (c) { d.by[c.i] = c; calc(c); }); cache[m.id] = d; return d; });
   }
-  function open(id, isin) {
+  var back = null;
+  function open(id, isin, bk) {
+    back = bk || null;
     if (typeof RP !== "undefined") RP.off();
     var m = (window.SC_DATASETS || []).filter(function (x) { return x.id === id; })[0]; if (!m) { DT.home(); return; }
     if (!LOCK.unlocked()) { LOCK.askPass(function () { open(id, isin); }); return; }
@@ -135,7 +137,7 @@ var CO = (function () {
   function finder(inp, out) {
     inp.oninput = function () { var q = inp.value.trim().toLowerCase(); if (!q) { out.classList.add("hide"); return; }
       var r = ds.cos.filter(function (c) { return (c.n + " " + c.f + " " + c.nse + " " + c.bse).toLowerCase().indexOf(q) >= 0; }).slice(0, 12);
-      out.innerHTML = r.length ? r.map(function (c) { return '<button data-c="' + c.i + '"><b>' + esc(c.n) + "</b><small>" + esc(c.nse || "BSE " + c.bse) + " · " + esc(secOf(c.s).name) + "</small></button>"; }).join("") : '<p class="muted small" style="padding:10px">No match</p>';
+      out.innerHTML = r.length ? r.map(function (c) { return '<button data-c="' + c.i + '"' + wlA(c.n, c.nse, c.i, c.bse) + '><b>' + esc(c.n) + "</b><small>" + esc(c.nse || "BSE " + c.bse) + " · " + esc(secOf(c.s).name) + "</small></button>"; }).join("") : '<p class="muted small" style="padding:10px">No match</p>';
       out.classList.remove("hide"); $$("[data-c]", out).forEach(function (b) { b.onclick = function () { tapSound(); company(b.dataset.c); }; }); };
   }
   /* ---------- Screen 2: one sector ---------- */
@@ -164,7 +166,7 @@ var CO = (function () {
     L.sort(function (a, b) { if (S.sort === "name") return d * a.n.localeCompare(b.n); var x = T(a, col[2]), y = T(b, col[2]); if (!isN(x) && !isN(y)) return 0; if (!isN(x)) return 1; if (!isN(y)) return -1; return d * (x - y); });
     var ar = function (k) { return S.sort === k ? (S.desc ? " ↓" : " ↑") : ""; };
     var h = '<table><thead><tr><th class="dtNo">#</th><th class="dtNm" data-s="name">Company' + ar("name") + '</th><th class="coSpH">Sales, 10 yrs</th>' + COLS.map(function (x) { return '<th data-s="' + x[0] + '">' + x[1] + (x[3] === "cr" ? " ₹ Cr" : "") + ar(x[0]) + "</th>"; }).join("") + "</tr></thead><tbody>";
-    h += L.map(function (c, i) { return '<tr data-c="' + c.i + '"><td class="dtNo">' + (i + 1) + '</td><td class="dtNm"><b>' + esc(c.n) + "</b><small>" + esc(c.ind || c.ig) + '</small></td><td class="coSpC">' + spark(c.y.sales) + "</td>" +
+    h += L.map(function (c, i) { return '<tr data-c="' + c.i + '"' + wlA(c.n, c.nse, c.i, c.bse) + '><td class="dtNo">' + (i + 1) + '</td><td class="dtNm"><b>' + esc(c.n) + "</b><small>" + esc(c.ind || c.ig) + '</small></td><td class="coSpC">' + spark(c.y.sales) + "</td>" +
       COLS.map(function (x) { var v = T(c, x[2]); return "<td" + (x[3] === "%c" ? ' class="' + cls(v) + '"' : "") + ">" + (x[3] === "cr" ? fmt(v, 0) : x[3].charAt(0) === "%" ? pct(v) : fmt(v)) + "</td>"; }).join("") + "</tr>"; }).join("");
     $("#coList").innerHTML = h + "</tbody></table>" + (L.length ? "" : '<div class="card" style="margin:16px">No company matches.</div>');
     $$("[data-s]", $("#coList")).forEach(function (th) { th.onclick = function () { var k = th.dataset.s; if (S.sort === k) S.desc = !S.desc; else { S.sort = k; S.desc = k !== "name"; } rows(list); }; });
@@ -218,7 +220,7 @@ var CO = (function () {
       ["Latest qtr sales", pct(T(c, "YOY Quarterly sales growth")), "vs same qtr last year"], ["Dividend yield", pct(T(c, "Dividend yield"), 2)]];
     var NAV = [["ov", "Overview"], ["ch", "Charts"], ["qt", "Quarters"], ["pl", "Profit & Loss"], ["bs", "Balance sheet"], ["cf", "Cash flow"], ["ra", "Ratios"], ["gr", "Growth"], ["pe", "Peers"]];
     var h = '<div class="coPage" id="coPage"><div class="coHdr"><button class="btn" id="coBk">' + icon("back") + esc(sc.name) + '</button><span class="coPos">' + (pos + 1) + " of " + sib.length + ' by size</span><button class="iconbtn" id="coPrev" aria-label="Previous">' + icon("back") + '</button><button class="iconbtn coNext" id="coNext" aria-label="Next">' + icon("back") + "</button>" +
-      '<span style="flex:1"></span><a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + 'Screener ↗</a>' + (ds.table ? '<button class="btn" id="coAll">' + icon("table") + "All ratios</button>" : "") + (chain ? '<button class="btn" id="coCh">' + icon("link") + "In its chain</button>" : "") + "</div>";
+      '<span style="flex:1"></span>' + WL.btn(c.n, c.nse, c.i, c.bse) + '<a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + 'Screener ↗</a>' + (ds.table ? '<button class="btn" id="coAll">' + icon("table") + "All ratios</button>" : "") + (chain ? '<button class="btn" id="coCh">' + icon("link") + "In its chain</button>" : "") + "</div>";
     h += '<header class="coHero"><div><h1>' + esc(c.f) + '</h1><p class="muted">' + esc(c.n) + (c.nse ? " · NSE: " + esc(c.nse) : "") + (c.bse ? " · BSE: " + esc(c.bse) : "") + "<br>" + esc(sc.name) + " › " + esc(c.ind || c.ig) + "</p></div>" +
       '<div class="coPx"><b>' + (isN(T(c, "Current Price")) ? "₹" + fmt(T(c, "Current Price")) : "–") + '</b><span class="' + cls(T(c, "Return over 1year")) + '">' + (isN(T(c, "Return over 1year")) ? (T(c, "Return over 1year") > 0 ? "+" : "") + pct(T(c, "Return over 1year")) + " in 1 year" : "") + '</span><small class="muted">Price on ' + esc(ds.date) + "</small></div></header>";
     h += '<nav class="coNav" id="coNav">' + NAV.map(function (x) { return '<button data-go="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</nav>";
@@ -256,11 +258,12 @@ var CO = (function () {
     var peers = ds.cos.filter(function (x) { return x.ind && x.ind === c.ind; }).sort(function (a, b) { return (T(b, "Market Capitalization") || 0) - (T(a, "Market Capitalization") || 0); });
     if (peers.length < 3) peers = sib;
     h += '<section id="co-pe"><h2>Peers <small class="muted">' + esc(peers === sib ? sc.name : c.ind) + " · " + peers.length + ' companies in this list</small></h2><div class="dtTbl coPeers"><table><thead><tr><th class="dtNm">Company</th>' + COLS.map(function (x) { return "<th>" + x[1] + "</th>"; }).join("") + "</tr></thead><tbody>" +
-      peers.slice(0, 25).map(function (p) { return '<tr data-c="' + p.i + '" class="' + (p === c ? "me" : "") + '"><td class="dtNm"><b>' + esc(p.n) + "</b><small>" + esc(p.nse || "BSE " + p.bse) + "</small></td>" + COLS.map(function (x) { var v = T(p, x[2]); return "<td" + (x[3] === "%c" ? ' class="' + cls(v) + '"' : "") + ">" + (x[3] === "cr" ? fmt(v, 0) : x[3].charAt(0) === "%" ? pct(v) : fmt(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" + (peers.length > 25 ? '<p class="small muted">Showing the 25 largest.</p>' : "") + "</section>";
+      peers.slice(0, 25).map(function (p) { return '<tr data-c="' + p.i + '"' + wlA(p.n, p.nse, p.i, p.bse) + ' class="' + (p === c ? "me" : "") + '"><td class="dtNm"><b>' + esc(p.n) + "</b><small>" + esc(p.nse || "BSE " + p.bse) + "</small></td>" + COLS.map(function (x) { var v = T(p, x[2]); return "<td" + (x[3] === "%c" ? ' class="' + cls(v) + '"' : "") + ">" + (x[3] === "cr" ? fmt(v, 0) : x[3].charAt(0) === "%" ? pct(v) : fmt(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" + (peers.length > 25 ? '<p class="small muted">Showing the 25 largest.</p>' : "") + "</section>";
     h += '<p class="small muted coFoot">Source: Screener.in table + “Export to Excel” for ' + esc(c.n) + ", downloaded " + esc(ds.date) + ". All money in ₹ crore. Every calculated number shows its formula. Facts only — not advice.</p></div>";
     body().innerHTML = h;
     var pg = $("#coPage"); pg.scrollTop = 0;
-    $("#coBk").onclick = function () { tapSound(); sector(c.s); };
+    if (back) { $("#coBk").innerHTML = icon("back") + esc(back.label); }
+    $("#coBk").onclick = function () { tapSound(); if (back) { var b = back; back = null; b.fn(); } else sector(c.s); };
     $("#coPrev").onclick = function () { tapSound(); company(sib[(pos - 1 + sib.length) % sib.length].i); };
     $("#coNext").onclick = function () { tapSound(); company(sib[(pos + 1) % sib.length].i); };
     var all = $("#coAll"); if (all) all.onclick = function () { tapSound(); DT.open(ds.table, c.i); };
@@ -273,5 +276,6 @@ var CO = (function () {
   }
   function card(t, svg) { return '<div class="coCard"><h4>' + esc(t) + "</h4>" + svg + "</div>"; }
   function render() { if (!ds) { DT.home(); return; } if (view === "co" && S.co) company(S.co); else if (view === "sector" && S.sec) sector(S.sec); else sectors(); }
-  return { open: open, render: render, active: function () { return !!ds && view !== "off"; }, off: function () { view = "off"; } };
+  function data(id) { var m = (window.SC_DATASETS || []).filter(function (x) { return x.id === id; })[0]; return m ? load(m) : Promise.reject(); }
+  return { open: open, render: render, data: data, active: function () { return !!ds && view !== "off"; }, off: function () { view = "off"; } };
 })();

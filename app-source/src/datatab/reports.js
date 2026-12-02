@@ -28,7 +28,9 @@ var RP = (function () {
     $("#rpBk").onclick = function () { tapSound(); DT.home(); };
     $$("[data-r]", body()).forEach(function (b) { b.onclick = function () { tapSound(); open(b.dataset.r); }; });
   }
-  function open(id, isin) {
+  var back = null;
+  function open(id, isin, bk) {
+    back = bk || null;
     var m = reports().filter(function (x) { return x.id === id; })[0]; if (!m) { home(); return; }
     if (!LOCK.unlocked()) { LOCK.askPass(function () { open(id, isin); }); return; }
     body().innerHTML = '<div class="dtLoad"><div class="spin"></div><p class="muted">Opening the report…</p></div>';
@@ -61,13 +63,13 @@ var RP = (function () {
     $$(".rpMini [data-c]", body()).forEach(function (b) { b.onclick = function () { tapSound(); company(b.dataset.c); }; });
     rows();
   }
-  function section(k, t, sub) { if (!R[k].length) return ""; return '<h2 class="rpH2">' + t + '</h2><p class="muted small">' + sub + '</p><div class="rpMini">' + R[k].map(function (c) { return '<button data-c="' + c.i + '">' + ring(c.score) + "<span><b>" + esc(c.n) + "</b><small>" + esc(c.ind) + "</small></span></button>"; }).join("") + "</div>"; }
+  function section(k, t, sub) { if (!R[k].length) return ""; return '<h2 class="rpH2">' + t + '</h2><p class="muted small">' + sub + '</p><div class="rpMini">' + R[k].map(function (c) { return '<button data-c="' + c.i + '"' + wlA(c.n, c.nse, c.i, c.bse) + '>' + ring(c.score) + "<span><b>" + esc(c.n) + "</b><small>" + esc(c.ind) + "</small></span></button>"; }).join("") + "</div>"; }
   function rows() {
     var L = R.picks.filter(function (c) { return (!S.conf || c.conf === S.conf) && (!S.sec || c.s === S.sec); });
     var by = { rank: function (a, b) { return a.rank - b.rank; }, mcap: function (a, b) { return (a.k.mcap || 0) - (b.k.mcap || 0); }, pe: function (a, b) { return (a.k.pe || 1e9) - (b.k.pe || 1e9); }, growth: function (a, b) { return (b.k.sg3 || -1e9) - (a.k.sg3 || -1e9); } };
     L = L.slice().sort(by[S.sort]);
     $("#rpRows").innerHTML = '<div class="rpHead"><span>#</span><span>Company</span><span>Score</span><span class="rpPBh">Growth · Quality · Cash · Value · Owners</span><span>Market cap</span><span>P/E</span><span>ROCE / ROE</span><span>Sales 3Y</span><span>Sales 12M</span><span>Confidence</span></div>' +
-      L.map(function (c) { var k = c.k; return '<button class="rpRow" data-c="' + c.i + '"><span class="rpRk">' + c.rank + '</span><span class="rpNm"><b>' + esc(c.n) + "</b><small>" + esc(c.ind) + " · " + esc(sec(c.s).name) + "</small></span>" + ring(c.score) + pillarBars(c) +
+      L.map(function (c) { var k = c.k; return '<button class="rpRow" data-c="' + c.i + '"' + wlA(c.n, c.nse, c.i, c.bse) + '><span class="rpRk">' + c.rank + '</span><span class="rpNm"><b>' + esc(c.n) + "</b><small>" + esc(c.ind) + " · " + esc(sec(c.s).name) + "</small></span>" + ring(c.score) + pillarBars(c) +
         '<span class="rpVals"><span data-l="Mcap">₹' + fmt(k.mcap, 0) + "<small> Cr</small></span><span data-l=\"P/E\">" + fmt(k.pe, 1) + '</span><span data-l="' + (c.fin ? "ROE" : "ROCE") + '">' + pct(c.fin ? k.roe : k.roce) + '</span><span data-l="Sales 3Y" class="' + cls(k.sg3) + '">' + sg(k.sg3) + '</span><span data-l="Sales 12M" class="' + cls(k.ttm_sg) + '">' + sg(k.ttm_sg) + '</span><span><span class="rpCf ' + c.conf + '">' + c.conf + "</span>" + (c.risks.length ? '<small class="rpRisk">' + c.risks.length + " to check</small>" : "") + "</span></span></button>"; }).join("") +
       (L.length ? "" : '<div class="card" style="margin-top:10px">No company matches these filters.</div>');
     $$("#rpRows [data-c]").forEach(function (b) { b.onclick = function () { tapSound(); company(b.dataset.c); }; });
@@ -89,7 +91,7 @@ var RP = (function () {
       ["Sales growth 3Y", sg(k.sg3), "CAGR"], ["Sales growth 12M", sg(k.ttm_sg), "last 4 qtrs vs 4 before"], ["Profit growth 12M", sg(k.ttm_pg)], [c.fin ? "Promoter" : "Cash ÷ profit, 5Y", c.fin ? pct(k.prom, 1) : (isN(k.conv) ? Math.round(100 * k.conv) + "%" : "–")],
       ["Promoter holding", pct(k.prom, 1), isN(k.pledge) && k.pledge > 0 ? pct(k.pledge, 1) + " pledged" : "No pledge"], ["FII + DII", pct(k.inst, 1), "lower = less discovered"]];
     var h = '<div class="scroll rpWrap"><div class="coHdr"><button class="btn" id="rpBk">' + icon("back") + 'Report</button>' + (c.list === "picks" ? '<span class="coPos">Rank ' + c.rank + " of " + R.picks.length + "</span>" : '<span class="coPos">' + (c.list === "near" ? "Close behind" : "Too new to judge") + "</span>") +
-      '<button class="iconbtn" id="rpPrev" aria-label="Previous">' + icon("back") + '</button><button class="iconbtn coNext" id="rpNext" aria-label="Next">' + icon("back") + '</button><span style="flex:1"></span><a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + "Screener ↗</a>" +
+      '<button class="iconbtn" id="rpPrev" aria-label="Previous">' + icon("back") + '</button><button class="iconbtn coNext" id="rpNext" aria-label="Next">' + icon("back") + '</button><span style="flex:1"></span>' + WL.btn(c.n, c.nse, c.i, c.bse) + '<a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + "Screener ↗</a>" +
       '<button class="btn acc" id="rpFull">' + icon("building") + "Full company page</button></div>";
     h += '<header class="rpCoHero">' + ring(c.score, 1) + '<div><span class="rpCf ' + c.conf + '">' + c.conf + " confidence</span><h1>" + esc(c.f) + '</h1><p class="muted">' + esc(c.n) + (c.nse ? " · NSE: " + esc(c.nse) : "") + (c.bse ? " · BSE: " + esc(c.bse) : "") + " · " + esc(sec(c.s).name) + "</p><p class=\"rpStory\">" + esc(c.story) + "</p></div></header>";
     h += '<div class="coKP rpKP">' + kp.map(function (x) { return '<div><span>' + x[0] + "</span><b>" + x[1] + "</b>" + (x[2] ? "<small>" + esc(x[2]) + "</small>" : "") + "</div>"; }).join("") + "</div>";
@@ -100,11 +102,13 @@ var RP = (function () {
       c.pillars.map(function (p) { return '<div class="rpPi"><div class="rpPiH"><b>' + esc(p.n) + '</b><span>' + p.w + ' points · <em>' + p.s + "</em>/100</span></div>" + p.items.map(function (it) { return '<div class="rpIt"><span>' + esc(it.l) + '</span><span class="rpIb"><i class="' + (it.r == null ? "na" : it.r >= 70 ? "hi" : it.r >= 45 ? "mid" : "lo") + '" style="width:' + (it.r == null ? 35 : Math.max(3, it.r)) + '%"></i></span><em>' + (it.r == null ? "n/a" : it.r) + "</em></div>"; }).join("") + "</div>"; }).join("") + "</div>";
     h += '<p class="small muted coFoot">Generated from Screener.in numbers of ' + esc(R.date) + ". Not a recommendation to buy or sell — study the annual report and concalls first.</p></div>";
     body().innerHTML = h; body().firstChild.scrollTop = 0;
-    $("#rpBk").onclick = function () { tapSound(); report(); };
+    if (back) $("#rpBk").innerHTML = icon("back") + esc(back.label);
+    $("#rpBk").onclick = function () { tapSound(); if (back) { var b = back; back = null; view = "off"; b.fn(); } else report(); };
     $("#rpPrev").onclick = function () { tapSound(); company(list[(pos - 1 + list.length) % list.length].i); };
     $("#rpNext").onclick = function () { tapSound(); company(list[(pos + 1) % list.length].i); };
     $("#rpFull").onclick = function () { tapSound(); view = "off"; CO.open(compId, c.i); };
   }
   function render() { if (view === "co" && R && S.co) company(S.co); else if (view === "report" && R) report(); else home(); }
-  return { home: home, open: open, render: render, active: function () { return view !== "off"; }, off: function () { view = "off"; } };
+  function data(id) { var m = reports().filter(function (x) { return x.id === id; })[0]; return m ? load(m) : Promise.reject(); }
+  return { home: home, open: open, render: render, data: data, active: function () { return view !== "off"; }, off: function () { view = "off"; } };
 })();
