@@ -6,10 +6,10 @@ Owner: Amey (JSR Enterprises). He has no coding background. Explain things in ve
 An offline iPad web app (PWA) that shows supply chains (who makes what, who depends on whom), a world map and "What if?" domino effects for stocks (India NSE + world).
 Live at: https://ameychavhan01-boop.github.io/supply-chain/
 Deep links: `#chain=chips`, `#chain=oil`, `#chain=power`, `#chain=wires`, and `&node=<id>`.
-Home-screen name: "Research Platform". Icon: round black "JSR" badge with gold ring (made by `scripts/mkicon.py`, stored in `app-source/assets/`).
+Home-screen name: "Research Platform". Icon: round black "EQ" badge, white letters, gold ring (was "JSR" until 2 Dec 2026; Amey asked for EQ everywhere in the app) (made by `scripts/mkicon.py`, stored in `app-source/assets/`).
 
 ## Screen layout (keep it clean)
-- Top row: Liquid Glass search bar in the middle; round globe "Clean view" button + round "JSR" logo in the top-right corner (always visible).
+- Top row: Liquid Glass search bar in the middle; round globe "Clean view" button + round "EQ" logo in the top-right corner (always visible).
 - Everything else sits in corners with 16px gaps. Clean view (`body.clean`) hides all overlays (Did you know, legend, tools, bottom menu, search, chain bar, mini map, zoom buttons) on the World map and in chains.
 - World map cannot zoom out past the whole world or be dragged off the map grid (`clampV` in app.js). Chains cannot zoom out past the whole chain or be dragged off the boxes (`clampT`).
 - Chains use only the Top-down view (Spider web was removed). Tapping empty space closes a What-if result.
@@ -57,7 +57,7 @@ Node: `id, lv (level id), n (name), c (2-letter country code), l (listed true/fa
 - Tell Amey in simple words what changed, then give him "Key points" to copy into Apple Notes.
 
 ## EQC (Equity Capital) — research dashboard (first tab in the bottom menu)
-- Clean dashboard: left top "Likely helped", left bottom "Likely hurt" (Indian NSE stocks only, top 5 + More), right "Today's news" (4–5 points, short term 1–4 weeks, long term 3–6 months, sources). Tap a name = why (domino path + sources + Screener link). Tap the JSR badge = animated JSR Score breakdown.
+- Clean dashboard: left top "Likely helped", left bottom "Likely hurt" (Indian NSE stocks only, top 5 + More), right "Today's news" (4–5 points, short term 1–4 weeks, long term 3–6 months, sources). Tap a name = why (domino path + sources + Screener link). Tap the EQ badge = animated EQ Score breakdown (formerly "JSR Score").
 - Amey said: NOT stock tips — never "buy/sell/recommend". Facts with sources; effects are "may" possibilities with confidence.
 - Updated automatically every day at 8:01 PM India time by a scheduled task that follows `app-source/research/README.md` and pushes to `main`.
 - Amey adds FII/DII, bulk/block deals and Screener exports to Google Drive folder "EQC Daily Data" (id 1uAQJmfH63LaT3W7GlNispZjfG35zcjqx). Keep it manual — he does not want extra websites allowed in the environment.

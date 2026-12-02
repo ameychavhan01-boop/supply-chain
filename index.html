@@ -28,7 +28,7 @@ input,textarea,select{font-family:inherit;font-size:16px;color:var(--text)}
 
 /* ---------- Top bar ---------- */
 #top{position:fixed;top:0;left:0;right:0;height:64px;padding:calc(env(safe-area-inset-top) + 10px) 20px 0;display:flex;align-items:center;justify-content:center;z-index:40;pointer-events:none}
-#logo{pointer-events:auto;position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 10px);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding-left:.08em;background:#0A0A0A;border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.08em;box-shadow:0 6px 20px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none}
+#logo{pointer-events:auto;position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 10px);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding-left:.08em;background:#0A0A0A;border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;box-shadow:0 6px 20px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none}
 #cleanBtn{pointer-events:auto;position:absolute;right:70px;top:calc(env(safe-area-inset-top) + 10px);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0A0A0A;border:1px solid rgba(255,255,255,.18);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:background .25s,color .25s,transform .12s}
 #cleanBtn svg{width:24px;height:24px}
 #cleanBtn:active{transform:scale(.92)}
@@ -272,7 +272,7 @@ svg.far .choke .spotTxt{display:none}
 body.sideOpen #worldTools{transform:translate(-436px,-82px)}
 #worldTools{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
 
-/* ---------- Clean view: only the map, the JSR logo and the globe button stay ---------- */
+/* ---------- Clean view: only the map, the EQ logo and the globe button stay ---------- */
 #fact,#legend,#tabs,#chainBar,#mini,#zoomBtns,#roleLegend,#searchWrap{transition:opacity .3s ease}
 body.clean #fact,body.clean #legend,body.clean #worldTools,body.clean #tabs,body.clean #chainBar,body.clean #mini,body.clean #zoomBtns,body.clean #roleLegend,body.clean #searchWrap{opacity:0;pointer-events:none}
 
@@ -669,7 +669,7 @@ html.light .scWrap{--sc-card:#ffffff;--sc-cell:#f3f5fa;--sc-line:rgba(15,23,42,.
 .lxCh{padding:16px 0;border-top:1px solid var(--line)}.lxCh h2{display:flex;gap:10px;align-items:center;font-size:19px;margin:0 0 10px}
 .lxCh h2>span{width:28px;height:28px;border-radius:9px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
 .lxCh p{font-size:15.5px;line-height:1.75;margin:0 0 10px}.lxPro ul{margin:0;padding-left:20px}.lxPro li{font-size:15px;line-height:1.6;margin-bottom:6px}
-.lxFS td,.lxQT td{text-align:right;font-variant-numeric:tabular-nums}.lxFS td.lxL,.lxQT td.lxL{text-align:left}.lxH td{font-weight:800;color:var(--accent);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-align:left!important}
+.lxFS td,.lxQT td{text-align:right;font-variant-numeric:tabular-nums}.lxFS td.lxL,.lxQT td.lxL{text-align:left}.lxH td{font-weight:800;color:var(--accent);font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-align:left!important}
 .lxLeg{margin:10px 0}.lxCall{max-width:900px;margin-top:6px}
 .lxLine{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}.lxLine b{font-size:13px;color:var(--muted);padding-top:3px}.lxLine p{margin:0;font-size:15.5px;line-height:1.7}
 .lxLine.an b{color:#60A5FA}.lxLine.mod p{color:var(--muted)}
@@ -790,7 +790,7 @@ html.light .scWrap{--sc-card:#ffffff;--sc-cell:#f3f5fa;--sc-line:rgba(15,23,42,.
 #lock{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .35s}
 #lock.off{opacity:0;pointer-events:none}
 .lkBox{width:min(420px,90vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
-.lkLogo{width:84px;height:84px;border-radius:50%;background:#0A0A0A;border:3px solid #D4A72C;color:#fff;font-weight:800;font-size:22px;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.lkLogo{width:84px;height:84px;border-radius:50%;background:#0A0A0A;border:3px solid #D4A72C;color:#fff;font-weight:800;font-size:27px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .lkBox form{display:flex;gap:8px;width:100%;margin-top:12px}
 .lkIn{flex:1;position:relative;display:flex}.lkIn button{position:absolute;right:6px;top:6px;height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);background:var(--panel)}
 .lkBox input{flex:1;padding-right:70px!important;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);padding:0 18px;font-size:17px;outline:none}
@@ -1003,7 +1003,7 @@ a.btn{color:var(--text);text-decoration:none}
   <div id="leftTop"></div>
   <div id="searchWrap"><input id="search" type="search" autocomplete="off" placeholder="Search company, product, country"><div id="results" class="hide"></div></div>
   <button id="cleanBtn" aria-label="Clean view" aria-pressed="false" title="Clean view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.2"/><path d="M12 2.8v18.4M2.8 12h18.4M4.3 7.4h15.4M4.3 16.6h15.4"/></svg></button>
-  <div id="logo">JSR</div>
+  <div id="logo">EQ</div>
 </div>
 
 <section id="eqc" class="screen hide"><div id="eqcBody"></div></section>
@@ -5051,7 +5051,7 @@ var CV = (function () {
     var cs = getComputedStyle(document.documentElement), bg = cs.getPropertyValue("--bg").trim(), tx = cs.getPropertyValue("--text").trim() || "#fff", acc = cs.getPropertyValue("--accent").trim();
     var title = st.chain.name + (st.wi ? " — What if " + st.wi.label + "?" : " supply chain");
     var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + Wd + '" height="' + Hd + '" viewBox="0 0 ' + Wd + " " + Hd + '"><rect width="100%" height="100%" fill="' + bg + '"/>' +
-      '<rect x="' + (Wd / 2 - 150) + '" y="26" width="300" height="40" rx="20" fill="#0A0A0A" stroke="rgba(255,255,255,.2)"/><text x="' + Wd / 2 + '" y="52" text-anchor="middle" fill="#fff" font-family="-apple-system,Helvetica,Arial" font-size="15" font-weight="700" letter-spacing="5">JSR ENTERPRISES</text>' +
+      '<rect x="' + (Wd / 2 - 150) + '" y="26" width="300" height="40" rx="20" fill="#0A0A0A" stroke="rgba(255,255,255,.2)"/><text x="' + Wd / 2 + '" y="52" text-anchor="middle" fill="#fff" font-family="-apple-system,Helvetica,Arial" font-size="15" font-weight="700" letter-spacing="5">EQ · EQUITY CAPITAL</text>' +
       '<text x="60" y="122" fill="' + tx + '" font-family="-apple-system,Helvetica,Arial" font-size="34" font-weight="800">' + esc(title) + '</text><rect x="60" y="138" width="120" height="5" rx="2.5" fill="' + acc + '"/>' +
       '<g font-family="-apple-system,Helvetica,Arial">' + new XMLSerializer().serializeToString(clone).replace(/^<g[^>]*xmlns="[^"]*"/, function (m) { return m; }) + "</g></svg>";
     var img = new Image(), url = URL.createObjectURL(new Blob([s], { type: "image/svg+xml;charset=utf-8" }));
@@ -5172,7 +5172,7 @@ function renderSettings() {
     '<h2>Privacy</h2><div class="card"><div class="setRow"><div><b>Lock app</b><div class="muted small">The app and your Data cards are locked with your password. This iPad remembers it — tap Lock to forget it here until you type it again.</div></div><button class="btn" id="lkNow">' + icon("x") + 'Lock</button></div></div>' +
     '<h2>Reset</h2><div class="card"><div class="setRow"><div><b>Reset to default</b><div class="muted small">Theme, colours, sound and view go back to default. Your notes stay.</div></div><button class="btn" id="rsSet">Reset</button></div>' +
     '<div class="setRow"><div><b>Erase my data</b><div class="muted small">Deletes notes, stars, folders and risk spots</div></div><button class="btn red" id="rsAll">Erase</button></div></div>' +
-    '<p class="muted small" style="margin:24px 0">Research Platform · JSR Enterprises · Works offline. World map shapes are simplified. Numbers marked “approx” are estimates — tap any number to see its source. Not investment advice.</p>';
+    '<p class="muted small" style="margin:24px 0">Research Platform · EQ · Works offline. World map shapes are simplified. Numbers marked “approx” are estimates — tap any number to see its source. Not investment advice.</p>';
   var b = $("#settingsBody"); b.innerHTML = h;
   $$("[data-th]", b).forEach(function (x) { x.onclick = function () { s.theme = x.dataset.th; save(); applyTheme(); renderSettings(); }; });
   $$("[data-md]", b).forEach(function (x) { x.onclick = function () { s.mode = x.dataset.md; if (s.theme === "custom") s.theme = "midnight"; save(); applyTheme(); renderSettings(); }; });
@@ -5218,7 +5218,7 @@ var EQ = (function () {
   function row(x, i, side) {
     var c = bestConf(x);
     return '<div class="eqRow" style="--i:' + i + '"><button class="eqName" data-eqs="' + side + ':' + i + '"><span class="eqN">' + (i + 1) + '</span><span class="eqT"><b>' + esc(x.n) + "</b><small>" + esc(x.t) + ' · <span class="eqC ' + c + '">' + CONFN[c] + " confidence</span></small></span></button>" +
-      '<button class="eqJ ' + side + '" data-eqj="' + side + ':' + i + '" aria-label="JSR Score ' + (x.j == null ? "not ready" : x.j) + '"><i>JSR</i>' + (x.j == null ? "–" : x.j) + "</button></div>";
+      '<button class="eqJ ' + side + '" data-eqj="' + side + ':' + i + '" aria-label="EQ Score ' + (x.j == null ? "not ready" : x.j) + '"><i>EQ</i>' + (x.j == null ? "–" : x.j) + "</button></div>";
   }
   function list(side) {
     var L = E[side], open = more[side], shown = open ? L : L.slice(0, 5);
@@ -5273,24 +5273,24 @@ var EQ = (function () {
           '<details class="eqDet"><summary>Sources (' + r.sources.length + ")</summary>" + srcList(r.sources) + "</details>" +
           '<button class="btn" data-eqch="' + r.chain + ":" + r.node + '" style="margin-top:8px">' + icon("link") + "See it in the chain</button></div>";
       }).join("") +
-      '<div class="row" style="margin-top:14px"><a class="btn acc" href="https://www.screener.in/company/' + encodeURIComponent(x.t) + '/" target="_blank" rel="noopener">Open on Screener ↗</a><button class="btn" id="eqJ2"><i style="font-style:normal;font-weight:800;font-size:11px">JSR</i> ' + (x.j == null ? "–" : x.j) + " breakdown</button></div>";
+      '<div class="row" style="margin-top:14px"><a class="btn acc" href="https://www.screener.in/company/' + encodeURIComponent(x.t) + '/" target="_blank" rel="noopener">Open on Screener ↗</a><button class="btn" id="eqJ2"><i style="font-style:normal;font-weight:800;font-size:11px">EQ</i> ' + (x.j == null ? "–" : x.j) + " breakdown</button></div>";
     openSide('<div class="t"><h2>' + esc(x.n) + '</h2><div class="muted small">NSE: ' + esc(x.t) + '</div></div><button class="iconbtn" id="eqSx">' + icon("x") + "</button>", bd);
     $("#eqSx").onclick = closeSide;
     $$("[data-eqch]", side === undefined ? document : document).forEach(function (b) { b.onclick = function () { var p = b.dataset.eqch.split(":"); closeSide(); openChain(p[0], p[1]); }; });
     $("#eqJ2").onclick = function (ev) { jsr(x, ev.currentTarget); };
   }
-  /* JSR Score breakdown — grows out of the tapped score with a smooth animation */
+  /* EQ Score breakdown — grows out of the tapped score with a smooth animation */
   function jsr(x, from) {
     var old = $("#jsrPop"); if (old) old.remove();
     var veil = $("#jsrVeil") || (function () { var v = document.createElement("div"); v.id = "jsrVeil"; document.body.appendChild(v); return v; })();
     var pop = document.createElement("div"); pop.id = "jsrPop";
     var R = 54, C = 2 * Math.PI * R, s = x.j == null ? 0 : x.j;
     var col = s >= 65 ? "var(--win)" : s <= 40 ? "var(--lose)" : "var(--accent)";
-    pop.innerHTML = '<div class="jHd"><div><b>' + esc(x.n) + '</b><small class="muted">JSR Score · ' + x.k + " of 5 parts have data</small></div><button class=\"iconbtn\" id=\"jX\">" + icon("x") + "</button></div>" +
+    pop.innerHTML = '<div class="jHd"><div><b>' + esc(x.n) + '</b><small class="muted">EQ Score · ' + x.k + " of 5 parts have data</small></div><button class=\"iconbtn\" id=\"jX\">" + icon("x") + "</button></div>" +
       '<div class="jBody"><div class="jRing"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="' + R + '" class="bg"/><circle cx="64" cy="64" r="' + R + '" class="fg" style="stroke:' + col + ";stroke-dasharray:" + C + ";stroke-dashoffset:" + C + '"/></svg><div class="jNum"><b>0</b><small>of 100</small></div></div>' +
       '<div class="jParts">' + E.parts.map(function (p, i) { var v = x.p[i];
         return '<div class="jPart" style="--d:' + (0.18 + i * 0.08) + 's"><div class="row" style="justify-content:space-between"><span>' + esc(p.name) + "</span><b>" + (v == null ? '<span class="muted">No data yet</span>' : v) + '</b></div><div class="jBar' + (v == null ? " none" : "") + '"><span style="--w:' + (v == null ? 100 : v) + '%;background:' + (v == null ? "" : v >= 65 ? "var(--win)" : v <= 40 ? "var(--lose)" : "var(--accent)") + '"></span></div><small class="muted">' + esc(p.src || "Needs a file in your Drive") + "</small></div>"; }).join("") + "</div></div>" +
-      '<p class="jNote muted small">Each part is 0–100 (50 = neutral). JSR = the average of the parts that have data. ' + (x.rw.length ? "Risk notes: " + esc(x.rw.join(", ")) + "." : "") + "</p>";
+      '<p class="jNote muted small">Each part is 0–100 (50 = neutral). EQ Score = the average of the parts that have data. ' + (x.rw.length ? "Risk notes: " + esc(x.rw.join(", ")) + "." : "") + "</p>";
     document.body.appendChild(pop);
     var b = from.getBoundingClientRect(), f = pop.getBoundingClientRect();
     var dx = b.left + b.width / 2 - (f.left + f.width / 2), dy = b.top + b.height / 2 - (f.top + f.height / 2);
@@ -6254,7 +6254,7 @@ var LOCK = (function () {
   var gate = $("#lock");
   function done() { gate.classList.add("off"); setTimeout(function () { gate.classList.add("hide"); }, 400); }
   function show() {
-    gate.innerHTML = '<div class="lkBox"><div class="lkLogo">JSR</div><h1>Research Platform</h1><p class="muted">Private app. Type your password to open it.</p>' +
+    gate.innerHTML = '<div class="lkBox"><div class="lkLogo">EQ</div><h1>Research Platform</h1><p class="muted">Private app. Type your password to open it.</p>' +
       '<form id="lkF" autocomplete="off"><div class="lkIn"><input id="lkP" type="password" inputmode="numeric" pattern="[0-9]*" placeholder="6-digit password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="lkEye">Show</button></div><button class="btn acc" id="lkGo">Unlock</button></form><p class="lkErr" id="lkE"></p>' +
       '<p class="small muted">This iPad remembers it after the first time. Settings › Privacy › Lock locks it again.</p></div>';
     var f = $("#lkF"), p = $("#lkP"), e = $("#lkE");

@@ -1048,7 +1048,7 @@ var CV = (function () {
     var cs = getComputedStyle(document.documentElement), bg = cs.getPropertyValue("--bg").trim(), tx = cs.getPropertyValue("--text").trim() || "#fff", acc = cs.getPropertyValue("--accent").trim();
     var title = st.chain.name + (st.wi ? " — What if " + st.wi.label + "?" : " supply chain");
     var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + Wd + '" height="' + Hd + '" viewBox="0 0 ' + Wd + " " + Hd + '"><rect width="100%" height="100%" fill="' + bg + '"/>' +
-      '<rect x="' + (Wd / 2 - 150) + '" y="26" width="300" height="40" rx="20" fill="#0A0A0A" stroke="rgba(255,255,255,.2)"/><text x="' + Wd / 2 + '" y="52" text-anchor="middle" fill="#fff" font-family="-apple-system,Helvetica,Arial" font-size="15" font-weight="700" letter-spacing="5">JSR ENTERPRISES</text>' +
+      '<rect x="' + (Wd / 2 - 150) + '" y="26" width="300" height="40" rx="20" fill="#0A0A0A" stroke="rgba(255,255,255,.2)"/><text x="' + Wd / 2 + '" y="52" text-anchor="middle" fill="#fff" font-family="-apple-system,Helvetica,Arial" font-size="15" font-weight="700" letter-spacing="5">EQ · EQUITY CAPITAL</text>' +
       '<text x="60" y="122" fill="' + tx + '" font-family="-apple-system,Helvetica,Arial" font-size="34" font-weight="800">' + esc(title) + '</text><rect x="60" y="138" width="120" height="5" rx="2.5" fill="' + acc + '"/>' +
       '<g font-family="-apple-system,Helvetica,Arial">' + new XMLSerializer().serializeToString(clone).replace(/^<g[^>]*xmlns="[^"]*"/, function (m) { return m; }) + "</g></svg>";
     var img = new Image(), url = URL.createObjectURL(new Blob([s], { type: "image/svg+xml;charset=utf-8" }));
@@ -1169,7 +1169,7 @@ function renderSettings() {
     '<h2>Privacy</h2><div class="card"><div class="setRow"><div><b>Lock app</b><div class="muted small">The app and your Data cards are locked with your password. This iPad remembers it — tap Lock to forget it here until you type it again.</div></div><button class="btn" id="lkNow">' + icon("x") + 'Lock</button></div></div>' +
     '<h2>Reset</h2><div class="card"><div class="setRow"><div><b>Reset to default</b><div class="muted small">Theme, colours, sound and view go back to default. Your notes stay.</div></div><button class="btn" id="rsSet">Reset</button></div>' +
     '<div class="setRow"><div><b>Erase my data</b><div class="muted small">Deletes notes, stars, folders and risk spots</div></div><button class="btn red" id="rsAll">Erase</button></div></div>' +
-    '<p class="muted small" style="margin:24px 0">Research Platform · JSR Enterprises · Works offline. World map shapes are simplified. Numbers marked “approx” are estimates — tap any number to see its source. Not investment advice.</p>';
+    '<p class="muted small" style="margin:24px 0">Research Platform · EQ · Works offline. World map shapes are simplified. Numbers marked “approx” are estimates — tap any number to see its source. Not investment advice.</p>';
   var b = $("#settingsBody"); b.innerHTML = h;
   $$("[data-th]", b).forEach(function (x) { x.onclick = function () { s.theme = x.dataset.th; save(); applyTheme(); renderSettings(); }; });
   $$("[data-md]", b).forEach(function (x) { x.onclick = function () { s.mode = x.dataset.md; if (s.theme === "custom") s.theme = "midnight"; save(); applyTheme(); renderSettings(); }; });
@@ -1215,7 +1215,7 @@ var EQ = (function () {
   function row(x, i, side) {
     var c = bestConf(x);
     return '<div class="eqRow" style="--i:' + i + '"><button class="eqName" data-eqs="' + side + ':' + i + '"><span class="eqN">' + (i + 1) + '</span><span class="eqT"><b>' + esc(x.n) + "</b><small>" + esc(x.t) + ' · <span class="eqC ' + c + '">' + CONFN[c] + " confidence</span></small></span></button>" +
-      '<button class="eqJ ' + side + '" data-eqj="' + side + ':' + i + '" aria-label="JSR Score ' + (x.j == null ? "not ready" : x.j) + '"><i>JSR</i>' + (x.j == null ? "–" : x.j) + "</button></div>";
+      '<button class="eqJ ' + side + '" data-eqj="' + side + ':' + i + '" aria-label="EQ Score ' + (x.j == null ? "not ready" : x.j) + '"><i>EQ</i>' + (x.j == null ? "–" : x.j) + "</button></div>";
   }
   function list(side) {
     var L = E[side], open = more[side], shown = open ? L : L.slice(0, 5);
@@ -1270,24 +1270,24 @@ var EQ = (function () {
           '<details class="eqDet"><summary>Sources (' + r.sources.length + ")</summary>" + srcList(r.sources) + "</details>" +
           '<button class="btn" data-eqch="' + r.chain + ":" + r.node + '" style="margin-top:8px">' + icon("link") + "See it in the chain</button></div>";
       }).join("") +
-      '<div class="row" style="margin-top:14px"><a class="btn acc" href="https://www.screener.in/company/' + encodeURIComponent(x.t) + '/" target="_blank" rel="noopener">Open on Screener ↗</a><button class="btn" id="eqJ2"><i style="font-style:normal;font-weight:800;font-size:11px">JSR</i> ' + (x.j == null ? "–" : x.j) + " breakdown</button></div>";
+      '<div class="row" style="margin-top:14px"><a class="btn acc" href="https://www.screener.in/company/' + encodeURIComponent(x.t) + '/" target="_blank" rel="noopener">Open on Screener ↗</a><button class="btn" id="eqJ2"><i style="font-style:normal;font-weight:800;font-size:11px">EQ</i> ' + (x.j == null ? "–" : x.j) + " breakdown</button></div>";
     openSide('<div class="t"><h2>' + esc(x.n) + '</h2><div class="muted small">NSE: ' + esc(x.t) + '</div></div><button class="iconbtn" id="eqSx">' + icon("x") + "</button>", bd);
     $("#eqSx").onclick = closeSide;
     $$("[data-eqch]", side === undefined ? document : document).forEach(function (b) { b.onclick = function () { var p = b.dataset.eqch.split(":"); closeSide(); openChain(p[0], p[1]); }; });
     $("#eqJ2").onclick = function (ev) { jsr(x, ev.currentTarget); };
   }
-  /* JSR Score breakdown — grows out of the tapped score with a smooth animation */
+  /* EQ Score breakdown — grows out of the tapped score with a smooth animation */
   function jsr(x, from) {
     var old = $("#jsrPop"); if (old) old.remove();
     var veil = $("#jsrVeil") || (function () { var v = document.createElement("div"); v.id = "jsrVeil"; document.body.appendChild(v); return v; })();
     var pop = document.createElement("div"); pop.id = "jsrPop";
     var R = 54, C = 2 * Math.PI * R, s = x.j == null ? 0 : x.j;
     var col = s >= 65 ? "var(--win)" : s <= 40 ? "var(--lose)" : "var(--accent)";
-    pop.innerHTML = '<div class="jHd"><div><b>' + esc(x.n) + '</b><small class="muted">JSR Score · ' + x.k + " of 5 parts have data</small></div><button class=\"iconbtn\" id=\"jX\">" + icon("x") + "</button></div>" +
+    pop.innerHTML = '<div class="jHd"><div><b>' + esc(x.n) + '</b><small class="muted">EQ Score · ' + x.k + " of 5 parts have data</small></div><button class=\"iconbtn\" id=\"jX\">" + icon("x") + "</button></div>" +
       '<div class="jBody"><div class="jRing"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="' + R + '" class="bg"/><circle cx="64" cy="64" r="' + R + '" class="fg" style="stroke:' + col + ";stroke-dasharray:" + C + ";stroke-dashoffset:" + C + '"/></svg><div class="jNum"><b>0</b><small>of 100</small></div></div>' +
       '<div class="jParts">' + E.parts.map(function (p, i) { var v = x.p[i];
         return '<div class="jPart" style="--d:' + (0.18 + i * 0.08) + 's"><div class="row" style="justify-content:space-between"><span>' + esc(p.name) + "</span><b>" + (v == null ? '<span class="muted">No data yet</span>' : v) + '</b></div><div class="jBar' + (v == null ? " none" : "") + '"><span style="--w:' + (v == null ? 100 : v) + '%;background:' + (v == null ? "" : v >= 65 ? "var(--win)" : v <= 40 ? "var(--lose)" : "var(--accent)") + '"></span></div><small class="muted">' + esc(p.src || "Needs a file in your Drive") + "</small></div>"; }).join("") + "</div></div>" +
-      '<p class="jNote muted small">Each part is 0–100 (50 = neutral). JSR = the average of the parts that have data. ' + (x.rw.length ? "Risk notes: " + esc(x.rw.join(", ")) + "." : "") + "</p>";
+      '<p class="jNote muted small">Each part is 0–100 (50 = neutral). EQ Score = the average of the parts that have data. ' + (x.rw.length ? "Risk notes: " + esc(x.rw.join(", ")) + "." : "") + "</p>";
     document.body.appendChild(pop);
     var b = from.getBoundingClientRect(), f = pop.getBoundingClientRect();
     var dx = b.left + b.width / 2 - (f.left + f.width / 2), dy = b.top + b.height / 2 - (f.top + f.height / 2);

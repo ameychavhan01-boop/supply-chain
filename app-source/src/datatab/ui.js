@@ -26,7 +26,7 @@ var LOCK = (function () {
   var gate = $("#lock");
   function done() { gate.classList.add("off"); setTimeout(function () { gate.classList.add("hide"); }, 400); }
   function show() {
-    gate.innerHTML = '<div class="lkBox"><div class="lkLogo">JSR</div><h1>Research Platform</h1><p class="muted">Private app. Type your password to open it.</p>' +
+    gate.innerHTML = '<div class="lkBox"><div class="lkLogo">EQ</div><h1>Research Platform</h1><p class="muted">Private app. Type your password to open it.</p>' +
       '<form id="lkF" autocomplete="off"><div class="lkIn"><input id="lkP" type="password" inputmode="numeric" pattern="[0-9]*" placeholder="6-digit password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="lkEye">Show</button></div><button class="btn acc" id="lkGo">Unlock</button></form><p class="lkErr" id="lkE"></p>' +
       '<p class="small muted">This iPad remembers it after the first time. Settings › Privacy › Lock locks it again.</p></div>';
     var f = $("#lkF"), p = $("#lkP"), e = $("#lkE");

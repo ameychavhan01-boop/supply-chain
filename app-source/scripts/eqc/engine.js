@@ -143,7 +143,7 @@ DAYS.forEach(d => {
   });
 });
 
-/* ---------- JSR Score parts (0-100, 50 = neutral) ---------- */
+/* ---------- EQ Score parts (0-100, 50 = neutral) ---------- */
 function pctRank(map) { const ks = Object.keys(map).filter(k => map[k] != null && isFinite(map[k])); const s = ks.map(k => map[k]).sort((a, b) => a - b); const out = {}; ks.forEach(k => { let lo = 0, hi = s.length; while (lo < hi) { const m = (lo + hi) >> 1; if (s[m] < map[k]) lo = m + 1; else hi = m; } out[k] = s.length > 1 ? Math.round(100 * lo / (s.length - 1)) : 50; }); return out; }
 const num = v => { const x = parseFloat(v); return isFinite(x) ? x : null; };
 const T = Object.keys(UNI);

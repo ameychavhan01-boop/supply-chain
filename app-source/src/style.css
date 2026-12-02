@@ -14,7 +14,7 @@ input,textarea,select{font-family:inherit;font-size:16px;color:var(--text)}
 
 /* ---------- Top bar ---------- */
 #top{position:fixed;top:0;left:0;right:0;height:64px;padding:calc(env(safe-area-inset-top) + 10px) 20px 0;display:flex;align-items:center;justify-content:center;z-index:40;pointer-events:none}
-#logo{pointer-events:auto;position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 10px);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding-left:.08em;background:#0A0A0A;border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.08em;box-shadow:0 6px 20px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none}
+#logo{pointer-events:auto;position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 10px);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding-left:.08em;background:#0A0A0A;border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;box-shadow:0 6px 20px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none}
 #cleanBtn{pointer-events:auto;position:absolute;right:70px;top:calc(env(safe-area-inset-top) + 10px);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0A0A0A;border:1px solid rgba(255,255,255,.18);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:background .25s,color .25s,transform .12s}
 #cleanBtn svg{width:24px;height:24px}
 #cleanBtn:active{transform:scale(.92)}
@@ -258,7 +258,7 @@ svg.far .choke .spotTxt{display:none}
 body.sideOpen #worldTools{transform:translate(-436px,-82px)}
 #worldTools{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
 
-/* ---------- Clean view: only the map, the JSR logo and the globe button stay ---------- */
+/* ---------- Clean view: only the map, the EQ logo and the globe button stay ---------- */
 #fact,#legend,#tabs,#chainBar,#mini,#zoomBtns,#roleLegend,#searchWrap{transition:opacity .3s ease}
 body.clean #fact,body.clean #legend,body.clean #worldTools,body.clean #tabs,body.clean #chainBar,body.clean #mini,body.clean #zoomBtns,body.clean #roleLegend,body.clean #searchWrap{opacity:0;pointer-events:none}
 
@@ -655,7 +655,7 @@ html.light .scWrap{--sc-card:#ffffff;--sc-cell:#f3f5fa;--sc-line:rgba(15,23,42,.
 .lxCh{padding:16px 0;border-top:1px solid var(--line)}.lxCh h2{display:flex;gap:10px;align-items:center;font-size:19px;margin:0 0 10px}
 .lxCh h2>span{width:28px;height:28px;border-radius:9px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
 .lxCh p{font-size:15.5px;line-height:1.75;margin:0 0 10px}.lxPro ul{margin:0;padding-left:20px}.lxPro li{font-size:15px;line-height:1.6;margin-bottom:6px}
-.lxFS td,.lxQT td{text-align:right;font-variant-numeric:tabular-nums}.lxFS td.lxL,.lxQT td.lxL{text-align:left}.lxH td{font-weight:800;color:var(--accent);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-align:left!important}
+.lxFS td,.lxQT td{text-align:right;font-variant-numeric:tabular-nums}.lxFS td.lxL,.lxQT td.lxL{text-align:left}.lxH td{font-weight:800;color:var(--accent);font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-align:left!important}
 .lxLeg{margin:10px 0}.lxCall{max-width:900px;margin-top:6px}
 .lxLine{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}.lxLine b{font-size:13px;color:var(--muted);padding-top:3px}.lxLine p{margin:0;font-size:15.5px;line-height:1.7}
 .lxLine.an b{color:#60A5FA}.lxLine.mod p{color:var(--muted)}
@@ -776,7 +776,7 @@ html.light .scWrap{--sc-card:#ffffff;--sc-cell:#f3f5fa;--sc-line:rgba(15,23,42,.
 #lock{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .35s}
 #lock.off{opacity:0;pointer-events:none}
 .lkBox{width:min(420px,90vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
-.lkLogo{width:84px;height:84px;border-radius:50%;background:#0A0A0A;border:3px solid #D4A72C;color:#fff;font-weight:800;font-size:22px;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.lkLogo{width:84px;height:84px;border-radius:50%;background:#0A0A0A;border:3px solid #D4A72C;color:#fff;font-weight:800;font-size:27px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .lkBox form{display:flex;gap:8px;width:100%;margin-top:12px}
 .lkIn{flex:1;position:relative;display:flex}.lkIn button{position:absolute;right:6px;top:6px;height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);background:var(--panel)}
 .lkBox input{flex:1;padding-right:70px!important;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);padding:0 18px;font-size:17px;outline:none}
