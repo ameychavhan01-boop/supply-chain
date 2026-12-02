@@ -27,7 +27,7 @@ var DP = (function () {
     if (a.promises && a.promises.length) h += '<div class="dpCard wide"><h3>' + icon("check") + 'Promises vs delivery</h3><div class="dpProm">' + a.promises.map(function (p) {
       return '<div class="dpP ' + (RC[p.result] || "pend") + '"><span class="dpR">' + esc(p.result) + "</span><div><b>" + esc(p.promise) + "</b><small>Said in " + esc(p.made) + "</small><p>" + esc(p.evidence) + "</p></div></div>"; }).join("") + "</div></div>";
     h += '<div class="dpGrid two">' + card("Risks", "warn", li(a.risks), "warn") +
-      card("Red-flag checks", "info", a.redflags && a.redflags.length ? '<div class="dpRF">' + a.redflags.map(function (r) { return '<div class="' + (r.ok ? "ok" : "bad") + '">' + icon(r.ok ? "check" : "warn") + "<span><b>" + esc(r.check) + "</b>" + esc(r.result) + "</span></div>"; }).join("") + "</div>" : "") + "</div>";
+      card("Red-flag checks", "info", a.redflags && a.redflags.length ? '<div class="dpRF">' + a.redflags.map(function (r) { var st = r.ok === true ? "ok" : r.ok === false ? "bad" : "na"; return '<div class="' + st + '">' + icon(st === "ok" ? "check" : st === "bad" ? "warn" : "info") + "<span><b>" + esc(r.check) + (st === "na" ? ' <em class="dpNa">not checked</em>' : "") + "</b>" + esc(r.result) + "</span></div>"; }).join("") + "</div>" : "") + "</div>";
     h += card("What to watch next", "clock", li(a.watch), "wide ask");
     h += '<details class="dpDocs"><summary>Documents read (' + a.docs.length + ")" + (a.missing && a.missing.length ? " · " + a.missing.length + " not found" : "") + "</summary><ul>" +
       a.docs.map(function (d) { return "<li>" + esc(d.type) + " — " + esc(d.period) + (d.date ? " <small>(" + esc(d.date) + ")</small>" : "") + "</li>"; }).join("") + "</ul>" +

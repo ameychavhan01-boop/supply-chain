@@ -1044,3 +1044,4 @@ body.wshow #cleanBtn{background:#fff;color:#0A0A0A;border-color:#fff}
 .dpDocs{margin:6px 0 10px;padding:12px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:13.5px}.dpDocs summary{cursor:pointer;font-weight:650}.dpDocs ul{margin:8px 0 4px;padding-left:18px;line-height:1.6}
 .coNav .dpNav{border-color:color-mix(in srgb,#A78BFA 50%,var(--line));color:#C4B5FD}.coNav .dpNav.on{background:#A78BFA;color:#120b2a}
 @media (max-width:900px){.dpGrid.two{grid-template-columns:1fr}.dpGrid{grid-template-columns:1fr}}
+.dpRF .na svg{color:var(--muted)}.dpNa{font-style:normal;font-weight:600;font-size:11px;color:var(--muted);background:var(--panel2);padding:1px 7px;border-radius:999px;margin-left:4px}
