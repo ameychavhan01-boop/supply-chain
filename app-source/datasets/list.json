@@ -49,6 +49,15 @@
   "missing": 90
  },
  {
+  "id": "book-market-wizards",
+  "kind": "book",
+  "order": 97,
+  "title": "Market Wizards",
+  "date": "3 Dec 2026",
+  "file": "data/book-market-wizards.bin",
+  "count": 17
+ },
+ {
   "id": "letters-bezos",
   "kind": "letters",
   "order": 98,
