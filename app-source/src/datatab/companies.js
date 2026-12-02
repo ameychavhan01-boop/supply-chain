@@ -271,6 +271,7 @@ var CO = (function () {
     $$("[data-go]", pg).forEach(function (bt) { bt.onclick = function () { var t = $("#co-" + bt.dataset.go); pg.scrollTo({ top: t.offsetTop - 64, behavior: "smooth" }); }; });
     $$(".coPeers tbody tr", pg).forEach(function (tr) { tr.onclick = function () { if (tr.dataset.c !== c.i) { tapSound(); company(tr.dataset.c); } }; });
     $$(".coCard", pg).forEach(tips);
+    DP.attach(pg, c.i, $("#coNav"));
     var act = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) $$("[data-go]", pg).forEach(function (bt) { bt.classList.toggle("on", "co-" + bt.dataset.go === e.target.id); }); }); }, { root: pg, rootMargin: "-15% 0px -75% 0px" });
     $$("section[id^=co-]", pg).forEach(function (s) { act.observe(s); });
   }

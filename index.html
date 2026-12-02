@@ -1033,6 +1033,31 @@ body.wshow #cleanBtn{background:#fff;color:#0A0A0A;border-color:#fff}
 .wlNoR{margin:22px 0;padding:26px;border-radius:22px;background:var(--panel);border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;gap:6px}.wlNoR svg{width:36px;height:36px;color:var(--muted)}.wlNoR b{font-size:19px}.wlNoR p{margin:0;color:var(--muted)}
 @media (max-width:900px){.wlOpen{grid-template-columns:1fr auto}.wlK{grid-column:1/-1;order:3}}
 #tabs button{min-width:86px}
+
+/* ---------- Deep report (annual reports + concalls) ---------- */
+.dpSec{margin-top:34px;padding-top:6px;border-top:1px solid var(--line)}
+.dpHead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.dpHead h2{margin:6px 0 2px}.dpKick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C4B5FD}.dpKick svg{width:15px;height:15px}
+.dpVer{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 20px;border-radius:18px;background:var(--panel);border:1px solid var(--line);min-width:130px}
+.dpVer b{font-size:22px}.dpVer small{color:var(--muted);font-size:11px}
+.dpVer.strong{border-color:rgba(34,197,94,.5)}.dpVer.strong b{color:var(--win)}.dpVer.good b{color:var(--accent)}.dpVer.mixed b{color:var(--warn)}.dpVer.weak b{color:#F87171}
+.dpDots{display:flex;gap:4px}.dpDots i{width:9px;height:9px;border-radius:50%;background:var(--panel2)}.dpDots i.on{background:var(--accent)}
+.dpSum{font-size:16.5px;line-height:1.55;margin:14px 0 16px;padding:16px 18px;border-radius:18px;background:linear-gradient(125deg,color-mix(in srgb,#A78BFA 14%,var(--panel-solid)),var(--panel-solid) 70%);border:1px solid color-mix(in srgb,#A78BFA 30%,var(--line))}
+.dpGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;margin-bottom:12px}.dpGrid.two{grid-template-columns:1fr 1fr}
+.dpCard{padding:15px 17px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.dpCard.wide{margin-bottom:12px}.dpCard h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15.5px}.dpCard h3 svg{width:18px;height:18px;color:var(--accent)}
+.dpCard ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}.dpCard li{margin-bottom:6px}.dpCard li small{display:block;color:var(--muted);font-size:12px}
+.dpCard.good{border-top:3px solid var(--win)}.dpCard.warn{border-top:3px solid var(--warn)}.dpCard.ask{border-top:3px solid #A78BFA}
+.dpProm{display:flex;flex-direction:column;gap:8px}
+.dpP{display:flex;gap:12px;padding:10px 12px;border-radius:14px;background:var(--panel2)}
+.dpP b{display:block;font-size:14px}.dpP small{color:var(--muted);font-size:12px}.dpP p{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.dpR{flex:none;align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;min-width:76px;text-align:center}
+.dpP.ok .dpR{background:rgba(34,197,94,.16);color:var(--win)}.dpP.mid .dpR{background:rgba(245,158,11,.18);color:var(--warn)}.dpP.bad .dpR{background:rgba(239,68,68,.16);color:#F87171}.dpP.pend .dpR{background:var(--panel);color:var(--muted)}
+.dpRF{display:flex;flex-direction:column;gap:7px}.dpRF>div{display:flex;gap:9px;font-size:13.5px;line-height:1.45}.dpRF svg{flex:none;width:18px;height:18px;margin-top:1px}
+.dpRF .ok svg{color:var(--win)}.dpRF .bad svg{color:#F87171}.dpRF b{display:block;font-size:13.5px}
+.dpDocs{margin:6px 0 10px;padding:12px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:13.5px}.dpDocs summary{cursor:pointer;font-weight:650}.dpDocs ul{margin:8px 0 4px;padding-left:18px;line-height:1.6}
+.coNav .dpNav{border-color:color-mix(in srgb,#A78BFA 50%,var(--line));color:#C4B5FD}.coNav .dpNav.on{background:#A78BFA;color:#120b2a}
+@media (max-width:900px){.dpGrid.two{grid-template-columns:1fr}.dpGrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -6355,7 +6380,7 @@ var DT = (function () {
       return '<button class="lnTopic dtCard" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("table") + "</span><b>" + esc(m.title) + "</b></button>";
     }
     body().innerHTML = '<div class="scroll lnScroll"><h1>Data</h1>' +
-      (LIST.length ? '<div class="lnTopics">' + repCard() + LIST.filter(function (m) { return m.kind !== "report"; }).map(card).join("") + "</div>"
+      (LIST.length ? '<div class="lnTopics">' + repCard() + LIST.filter(function (m) { return m.kind !== "report" && m.kind !== "deep"; }).map(card).join("") + "</div>"
         : '<div class="card" style="margin-top:16px">No data yet.</div>') + "</div>";
     $$("[data-ds]", body()).forEach(function (b) { b.onclick = function () { tapSound(); var m = LIST.filter(function (x) { return x.id === b.dataset.ds; })[0]; if (b.dataset.ds === "reports") RP.home(); else if (m && m.kind === "companies") CO.open(m.id); else openDs(b.dataset.ds); }; });
     function repCard() { var R = LIST.filter(function (m) { return m.kind === "report"; }); if (!R.length) return "";
@@ -6727,6 +6752,7 @@ var CO = (function () {
     $$("[data-go]", pg).forEach(function (bt) { bt.onclick = function () { var t = $("#co-" + bt.dataset.go); pg.scrollTo({ top: t.offsetTop - 64, behavior: "smooth" }); }; });
     $$(".coPeers tbody tr", pg).forEach(function (tr) { tr.onclick = function () { if (tr.dataset.c !== c.i) { tapSound(); company(tr.dataset.c); } }; });
     $$(".coCard", pg).forEach(tips);
+    DP.attach(pg, c.i, $("#coNav"));
     var act = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) $$("[data-go]", pg).forEach(function (bt) { bt.classList.toggle("on", "co-" + bt.dataset.go === e.target.id); }); }); }, { root: pg, rootMargin: "-15% 0px -75% 0px" });
     $$("section[id^=co-]", pg).forEach(function (s) { act.observe(s); });
   }
@@ -6840,6 +6866,7 @@ var RP = (function () {
       c.pillars.map(function (p) { return '<div class="rpPi"><div class="rpPiH"><b>' + esc(p.n) + '</b><span>' + p.w + ' points · <em>' + p.s + "</em>/100</span></div>" + p.items.map(function (it) { return '<div class="rpIt"><span>' + esc(it.l) + '</span><span class="rpIb"><i class="' + (it.r == null ? "na" : it.r >= 70 ? "hi" : it.r >= 45 ? "mid" : "lo") + '" style="width:' + (it.r == null ? 35 : Math.max(3, it.r)) + '%"></i></span><em>' + (it.r == null ? "n/a" : it.r) + "</em></div>"; }).join("") + "</div>"; }).join("") + "</div>";
     h += '<p class="small muted coFoot">Generated from Screener.in numbers of ' + esc(R.date) + ". Not a recommendation to buy or sell — study the annual report and concalls first.</p></div>";
     body().innerHTML = h; body().firstChild.scrollTop = 0;
+    DP.attach(body().firstChild, c.i);
     if (back) $("#rpBk").innerHTML = icon("back") + esc(back.label);
     $("#rpBk").onclick = function () { tapSound(); if (back) { var b = back; back = null; view = "off"; b.fn(); } else report(); };
     $("#rpPrev").onclick = function () { tapSound(); company(list[(pos - 1 + list.length) % list.length].i); };
@@ -6849,6 +6876,54 @@ var RP = (function () {
   function render() { if (view === "co" && R && S.co) company(S.co); else if (view === "report" && R) report(); else home(); }
   function data(id) { var m = reports().filter(function (x) { return x.id === id; })[0]; return m ? load(m) : Promise.reject(); }
   return { home: home, open: open, render: render, data: data, active: function () { return view !== "off"; }, off: function () { view = "off"; } };
+})();
+
+/* ================= DEEP REPORT (annual reports + concall transcripts) =================
+   Locked file made by scripts/data/mkdeep.py from the per-company analyses (one JSON per ISIN).
+   Shown at the bottom of the Companies page and the Reports page of a company; Watchlist tags it "Deep report". */
+var DP = (function () {
+  var cache = null, pending = null;
+  function meta() { return (window.SC_DATASETS || []).filter(function (x) { return x.kind === "deep"; })[0]; }
+  function load() {
+    if (cache) return Promise.resolve(cache); var m = meta(); if (!m || !LOCK.unlocked()) return Promise.resolve({});
+    if (pending) return pending;
+    pending = fetch(m.file).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(LOCK.open)
+      .then(function (z) { return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text(); })
+      .then(function (t) { cache = JSON.parse(t).cos; return cache; }).catch(function () { pending = null; return {}; });
+    return pending;
+  }
+  function li(xs) { return xs && xs.length ? "<ul>" + xs.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : ""; }
+  function card(t, ic, body, cls) { return body ? '<div class="dpCard' + (cls ? " " + cls : "") + '"><h3>' + icon(ic) + esc(t) + "</h3>" + body + "</div>" : ""; }
+  var RC = { Delivered: "ok", Partly: "mid", Missed: "bad", Pending: "pend" };
+  function html(a) {
+    var dots = ""; for (var i = 1; i <= 5; i++) dots += '<i class="' + (i <= (a.conviction || 0) ? "on" : "") + '"></i>';
+    var h = '<section class="dpSec" id="co-dp"><div class="dpHead"><div><span class="dpKick">' + icon("note") + "Annual report & concall analysis</span><h2>What the company’s own documents say</h2>" +
+      '<p class="muted small">Read from ' + a.docs.length + " documents · latest " + esc(a.asof || "") + "</p></div>" +
+      '<div class="dpVer ' + esc((a.verdict || "").toLowerCase()) + '"><b>' + esc(a.verdict || "–") + '</b><span class="dpDots" title="How sure: ' + (a.conviction || 0) + ' of 5">' + dots + "</span><small>how sure</small></div></div>";
+    h += '<p class="dpSum">' + esc(a.summary || "") + "</p>";
+    h += '<div class="dpGrid">' + card("Business", "box", li(a.business)) + card("Growth drivers", "up", li(a.drivers), "good") +
+      card("Management guidance", "sound", a.guidance && a.guidance.length ? "<ul>" + a.guidance.map(function (g) { return "<li><b>" + esc(g.what) + '</b><small>' + esc(g.src) + "</small></li>"; }).join("") + "</ul>" : "") +
+      card("Capacity & capex", "factory", li(a.capacity)) + card("Orders & pipeline", "list", li(a.orders)) + card("Management quality", "star", li(a.management)) + "</div>";
+    if (a.promises && a.promises.length) h += '<div class="dpCard wide"><h3>' + icon("check") + 'Promises vs delivery</h3><div class="dpProm">' + a.promises.map(function (p) {
+      return '<div class="dpP ' + (RC[p.result] || "pend") + '"><span class="dpR">' + esc(p.result) + "</span><div><b>" + esc(p.promise) + "</b><small>Said in " + esc(p.made) + "</small><p>" + esc(p.evidence) + "</p></div></div>"; }).join("") + "</div></div>";
+    h += '<div class="dpGrid two">' + card("Risks", "warn", li(a.risks), "warn") +
+      card("Red-flag checks", "info", a.redflags && a.redflags.length ? '<div class="dpRF">' + a.redflags.map(function (r) { return '<div class="' + (r.ok ? "ok" : "bad") + '">' + icon(r.ok ? "check" : "warn") + "<span><b>" + esc(r.check) + "</b>" + esc(r.result) + "</span></div>"; }).join("") + "</div>" : "") + "</div>";
+    h += card("What to watch next", "clock", li(a.watch), "wide ask");
+    h += '<details class="dpDocs"><summary>Documents read (' + a.docs.length + ")" + (a.missing && a.missing.length ? " · " + a.missing.length + " not found" : "") + "</summary><ul>" +
+      a.docs.map(function (d) { return "<li>" + esc(d.type) + " — " + esc(d.period) + (d.date ? " <small>(" + esc(d.date) + ")</small>" : "") + "</li>"; }).join("") + "</ul>" +
+      (a.missing && a.missing.length ? '<p class="small muted">Not found in the uploaded files: ' + a.missing.map(esc).join("; ") + "</p>" : "") + "</details>";
+    h += '<p class="small muted">Written from the company’s own annual reports, earnings-call transcripts and presentations. What management says is their claim, not a fact. Not advice.</p></section>';
+    return h;
+  }
+  /* put the section into a page: host = element to append to, isin = company */
+  function attach(host, isin, nav) {
+    load().then(function (D) { var a = D[isin]; if (!a || !host || !document.body.contains(host)) return;
+      var w = document.createElement("div"); w.innerHTML = html(a); var f = host.querySelector(".coFoot"); host.insertBefore(w.firstChild, f && f.parentNode === host ? f : null);
+      if (nav) { var b = document.createElement("button"); b.dataset.go = "dp"; b.className = "dpNav"; b.textContent = "Deep report"; nav.appendChild(b);
+        b.onclick = function () { var t = $("#co-dp"); var sc = t.closest(".coPage,.rpWrap,.scroll"); sc.scrollTo({ top: t.offsetTop - 64, behavior: "smooth" }); }; }
+    });
+  }
+  return { load: load, attach: attach, has: function (isin) { return !!(cache && cache[isin]); } };
 })();
 
 /* ================= WATCHLIST =================
@@ -6901,7 +6976,7 @@ var WL = (function () {
         all.forEach(function (x) { if (!x) return; var m = x[0], d = x[1];
           if (m.kind === "report") Object.keys(d.all).forEach(function (i) { var c = d.all[i]; var v = { id: m.id, i: c.i, deep: !!c.deep, list: c.list }; rep[c.i] = rep[c.i] || v; if (c.nse) rep["NSE:" + c.nse] = rep["NSE:" + c.nse] || v; });
           else d.cos.forEach(function (c) { var v = { id: m.id, c: c, d: d }; co[c.i] = v; if (c.nse) co["NSE:" + c.nse] = v; }); });
-        return { rep: rep, co: co };
+        return DP.load().then(function (D) { Object.keys(rep).forEach(function (k) { if (D[rep[k].i]) rep[k].deep = true; }); return { rep: rep, co: co }; });
       });
   }
   function find(map, e) { return (e.isin && map[e.isin]) || (e.nse && map["NSE:" + e.nse]) || null; }

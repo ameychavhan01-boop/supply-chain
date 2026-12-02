@@ -102,6 +102,7 @@ var RP = (function () {
       c.pillars.map(function (p) { return '<div class="rpPi"><div class="rpPiH"><b>' + esc(p.n) + '</b><span>' + p.w + ' points · <em>' + p.s + "</em>/100</span></div>" + p.items.map(function (it) { return '<div class="rpIt"><span>' + esc(it.l) + '</span><span class="rpIb"><i class="' + (it.r == null ? "na" : it.r >= 70 ? "hi" : it.r >= 45 ? "mid" : "lo") + '" style="width:' + (it.r == null ? 35 : Math.max(3, it.r)) + '%"></i></span><em>' + (it.r == null ? "n/a" : it.r) + "</em></div>"; }).join("") + "</div>"; }).join("") + "</div>";
     h += '<p class="small muted coFoot">Generated from Screener.in numbers of ' + esc(R.date) + ". Not a recommendation to buy or sell — study the annual report and concalls first.</p></div>";
     body().innerHTML = h; body().firstChild.scrollTop = 0;
+    DP.attach(body().firstChild, c.i);
     if (back) $("#rpBk").innerHTML = icon("back") + esc(back.label);
     $("#rpBk").onclick = function () { tapSound(); if (back) { var b = back; back = null; view = "off"; b.fn(); } else report(); };
     $("#rpPrev").onclick = function () { tapSound(); company(list[(pos - 1 + list.length) % list.length].i); };

@@ -48,7 +48,7 @@ var WL = (function () {
         all.forEach(function (x) { if (!x) return; var m = x[0], d = x[1];
           if (m.kind === "report") Object.keys(d.all).forEach(function (i) { var c = d.all[i]; var v = { id: m.id, i: c.i, deep: !!c.deep, list: c.list }; rep[c.i] = rep[c.i] || v; if (c.nse) rep["NSE:" + c.nse] = rep["NSE:" + c.nse] || v; });
           else d.cos.forEach(function (c) { var v = { id: m.id, c: c, d: d }; co[c.i] = v; if (c.nse) co["NSE:" + c.nse] = v; }); });
-        return { rep: rep, co: co };
+        return DP.load().then(function (D) { Object.keys(rep).forEach(function (k) { if (D[rep[k].i]) rep[k].deep = true; }); return { rep: rep, co: co }; });
       });
   }
   function find(map, e) { return (e.isin && map[e.isin]) || (e.nse && map["NSE:" + e.nse]) || null; }
