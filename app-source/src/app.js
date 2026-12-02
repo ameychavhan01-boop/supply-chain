@@ -67,6 +67,8 @@ var P = {
   cube: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
   flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
   rock: '<path d="M3 18l3-8 5-4 6 2 4 6-2 4z"/>',
+  bank: '<path d="M3 10h18L12 4z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+  building: '<rect x="4" y="3" width="11" height="18" rx="1"/><path d="M15 9h5v12h-5M7.5 7h4M7.5 11h4M7.5 15h4M17.5 13v.01M17.5 17v.01"/>',
   table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16"/>',
   box: '<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
   phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
@@ -1404,7 +1406,7 @@ function route() {
   var h = location.hash.replace(/^#/, ""), q = {}; h.split("&").forEach(function (p) { var kv = p.split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); });
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
   if (h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "saved" || h === "settings") { showTab(h); return; }
-  if (q.data) { showTab("data"); DT.open(q.data); return; }
+  if (q.data) { showTab("data"); var dm = (window.SC_DATASETS || []).filter(function (x) { return x.id === q.data; })[0]; if (dm && dm.kind === "companies") CO.open(q.data, q.co); else DT.open(q.data, q.co); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
   if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
   if (q.learn && window.SC_LEARN && window.SC_LEARN.pages[q.learn]) { showTab("learn"); LN.open(q.learn); return; }

@@ -21,3 +21,9 @@ No password is needed to make a card: `lock.json` holds only the public key.
 - The app front door (lock screen) checks the password by opening `check` in lock.json. The iPad keeps the private key in localStorage after the first unlock; Settings › Lock app forgets it.
 - Local test copies (file:// or localhost) skip the front door so app checks work; Data cards still need the password.
 - Change password: `SC_PASS='new password' node app-source/scripts/data/mklock.js`, then re-make every card from its CSVs (old cards will not open).
+
+## Companies card (sector pages from Screener Excel files)
+`python3 app-source/scripts/data/mkcompanies.py --csv <folder of table CSVs> --xlsx <zip or folder of Excel files> --id companies-2026-09 --source "Market cap ₹1,000–5,000 Cr" --table mc1000-5000-2026-09 --quarter "Sep 2026 quarter (Q2 FY27)" --date "2 Dec 2026"`
+- File names must stay as Screener gives them (short name). The iPad's " 2"/" 3" endings are fine. Duplicates: the one with the newest quarter wins.
+- Sectors: edit `sectors.py` (Screener Industry Group → one of 16 sectors).
+- Normal Screener differences are shown, not hidden: "Exceptional / other" (PBT not explained by expense lines) and "Minority, associates & other" (net profit − (PBT − tax)).

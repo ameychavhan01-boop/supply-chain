@@ -1,6 +1,21 @@
 [
  {
+  "id": "companies-2026-09",
+  "kind": "companies",
+  "order": 10,
+  "title": "Companies",
+  "source": "Market cap ₹1,000–5,000 Cr",
+  "table": "mc1000-5000-2026-09",
+  "quarter": "Sep 2026 quarter (Q2 FY27)",
+  "date": "2 Dec 2026",
+  "file": "data/companies-2026-09.bin",
+  "companies": 772,
+  "sectors": 16
+ },
+ {
   "id": "2026-09",
+  "kind": "table",
+  "order": 20,
   "title": "Nifty 500",
   "quarter": "Sep 2026 quarter (Q2 FY27)",
   "date": "1 Dec 2026",
@@ -8,5 +23,17 @@
   "companies": 501,
   "columns": 322,
   "missing": 63
+ },
+ {
+  "id": "mc1000-5000-2026-09",
+  "kind": "table",
+  "order": 30,
+  "title": "Market cap ₹1,000–5,000 Cr",
+  "quarter": "Sep 2026 quarter (Q2 FY27)",
+  "date": "2 Dec 2026",
+  "file": "data/mc1000-5000-2026-09.bin",
+  "companies": 772,
+  "columns": 295,
+  "missing": 90
  }
 ]

@@ -69,18 +69,23 @@ var DT = (function () {
   }
   /* ---------- Home: one card per quarter ---------- */
   function home() {
-    view = "home"; cur = null;
-    body().innerHTML = '<div class="scroll lnScroll"><h1>Data</h1><p class="muted">Your Screener downloads, joined into one big table. Locked — only your password opens it. A new card is added every quarter.</p>' +
-      (LIST.length ? '<div class="lnTopics">' + LIST.map(function (m) {
-        return '<button class="lnTopic dtCard" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("table") + "</span><b>" + esc(m.title) + "</b><small>" + esc(m.quarter) + " · downloaded " + esc(m.date) + '</small><span class="row" style="gap:6px;flex-wrap:wrap"><span class="pill a">' + m.companies + ' companies</span><span class="pill">' + m.columns + " columns</span>" + (m.missing ? '<span class="pill">' + m.missing + " columns to add</span>" : "") + "</span></button>"; }).join("") + "</div>"
+    view = "home"; cur = null; if (typeof CO !== "undefined") CO.off();
+    function card(m) {
+      if (m.kind === "companies") return '<button class="lnTopic dtCard dtCo1" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("building") + "</span><b>" + esc(m.title) + "</b><small>" + esc(m.source) + " · by sector · 10 years of results, quarters, balance sheet, cash flow, charts and checks for every company</small>" +
+        '<span class="row" style="gap:6px;flex-wrap:wrap"><span class="pill a">' + m.companies + ' companies</span><span class="pill">' + m.sectors + ' sectors</span><span class="pill">' + esc(m.quarter.split(" (")[0]) + "</span></span></button>";
+      return '<button class="lnTopic dtCard" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("table") + "</span><b>" + esc(m.title) + "</b><small>" + esc(m.quarter) + " · downloaded " + esc(m.date) + '</small><span class="row" style="gap:6px;flex-wrap:wrap"><span class="pill a">' + m.companies + ' companies</span><span class="pill">' + m.columns + " columns</span>" + (m.missing ? '<span class="pill">' + m.missing + " columns to add</span>" : "") + "</span></button>";
+    }
+    body().innerHTML = '<div class="scroll lnScroll"><h1>Data</h1><p class="muted">Your Screener downloads, joined into tables and company pages. Locked — only your password opens them. New cards are added every quarter.</p>' +
+      (LIST.length ? '<div class="lnTopics">' + LIST.map(card).join("") + "</div>"
         : '<div class="card" style="margin-top:16px">No data yet.</div>') + '<p class="small muted" style="margin-top:22px">Numbers are exactly as downloaded from Screener.in on the date shown. Money values (sales, profit, debt, market cap) are in ₹ crore, as on Screener. Facts only — not advice.</p></div>';
-    $$("[data-ds]", body()).forEach(function (b) { b.onclick = function () { tapSound(); openDs(b.dataset.ds); }; });
+    $$("[data-ds]", body()).forEach(function (b) { b.onclick = function () { tapSound(); var m = LIST.filter(function (x) { return x.id === b.dataset.ds; })[0]; if (m && m.kind === "companies") CO.open(m.id); else openDs(b.dataset.ds); }; });
   }
   function openDs(id, co) {
     var m = LIST.filter(function (x) { return x.id === id; })[0]; if (!m) { home(); return; }
     if (!LOCK.unlocked()) { LOCK.askPass(function () { openDs(id, co); }); return; }
     body().innerHTML = '<div class="dtLoad"><div class="spin"></div><p class="muted">Opening ' + esc(m.title) + "…</p></div>";
-    load(m).then(function (d) { cur = d; if (co) company(co); else table(); }).catch(function (e) { body().innerHTML = '<div class="scroll lnScroll"><button class="btn" id="dtBk">' + icon("back") + 'Data</button><div class="card" style="margin-top:16px"><b>Could not open this card.</b><p class="muted">' + esc(e.message || "Check your internet the first time you open it.") + "</p></div></div>"; $("#dtBk").onclick = home; });
+    if (typeof CO !== "undefined") CO.off();
+    load(m).then(function (d) { if (cur !== d) { S.tab = 0; S.part = 0; S.sort = null; S.q = ""; S.ig = ""; } cur = d; if (co) company(co); else table(); }).catch(function (e) { body().innerHTML = '<div class="scroll lnScroll"><button class="btn" id="dtBk">' + icon("back") + 'Data</button><div class="card" style="margin-top:16px"><b>Could not open this card.</b><p class="muted">' + esc(e.message || "Check your internet the first time you open it.") + "</p></div></div>"; $("#dtBk").onclick = home; });
   }
   /* ---------- Table ---------- */
   function tabs() { var t = cur.groups.map(function (g) { return g[0]; }); return t.concat(["★ My columns"]); }
@@ -131,7 +136,7 @@ var DT = (function () {
     if (!cols.length) { $("#dtTbl").innerHTML = '<div class="card" style="margin:16px">' + (S.tab >= cur.groups.length ? "No columns here yet. Tap the ☆ on any column heading to add it to My columns." : "No columns.") + "</div>"; return; }
     var h = '<table><thead><tr><th class="dtNo">#</th><th class="dtNm" data-sort="name">Name' + arrow("name") + "</th>" + cols.map(function (i) { var c = cur.cols[i], on = mine.indexOf(c.n) >= 0;
       return '<th data-sort="' + i + '"><span>' + esc(c.n) + (c.u ? " %" : "") + arrow(i) + '</span><button class="dtStar' + (on ? " on" : "") + '" data-star="' + esc(c.n) + '" aria-label="My columns">' + (on ? "★" : "☆") + "</button></th>"; }).join("") + "</tr></thead><tbody>";
-    h += rows.map(function (r, k) { return '<tr data-co="' + esc(r[2] || r[1]) + '"><td class="dtNo">' + (k + 1) + '</td><td class="dtNm"><b>' + esc(r[0]) + "</b><small>" + esc(r[2] || ("BSE " + r[1])) + "</small></td>" + cols.map(function (i) { return "<td>" + nf(r[off + i], cur.cols[i]) + "</td>"; }).join("") + "</tr>"; }).join("");
+    h += rows.map(function (r, k) { return '<tr data-co="' + esc(r[3]) + '"><td class="dtNo">' + (k + 1) + '</td><td class="dtNm"><b>' + esc(r[0]) + "</b><small>" + esc(r[2] || ("BSE " + r[1])) + "</small></td>" + cols.map(function (i) { return "<td>" + nf(r[off + i], cur.cols[i]) + "</td>"; }).join("") + "</tr>"; }).join("");
     $("#dtTbl").innerHTML = h + "</tbody></table>" + (rows.length ? "" : '<div class="card" style="margin:16px">No company matches. Change the search or filters.</div>');
     $$("[data-sort]", $("#dtTbl")).forEach(function (th) { th.onclick = function (e) { if (e.target.closest("[data-star]")) return; var k = th.dataset.sort === "name" ? "name" : +th.dataset.sort; if (S.sort === k) S.desc = !S.desc; else { S.sort = k; S.desc = k !== "name"; } grid(); }; });
     $$("[data-star]", $("#dtTbl")).forEach(function (b) { b.onclick = function () { var n = b.dataset.star, j = mine.indexOf(n); if (j >= 0) mine.splice(j, 1); else mine.push(n); save(); toast(j >= 0 ? "Removed from My columns" : "Added to My columns"); grid(); }; });
@@ -147,11 +152,11 @@ var DT = (function () {
   /* ---------- Company page ---------- */
   function company(code) {
     view = "co"; S.co = code;
-    var r = cur.rows.filter(function (x) { return (x[2] || x[1]) === code; })[0]; if (!r) { table(); return; }
+    var r = cur.rows.filter(function (x) { return x[3] === code || x[2] === code; })[0]; if (!r) { table(); return; } // ISIN (or old NSE links)
     var off = cur.off, nse = r[2];
     var chain = null; Object.keys(D).some(function (c) { var n = D[c].nodes.filter(function (x) { return nse && x.nse === nse; })[0]; if (n) { chain = [c, n.id]; return true; } });
     var scr = "https://www.screener.in/company/" + encodeURIComponent(nse || r[1]) + "/consolidated/";
-    var h = '<div class="scroll dtCo"><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" id="dtBk2">' + icon("back") + 'Table</button><a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + "Open on Screener ↗</a>" + (chain ? '<button class="btn" id="dtCh">' + icon("link") + "See in its chain</button>" : "") + "</div>" +
+    var h = '<div class="scroll dtCo"><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" id="dtBk2">' + icon("back") + 'Table</button><a class="btn" href="' + scr + '" target="_blank" rel="noopener">' + icon("share") + "Open on Screener ↗</a>" + (chain ? '<button class="btn" id="dtCh">' + icon("link") + "See in its chain</button>" : "") + (coCard() ? '<button class="btn acc" id="dtFull">' + icon("building") + "Full company page</button>" : "") + "</div>" +
       "<h1>" + esc(r[0]) + '</h1><p class="muted">' + [nse && "NSE: " + nse, r[1] && "BSE: " + r[1], r[3] && "ISIN: " + r[3]].filter(Boolean).map(esc).join(" · ") + "<br>" + esc(r[4]) + (r[5] ? " › " + esc(r[5]) : "") + " · " + esc(cur.meta.quarter) + ", downloaded " + esc(cur.meta.date) + "</p>";
     cur.groups.forEach(function (g) {
       h += '<h2 class="dtH">' + esc(g[0]) + "</h2>";
@@ -160,8 +165,10 @@ var DT = (function () {
     h += '<p class="small muted" style="margin:24px 0">Exactly as downloaded from Screener.in. Money values in ₹ crore. “–” means Screener had no value. Facts only — not advice.</p></div>';
     body().innerHTML = h;
     $("#dtBk2").onclick = function () { tapSound(); table(); };
+    var fb = $("#dtFull"); if (fb) fb.onclick = function () { tapSound(); CO.open(coCard().id, r[3]); };
     var ch = $("#dtCh"); if (ch) ch.onclick = function () { openChain(chain[0], chain[1]); };
   }
-  function render() { if (view === "co" && cur) company(S.co); else if (view === "table" && cur) table(); else home(); }
+  function coCard() { return cur && LIST.filter(function (x) { return x.kind === "companies" && x.table === cur.meta.id; })[0]; }
+  function render() { if (typeof CO !== "undefined" && CO.active()) { CO.render(); return; } if (view === "co" && cur) company(S.co); else if (view === "table" && cur) table(); else home(); }
   return { render: render, open: openDs, home: home };
 })();
