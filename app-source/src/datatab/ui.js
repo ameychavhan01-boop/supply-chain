@@ -173,5 +173,6 @@ var DT = (function () {
   }
   function coCard() { return cur && LIST.filter(function (x) { return x.kind === "companies" && x.table === cur.meta.id; })[0]; }
   function render() { if (typeof RP !== "undefined" && RP.active()) { RP.render(); return; } if (typeof CO !== "undefined" && CO.active()) { CO.render(); return; } if (view === "co" && cur) company(S.co); else if (view === "table" && cur) table(); else home(); }
-  return { render: render, open: openDs, home: home };
+  function data(id) { var m = LIST.filter(function (x) { return x.id === id; })[0]; return m ? load(m) : Promise.reject(new Error("no data")); }
+  return { render: render, open: openDs, home: home, data: data };
 })();

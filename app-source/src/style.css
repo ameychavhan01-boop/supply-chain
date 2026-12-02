@@ -1045,3 +1045,32 @@ body.wshow #cleanBtn{background:#fff;color:#0A0A0A;border-color:#fff}
 .coNav .dpNav{border-color:color-mix(in srgb,#A78BFA 50%,var(--line));color:#C4B5FD}.coNav .dpNav.on{background:#A78BFA;color:#120b2a}
 @media (max-width:900px){.dpGrid.two{grid-template-columns:1fr}.dpGrid{grid-template-columns:1fr}}
 .dpRF .na svg{color:var(--muted)}.dpNa{font-style:normal;font-weight:600;font-size:11px;color:var(--muted);background:var(--panel2);padding:1px 7px;border-radius:999px;margin-left:4px}
+
+/* ---------- Real company practice ---------- */
+.rqTopics{display:flex;flex-direction:column;gap:10px;margin-top:16px;max-width:760px}
+.rqTopic{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;background:var(--panel);border:1px solid var(--line);text-align:left;transition:transform .15s}
+.rqTopic:active{transform:scale(.98)}.rqTopic b{flex:1;font-size:18px}
+.rqN{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel2);font-weight:800;color:var(--muted)}
+.rqBest{padding:4px 10px;border-radius:999px;background:rgba(245,184,61,.18);color:var(--accent);font-weight:800;font-size:13px}
+.rqWrap{max-width:860px}
+.rqLesHero{margin:14px 0 12px;padding:22px 24px;border-radius:22px;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 18%,var(--panel-solid)),var(--panel-solid) 65%);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}
+.rqLesHero span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.rqLesHero h1{margin:6px 0 0}
+.rqLes{display:flex;flex-direction:column;gap:10px}
+.rqL{display:flex;gap:14px;padding:16px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.rqL>span{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-weight:800}
+.rqL b{font-size:16.5px}.rqL p{margin:5px 0 0;font-size:15.5px;line-height:1.55}
+.rqGo{margin:18px 0 30px;height:48px;font-size:16px}.rqGo svg{transform:scaleX(-1)}
+.rqTop{display:flex;align-items:center;gap:12px}.rqProg{flex:1;height:8px;border-radius:5px;background:var(--panel2);overflow:hidden}.rqProg i{display:block;height:100%;background:var(--accent);border-radius:5px;transition:width .3s}
+.rqCard{margin:14px 0 10px;padding:20px 22px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+.rqCo{display:flex;gap:10px;flex-wrap:wrap}.rqCoN{display:flex;flex-direction:column;padding:8px 14px;border-radius:12px;background:var(--panel2)}.rqCoN b{font-size:16px}.rqCoN small{color:var(--muted);font-size:12px}
+.rqFacts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.rqFacts span{display:flex;flex-direction:column;padding:8px 14px;border-radius:12px;border:1px solid var(--line)}.rqFacts i{font-style:normal;color:var(--muted);font-size:11.5px}.rqFacts b{font-size:17px;font-variant-numeric:tabular-nums}
+.rqQ{font-size:20px;line-height:1.4;margin:10px 0 14px}
+.rqOpts{display:flex;flex-direction:column;gap:8px}
+.rqOpts button{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:13px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);font-size:15.5px;line-height:1.4;transition:border-color .2s}
+.rqOpts button span{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel);font-weight:800;font-size:13px}
+.rqOpts:not(.done) button:hover{border-color:var(--accent)}
+.rqOpts button.ok{border-color:var(--win);background:rgba(34,197,94,.12)}.rqOpts button.bad{border-color:var(--lose);background:rgba(239,68,68,.12)}
+.rqWhy{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--panel2);border-left:4px solid var(--accent)}
+.rqWhy b{font-size:16px}.rqWhy b.ok,.rqRev .ok{color:var(--win)}.rqWhy b.bad{color:#F87171}.rqWhy p{margin:6px 0 12px;line-height:1.55}
+.rqDone{text-align:center;margin:24px 0}.rqScore{font-size:64px;font-weight:800;color:var(--accent)}.rqScore small{font-size:22px;color:var(--muted)}
+.rqRev{display:flex;flex-direction:column;gap:8px}.rqRevI{padding:12px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}.rqRevI p{margin:5px 0 0;font-size:14px;line-height:1.5}

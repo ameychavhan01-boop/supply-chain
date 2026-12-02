@@ -1333,9 +1333,9 @@ var LN = (function () {
     ["concall", "sound", "Concall reader", "A practice earnings-call transcript with guidance, tone and red-flag words highlighted.", true, "Practice data"],
     ["valuation", "compare", "Valuation lab", "Move sliders, watch fair value change: DCF, P/E based, P/B for banks and Reverse DCF.", true, "Practice data"],
     ["fraud", "warn", "Fraud & red-flag school", "Satyam, Yes Bank, IL&FS, DHFL, Manpasand, Gensol — the warning signs that were public before the crash.", false, "Real cases"],
-    ["cases", "check", "Case quizzes", "Look at a company's numbers — strong, careful or danger? Then see the expert view.", true, "Practice data"],
+    ["realq", "check", "Real company practice", "", false, ""],
     ["checklist", "list", "My research checklist", "A step-by-step checklist for any company. Saved on this iPad; copy to Apple Notes.", false, "Your notebook"]];
-  function go(id) { if (id === "comparison") ComparisonLab.home(); else if (id === "balancesheet") BSS.render(); else if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
+  function go(id) { if (id === "comparison") ComparisonLab.home(); else if (id === "balancesheet") BSS.render(); else if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "realq") RQ.render(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
   function sectors() {
     cur = null; var groups = {}; L.sectors.forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
     $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Sectors</h1>' +
@@ -1421,7 +1421,7 @@ function route() {
   if (q.learn === "dyk") { showTab("learn"); LN.dyk(); return; }
   if (q.data) { showTab("data"); var dm = (window.SC_DATASETS || []).filter(function (x) { return x.id === q.data; })[0]; if (dm && dm.kind === "companies") CO.open(q.data, q.co); else if (dm && dm.kind === "report") RP.open(q.data, q.co); else DT.open(q.data, q.co); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
-  if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
+  if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist", "realq"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
   if (q.learn && window.SC_LEARN && window.SC_LEARN.pages[q.learn]) { showTab("learn"); LN.open(q.learn); return; }
   showTab("world");
 }
