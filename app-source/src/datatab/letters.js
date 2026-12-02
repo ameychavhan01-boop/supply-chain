@@ -2,7 +2,11 @@
    Library (one column per author) -> reader. Letters are locked files made by scripts/data/mkletters.py
    (kind "letters"). Buffett column waits until his letters are added. Reading position saved in ST.learn.lt. */
 var LT = (function () {
-  var cache = {}, AUTH = [{ id: "bezos", n: "Jeff Bezos", role: "Founder, Amazon", mono: "JB" }, { id: "buffett", n: "Warren Buffett", role: "Chairman, Berkshire Hathaway", mono: "WB" }];
+  var cache = {}, AUTH = [{ id: "bezos", n: "Jeff Bezos", role: "Founder, Amazon", mono: "JB", kind: "Shareholder letters" },
+    { id: "buffett", n: "Warren Buffett", role: "Chairman, Berkshire Hathaway", mono: "WB", kind: "Shareholder letters", src: "Berkshire Hathaway letters" },
+    { id: "munger", n: "Charlie Munger", role: "Vice Chairman, Berkshire Hathaway · Daily Journal", mono: "CM", kind: "Letters & meeting notes", src: "Charlie Munger letters (Daily Journal / Wesco)" },
+    { id: "marks", n: "Howard Marks", role: "Co-founder, Oaktree Capital", mono: "HM", kind: "Memos", src: "Howard Marks memos" },
+    { id: "leonard", n: "Mark Leonard", role: "Founder, Constellation Software", mono: "ML", kind: "Shareholder letters", src: "Constellation Software letters" }];
   ST.learn = ST.learn || {}; ST.learn.lt = ST.learn.lt || { fs: 19, pos: {} };
   var S = ST.learn.lt;
   function body() { return $("#learnBody"); }
@@ -23,16 +27,18 @@ var LT = (function () {
     var last = S.last && cache[S.last.a] ? cache[S.last.a].letters.filter(function (l) { return l.y === S.last.y; })[0] : null;
     var h = '<div class="scroll lnScroll ltWrap"><button class="btn" id="ltBk">' + icon("back") + 'Learn</button><h1 class="ltH1">Shareholder letters</h1>';
     if (last) h += '<button class="ltCont" id="ltCont"><span class="ltContK">Continue reading</span><b>' + esc(last.title) + "</b><small>" + esc(AUTH.filter(function (a) { return a.id === S.last.a; })[0].n) + " · " + last.y + "</small>" + icon("back") + "</button>";
-    h += '<div class="ltCols">' + AUTH.map(function (a, k) { var d = D[k];
-      var head = '<header class="ltAuth"><span class="ltMono">' + a.mono + "</span><div><h2>" + esc(a.n) + "</h2><p>" + esc(a.role) + "</p>" +
-        (d ? "<small>" + d.letters.length + " letters · " + d.letters[0].y + "–" + d.letters[d.letters.length - 1].y + " · " + d.letters.reduce(function (s, l) { return s + l.words; }, 0).toLocaleString("en-IN") + " words</small>" : "") + "</div></header>";
-      if (!d) return '<section class="ltCol">' + head + '<div class="ltEmpty">' + icon("note") + "<b>Letters coming soon</b><p>Send the Berkshire Hathaway letters PDF and they will appear here.</p></div></section>";
-      return '<section class="ltCol">' + head + '<div class="ltList">' + d.letters.slice().reverse().map(function (l) {
-        return '<button class="ltRow" data-a="' + a.id + '" data-y="' + l.y + '"><span class="ltY">' + l.y + '</span><span class="ltT"><b>' + esc(l.title) + "</b><small>" + mins(l.words) + " read" + (S.pos[a.id + l.y] > 0.05 ? " · " + Math.round(100 * Math.min(1, S.pos[a.id + l.y])) + "% read" : "") + "</small></span>" + icon("back") + "</button>"; }).join("") + "</div></section>"; }).join("") + "</div></div>";
+    var sel = S.au && AUTH.some(function (a) { return a.id === S.au; }) ? S.au : "bezos", k = AUTH.map(function (a) { return a.id; }).indexOf(sel), a = AUTH[k], d = D[k];
+    h += '<div class="ltAuths">' + AUTH.map(function (x, n) { var dd = D[n]; return '<button class="ltAC' + (x.id === sel ? " on" : "") + (dd ? "" : " soon") + '" data-au="' + x.id + '"><span class="ltMono">' + x.mono + "</span><b>" + esc(x.n) + "</b><small>" + (dd ? dd.letters.length + " " + x.kind.toLowerCase() : "Coming soon") + "</small></button>"; }).join("") + "</div>";
+    h += '<section class="ltCol"><header class="ltAuth"><span class="ltMono">' + a.mono + "</span><div><h2>" + esc(a.n) + "</h2><p>" + esc(a.role) + "</p>" +
+      (d ? "<small>" + d.letters.length + " " + a.kind.toLowerCase() + " · " + d.letters[0].y + "–" + d.letters[d.letters.length - 1].y + " · " + d.letters.reduce(function (s2, l) { return s2 + l.words; }, 0).toLocaleString("en-IN") + " words</small>" : "") + "</div></header>" +
+      (d ? '<div class="ltList">' + d.letters.slice().reverse().map(function (l) {
+        return '<button class="ltRow" data-a="' + a.id + '" data-y="' + l.y + '"><span class="ltY">' + l.y + '</span><span class="ltT"><b>' + esc(l.title) + "</b><small>" + mins(l.words) + " read" + (S.pos[a.id + l.y] > 0.05 ? " · " + Math.round(100 * Math.min(1, S.pos[a.id + l.y])) + "% read" : "") + "</small></span>" + icon("back") + "</button>"; }).join("") + "</div>"
+        : '<div class="ltEmpty">' + icon("note") + "<b>Coming soon</b><p>Send the " + esc(a.src) + " PDF and they will appear here.</p></div>") + "</section></div>";
     body().innerHTML = h;
     $("#ltBk").onclick = function () { tapSound(); LN.home(); };
     var c = $("#ltCont"); if (c) c.onclick = function () { tapSound(); read(S.last.a, S.last.y, true); };
     $$("[data-y]", body()).forEach(function (b) { b.onclick = function () { tapSound(); read(b.dataset.a, +b.dataset.y); }; });
+    $$("[data-au]", body()).forEach(function (b) { b.onclick = function () { tapSound(); S.au = b.dataset.au; save(); library(D); }; });
   }
   function read(a, y, resume) {
     var d = cache[a]; if (!d) { render(); return; } var L = d.letters, i = L.map(function (l) { return l.y; }).indexOf(y); if (i < 0) return; var l = L[i], au = AUTH.filter(function (x) { return x.id === a; })[0];

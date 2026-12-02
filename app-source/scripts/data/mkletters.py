@@ -12,7 +12,10 @@ from dslist import update, lock_write
 ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("--author", required=True); ap.add_argument("--id", required=True); ap.add_argument("--date", required=True)
 a = ap.parse_args()
 AUTHORS = {"bezos": {"name": "Jeff Bezos", "org": "Amazon", "role": "Founder & CEO, Amazon"},
-           "buffett": {"name": "Warren Buffett", "org": "Berkshire Hathaway", "role": "Chairman & CEO, Berkshire Hathaway"}}
+           "buffett": {"name": "Warren Buffett", "org": "Berkshire Hathaway", "role": "Chairman & CEO, Berkshire Hathaway"},
+           "munger": {"name": "Charlie Munger", "org": "Berkshire Hathaway / Daily Journal", "role": "Vice Chairman, Berkshire Hathaway"},
+           "marks": {"name": "Howard Marks", "org": "Oaktree Capital", "role": "Co-founder, Oaktree Capital"},
+           "leonard": {"name": "Mark Leonard", "org": "Constellation Software", "role": "Founder, Constellation Software"}}
 if a.src.lower().endswith(".pdf"):
     t = tempfile.NamedTemporaryFile(suffix=".txt", delete=False).name
     subprocess.run(["pdftotext", a.src, t], check=True, stderr=subprocess.DEVNULL); text = open(t, encoding="utf-8").read(); os.unlink(t)
