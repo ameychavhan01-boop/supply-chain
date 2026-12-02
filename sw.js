@@ -1,4 +1,4 @@
-const C='supply-chain-v45';
+const C='supply-chain-v46';
 const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-512.png','./data/2026-09.bin','./data/companies-2026-09.bin','./data/mc1000-5000-2026-09.bin','./data/report-mbh-2026-12.bin'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});

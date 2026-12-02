@@ -996,6 +996,20 @@ a.btn{color:var(--text);text-decoration:none}
 .rpVals{display:contents}
 @media (max-width:1100px){.rpHead{display:none}.rpRow{grid-template-columns:30px 1fr 50px 110px;row-gap:6px}.rpVals{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px}.rpVals>span[data-l]::before{content:attr(data-l) " ";color:var(--muted);font-size:11.5px;font-weight:500}.rpVals .rpRisk{display:inline;margin-left:6px}.rpFunnel{grid-template-columns:repeat(3,1fr)}.rpCols,.rpMs{grid-template-columns:1fr}}
 .rpPB span.na{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)}
+
+/* World map: the World trade box and map buttons show only after tapping the globe (2 Dec 2026) */
+#world #legend,#world #worldTools{opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s}
+body.wshow #world #legend,body.wshow #world #worldTools{opacity:1;pointer-events:auto;transform:none}
+body.wshow #cleanBtn{background:#fff;color:#0A0A0A;border-color:#fff}
+/* Learn & Data cards: title only */
+.lnTopic{flex-direction:row;align-items:center;gap:14px;padding:18px 20px}.lnTopic b{font-size:18px}
+.lnTopics{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.dykHero{margin:14px 0 18px;padding:22px 24px;border-radius:22px;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 20%,var(--panel-solid)),var(--panel-solid) 65%);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+.dykHero span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.dykHero p{margin:8px 0 0;font-size:22px;font-weight:650;line-height:1.35}
+.dykList{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-bottom:30px}
+.dykI{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.dykI b{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:13px}
+.dykI p{margin:2px 0 0;font-size:15px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -4144,7 +4158,7 @@ function applyTheme() {
 applyTheme();
 
 /* ---------------- Tabs & routing ---------------- */
-var TABS = [["eqc", "EQC", "eqc"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["saved", "Saved", "star"], ["settings", "Settings", "gear"]];
+var TABS = [["eqc", "EQC", "eqc"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["settings", "Settings", "gear"]];
 var curTab = "world";
 $("#tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + icon(t[2]) + t[1] + "</button>"; }).join("");
 $$("#tabs button").forEach(function (b) { b.onclick = function () { tapSound(); showTab(b.dataset.t); }; });
@@ -4155,7 +4169,7 @@ function showTab(t, keepChain) {
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
   else { $("#" + t).classList.remove("hide"); }
   if (t === "chains" && (!CV.chain || keepChain === false)) renderChains();
-  if (t === "saved") renderSaved();
+  if (t === "saved") { showTab("settings"); return; }
   if (t === "eqc") EQ.render();
   if (t === "learn") LN.render();
   if (t === "data") DT.render();
@@ -4167,7 +4181,7 @@ function showTab(t, keepChain) {
 /* ================= CLEAN VIEW (round globe button) ================= */
 function onMapScreen() { return !$("#world").classList.contains("hide") || !$("#chainView").classList.contains("hide"); }
 function updClean() { var m = onMapScreen(); $("#cleanBtn").classList.toggle("hide", !m); if (!m) document.body.classList.remove("clean"); }
-$("#cleanBtn").onclick = function () { tapSound(); var on = document.body.classList.toggle("clean"); $("#results").classList.add("hide"); $("#cleanBtn").setAttribute("aria-pressed", on ? "true" : "false"); CV.reclamp(); };
+$("#cleanBtn").onclick = function () { tapSound(); if (!$("#world").classList.contains("hide")) { var sh = document.body.classList.toggle("wshow"); $("#cleanBtn").setAttribute("aria-pressed", sh ? "true" : "false"); return; } var on = document.body.classList.toggle("clean"); $("#results").classList.add("hide"); $("#cleanBtn").setAttribute("aria-pressed", on ? "true" : "false"); CV.reclamp(); };
 
 /* ================= SEARCH ================= */
 var sInp = $("#search"), sRes = $("#results");
@@ -4664,7 +4678,7 @@ var W = (function () {
   function catName(c) { return { tech: "Technology power", energy: "Energy power", materials: "Materials power", factory: "Factory power", mix: "Mixed economy" }[c] || ""; }
   /* overlays */
   var fi = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % FACTS.length;
-  $("#fact").innerHTML = '<div class="k">Did you know?</div><p>' + esc(FACTS[fi]) + "</p>";
+  $("#fact").remove(); // "Did you know" now lives in Learn
   function legend() {
     if (FL && !power && !LY.colors) {
       var it = [];
@@ -4680,11 +4694,9 @@ var W = (function () {
     $("#legend").innerHTML = h + '<div class="i muted small" style="margin-top:6px">Tap any country · pinch to zoom</div>';
   }
   legend();
-  $("#worldTools").innerHTML = '<button class="btn ghost" id="tRoutes">' + icon("routes") + 'Layers</button><button class="btn ghost" id="tPow">' + icon("star") + 'Top 10 powers</button><button class="btn ghost" id="tRisk">' + icon("pin") + 'Mark risk spot</button><button class="btn ghost" id="tIn">' + icon("plus") + '</button><button class="btn ghost" id="tOut">' + icon("minus") + '</button><button class="btn ghost" id="tHome">' + icon("fit") + "Full world</button>";
+  $("#worldTools").innerHTML = '<button class="btn ghost" id="tRoutes">' + icon("routes") + 'Layers</button><button class="btn ghost" id="tPow">' + icon("star") + 'Top 10 powers</button><button class="btn ghost" id="tHome">' + icon("fit") + "Full world</button>";
   $("#tRoutes").onclick = function () { tapSound(); openLayers(); };
   $("#tPow").onclick = function () { power = !power; this.classList.toggle("on", power); svg.classList.toggle("power", power); legend(); };
-  $("#tRisk").onclick = function () { riskMode = !riskMode; this.classList.toggle("on", riskMode); $("#riskHint").classList.toggle("hide", !riskMode); };
-  $("#tIn").onclick = function () { zoomBy(1.6); }; $("#tOut").onclick = function () { zoomBy(1 / 1.6); };
   $("#tHome").onclick = goHome;
   window.addEventListener("resize", resize);
   setTimeout(resize, 30);
@@ -5144,7 +5156,7 @@ function renderSaved() {
     var list = ST.notes.filter(function (x) { var n = NODE[x.ref]; return !noteQ || (x.text + " " + (n ? n.n : "")).toLowerCase().indexOf(noteQ.toLowerCase()) >= 0; }).sort(function (a, b) { return b.ts - a.ts; });
     h += list.length ? list.map(function (x) { var n = NODE[x.ref]; return '<div class="savedItem" data-on="' + x.ref + '" style="align-items:flex-start">' + icon("note", ' width="22" height="22"') + '<div class="grow"><b>' + esc(n ? n.n : "Note") + '</b><div class="muted small">' + fmtTime(x.ts) + '</div><div style="margin-top:6px">' + esc(x.text).replace(/\n/g, "<br>") + "</div></div></div>"; }).join("") : '<div class="empty">No notes found.</div>';
   }
-  var body = $("#savedBody"); body.innerHTML = h;
+  var body = $("#savedBox") || $("#savedBody"); body.innerHTML = h.replace("<h1>Saved</h1>", "<h2>Saved</h2>");
   $$("[data-s]", body).forEach(function (b) { b.onclick = function () { savedSeg = b.dataset.s; renderSaved(); }; });
   $$("[data-fd]", body).forEach(function (b) { b.onclick = function () { savedFolder = b.dataset.fd; renderSaved(); }; });
   var fn = $("#fdNew"); if (fn) fn.onclick = function () { openModal("New folder", '<input class="inp" id="fNm" placeholder="Folder name" style="width:100%"><div class="row" style="margin-top:12px"><button class="btn acc" id="fOk">Create</button></div>'); $("#fOk").onclick = function () { var nm = $("#fNm").value.trim(); if (!nm) return; ST.folders.push({ id: "f" + Date.now(), name: nm, items: [] }); save(); closeModal(); renderSaved(); }; };
@@ -5159,7 +5171,7 @@ function renderSaved() {
 var UPDATE_MSG = "Please update my Supply Chain app (GitHub repo: supply-chain). Refresh market caps, revenues and market shares with sources, add new history events, and keep my design the same. Current data version: " + window.SC_DATA_VERSION + ".";
 function renderSettings() {
   var s = ST.set;
-  var h = '<h1>Settings</h1><h2>Colour theme</h2><div class="swatches">' + Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<button class="sw ' + (s.theme === k ? "on" : "") + '" data-th="' + k + '"><div class="pv" style="background:' + (s.mode === "light" ? t.light : t.dark) + '"><i style="background:' + t.accent + '"></i></div><b>' + t.name + "</b></button>"; }).join("") +
+  var h = '<h1>Settings</h1><div id="savedBox"></div><h2>Colour theme</h2><div class="swatches">' + Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<button class="sw ' + (s.theme === k ? "on" : "") + '" data-th="' + k + '"><div class="pv" style="background:' + (s.mode === "light" ? t.light : t.dark) + '"><i style="background:' + t.accent + '"></i></div><b>' + t.name + "</b></button>"; }).join("") +
     '<button class="sw ' + (s.theme === "custom" ? "on" : "") + '" data-th="custom"><div class="pv" style="background:' + s.bg + '"><i style="background:' + s.accent + '"></i></div><b>Custom</b></button></div>' +
     '<div class="card" style="margin-top:14px"><div class="setRow"><div><b>Mode</b><div class="muted small">Dark or light</div></div><div class="seg"><button data-md="dark" class="' + (s.mode === "dark" ? "on" : "") + '">Dark</button><button data-md="light" class="' + (s.mode === "light" ? "on" : "") + '">Light</button></div></div>' +
     '<div class="setRow"><div><b>Custom background colour</b><div class="muted small">Used when theme is Custom</div></div><input type="color" id="cBg" value="' + s.bg + '"></div>' +
@@ -5174,6 +5186,7 @@ function renderSettings() {
     '<div class="setRow"><div><b>Erase my data</b><div class="muted small">Deletes notes, stars, folders and risk spots</div></div><button class="btn red" id="rsAll">Erase</button></div></div>' +
     '<p class="muted small" style="margin:24px 0">Research Platform · EQ · Works offline. World map shapes are simplified. Numbers marked “approx” are estimates — tap any number to see its source. Not investment advice.</p>';
   var b = $("#settingsBody"); b.innerHTML = h;
+  renderSaved(); // Saved now lives at the top of Settings
   $$("[data-th]", b).forEach(function (x) { x.onclick = function () { s.theme = x.dataset.th; save(); applyTheme(); renderSettings(); }; });
   $$("[data-md]", b).forEach(function (x) { x.onclick = function () { s.mode = x.dataset.md; if (s.theme === "custom") s.theme = "midnight"; save(); applyTheme(); renderSettings(); }; });
   $("#cBg").oninput = function () { s.bg = this.value; s.theme = "custom"; save(); applyTheme(); }; $("#cBg").onchange = renderSettings;
@@ -5318,12 +5331,14 @@ var LN = (function () {
     return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\{([a-z0-9_]+)\}/gi, function (m, k) { var i = keys.indexOf(k); return i < 0 ? "" : '<button class="cite" data-cite="' + k + '">' + (i + 1) + "</button>"; }); }
   function home() {
     var ready = L.sectors.filter(function (s) { return s.ready; }).length;
-    $("#learnBody").innerHTML = '<div class="scroll lnScroll"><h1>Learn</h1><p class="muted">Teach yourself, one topic at a time. Every fact has a source.</p>' +
-      '<div class="lnTopics"><button class="lnTopic" id="lnSec"><span class="lnTI">' + icon("list") + '</span><b>Sectors</b><small>How each industry works, the numbers that matter, risks, real Indian companies and a quiz.</small><span class="pill a">' + ready + " of " + L.sectors.length + " ready</span></button>" +
-      '<button class="lnTopic" id="lnScr"><span class="lnTI">' + icon("search") + '</span><b>Screener</b><small>A practice company page laid out like Screener.in — tap any word or number to learn exactly what it means and how to read it. 7 company types.</small><span class="pill a">Practice data</span></button>' +
-      X.map(function (x) { var p = x[0] === "fraud" && L.pages.fraud ? prog("fraud") : null; return '<button class="lnTopic" data-lx="' + x[0] + '"><span class="lnTI">' + icon(x[1]) + "</span><b>" + x[2] + "</b><small>" + x[3] + '</small><span class="pill' + (x[4] ? " a" : "") + '">' + (p ? p + "% read" : x[5]) + "</span></button>"; }).join("") + "</div></div>";
+    $("#learnBody").innerHTML = '<div class="scroll lnScroll"><h1>Learn</h1>' +
+      '<div class="lnTopics"><button class="lnTopic" id="lnSec"><span class="lnTI">' + icon("list") + '</span><b>Sectors</b></button>' +
+      '<button class="lnTopic" id="lnDyk"><span class="lnTI">' + icon("info") + '</span><b>Did you know?</b></button>' +
+      '<button class="lnTopic" id="lnScr"><span class="lnTI">' + icon("search") + '</span><b>Screener</b></button>' +
+      X.map(function (x) { var p = x[0] === "fraud" && L.pages.fraud ? prog("fraud") : null; return '<button class="lnTopic" data-lx="' + x[0] + '"><span class="lnTI">' + icon(x[1]) + "</span><b>" + x[2] + "</b></button>"; }).join("") + "</div></div>";
     $("#lnSec").onclick = function () { tapSound(); sectors(); };
     $("#lnScr").onclick = function () { tapSound(); SCR.render(); };
+    $("#lnDyk").onclick = function () { tapSound(); dyk(); };
     $$("[data-lx]", $("#learnBody")).forEach(function (b) { b.onclick = function () { tapSound(); go(b.dataset.lx); }; });
   }
   var X = [["balancesheet", "box", "Balance sheet school", "Become a professional balance-sheet reader: 14 lessons, 7 real balance sheets to explore and unlimited drills.", false, "Real data"],
@@ -5338,11 +5353,20 @@ var LN = (function () {
   function go(id) { if (id === "comparison") ComparisonLab.home(); else if (id === "balancesheet") BSS.render(); else if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
   function sectors() {
     cur = null; var groups = {}; L.sectors.forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
-    $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Sectors</h1><p class="muted">Every sector works differently. Pick one and read it from top to bottom.</p>' +
+    $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Sectors</h1>' +
       Object.keys(groups).map(function (g) { return '<h3 class="lnG">' + esc(g) + '</h3><div class="lnGrid">' + groups[g].map(function (s) { var p = prog(s.id);
         return '<button class="lnSector' + (s.ready ? "" : " soon") + '" data-sec="' + s.id + '"><span class="lnIc">' + icon(s.icon) + "</span><span class=\"lnSt\"><b>" + esc(s.name) + "</b><small>" + (s.ready ? (p ? p + "% read" : "Ready to read") : "Coming soon") + "</small></span>" + (s.ready ? '<span class="lnBar"><i style="width:' + p + '%"></i></span>' : "") + "</button>"; }).join("") + "</div>"; }).join("") + "</div>";
     $("#lnBack").onclick = home;
     $$("[data-sec]", $("#learnBody")).forEach(function (b) { b.onclick = function () { var s = b.dataset.sec; if (!L.pages[s]) { toast("Coming soon"); return; } tapSound(); page(s); }; });
+  }
+  /* Did you know? — 25 facts (the same checked facts the World map used to show) */
+  var DYK = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 30];
+  function dyk() {
+    cur = null; var day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % DYK.length;
+    $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Did you know?</h1>' +
+      '<div class="dykHero"><span>Fact of the day</span><p>' + esc(FACTS[DYK[day] - 1]) + '</p></div><div class="dykList">' +
+      DYK.map(function (n, i) { return '<div class="dykI"><b>' + (i + 1) + "</b><p>" + esc(FACTS[n - 1]) + "</p></div>"; }).join("") + "</div></div>";
+    $("#lnBack").onclick = home;
   }
   function block(b, P) {
     if (b.t === "p") return "<p>" + md(b.x, P) + "</p>";
@@ -5395,7 +5419,7 @@ var LN = (function () {
     var act = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) $$("[data-go]", $("#learnBody")).forEach(function (b) { b.classList.toggle("on", "ln-" + b.dataset.go === e.target.id); }); }); }, { root: main, rootMargin: "-20% 0px -70% 0px" });
     $$(".lnSec", main).forEach(function (x) { act.observe(x); });
   }
-  return { render: function () { if (cur && L.pages[cur]) page(cur); else home(); }, open: page, sectors: sectors, home: function () { cur = null; home(); }, go: go };
+  return { render: function () { if (cur && L.pages[cur]) page(cur); else home(); }, open: page, sectors: sectors, home: function () { cur = null; home(); }, go: go, dyk: dyk };
 })();
 
 
@@ -6301,16 +6325,15 @@ var DT = (function () {
   function home() {
     view = "home"; cur = null; if (typeof CO !== "undefined") CO.off(); if (typeof RP !== "undefined") RP.off();
     function card(m) {
-      if (m.kind === "companies") return '<button class="lnTopic dtCard dtCo1" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("building") + "</span><b>" + esc(m.title) + "</b><small>" + esc(m.source) + " · by sector · 10 years of results, quarters, balance sheet, cash flow, charts and checks for every company</small>" +
-        '<span class="row" style="gap:6px;flex-wrap:wrap"><span class="pill a">' + m.companies + ' companies</span><span class="pill">' + m.sectors + ' sectors</span><span class="pill">' + esc(m.quarter.split(" (")[0]) + "</span></span></button>";
-      return '<button class="lnTopic dtCard" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("table") + "</span><b>" + esc(m.title) + "</b><small>" + esc(m.quarter) + " · downloaded " + esc(m.date) + '</small><span class="row" style="gap:6px;flex-wrap:wrap"><span class="pill a">' + m.companies + ' companies</span><span class="pill">' + m.columns + " columns</span>" + (m.missing ? '<span class="pill">' + m.missing + " columns to add</span>" : "") + "</span></button>";
+      if (m.kind === "companies") return '<button class="lnTopic dtCard dtCo1" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("building") + "</span><b>" + esc(m.title) + "</b></button>";
+      return '<button class="lnTopic dtCard" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("table") + "</span><b>" + esc(m.title) + "</b></button>";
     }
-    body().innerHTML = '<div class="scroll lnScroll"><h1>Data</h1><p class="muted">Your Screener downloads, joined into tables and company pages. Locked — only your password opens them. New cards are added every quarter.</p>' +
+    body().innerHTML = '<div class="scroll lnScroll"><h1>Data</h1>' +
       (LIST.length ? '<div class="lnTopics">' + repCard() + LIST.filter(function (m) { return m.kind !== "report"; }).map(card).join("") + "</div>"
-        : '<div class="card" style="margin-top:16px">No data yet.</div>') + '<p class="small muted" style="margin-top:22px">Numbers are exactly as downloaded from Screener.in on the date shown. Money values (sales, profit, debt, market cap) are in ₹ crore, as on Screener. Facts only — not advice.</p></div>';
+        : '<div class="card" style="margin-top:16px">No data yet.</div>') + "</div>";
     $$("[data-ds]", body()).forEach(function (b) { b.onclick = function () { tapSound(); var m = LIST.filter(function (x) { return x.id === b.dataset.ds; })[0]; if (b.dataset.ds === "reports") RP.home(); else if (m && m.kind === "companies") CO.open(m.id); else openDs(b.dataset.ds); }; });
     function repCard() { var R = LIST.filter(function (m) { return m.kind === "report"; }); if (!R.length) return "";
-      return '<button class="lnTopic dtCard dtRep" data-ds="reports"><span class="lnTI">' + icon("star") + "</span><b>Reports</b><small>" + R.map(function (m) { return esc(m.head) + " · " + m.picked + " companies · " + esc(m.date); }).join("<br>") + '</small><span class="row" style="gap:6px;flex-wrap:wrap"><span class="pill a">' + R.length + " report" + (R.length > 1 ? "s" : "") + "</span></span></button>"; }
+      return '<button class="lnTopic dtCard dtRep" data-ds="reports"><span class="lnTI">' + icon("star") + "</span><b>Reports</b></button>"; }
   }
   function openDs(id, co) {
     var m = LIST.filter(function (x) { return x.id === id; })[0]; if (!m) { home(); return; }
@@ -6708,7 +6731,7 @@ var RP = (function () {
   function home() {
     view = "home"; R = null;
     var L = reports();
-    body().innerHTML = '<div class="scroll lnScroll"><button class="btn" id="rpBk">' + icon("back") + 'Data</button><h1 style="margin-top:14px">Reports</h1><p class="muted">Research reports built from your Screener data. Locked — only your password opens them.</p><div class="rpList">' +
+    body().innerHTML = '<div class="scroll lnScroll"><button class="btn" id="rpBk">' + icon("back") + 'Data</button><h1 style="margin-top:14px">Reports</h1><div class="rpList">' +
       L.map(function (m) { return '<button class="rpBox" data-r="' + esc(m.id) + '"><span class="rpBoxI">' + icon("star") + '</span><span class="rpBoxT"><b>' + esc(m.head) + "</b><span>" + m.picked + " companies picked · from the " + esc((window.SC_DATASETS || []).filter(function (x) { return x.id === m.companies; }).map(function (x) { return x.source; })[0] || "") + ' list</span><small>' + esc(m.date) + '</small></span><span class="rpBoxA">' + icon("back") + "</span></button>"; }).join("") + "</div></div>";
     $("#rpBk").onclick = function () { tapSound(); DT.home(); };
     $$("[data-r]", body()).forEach(function (b) { b.onclick = function () { tapSound(); open(b.dataset.r); }; });
@@ -6800,6 +6823,7 @@ function route() {
   var h = location.hash.replace(/^#/, ""), q = {}; h.split("&").forEach(function (p) { var kv = p.split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); });
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
   if (h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "saved" || h === "settings") { showTab(h); return; }
+  if (q.learn === "dyk") { showTab("learn"); LN.dyk(); return; }
   if (q.data) { showTab("data"); var dm = (window.SC_DATASETS || []).filter(function (x) { return x.id === q.data; })[0]; if (dm && dm.kind === "companies") CO.open(q.data, q.co); else if (dm && dm.kind === "report") RP.open(q.data, q.co); else DT.open(q.data, q.co); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
   if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }

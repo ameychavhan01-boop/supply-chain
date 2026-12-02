@@ -23,7 +23,7 @@ var RP = (function () {
   function home() {
     view = "home"; R = null;
     var L = reports();
-    body().innerHTML = '<div class="scroll lnScroll"><button class="btn" id="rpBk">' + icon("back") + 'Data</button><h1 style="margin-top:14px">Reports</h1><p class="muted">Research reports built from your Screener data. Locked — only your password opens them.</p><div class="rpList">' +
+    body().innerHTML = '<div class="scroll lnScroll"><button class="btn" id="rpBk">' + icon("back") + 'Data</button><h1 style="margin-top:14px">Reports</h1><div class="rpList">' +
       L.map(function (m) { return '<button class="rpBox" data-r="' + esc(m.id) + '"><span class="rpBoxI">' + icon("star") + '</span><span class="rpBoxT"><b>' + esc(m.head) + "</b><span>" + m.picked + " companies picked · from the " + esc((window.SC_DATASETS || []).filter(function (x) { return x.id === m.companies; }).map(function (x) { return x.source; })[0] || "") + ' list</span><small>' + esc(m.date) + '</small></span><span class="rpBoxA">' + icon("back") + "</span></button>"; }).join("") + "</div></div>";
     $("#rpBk").onclick = function () { tapSound(); DT.home(); };
     $$("[data-r]", body()).forEach(function (b) { b.onclick = function () { tapSound(); open(b.dataset.r); }; });

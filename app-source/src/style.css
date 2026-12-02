@@ -982,3 +982,17 @@ a.btn{color:var(--text);text-decoration:none}
 .rpVals{display:contents}
 @media (max-width:1100px){.rpHead{display:none}.rpRow{grid-template-columns:30px 1fr 50px 110px;row-gap:6px}.rpVals{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px}.rpVals>span[data-l]::before{content:attr(data-l) " ";color:var(--muted);font-size:11.5px;font-weight:500}.rpVals .rpRisk{display:inline;margin-left:6px}.rpFunnel{grid-template-columns:repeat(3,1fr)}.rpCols,.rpMs{grid-template-columns:1fr}}
 .rpPB span.na{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)}
+
+/* World map: the World trade box and map buttons show only after tapping the globe (2 Dec 2026) */
+#world #legend,#world #worldTools{opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s}
+body.wshow #world #legend,body.wshow #world #worldTools{opacity:1;pointer-events:auto;transform:none}
+body.wshow #cleanBtn{background:#fff;color:#0A0A0A;border-color:#fff}
+/* Learn & Data cards: title only */
+.lnTopic{flex-direction:row;align-items:center;gap:14px;padding:18px 20px}.lnTopic b{font-size:18px}
+.lnTopics{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.dykHero{margin:14px 0 18px;padding:22px 24px;border-radius:22px;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 20%,var(--panel-solid)),var(--panel-solid) 65%);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+.dykHero span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.dykHero p{margin:8px 0 0;font-size:22px;font-weight:650;line-height:1.35}
+.dykList{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-bottom:30px}
+.dykI{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.dykI b{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:13px}
+.dykI p{margin:2px 0 0;font-size:15px;line-height:1.45}
