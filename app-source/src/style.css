@@ -1558,10 +1558,10 @@ body.onHome #searchWrap{display:none}
 .hmTip{position:absolute;z-index:3;min-width:150px;padding:8px 10px;border-radius:10px;background:var(--panel-solid);border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.3);font-size:12px;pointer-events:none}
 .hmTip b{display:block;margin-bottom:4px}.hmTip div{display:flex;align-items:center;gap:6px;padding:1px 0}.hmTip i{width:8px;height:8px;border-radius:50%}.hmTip span{margin-left:auto;font-weight:650;font-variant-numeric:tabular-nums;padding-left:10px}
 .hmRow3{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.15fr);gap:16px;min-height:290px}
-.hmTl{display:flex;flex-direction:column;gap:6px}
-.hmTg{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:11px;background:var(--panel2);border:1px solid transparent;color:var(--text);opacity:.55;text-align:left;transition:all .2s}
+.hmTl{display:flex;flex-direction:column;gap:4px}
+.hmTg{display:flex;align-items:center;gap:8px;padding:5px 9px;border-radius:11px;background:var(--panel2);border:1px solid transparent;color:var(--text);opacity:.55;text-align:left;transition:all .2s}
 .hmTg i{width:12px;height:12px;border-radius:4px;border:2px solid var(--c);flex:none;transition:background .2s}
-.hmTg b{font-size:13.5px;font-weight:650}.hmTg span{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+.hmTg b{font-size:12.5px;font-weight:650;white-space:nowrap}.hmTg span{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
 .hmTg.on{opacity:1;border-color:color-mix(in srgb,var(--c) 45%,transparent)}.hmTg.on i{background:var(--c)}
 .hmPieB{display:flex;align-items:center;gap:14px;flex:1}
 .hmDon{width:140px;height:140px;flex:none}.hmDon path{stroke:var(--panel-solid);stroke-width:1.2}

@@ -30,7 +30,7 @@ def build():
             if ym == last: v[-1] = pulse["idx"][s["sym"]]
             elif ym == mon_add(last, 1): v.append(pulse["idx"][s["sym"]]); last = ym
             asof = pulse["date"]
-        series.append({"id": s["id"], "name": s["name"], "sym": s["sym"], "start": s["start"], "color": s["color"], "asOf": asof,
+        series.append({"id": s["id"], "name": s["name"] + (" ≈" if s.get("ap") else ""), "ap": bool(s.get("ap")), "srcNote": s.get("src"), "sym": s["sym"], "start": s["start"], "color": s["color"], "asOf": asof,
                        "v": [round(x, 1) for x in v]})
     pr = latest("prices/*.json")
     px = {}
