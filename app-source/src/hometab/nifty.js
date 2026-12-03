@@ -369,7 +369,7 @@ var NI = (function () {
     if (!N) { el.innerHTML = ""; el.classList.add("hidden"); return; }
     el.classList.remove("hidden");
     el.innerHTML = '<div class="niTop"><div class="hmBox niChart"><div class="niBar"><div class="hmRng niRng">' + ["1Y", "3Y", "5Y", "10Y", "All"].map(function (r) { return '<button data-r="' + r + '"' + (S.rng === r ? ' class="on"' : "") + ">" + r + "</button>"; }).join("") +
-      '</div><button class="niLog' + (S.log ? " on" : "") + '" id="niLog">Log</button><button class="niRst hidden" id="niRst">Reset zoom</button><span class="niTitle" id="niTitle"></span></div>' +
+      '</div><button class="niLog' + (S.log ? " on" : "") + '" id="niLog">Log</button><button class="niRst hidden" id="niRst">Reset zoom</button><span class="niTitle" id="niTitle"></span>' + (R.ap ? '<span class="niAp" title="' + esc(R.note || "") + '">≈ approx data</span>' : "") + '</div>' +
       '<div class="niCvW" id="niCvW"><canvas id="niCv"></canvas><div class="niTip hidden" id="niTip"></div></div></div>' +
       '<div class="hmBox niCtl" id="niCtl"></div></div><div class="hmBox niRes" id="niRes"></div>';
     cv = $("#niCv"); ctx = cv.getContext("2d");
@@ -461,7 +461,7 @@ var NI = (function () {
       (head && rows.length ? '<div class="niTbl"><div class="niTh">' + head.map(function (h) { return "<span>" + esc(h) + "</span>"; }).join("") + '</div><div class="niTl">' +
         rows.slice(0, 250).map(function (x, i) { return '<button class="niTr" data-a="' + x.a + '" data-b="' + x.b + '" style="--n:' + head.length + '">' + x.cells.map(function (c) { return "<span>" + c + "</span>"; }).join("") + "</button>"; }).join("") + "</div></div>" : "") +
       (OUT2 ? '<p class="niFn niFn2"><i class="niDot ring"></i>Dots: ' + esc(STU[S.st2].lab(P(S.st2))) + " — " + esc(((OUT2.sum || [])[0] || {}).l || "") + " " + fmtV((OUT2.sum || [])[0] || {}) + "</p>" : "") +
-      '<p class="niFn">Nifty 50 daily closes ' + esc(DS[0].slice(0, 4)) + "–" + esc(dP(N - 1)) + ' · <a class="srcLink" href="' + esc(R.url) + '" target="_blank" rel="noopener">' + esc(R.src) + "</a> · calculated in the app · price index (no dividends) · history, not a forecast</p>";
+      '<p class="niFn">Nifty 50 daily closes ' + esc(DS[0].slice(0, 4)) + "–" + esc(dP(N - 1)) + ' · <a class="srcLink" href="' + esc(R.url) + '" target="_blank" rel="noopener">' + (R.ap ? "≈ " : "") + esc(R.src) + "</a>" + (R.ap && R.note ? " · " + esc(R.note) : "") + " · calculated in the app · price index (no dividends) · history, not a forecast</p>";
     $$("[data-a]", r).forEach(function (b) { b.onclick = function () { tapSound(); var a = +b.dataset.a, z = +b.dataset.b, pad = Math.max(8, (z - a) * 0.35);
       flash = { a: a, b: z, t: performance.now() }; tweenView(Math.max(0, a - pad), Math.min(N - 1, z + pad)); $("#niCvW").scrollIntoView({ behavior: "smooth", block: "nearest" }); }; });
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

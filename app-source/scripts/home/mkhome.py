@@ -53,6 +53,9 @@ def build():
             O.append(round(o, 2)); Hh.append(round(h, 2)); L.append(round(l, 2)); C.append(round(c, 2))
         nifty = {"start": rows[0][0], "end": rows[-1][0], "d": D, "o": O, "h": Hh, "l": L, "c": C,
                  "src": "TradingView — NSE:NIFTY daily (Nifty 50 price index)", "url": "https://www.tradingview.com/symbols/NSE-NIFTY/"}
+        meta = os.path.join(os.path.dirname(fn), "source.json")  # optional: {"src","url","ap":true,"note"} when the bars are approximate
+        if not os.environ.get("NIFTY_CSV") and os.path.exists(meta):
+            mt = json.load(open(meta)); nifty.update({k: mt[k] for k in ("src", "url", "ap", "note") if k in mt})
     def opt(name):
         f = os.path.join(RES, "home", name)
         return json.load(open(f)) if os.path.exists(f) else None

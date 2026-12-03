@@ -1829,3 +1829,4 @@ html.skin-swiss .niPick button,html.skin-swiss .niQ button,html.skin-swiss .niSe
 html.skin-swiss .hxBig b,html.skin-noir .hxBig b{font-family:var(--serif);font-weight:500}
 html.skin-noir .niS b,html.skin-swiss .niS b{font-family:var(--serif);font-weight:500}
 @media (max-width:1100px){.hmRow4>.hmBox{height:auto}.hmRow4>.hxWeak{height:520px}.hmRow4>.hxFlow{min-height:380px}#hxChW{flex:none;height:150px}}
+.niAp{flex:none;font-size:11px;font-weight:700;color:#F5A524;padding:3px 8px;border-radius:999px;border:1px solid color-mix(in srgb,#F5A524 50%,transparent);background:color-mix(in srgb,#F5A524 10%,transparent);white-space:nowrap}
