@@ -146,13 +146,13 @@ function applyTheme() {
 applyTheme();
 
 /* ---------------- Tabs & routing ---------------- */
-var TABS = [["eqc", "EQC", "eqc"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["watch", "Watchlist", "star"], ["settings", "Settings", "gear"]];
+var TABS = [["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["watch", "Watchlist", "star"], ["settings", "Settings", "gear"]];
 var curTab = "world";
 $("#tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + icon(t[2]) + t[1] + "</button>"; }).join("");
 $$("#tabs button").forEach(function (b) { b.onclick = function () { tapSound(); showTab(b.dataset.t); }; });
 function showTab(t, keepChain) {
   curTab = t; closeSide(); if (typeof SCR !== "undefined") SCR.close();
-  $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
+  $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === (t === "eqc" ? "data" : t)); });
   ["eqc", "world", "chains", "chainView", "learn", "data", "watch", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
   else { $("#" + t).classList.remove("hide"); }
@@ -1249,9 +1249,9 @@ var EQ = (function () {
   function render() {
     var b = $("#eqcBody");
     if (!E) { b.innerHTML = '<div class="scroll"><h1>EQC</h1><p class="muted">No research yet. The first update arrives at 8:01 PM.</p></div>'; return; }
-    b.innerHTML = header() + '<div class="eqGrid"><div class="card eqCard" id="eqUp">' + list("up") + '</div><div class="card eqCard" id="eqDown">' + list("down") + '</div><div class="card eqCard eqR">' + news() + "</div></div>" +
+    b.innerHTML = '<button class="btn eqBk" id="eqBk">' + icon("back") + "Data</button>" + header() + '<div class="eqGrid"><div class="card eqCard" id="eqUp">' + list("up") + '</div><div class="card eqCard" id="eqDown">' + list("down") + '</div><div class="card eqCard eqR">' + news() + "</div></div>" +
       '<p class="eqNote">Possibilities from public news and data — not advice. Every fact has a source link. ' + (E.card.checked ? "Report card: " + E.card.right + " of " + E.card.checked + " calls right after " + E.card.after + "." : "Report card starts after 4 weeks.") + "</p>";
-    wire();
+    wire(); $("#eqBk").onclick = function () { tapSound(); showTab("data"); };
   }
   function wire() {
     $$("[data-more]", $("#eqcBody")).forEach(function (b) { b.onclick = function () { tapSound(); more[b.dataset.more] = !more[b.dataset.more]; var c = $(b.dataset.more === "up" ? "#eqUp" : "#eqDown"); c.innerHTML = list(b.dataset.more); wire(); }; });

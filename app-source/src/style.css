@@ -1507,3 +1507,4 @@ mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;b
 html.skin-swiss .bkCover,html.skin-swiss .bkCard,html.skin-swiss .bkLv,html.skin-swiss .bkCol,html.skin-swiss .bkIdea{border-radius:0}
 .bkRd{padding-top:66px;box-sizing:border-box}.bkRdTop{border-top:1px solid var(--line)}
 .bkRc.g .bkColK{background:color-mix(in srgb,#C9A35A 5%,var(--bg))}.bkRc.z .bkColK{background:var(--bg)}
+.eqBk{display:inline-flex!important;width:auto!important;align-self:flex-start;margin:0 0 10px}
