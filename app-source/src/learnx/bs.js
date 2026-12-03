@@ -115,31 +115,14 @@ var BSS = (function () {
     return '<div class="bsEqn"><div><small>Came from</small>' + [["Equity", b.eq[i]], ["Reserves", b.res[i]]].concat(d ? [["Deposits", d]] : []).concat([["Borrowings", b.bor[i]], ["Other liab.", b.oth[i]]]).map(function (x) { return "<span>" + x[0] + " <b>" + F(x[1]) + "</b></span>"; }).join("+") + '<em>= ' + F(b.tot[i]) + '</em></div><div><small>Is now in</small>' + [["Fixed", b.fa[i]], ["CWIP", b.cwip[i]], ["Investments", b.inv[i]], ["Other", b.oa[i]]].map(function (x) { return "<span>" + x[0] + " <b>" + F(x[1]) + "</b></span>"; }).join("+") + "<em>= " + F(b.tot[i]) + "</em></div></div>"; }
 
   /* ---------- page shell ---------- */
-  var tab = "video", lesson = "what", exCo = "mar", exMode = "v", mode = "mix";
+  var tab = "learn", lesson = "what", exCo = "mar", exMode = "v", mode = "mix";
   function render(t) { if (t) tab = t; var S = st();
     var head = '<button class="btn" id="lxBack">' + icon("back") + 'Learn</button><div class="lxHead"><div><h1>Balance sheet school</h1><p class="muted">From zero to professional: lessons, 7 real balance sheets to explore, and unlimited drills. All numbers are real (Screener.in).</p></div><span class="pill a" id="bsPill"></span></div>' +
-      seg("bsTab", [["video", "▶ Video course"], ["learn", "Lessons"], ["explore", "Explore real balance sheets"], ["drill", "Drills"]], tab);
+      seg("bsTab", [["learn", "Lessons"], ["explore", "Explore real balance sheets"], ["drill", "Drills"]], tab);
     $("#learnBody").innerHTML = '<div class="scroll lnScroll lxWrap">' + head + '<div id="bsBody"></div><p class="small muted">Data: Screener.in company pages as on 1 Dec 2026 (screenshots shared by Amey) — ₹ crore. Every total was checked to add up. Learning material, not advice.</p></div>';
     $("#lxBack").onclick = function () { tapSound(); SCR.close(); LN.home(); };
     $$("#bsTab button").forEach(function (b) { b.onclick = function () { tapSound(); render(b.dataset.v); }; });
-    wireTerms(); pill(); ({ video: video, learn: learn, explore: explore, drill: drill })[tab]();
-  }
-  /* ---------- video course (MP4 made by videos/bs1 — chapter times in window.SC_BSV) ---------- */
-  function mmss(t) { t = Math.round(t); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }
-  function video() {
-    var V = window.SC_BSV, S = st();
-    if (!V) { $("#bsBody").innerHTML = '<p class="muted">The video is not available in this version.</p>'; return; }
-    $("#bsBody").innerHTML = '<div class="bsVid"><div class="bsVidMain"><video id="bsV" controls playsinline preload="metadata" poster="' + V.poster + '" src="' + V.src + '"></video>' +
-      '<p class="small muted">' + Math.round(V.dur / 60) + ' minutes · fully animated · real Screener numbers · every chapter ends with a recap and a quiz (answer before the timer ends). It needs internet to play: the video is too big to keep offline.</p>' +
-      '<div class="bsVidBtns"><a class="btn" href="' + V.src + '" download>Save video</a><a class="btn" href="' + V.audio + '" download>Voice only (for listening)</a></div></div>' +
-      '<aside class="bsChs"><h3>Chapters</h3>' + V.ch.map(function (c, i) { return '<button data-i="' + i + '"><b>' + (c.n || "▶") + "</b><span>" + esc(c.title) + "</span><small>" + mmss(c.t) + "</small></button>"; }).join("") + "</aside></div>";
-    var v = $("#bsV"), lastT = 0, btns = $$(".bsChs button");
-    function mark() { var k = 0; V.ch.forEach(function (c, i) { if (v.currentTime >= c.t - 0.5) k = i; }); btns.forEach(function (b, i) { b.classList.toggle("on", i === k); }); }
-    if (S.vt && S.vt < V.dur - 10) v.addEventListener("loadedmetadata", function () { v.currentTime = S.vt; mark(); }, { once: true });
-    v.addEventListener("timeupdate", function () { mark(); if (Math.abs(v.currentTime - lastT) > 10) { lastT = v.currentTime; S.vt = Math.floor(v.currentTime); save(); } });
-    v.addEventListener("ended", function () { S.vt = 0; S.vdone = true; save(); });
-    btns.forEach(function (b) { b.onclick = function () { tapSound(); v.currentTime = V.ch[+b.dataset.i].t; v.play(); mark(); }; });
-    mark();
+    wireTerms(); pill(); ({ learn: learn, explore: explore, drill: drill })[tab]();
   }
   function pill() { var S = st(), p = $("#bsPill"); if (p) p.textContent = S.read.length + " / " + LES.length + " lessons read · best drill streak " + S.best; }
   function seg(id, o, cur) { return '<div class="lxSeg" id="' + id + '">' + o.map(function (x) { return '<button data-v="' + x[0] + '" class="' + (x[0] === cur ? "on" : "") + '">' + esc(x[1]) + "</button>"; }).join("") + "</div>"; }
