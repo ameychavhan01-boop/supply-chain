@@ -227,7 +227,57 @@ if (FLOWS && FLOWS.date === TODAY.date && !(TODAY.market && TODAY.market.fii)) {
   TODAY.market = TODAY.market || {};
   ["fii", "dii"].forEach(k => { if (FLOWS[k] != null) TODAY.market[k] = { v: FLOWS[k], src: FLOWS.source || "NSE (file in Amey's Drive)", url: FLOWS.url, d: FLOWS.date }; });
 }
+/* ---------- EQC screen (Amey, 3 Dec 2026): best names only + simple "why" summary + sources used ---------- */
+// Best names: strongest effect first; drop a name when its EQ Score clearly disagrees (helped but score < 45,
+// hurt but score > 65). About 10 per side; more than 10 only for extra names with HIGH confidence.
+const CONFV = { high: 3, medium: 2, low: 1 };
+const bestC = x => Math.max.apply(null, x.why.map(r => CONFV[r.conf] || 1));
+function pickBest(L, side) {
+  const ok = L.map((x, i) => ({ x, i })).filter(o => o.x.j == null || (side === "up" ? o.x.j >= 45 : o.x.j <= 65));
+  ok.sort((a, b) => Math.abs(b.x.v) - Math.abs(a.x.v) || bestC(b.x) - bestC(a.x) || (side === "up" ? (b.x.j || 0) - (a.x.j || 0) : (a.x.j || 100) - (b.x.j || 100)));
+  return ok.filter((o, k) => k < 10 || bestC(o.x) === 3).map(o => o.i);
+}
+const PICK = { up: pickBest(UP, "up"), down: pickBest(DOWN, "down") };
+// Summary: one point per news story behind the picked names. Text = the day file's "sum" (written in simple words by
+// the 8:01 PM task); if missing, a plain sentence made from the domino role.
+const GEN = { up: { customer: "They buy from the companies in this news, so their costs may go down.", supplier: "Their buyers may need more, so they may sell more.", rival: "Their rivals may struggle, so buyers may turn to them." },
+  down: { customer: "They buy from the companies in this news, so their costs may go up.", supplier: "Their buyers may need less, so they may sell less.", rival: "Their rivals may gain, so they may lose some buyers." } };
+const SUMIN = TODAY.sum || {};
+["up", "down"].forEach(side => (SUMIN[side] || []).forEach((s, k) => {
+  if (!s.news || !s.p) fail("sum." + side + "[" + k + "]: needs news (id) and p (text)");
+  else if (!(TODAY.news || []).some(n => n.id === s.news)) fail("sum." + side + "[" + k + "]: unknown news id " + s.news);
+  if (/\b(buy|sell|accumulate|avoid)\s+(the\s+|this\s+)?(stock|share)s?\b|recommend|target price|stop.?loss/i.test(s.p || "")) fail("sum." + side + "[" + k + "]: no tips (buy/sell the stock, recommend, target price)");
+}));
+function summary(side) {
+  const L = side === "up" ? UP : DOWN, G = {}, order = [];
+  PICK[side].forEach(i => { const x = L[i], r = x.why.find(w => w.dir === side) || x.why[0]; if (!r) return;
+    if (!G[r.news]) { G[r.news] = { news: r.news, t: r.title, names: [], roles: {} }; order.push(r.news); }
+    G[r.news].names.push(x.n); G[r.news].roles[r.role] = (G[r.news].roles[r.role] || 0) + 1; if (r.role === "source" && !G[r.news].src) G[r.news].src = r.why; });
+  return order.map(id => { const g = G[id], hand = (SUMIN[side] || []).find(s => s.news === id);
+    const role = Object.keys(g.roles).sort((a, b) => g.roles[b] - g.roles[a])[0];
+    return { t: g.t, p: hand ? hand.p : role === "source" ? g.src : GEN[side][role] || "Linked to this news through the supply chain.", names: g.names }; });
+}
+const SUM = { up: summary("up"), down: summary("down") };
+// Sources used today (only the ones that really fed this update are shown)
+const pulseF = files(path.join(ROOT, "research", "home", "pulse")).filter(f => f <= TODAY.date + ".json");
+const PULSE = pulseF.length ? rj(path.join(ROOT, "research", "home", "pulse", pulseF[pulseF.length - 1])) : null;
+const MAIL = TODAY.mail || {};
+const FEEDS = [
+  { k: "news", n: "World news", c: (TODAY.news || []).length + " stories" },
+  MAIL.bloomberg ? { k: "bloomberg", n: "Bloomberg", c: MAIL.bloomberg + " emails" } : null,
+  MAIL.screener ? { k: "screener", n: "Screener alerts", c: MAIL.screener + " emails" } : null,
+  FLOWS ? { k: "flows", n: "FII / DII", c: FLOWS.date } : null,
+  DEALS ? { k: "deals", n: "Bulk & block deals", c: (DEALS.rows || []).length + " deals" } : null,
+  { k: "chains", n: "Supply chains", c: Object.keys(CH).length + " chains" },
+  { k: "results", n: "Results", c: Object.keys(RESULTS).length ? Object.keys(RESULTS).length + " companies" : "Nifty 500" },
+  PR ? { k: "prices", n: "Prices", c: PR.rows.length + " stocks" } : null,
+  PULSE && (PULSE.spx || PULSE.nasdaq) ? { k: "global", n: "Global markets", c: "S&P 500 · Nasdaq" } : null,
+  MACRO ? { k: "economy", n: "Economy", c: MACRO.items.length + " numbers" } : null
+].filter(Boolean);
+if (ERR.length) { console.error("EQC CHECK FAILED — nothing written:\n - " + ERR.join("\n - ")); process.exit(1); }
+
 const OUT = {
+  pick: PICK, sum: SUM, feeds: FEEDS,
   date: TODAY.date, updated: TODAY.updated || null, market: TODAY.market || {}, next: TODAY.next || [], nextSrc: TODAY.nextSrc || null, news: (TODAY.news || []).map(n => ({ id: n.id, title: n.title, fact: n.fact, short: n.short, long: n.long, conf: n.conf, type: n.type, sources: n.sources, chains: Array.from(new Set((n.impacts || []).map(i => i.chain))) })),
   up: UP, down: DOWN, parts: PARTS, card, missing: { flows: !FLOWS, deals: !DEALS, screener: !SCR }, days: DAYS.length
 };

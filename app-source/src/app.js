@@ -161,7 +161,7 @@ function showTab(t, keepChain) {
   if (t === "chains" && (!CV.chain || keepChain === false)) renderChains();
   if (t === "saved") { showTab("settings"); return; }
   if (t === "home") HM.render();
-  if (t === "eqc") EQ.render();
+  if (t === "eqc") EQ.render(); else if (typeof EQ !== "undefined" && EQ) EQ.stop();
   if (t === "learn") LN.render();
   if (t === "data") DT.render();
   if (t === "watch") WL.render();
@@ -1226,55 +1226,76 @@ checkReminders(); setInterval(checkReminders, 10 * 60e3);
 
 /* ================= EQC — Equity Capital intelligence dashboard ================= */
 var EQ = (function () {
-  var E = window.EQC || null, more = { up: false, down: false };
+  var E = window.EQC || null;
   var CONFN = { high: "High", medium: "Medium", low: "Low" };
-  function dShort(iso) { var p = String(iso || "").split("-"); if (p.length < 3) return iso || ""; return +p[2] + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+p[1] - 1] + " " + p[0]; }
-  function bestConf(x) { var o = { high: 3, medium: 2, low: 1 }, b = "low"; (x.why || []).forEach(function (r) { if (o[r.conf] > o[b]) b = r.conf; }); return b; }
-  function row(x, i, side) {
-    var c = bestConf(x);
-    return '<div class="eqRow" style="--i:' + i + '"><button class="eqName" data-eqs="' + side + ':' + i + '"' + wlA(x.n, x.t) + '><span class="eqN">' + (i + 1) + '</span><span class="eqT"><b>' + esc(x.n) + "</b><small>" + esc(x.t) + ' · <span class="eqC ' + c + '">' + CONFN[c] + " confidence</span></small></span></button>" +
-      '<button class="eqJ ' + side + '" data-eqj="' + side + ':' + i + '" aria-label="EQ Score ' + (x.j == null ? "not ready" : x.j) + '"><i>EQ</i>' + (x.j == null ? "–" : x.j) + "</button></div>";
+  /* EQC screen (Amey's sketch, 3 Dec 2026): sources at the top → wires meet in the middle → split into
+     a GREEN "may go up" box and a RED "may go down" box (names only) → a simple "why" under each.
+     The animation plays every time EQC opens; tap anywhere to skip. */
+  var anims = [], timer = null, ro = null;
+  function names(side) {
+    var L = E[side] || [], P = (E.pick && E.pick[side]) || L.map(function (x, i) { return i; }).slice(0, 10);
+    return P.map(function (i, k) { var x = L[i]; return '<span class="eqNm" style="--k:' + k + '"' + wlA(x.n, x.t) + ">" + esc(x.n) + "</span>"; }).join("");
   }
-  function list(side) {
-    var L = E[side], open = more[side], shown = open ? L : L.slice(0, 5);
-    var h = '<div class="eqHd"><span class="eqDot ' + side + '"></span><div><h3>' + (side === "up" ? "Likely helped" : "Likely hurt") + '</h3><small class="muted">by this week\'s events · Indian stocks</small></div></div>';
-    h += '<div class="eqList">' + (L.length ? shown.map(function (x, i) { return row(x, i, side); }).join("") : '<p class="muted small">No clear effect found today.</p>') + "</div>";
-    if (L.length > 5) h += '<button class="eqMore" data-more="' + side + '">' + (open ? "Show top 5" : "More (" + (L.length - 5) + ")") + "</button>";
-    return h;
-  }
-  function news() {
-    return '<div class="eqHd"><span class="eqDot nw"></span><div><h3>Today\'s news</h3><small class="muted">Facts with sources · effects are possibilities</small></div></div><div class="eqNews">' +
-      E.news.map(function (n, i) {
-        return '<div class="eqItem" style="--i:' + i + '"><div class="eqIt"><span class="eqNum">' + (i + 1) + "</span><b>" + esc(n.title) + '</b></div><p class="eqFact">' + esc(n.fact) + "</p>" +
-          '<div class="eqTerm"><span class="eqTag s">Short term<small>1–4 weeks</small></span><p>' + esc(n.short) + "</p></div>" +
-          '<div class="eqTerm"><span class="eqTag l">Long term<small>3–6 months</small></span><p>' + esc(n.long) + "</p></div>" +
-          '<div class="eqFoot"><span class="eqC ' + n.conf + '">' + CONFN[n.conf] + ' confidence</span><button class="srcLink" data-eqsrc="' + i + '">Sources (' + n.sources.length + ")</button></div></div>";
-      }).join("") + "</div>";
-  }
-  function header() {
-    var miss = []; if (E.missing.flows) miss.push("FII/DII"); if (E.missing.deals) miss.push("Bulk deals"); if (E.missing.screener) miss.push("Screener export");
-    var up = E.updated ? fmtTime(Date.parse(E.updated)) : dShort(E.date);
-    return '<div class="eqTop"><div class="eqBrand"><span class="eqLogo">EQC</span><div><b>Equity Capital</b><small class="muted">Updated ' + esc(up) + "</small></div></div>" +
-      (E.market && E.market.fii ? '<div class="eqFlow">' + ["fii", "dii"].filter(function (k) { return E.market[k]; }).map(function (k) { var m = E.market[k], v = +m.v; return '<a href="' + esc(m.url) + '" target="_blank" rel="noopener"><span class="muted">' + k.toUpperCase() + '</span> <b class="' + (v >= 0 ? "pos" : "neg") + '">' + (v >= 0 ? "+" : "−") + "₹" + Math.abs(v).toLocaleString("en-IN") + " cr</b></a>"; }).join("") + "</div>" : "") +
-      (E.next && E.next.length ? '<div class="eqNext"><span class="muted">Coming up</span>' + E.next.map(function (x) { return "<span><b>" + esc(x.d) + "</b> " + esc(x.t) + "</span>"; }).join("") + "</div>" : "") +
-      (miss.length ? '<button class="eqMiss" id="eqMiss">' + icon("info") + miss.length + " data file" + (miss.length > 1 ? "s" : "") + " missing</button>" : "") + "</div>";
+  function sums(side) {
+    var S = (E.sum && E.sum[side]) || [];
+    return S.map(function (x, k) { return '<div class="eqSi" style="--k:' + k + '"><b>' + esc(x.t) + "</b><p>" + esc(x.p) + "</p><small>" + esc(x.names.join(" · ")) + "</small></div>"; }).join("") ||
+      '<p class="muted small">No clear effect found today.</p>';
   }
   function render() {
-    var b = $("#eqcBody");
+    var b = $("#eqcBody"); stop();
     if (!E) { b.innerHTML = '<div class="scroll"><h1>EQC</h1><p class="muted">No research yet. The first update arrives at 8:01 PM.</p></div>'; return; }
-    b.innerHTML = '<button class="btn eqBk" id="eqBk">' + icon("back") + "Data</button>" + header() + '<div class="eqGrid"><div class="card eqCard" id="eqUp">' + list("up") + '</div><div class="card eqCard" id="eqDown">' + list("down") + '</div><div class="card eqCard eqR">' + news() + "</div></div>" +
-      '<p class="eqNote">Possibilities from public news and data — not advice. Every fact has a source link. ' + (E.card.checked ? "Report card: " + E.card.right + " of " + E.card.checked + " calls right after " + E.card.after + "." : "Report card starts after 4 weeks.") + "</p>";
-    wire(); $("#eqBk").onclick = function () { tapSound(); showTab("data"); };
+    var up = E.updated ? fmtTime(Date.parse(E.updated)) : E.date, F = E.feeds || [];
+    b.innerHTML = '<div class="eqScroll" id="eqScroll"><div class="eqS" id="eqS">' +
+      '<svg class="eqWires" id="eqW" aria-hidden="true"></svg>' +
+      '<div class="eqBar"><button class="btn eqBk" id="eqBk">' + icon("back") + 'Data</button><div class="eqTitle"><b>EQC</b><span>Equity Capital</span></div><small class="eqUpd">Updated ' + esc(up) + "</small></div>" +
+      '<div class="eqFeeds" id="eqFeeds">' + F.map(function (f, i) { return '<div class="eqF" data-f="' + f.k + '" style="--i:' + i + '"><b>' + esc(f.n) + "</b><small>" + esc(f.c) + "</small></div>"; }).join("") + "</div>" +
+      '<div class="eqMid"><div class="eqHub" id="eqHub"><span>EQC</span></div></div>' +
+      '<div class="eqDuo"><section class="eqBox up" id="eqBu"><h3><i></i>May go up</h3><div class="eqNms">' + names("up") + "</div></section>" +
+      '<section class="eqBox down" id="eqBd"><h3><i></i>May go down</h3><div class="eqNms">' + names("down") + "</div></section></div>" +
+      '<div class="eqDuo eqWhyR"><div class="eqSum up"><h4>Why they may go up</h4>' + sums("up") + '</div><div class="eqSum down"><h4>Why they may go down</h4>' + sums("down") + "</div></div>" +
+      '<p class="eqNote">Possibilities from public news and data — not advice. <button class="srcLink" id="eqSrcs">Sources</button></p>' +
+      '<div class="eqSkip" id="eqSkip">Tap to skip</div></div></div>';
+    $("#eqBk").onclick = function (ev) { ev.stopPropagation(); tapSound(); showTab("data"); };
+    $("#eqSrcs").onclick = function (ev) { ev.stopPropagation(); openModal("Today's news and sources", E.news.map(function (n) { return '<h4 style="margin:14px 0 2px">' + esc(n.title) + '</h4><p class="muted small" style="margin:0 0 4px">' + esc(n.fact) + "</p>" + srcList(n.sources); }).join("")); };
+    requestAnimationFrame(function () { play(); });
   }
-  function wire() {
-    $$("[data-more]", $("#eqcBody")).forEach(function (b) { b.onclick = function () { tapSound(); more[b.dataset.more] = !more[b.dataset.more]; var c = $(b.dataset.more === "up" ? "#eqUp" : "#eqDown"); c.innerHTML = list(b.dataset.more); wire(); }; });
-    $$("[data-eqs]", $("#eqcBody")).forEach(function (b) { b.onclick = function () { tapSound(); var p = b.dataset.eqs.split(":"); stock(E[p[0]][+p[1]], p[0]); }; });
-    $$("[data-eqj]", $("#eqcBody")).forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); tapSound(); var p = b.dataset.eqj.split(":"); jsr(E[p[0]][+p[1]], b); }; });
-    $$("[data-eqsrc]", $("#eqcBody")).forEach(function (b) { b.onclick = function () { var n = E.news[+b.dataset.eqsrc]; openModal("Sources — " + esc(n.title), srcList(n.sources)); }; });
-    var m = $("#eqMiss"); if (m) m.onclick = function () { openModal("Data files from your Google Drive", '<p>Put these files in the Drive folder <b>EQC Daily Data</b>. The 8:01 PM research reads them first.</p><ul>' +
-      (E.missing.flows ? "<li><b>FII/DII</b> — the day's FII and DII buy/sell (NSE). Until then, Money flow shows “No data yet”.</li>" : "") +
-      (E.missing.deals ? "<li><b>Bulk/block deals</b> — NSE's daily bulk and block deals file.</li>" : "") +
-      (E.missing.screener ? "<li><b>Screener export</b> — Nifty 500 export from Screener.in. Add the columns “Change in FII holding” and “Change in DII holding”. Until then, results use the 25 Nov 2026 export.</li>" : "") + "</ul>"); };
+  function stop() { anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); anims = []; clearTimeout(timer); if (ro) { ro.disconnect(); ro = null; } }
+  // wire geometry, measured from the real boxes (works for any screen size)
+  function geo() {
+    var S = $("#eqS"); if (!S) return null; var r0 = { width: S.clientWidth };
+    // offsetTop/Left ignore the CSS transforms of the entrance animation, so wires land where the boxes end up
+    function pt(el, where) { var x = 0, y = 0, e = el; while (e && e !== S) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+      return { x: x + el.offsetWidth / 2, y: where === "top" ? y : y + el.offsetHeight }; }
+    var hub = $("#eqHub");
+    return { w: r0.width, h: S.scrollHeight, hub: pt(hub, "top"), hubB: pt(hub, "bottom"),
+      feeds: $$(".eqF", S).map(function (f) { return pt(f, "bottom"); }), up: pt($("#eqBu"), "top"), down: pt($("#eqBd"), "top") };
+  }
+  function curve(a, b) { var d = (b.y - a.y) * 0.62; return "M" + a.x.toFixed(1) + " " + a.y.toFixed(1) + "C" + a.x.toFixed(1) + " " + (a.y + d).toFixed(1) + " " + b.x.toFixed(1) + " " + (b.y - d).toFixed(1) + " " + b.x.toFixed(1) + " " + b.y.toFixed(1); }
+  function draw(animate) {
+    var g = geo(), svg = $("#eqW"); if (!g || !svg) return;
+    anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); anims = [];
+    svg.setAttribute("viewBox", "0 0 " + g.w + " " + g.h); svg.style.height = g.h + "px";
+    var W = g.feeds.map(function (p) { return { d: curve(p, g.hub), c: "in" }; })
+      .concat([{ d: curve(g.hubB, g.up), c: "up" }, { d: curve(g.hubB, g.down), c: "down" }]);
+    svg.innerHTML = W.map(function (w) { return '<path class="eqWb ' + w.c + '" d="' + w.d + '"/>'; }).join("") +
+      W.map(function (w) { return '<path class="eqWf ' + w.c + '" d="' + w.d + '"/>'; }).join("");
+    var base = $$(".eqWb", svg), flow = $$(".eqWf", svg), n = g.feeds.length, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    base.forEach(function (p, i) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = 0;
+      if (animate && !reduce) { var out = i >= n;
+        anims.push(p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: out ? 620 : 760, delay: out ? 1500 : 420 + i * 55, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards" })); } });
+    if (reduce) return;
+    flow.forEach(function (p, i) { var L = p.getTotalLength(), out = i >= n; p.style.strokeDasharray = "26 " + Math.ceil(L + 40);
+      anims.push(p.animate([{ strokeDashoffset: 26 }, { strokeDashoffset: -L }], { duration: Math.max(1600, L * 9), delay: (animate ? (out ? 2300 : 1300) : 0) + (i * 377) % 1900, iterations: Infinity, easing: "cubic-bezier(.4,0,.6,1)", fill: "backwards" })); });
+  }
+  function play() {
+    var S = $("#eqS"); if (!S) return;
+    draw(true); S.getBoundingClientRect(); // start state is painted first, so every part fades in
+    requestAnimationFrame(function () { S.classList.add("go"); });
+    function finish() { clearTimeout(timer); S.classList.add("done"); S.removeEventListener("pointerdown", skip); }
+    function skip() { S.classList.add("skip"); anims.forEach(function (a) { if (a.effect && a.effect.getTiming().iterations !== Infinity) try { a.finish(); } catch (e) {} }); finish(); }
+    S.addEventListener("pointerdown", skip);
+    timer = setTimeout(finish, 3400);
+    if (window.ResizeObserver) { var last = S.clientWidth; ro = new ResizeObserver(function () { if (Math.abs(S.clientWidth - last) < 2) return; last = S.clientWidth; S.classList.add("skip", "done"); draw(false); }); ro.observe(S); }
   }
   function srcList(S) { return S.map(function (s) { return '<div class="eqSrc"><b>' + esc(s.name) + '</b><span class="muted small">' + esc(s.date) + '</span><a class="srcLink" href="' + esc(s.url) + '" target="_blank" rel="noopener">Open ↗</a></div>'; }).join(""); }
   function stock(x, side) {
@@ -1320,7 +1341,7 @@ var EQ = (function () {
     function close() { pop.classList.remove("on"); pop.classList.add("off"); veil.classList.remove("on"); setTimeout(function () { pop.remove(); }, 320); }
     $("#jX", pop).onclick = close; veil.onclick = close;
   }
-  return { render: render, stock: function (side, i) { if (E && E[side] && E[side][i]) stock(E[side][i], side); } };
+  return { render: render, stop: stop, stock: function (side, i) { if (E && E[side] && E[side][i]) stock(E[side][i], side); } };
 })();
 
 

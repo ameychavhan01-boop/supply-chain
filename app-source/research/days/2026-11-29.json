@@ -99,5 +99,16 @@
     {"chain": "banks", "node": "manappuram", "kind": "direct_down", "size": "small", "why": "Lends against gold; lower gold value means smaller loans per gram"}
    ]
   }
- ]
+ ],
+ "sum": {
+  "up": [
+   {"news": "crude-fall", "p": "World oil prices fell (Brent about $92). Refiners like Reliance, IOC, HPCL, BPCL and MRPL may pay less for crude. Companies that use fuel or oil-based materials (airlines, paints, tyres, plastics, lubricants) may see lower costs."}
+  ],
+  "down": [
+   {"news": "crude-fall", "p": "ONGC and Oil India sell crude at world prices, so lower oil prices may mean less money per barrel."},
+   {"news": "metals-fall", "p": "Copper fell about 15% in a month, so Hindustan Copper may earn less. Gold fell about 20% in 3 months, so gold-loan companies may lend less per gram."},
+   {"news": "rupee-up", "p": "The rupee got stronger (about 2.3% in a month). IT companies earn mostly in dollars, so they may get fewer rupees for the same work."},
+   {"news": "us-deal-wait", "p": "The US–India trade deal is still not signed. Textile exporters that sell a lot to the US may stay under pressure."}
+  ]
+ }
 }

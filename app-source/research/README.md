@@ -28,6 +28,17 @@ It is an intelligence tool, **not stock tips**. Never write "buy", "sell", "targ
    - Every day from Call 2: `inr` (USDINR close), `brent` (BRN1! close), `g10` (IN10Y close) — set `v`, `num`, `prev` (1-month change), `dir` (up/down), `asOf` "TradingView, <d Mon YYYY>".
    - Only when a new official number is out (check with WebSearch): `gdp` (MoSPI, quarterly, end of Feb/May/Aug/Nov), `cpi` (MoSPI, ~12th of each month), `repo` (RBI policy days), `fpi` (NSDL; month total at month end), `pmi` (S&P Global/HSBC, 1st working day). Use the official release or a major newspaper quoting it; put its link in `url`. If sources differ or the number is month-to-date, set `"ap": true`.
    - DII comes automatically from Amey's FII/DII Drive file. Never guess a number — leave the old value with its old date if nothing new is confirmed.
+3a. **Amey's emails (Gmail connector; Amey said yes, 3 Dec 2026).** Read them BEFORE the web search — they are leads:
+   - Bloomberg: `search_threads` `from:noreply@news.bloomberg.com newer_than:1d` (`THREAD_VIEW_METADATA_ONLY`), then `get_thread`
+     (`PLAIN_TEXT`) for up to 4 of the most useful (Markets Daily India, India Edition, Markets Daily, Supply Lines, Economics Daily, Energy Daily).
+   - Screener: `search_threads` `from:no-reply@screener.in newer_than:1d`, `get_thread` (`PLAIN_TEXT`) — company filings (results, orders,
+     fund raises, deals) for Amey's watchlist + screen alerts.
+   - Use them to choose the 4–5 stories and the companies. A story from them still needs a public source link: a Bloomberg article link
+     from the email is fine; for a filing use the NSE/BSE filing link or the company's Screener page. **Never copy Bloomberg text** —
+     write facts in your own short words (paid content, public repo). A single filing can be a news point with a `direct_up`/`direct_down`
+     impact on that company only when it is big (results with a big change, a large order, a deal).
+   - Count what you read: `"mail": {"bloomberg": <emails read>, "screener": <emails read>}` in the day file. The EQC screen then shows
+     "Bloomberg" and "Screener alerts" in its source boxes (a box only appears when it really fed the update).
 3. **Research (WebSearch).** News is **GLOBAL** (Amey, 3 Dec 2026): it is shown on the Home screen ("Latest news") and in EQC. Find the 4–5 most important things in the world for Indian stocks for the next 1–6 months — at least 2 of them from outside India (US Fed, China, wars, tariffs, oil, big tech, global rates): government policy, RBI, FII/DII flows, commodity prices (oil, gas, metals, grains, fertiliser), wars & tariffs, big company results/orders, global events (US Fed, China, big tech). Prefer new events; skip pure day-trading noise.
 4. **Link to chains.** For each event find the affected companies: `node app-source/scripts/eqc/find.js <chain> <words>` (no args = list chains). Add `impacts`:
    - `price_up` / `price_down` — the company's product got dearer/cheaper (company ±, its buyers ∓). Use `skip` to block buyers of a *different* product (e.g. crude oil ≠ gas → `"skip":["gail"]`).
@@ -36,10 +47,19 @@ It is an intelligence tool, **not stock tips**. Never write "buy", "sell", "targ
    - `direct_up` / `direct_down` — effect only on that company (policy, results, currency…).
    - `size`: small / medium / big. `why`: one short sentence, true for that company.
    Market-wide news (e.g. FII flows) may have no impacts.
-5. **Write** `app-source/research/days/<date>.json` (copy the format of the latest day file: date, updated (ISO, +05:30), market {}, next [{d,t}], nextSrc, news[{id,type,title,fact,short,long,conf,sources[],impacts[]}]).
+5. **Write** `app-source/research/days/<date>.json` (copy the format of the latest day file: date, updated (ISO, +05:30), market {}, next [{d,t}], nextSrc, news[{id,type,title,fact,short,long,conf,sources[],impacts[]}]), mail {bloomberg, screener}, sum).
+5b. **The two summaries (`sum`)** — the EQC screen shows a GREEN "May go up" box and a RED "May go down" box (names only), and under
+   each a column "Why they may go up / down". Write one point per news story that has names in that box:
+   `"sum": {"up": [{"news": "<news id>", "p": "<1–2 short sentences>"}], "down": [...]}`.
+   Very simple English, facts + "may", name the kind of companies (e.g. "Refiners like IOC and BPCL may pay less for crude").
+   No tips (never "buy/sell the stock", "recommend", "target price"); the engine checks this. A missing point gets a plain automatic sentence.
+
 6. **Run** `node app-source/scripts/eqc/engine.js` — it refuses to write anything if a rule is broken (missing source, unknown id…). Fix and rerun. Look at the helped/hurt lists: does every name make sense? If a domino link is wrong, add `skip` or change the kind.
 7. **Build & check:** update `SC_DATA_VERSION` date in `src/data.js` only if chain data changed; run `python3 app-source/build.py`; open `index.html#eqc` with Playwright at 1376×1032, confirm no console errors.
 8. **Commit & push to `main`** (message: `EQC research <date>`). GitHub Pages updates in ~1 minute.
+8a. **EQC screen check:** the engine picks the BEST names only (`pick`): strongest effect first, a name is dropped when its EQ Score
+   clearly disagrees (helped but score < 45, hurt but score > 65); about 10 per side, more than 10 only for extra HIGH-confidence names.
+   Read both boxes: every name must make clear sense with its summary point. If one does not, fix the impact (kind/skip) and rerun.
 8b. Home's "May be helped by this news" box shows the top 3 of the helped list (no scores) — check those 3 make clear sense.
 9. **Tell Amey** in simple words: the 4–5 news points (one line each), top 5 helped/hurt names, any data file missing, anything that needs him.
 
