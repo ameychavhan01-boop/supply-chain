@@ -1660,3 +1660,12 @@ html.skin-swiss #tabStar{--tab-tint:var(--tabtint);border:1px solid var(--ink);b
 .nwTags{display:flex;gap:6px;flex-wrap:wrap}.nwTags span{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--panel2);color:var(--muted)}
 .nwCo{display:inline-block;padding:3px 9px;margin:0 4px 4px 0;border-radius:8px;background:var(--panel2);font-size:13px}.nwCo small{color:var(--muted)}
 .nwF{padding:8px 0;border-bottom:1px solid var(--line)}.nwF p{margin:4px 0 0}.nwCat{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+/* swipe from the left edge = back */
+#swBack{position:fixed;left:0;top:50%;z-index:200;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  background:var(--panel-solid);border:1px solid var(--line);color:var(--muted);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transform:translate(-46px,-50%) scale(.6);
+  transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),background .15s,color .15s}
+#swBack svg{width:22px;height:22px}
+#swBack.show{opacity:1;transition:opacity .15s,background .15s,color .15s}
+#swBack.ready{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#swBack.fire{opacity:0;background:var(--accent);color:var(--accent-ink)}
+html.skin-swiss #swBack{border-radius:0}

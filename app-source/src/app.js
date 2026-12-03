@@ -1477,4 +1477,43 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     });
   } catch (e) {}
 }
+
+/* ================= Swipe from the left edge = Back (Amey, 3 Dec 2026) =================
+   Start a touch at the left edge and drag right. A round arrow follows the finger; let go past the line and the app
+   does exactly what the screen's own back button does. An open popup / side panel / term panel is closed first. */
+(function () {
+  var EDGE = 26, GO = 90, BACKS = '#trBack,#eqBk,#cbBack,#scBack,#lnBack,#lnBack2,#lxBack,[id$="Bk"],[id$="Bk2"]';
+  var ind = document.createElement("div"); ind.id = "swBack"; ind.innerHTML = icon("back"); document.body.appendChild(ind);
+  function seen(el) { if (!el || !el.offsetParent) return false; var r = el.getBoundingClientRect(); if (r.width === 0 || r.right <= 0 || r.left >= innerWidth || r.bottom <= 0 || r.top >= innerHeight) return false;
+    var s = getComputedStyle(el); return s.visibility !== "hidden" && +s.opacity !== 0; }
+  function target() {
+    var jp = $("#jsrPop"); if (jp && jp.classList.contains("on")) return function () { var x = $("#jX", jp); if (x) x.click(); };
+    var tb = $("#trBack"); if (seen(tb)) return function () { tb.click(); };
+    if ($("#modal").classList.contains("on")) return closeModal;
+    if (side.classList.contains("open")) return closeSide;
+    var L = $$(BACKS).filter(seen); return L.length ? function () { L[0].click(); } : null;
+  }
+  var sx = 0, sy = 0, on = false, act = null, dx = 0;
+  document.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) return; var t = e.touches[0]; on = false;
+    if (t.clientX > EDGE) return; act = target(); if (!act) return;
+    sx = t.clientX; sy = t.clientY; dx = 0; on = true;
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!on) return; var t = e.touches[0]; dx = t.clientX - sx; var dy = t.clientY - sy;
+    if (dx < 12 && Math.abs(dy) > 14) { on = false; ind.className = ""; return; }      // a vertical scroll, not a back swipe
+    if (dx <= 0) return;
+    if (e.cancelable) e.preventDefault();                                                // keep the map/chain from moving
+    var k = Math.min(1, dx / GO);
+    ind.className = "show" + (k >= 1 ? " ready" : ""); ind.style.top = t.clientY + "px";
+    ind.style.transform = "translate(" + (Math.min(dx, GO * 1.25) * 0.7 - 46) + "px,-50%) scale(" + (0.6 + 0.4 * k) + ")";
+  }, { passive: false });
+  function end() {
+    if (!on) return; on = false; var go = dx >= GO && act;
+    ind.className = go ? "fire" : ""; ind.style.transform = "translate(-46px,-50%) scale(.6)";
+    if (go) { try { tapSound(); } catch (e) {} act(); }
+    act = null;
+  }
+  document.addEventListener("touchend", end, { passive: true }); document.addEventListener("touchcancel", function () { on = false; ind.className = ""; }, { passive: true });
+})();
 })();
