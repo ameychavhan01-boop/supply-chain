@@ -1,6 +1,6 @@
 # Research Platform (Supply Chain app) — notes for Claude Code
 
-Owner: Amey (JSR Enterprises). He has no coding background. Explain things in very simple English, short answers, and use 12-hour AM/PM times.
+Owner: Amey (JSR Enterprises). He has no coding background. Explain things in very simple English, short answers, and use 12-hour AM/PM times. When Amey must do something, give him DIRECT, CLEAR numbered steps first ("Tap X → tick Y → tap Save"), with no extra explanation before them (Amey, 3 Dec 2026).
 
 ## What this is
 An offline iPad web app (PWA) that shows supply chains (who makes what, who depends on whom), a world map and "What if?" domino effects for stocks (India NSE + world).
