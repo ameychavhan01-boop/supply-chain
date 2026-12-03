@@ -32,9 +32,9 @@ var HM = (function () {
       RNG.map(function (r) { return '<button data-r="' + r[0] + '"' + (S.rng === r[0] ? ' class="on"' : "") + ">" + r[0] + "</button>"; }).join("") + "</div></div>" +
       '<div class="hmSvgW" id="hmSvgW"><svg id="hmSvg"></svg><div class="hmTip hidden" id="hmTip"></div></div></div>' +
       '<div class="hmRow3"><div class="hmBox hmTog" id="hmTog"></div><div class="hmBox hmPie" id="hmPie"></div><div class="hmBox hmPe" id="hmPe"></div></div></div>' +
-      '<div class="hmSide"><div class="hmBox hmNews" id="hmNews"></div><div class="hmBox hmHelp" id="hmHelp"></div><div class="hmBox hmEvents" id="hmEvents"></div></div>' +
+      '<div class="hmSide"><div class="hmBox hmNews" id="hmNews"></div><div class="hmBox hmHelp" id="hmHelp"></div></div>' +
       '</div><section class="niWrap" id="hmNI"></section>' +
-      '<div class="hmRow4"><div class="hmBox hxCalc" id="hmCalc"></div><div class="hmBox hxWeak" id="hmWeak"></div><div class="hmBox hxFlow" id="hmFlow"></div></div></div>';
+      '<div class="hmRow4"><div class="hmBox hxCalc" id="hmCalc"></div><div class="hmBox hxWeak" id="hmWeak"></div><div class="hmBox hxFlow" id="hmFlow"></div></div><div class="hmBox hmEvents hmEvRow" id="hmEvents"></div></div>';
     hello(); ticker(); pulse(); toggles(); chart(); news(); help(); locked(); NW.home(); drops();
     HX.events($("#hmEvents")); NI.render($("#hmNI")); HX.calc($("#hmCalc")); HX.weak($("#hmWeak")); HX.flows($("#hmFlow"));
     $$("#hmRng button").forEach(function (x) { x.onclick = function () { tapSound(); S.rng = x.dataset.r; save(); $$("#hmRng button").forEach(function (y) { y.classList.toggle("on", y === x); }); chart(); toggles(); }; });

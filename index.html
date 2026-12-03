@@ -1844,6 +1844,13 @@ html.skin-swiss .hxBig b,html.skin-noir .hxBig b{font-family:var(--serif);font-w
 html.skin-noir .niS b,html.skin-swiss .niS b{font-family:var(--serif);font-weight:500}
 @media (max-width:1100px){.hmRow4>.hmBox{height:auto}.hmRow4>.hxWeak{height:520px}.hmRow4>.hxFlow{min-height:380px}#hxChW{flex:none;height:150px}}
 .niAp{flex:none;font-size:11px;font-weight:700;color:#F5A524;padding:3px 8px;border-radius:999px;border:1px solid color-mix(in srgb,#F5A524 50%,transparent);background:color-mix(in srgb,#F5A524 10%,transparent);white-space:nowrap}
+/* Coming up = full-width strip at the very bottom of Home (Amey, 4 Dec 2026) */
+.hmEvRow{margin-top:16px;margin-bottom:80px}
+.hmEvRow .hxEv{flex-direction:row;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scroll-snap-type:x proximity}
+.hmEvRow .hxEv li{flex:1 0 196px;min-width:0;scroll-snap-align:start}
+.hmEvRow .hxEv button{height:100%;padding:10px 12px;border:1px solid var(--line);background:var(--panel2);display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"d e" "d m";align-items:start;column-gap:11px;row-gap:4px}
+.hmEvRow .hxD{grid-area:d}.hmEvRow .hxE{grid-area:e}.hmEvRow .hxEv em{grid-area:m;align-self:end}
+html.skin-swiss .hmEvRow .hxEv button{border-radius:3px}
 </style>
 </head>
 <body>
@@ -10282,9 +10289,9 @@ var HM = (function () {
       RNG.map(function (r) { return '<button data-r="' + r[0] + '"' + (S.rng === r[0] ? ' class="on"' : "") + ">" + r[0] + "</button>"; }).join("") + "</div></div>" +
       '<div class="hmSvgW" id="hmSvgW"><svg id="hmSvg"></svg><div class="hmTip hidden" id="hmTip"></div></div></div>' +
       '<div class="hmRow3"><div class="hmBox hmTog" id="hmTog"></div><div class="hmBox hmPie" id="hmPie"></div><div class="hmBox hmPe" id="hmPe"></div></div></div>' +
-      '<div class="hmSide"><div class="hmBox hmNews" id="hmNews"></div><div class="hmBox hmHelp" id="hmHelp"></div><div class="hmBox hmEvents" id="hmEvents"></div></div>' +
+      '<div class="hmSide"><div class="hmBox hmNews" id="hmNews"></div><div class="hmBox hmHelp" id="hmHelp"></div></div>' +
       '</div><section class="niWrap" id="hmNI"></section>' +
-      '<div class="hmRow4"><div class="hmBox hxCalc" id="hmCalc"></div><div class="hmBox hxWeak" id="hmWeak"></div><div class="hmBox hxFlow" id="hmFlow"></div></div></div>';
+      '<div class="hmRow4"><div class="hmBox hxCalc" id="hmCalc"></div><div class="hmBox hxWeak" id="hmWeak"></div><div class="hmBox hxFlow" id="hmFlow"></div></div><div class="hmBox hmEvents hmEvRow" id="hmEvents"></div></div>';
     hello(); ticker(); pulse(); toggles(); chart(); news(); help(); locked(); NW.home(); drops();
     HX.events($("#hmEvents")); NI.render($("#hmNI")); HX.calc($("#hmCalc")); HX.weak($("#hmWeak")); HX.flows($("#hmFlow"));
     $$("#hmRng button").forEach(function (x) { x.onclick = function () { tapSound(); S.rng = x.dataset.r; save(); $$("#hmRng button").forEach(function (y) { y.classList.toggle("on", y === x); }); chart(); toggles(); }; });
