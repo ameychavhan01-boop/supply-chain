@@ -101,7 +101,7 @@ module.exports = {
     { id: "moves", title: "What moves telecom stocks", blocks: [
       { t: "list", items: [
         "**Tariff hikes.** Higher prices straight away lift EBITDA for all three operators.",
-        "**Competition.** A new aggressive entrant can destroy profits for years — Jio's 2016 launch with free services cut the number of operators from 12 to 5 within months {jio16} {bt17}.",
+        "**Competition.** A new aggressive entrant can destroy profits for years — Jio's 2016 launch with free services started a wave of exits and mergers that shrank the field from about 12 operators towards 5 {jio16} {bt17}.",
         "**Government decisions.** Spectrum auctions, licence-fee rules and relief for Vodafone Idea {viagr} {vifreeze}.",
         "**Capex cycles.** 5G rollout raised spending; when it falls, free cash flow jumps.",
         "**Subscriber trends.** Monthly TRAI data on who gains and loses users {trai}.",
@@ -127,7 +127,7 @@ module.exports = {
     { id: "cases", title: "Real case studies", blocks: [
       { t: "cases", items: [
         { y: "2016", h: "Jio's free launch", d: "Jio offered free services until 31 December 2016 and gained users at record speed; incumbents' voice revenue collapsed {jio16}.", l: "A deep-pocketed entrant can reset an entire industry. Check who has the balance sheet to fight a price war." },
-        { y: "2017–2018", h: "From 12 operators to 5", d: "Within months of Jio's launch, most smaller operators exited or merged {bt17}.", l: "Price wars end in consolidation — survivors later get pricing power." },
+        { y: "2017–2018", h: "From 12 operators to 5", d: "Within a year of Jio's launch, smaller operators had started to exit or merge {bt17}.", l: "Price wars end in consolidation — survivors later get pricing power." },
         { y: "2019–2025", h: "Vodafone Idea's AGR burden", d: "Back dues on licence fees, plus weak cash flow, forced the government to convert dues into equity (about 49% stake) {vigov}, and later courts allowed reconsideration of AGR dues {viagr}.", l: "Government dues can decide whether an operator survives. Equity of a weak telco is a bet on policy." }
       ] }
     ] },
