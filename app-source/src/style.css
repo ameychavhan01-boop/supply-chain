@@ -1283,3 +1283,54 @@ mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;b
 .mwDrL button span{flex:none;width:30px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px;padding-top:2px}
 .mwDrL button.on{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 @media (max-width:700px){.mwHero h1{font-size:36px}.mwBody{padding:8px 14px 60px}.mwAB{max-width:100%}.mwQ{max-width:100%}}
+
+/* ---------- Terms (Learn) ---------- */
+.tmWrap{max-width:980px}
+.tmDay{display:block;width:100%;text-align:left;padding:22px 24px;margin-bottom:16px;border-radius:22px;background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),var(--panel);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+.tmDayK{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tmDay b{display:block;margin:6px 0 4px;font-family:ui-serif,"New York",Georgia,serif;font-weight:500;font-size:28px}.tmDay p{margin:0;color:var(--text);opacity:.85;font-size:15.5px;line-height:1.5}
+.tmSecs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tmSec{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:24px;border-radius:22px;background:var(--panel);border:1px solid var(--line);text-align:left;transition:transform .15s}
+.tmSec:active{transform:scale(.98)}.tmSecI{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}.tmSecI svg{width:28px;height:28px}
+.tmSec b{margin-top:8px;font-family:ui-serif,"New York",Georgia,serif;font-weight:500;font-size:26px}.tmSec small{color:var(--muted);font-size:13px}
+.tmFlashRow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 30px}
+.tmFlashB{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--panel2);font-weight:600;font-size:14px}.tmFlashB svg{width:18px;height:18px}
+.tmHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tmQ{width:100%;padding:13px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:16px}
+.tmChips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}.tmChips::-webkit-scrollbar{display:none}
+.tmChips button{flex:none;padding:7px 14px;border-radius:999px;background:var(--panel2);font-size:13.5px;font-weight:600;color:var(--muted)}.tmChips button.on{background:var(--accent);color:var(--accent-ink)}
+.tmN{color:var(--muted);font-size:12.5px;margin:8px 0}
+.tmLet{position:sticky;top:0;z-index:2;padding:8px 4px 4px;font-family:ui-serif,"New York",Georgia,serif;font-size:22px;color:var(--accent);background:var(--bg)}
+.tmRow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;margin-bottom:8px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.tmRow span{flex:1;min-width:0}.tmRow b{display:block;font-size:16px}.tmRow small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmRow>svg{width:16px;height:16px;transform:scaleX(-1);color:var(--muted);flex:none}
+.tmGem{font-style:normal;color:var(--accent);font-size:13px}.tmOk svg{width:14px;height:14px;color:#3BB273;vertical-align:-2px}
+.tmCardW{max-width:760px}
+.tmCard{margin:14px 0 40px}
+.tmKick{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tmCard h1{margin:8px 0 10px;font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-weight:500;font-size:40px;line-height:1.1}
+.tmM{font-family:ui-serif,"New York",Georgia,serif;font-size:21px;line-height:1.55;margin:0 0 20px}
+.tmBox{padding:16px 18px;margin-bottom:12px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.tmBox h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.tmBox h3 svg{width:16px;height:16px;color:var(--accent)}
+.tmBox p{margin:0;font-size:16.5px;line-height:1.6}
+.tmBox code,.tmF code{display:block;padding:10px 12px;border-radius:10px;background:var(--panel2);font-family:ui-monospace,Menlo,monospace;font-size:14.5px;white-space:normal}
+.tmBox.why{border-left:3px solid var(--accent)}
+.tmRel{margin:20px 0}.tmRel h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.tmRel div{display:flex;flex-wrap:wrap;gap:8px}.tmRel button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:600}
+.tmMark button{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);font-weight:600}.tmMark button svg{width:18px;height:18px}
+.tmMark button.on{background:#3BB273;border-color:#3BB273;color:#fff}
+.tmNote{color:var(--muted);font-size:12.5px;margin-top:18px}
+.tmProg{height:6px;border-radius:999px;background:var(--panel2);overflow:hidden;margin-top:16px}.tmProg i{display:block;height:100%;background:var(--accent)}
+.tmPN{color:var(--muted);font-size:12.5px;margin:6px 0 16px}
+.tmFC{perspective:1400px;cursor:pointer;max-width:640px;margin:0 auto}
+.tmFCi{position:relative;min-height:340px;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.tmFC.flip .tmFCi{transform:rotateY(180deg)}
+.tmF{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:30px;border-radius:26px;background:var(--panel);border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 20px 50px rgba(0,0,0,.18);overflow:auto}
+.tmF.front{align-items:center;text-align:center;background:radial-gradient(120% 120% at 50% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%),var(--panel)}
+.tmF.front b{font-family:ui-serif,"New York",Georgia,serif;font-weight:500;font-size:34px;line-height:1.15}
+.tmF small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tmF.back{transform:rotateY(180deg)}.tmF.back p{margin:0;font-size:17px;line-height:1.55}.tmF.back p:first-of-type{font-family:ui-serif,"New York",Georgia,serif;font-size:20px}
+.tmFB{display:flex;justify-content:center;gap:12px;margin:22px 0 40px}
+.tmFB button{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:15px}.tmFB button svg{width:18px;height:18px}
+.tmFB button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (max-width:700px){.tmSecs{grid-template-columns:1fr}.tmCard h1{font-size:32px}}

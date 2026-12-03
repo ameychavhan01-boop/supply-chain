@@ -1339,8 +1339,9 @@ var LN = (function () {
     ["realq", "check", "Real company practice", "", false, ""],
     ["letters", "note", "Shareholder letters", "", false, ""],
     ["wizards", "star", "Market Wizards", "", false, ""],
+    ["terms", "list", "Terms", "", false, ""],
     ["checklist", "list", "My research checklist", "A step-by-step checklist for any company. Saved on this iPad; copy to Apple Notes.", false, "Your notebook"]];
-  function go(id) { if (id === "comparison") ComparisonLab.home(); else if (id === "balancesheet") BSS.render(); else if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "realq") RQ.render(); else if (id === "letters") LT.render(); else if (id === "wizards") MW.render(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
+  function go(id) { if (id === "comparison") ComparisonLab.home(); else if (id === "balancesheet") BSS.render(); else if (id === "economy") LX.econ(); else if (id === "annual") LX.annual(); else if (id === "concall") LX.concall(); else if (id === "valuation") LX.val(); else if (id === "cases") LX.quiz(); else if (id === "realq") RQ.render(); else if (id === "letters") LT.render(); else if (id === "wizards") MW.render(); else if (id === "terms") TM.render(); else if (id === "checklist") LX.checklist(); else if (id === "fraud" && L.pages.fraud) page("fraud"); }
   function sectors() {
     cur = null; var groups = {}; L.sectors.forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
     $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Sectors</h1>' +
@@ -1420,7 +1421,7 @@ function route() {
   if (q.learn === "dyk") { showTab("learn"); LN.dyk(); return; }
   if (q.data) { showTab("data"); var dm = (window.SC_DATASETS || []).filter(function (x) { return x.id === q.data; })[0]; if (dm && dm.kind === "companies") CO.open(q.data, q.co); else if (dm && dm.kind === "report") RP.open(q.data, q.co); else DT.open(q.data, q.co); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
-  if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist", "realq", "letters", "wizards"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
+  if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist", "realq", "letters", "wizards", "terms"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
   if (q.learn && window.SC_LEARN && window.SC_LEARN.pages[q.learn]) { showTab("learn"); LN.open(q.learn); return; }
   showTab("world");
 }
