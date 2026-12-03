@@ -1164,15 +1164,39 @@ html.skin-swiss .rpRing .fg{stroke:var(--accent)}html.skin-swiss .rpRk{color:var
 html.skin-swiss .dtTbl th,html.skin-swiss .coT th,html.skin-swiss .coT td:first-child,html.skin-swiss .dtTbl .dtNm{background:var(--th)}
 html.skin-swiss .modal,html.skin-swiss .side{border-radius:4px;background:var(--paper2);border:1px solid var(--ink)}
 
-/* Swiss Editorial — DARK (3 Dec 2026, Amey): same look, ink-black paper, cream type and rules, same red */
+/* Swiss Editorial — DARK v2 (3 Dec 2026, Amey: make it as beautiful as the light one)
+   Idea: a dark printed magazine. Warm charcoal paper + faint grain, cream ink, QUIET hairline boxes,
+   strong cream rules only on headings, warm red accent. */
 html.skin-swiss:not(.light){
-  --bg:#0E0D0B; --panel:#151411; --panel-solid:#1A1915; --panel2:#23211C; --line:rgba(243,238,227,.16);
-  --text:#F3EEE3; --muted:#A39C8F; --accent:#F0523C; --accent-ink:#FFFFFF; --win:#4CC27A; --lose:#FF6A55;
-  --shadow:0 1px 0 rgba(0,0,0,.4);
-  --ink:#F3EEE3; --paper:#0E0D0B; --paper2:#151411; --th:#1C1A16; --rule:rgba(243,238,227,.7); --tabtint:rgba(21,20,17,.86); --bar:rgba(243,238,227,.35); --tabsh:rgba(0,0,0,.5);
+  --bg:#151412; --panel:#1C1B18; --panel-solid:#211F1C; --panel2:#2A2824; --line:rgba(236,228,212,.10);
+  --text:#ECE4D4; --muted:#9C9486; --accent:#FF5B3F; --accent-ink:#FFFFFF; --win:#5CC98A; --lose:#FF6B55;
+  --shadow:0 1px 0 rgba(0,0,0,.35);
+  --ink:#ECE4D4; --paper:#151412; --paper2:#1C1B18; --th:#201E1B; --rule:rgba(236,228,212,.17); --tabtint:rgba(28,27,24,.88); --bar:rgba(236,228,212,.28); --tabsh:rgba(0,0,0,.55);
 }
-html.skin-swiss:not(.light) #logo{background:#000;border-color:#F3EEE3}
-html.skin-swiss:not(.light) .btn.acc{color:#fff}
+html.skin-swiss:not(.light) body{background:radial-gradient(1200px 700px at 50% -10%,rgba(255,236,210,.045),transparent 65%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .032 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#151412}
+/* hairline boxes; a slightly brighter line on hover/tap like ink catching light */
+html.skin-swiss:not(.light) .lnTopic:hover,html.skin-swiss:not(.light) .rqTopic:hover,html.skin-swiss:not(.light) .coSec:hover,html.skin-swiss:not(.light) .rpBox:hover{border-color:rgba(236,228,212,.4)}
+html.skin-swiss:not(.light) .lnTopic,html.skin-swiss:not(.light) .rqTopic,html.skin-swiss:not(.light) .coSec{background:linear-gradient(180deg,rgba(255,250,240,.025),transparent),var(--panel)}
+/* icon tiles: no box, just the red mark on a soft tile */
+html.skin-swiss:not(.light) .lnTI,html.skin-swiss:not(.light) .coSI,html.skin-swiss:not(.light) .rpBoxI{border-color:rgba(255,91,63,.35);background:rgba(255,91,63,.07)}
+/* headings: cream serif, editorial rules */
+html.skin-swiss:not(.light) h1{color:#F4EDDF}
+html.skin-swiss:not(.light) h2{border-top:1px solid rgba(236,228,212,.55)}
+/* controls: thin cream outlines, cream "on" state like the light theme's black */
+html.skin-swiss:not(.light) .btn{border-color:rgba(236,228,212,.35);color:var(--text)}
+html.skin-swiss:not(.light) .btn:hover{border-color:rgba(236,228,212,.7)}
+html.skin-swiss:not(.light) #search{background:rgba(28,27,24,.82);border-color:rgba(236,228,212,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html.skin-swiss:not(.light) #tabs{border-color:rgba(236,228,212,.24);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+html.skin-swiss:not(.light) #tabs button{color:#8F887B}
+html.skin-swiss:not(.light) #tabs button.on{background:#ECE4D4;color:#151412}
+html.skin-swiss:not(.light) .dtTabs button,html.skin-swiss:not(.light) .coNav button,html.skin-swiss:not(.light) .dtSub button,html.skin-swiss:not(.light) .rpSecC{border-color:rgba(236,228,212,.28)}
+html.skin-swiss:not(.light) .dtTabs button.on,html.skin-swiss:not(.light) .coNav button.on{background:#ECE4D4;color:#151412;border-color:#ECE4D4}
+html.skin-swiss:not(.light) #logo{background:#0E0D0C;border-color:rgba(236,228,212,.6)}
+html.skin-swiss:not(.light) .modal,html.skin-swiss:not(.light) .side{border-color:rgba(236,228,212,.22);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+html.skin-swiss:not(.light) .dtTbl th,html.skin-swiss:not(.light) .coT th{color:#B9B1A2}
+/* settings preview follows the mode */
+html.skin-swiss:not(.light) .sw.pv-swiss .pv,html:not(.light) .sw.pv-swiss .pv{background:#151412!important;border:1px solid rgba(236,228,212,.4)}
+html:not(.light) .sw.pv-swiss .pv em{color:#ECE4D4}
 html.skin-noir{--sea:#0A0807;--seaTxt:#7A6650}
 html.skin-noir #world,html.skin-noir #chainView{background:radial-gradient(1100px 600px at 70% 0%,rgba(232,162,74,.10),transparent 60%),#070605}
 
