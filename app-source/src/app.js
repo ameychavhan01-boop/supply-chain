@@ -1364,13 +1364,14 @@ var LN = (function () {
     $("#lnBack").onclick = home;
     $$("[data-sec]", $("#learnBody")).forEach(function (b) { b.onclick = function () { var s = b.dataset.sec; if (!L.pages[s]) { toast("Coming soon"); return; } tapSound(); page(s); }; });
   }
-  /* Did you know? — 25 facts (the same checked facts the World map used to show) */
+  /* Did you know? — 100 facts: 25 checked facts the World map used to show + 75 more with sources (SC_DYK_MORE) */
   var DYK = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 30];
   function dyk() {
-    cur = null; var day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % DYK.length;
+    cur = null; var F = DYK.map(function (n) { return { t: FACTS[n - 1] }; }).concat(window.SC_DYK_MORE || []);
+    var day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % F.length;
     $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Did you know?</h1>' +
-      '<div class="dykHero"><span>Fact of the day</span><p>' + esc(FACTS[DYK[day] - 1]) + '</p></div><div class="dykList">' +
-      DYK.map(function (n, i) { return '<div class="dykI"><b>' + (i + 1) + "</b><p>" + esc(FACTS[n - 1]) + "</p></div>"; }).join("") + "</div></div>";
+      '<div class="dykHero"><span>Fact of the day</span><p>' + esc(F[day].t) + "</p>" + (F[day].s ? "<small>Source: " + esc(F[day].s) + "</small>" : "") + '</div><div class="dykList">' +
+      F.map(function (f, i) { return '<div class="dykI"><b>' + (i + 1) + "</b><p>" + esc(f.t) + (f.s ? "<small>" + esc(f.s) + "</small>" : "") + "</p></div>"; }).join("") + "</div></div>";
     $("#lnBack").onclick = home;
   }
   function block(b, P) {

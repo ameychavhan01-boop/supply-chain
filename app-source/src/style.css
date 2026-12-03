@@ -1018,6 +1018,7 @@ body.wshow #cleanBtn{background:#fff;color:#0A0A0A;border-color:#fff}
 .dykI{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .dykI b{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:13px}
 .dykI p{margin:2px 0 0;font-size:15px;line-height:1.45}
+.dykI p small,.dykHero small{display:block;margin-top:6px;font-size:11.5px;line-height:1.35;opacity:.6}
 
 /* ---------- Watchlist ---------- */
 [data-wl]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}

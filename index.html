@@ -1032,6 +1032,7 @@ body.wshow #cleanBtn{background:#fff;color:#0A0A0A;border-color:#fff}
 .dykI{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .dykI b{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:13px}
 .dykI p{margin:2px 0 0;font-size:15px;line-height:1.45}
+.dykI p small,.dykHero small{display:block;margin-top:6px;font-size:11.5px;line-height:1.35;opacity:.6}
 
 /* ---------- Watchlist ---------- */
 [data-wl]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -2272,6 +2273,85 @@ window.SC_FACTS = [
   "CXMT of China grew to about 10% of DRAM by Q2 2026.",
   "ASE of Taiwan is the world's biggest chip packaging company.",
   "Second-order thinking: ask who makes it, who buys it, and who replaces it."
+];
+
+/* Learn > Did you know? — 75 more checked facts (text + source), 3 Dec 2026 */
+window.SC_DYK_MORE = [
+  { t: "About 80% of world trade by volume travels by sea.", s: "UNCTAD, Review of Maritime Transport" },
+  { t: "The first container ship voyage, the Ideal X, sailed on 26 April 1956 from Newark to Houston with 58 containers.", s: "Port Authority of NY & NJ; Marc Levinson, The Box" },
+  { t: "Ship cargo is counted in TEU: one standard 20-foot container = 1 TEU.", s: "UNCTAD glossary" },
+  { t: "The biggest container ships today carry more than 24,000 TEU.", s: "MSC fleet data (MSC Irina class, 2023)" },
+  { t: "Shanghai has been the world's busiest container port every year since 2010.", s: "Lloyd's List One Hundred Ports" },
+  { t: "Before 2023, about 12% of world trade and about 30% of container traffic used the Suez Canal.", s: "World Economic Forum / Suez Canal Authority, 2021" },
+  { t: "On 23 March 2021 the ship Ever Given blocked the Suez Canal for 6 days, holding up about $9–10 billion of trade each day.", s: "Lloyd's List, March 2021" },
+  { t: "After Houthi attacks began in late 2023, container cargo through the Suez Canal fell by about 82% by Feb 2024.", s: "UNCTAD, Feb 2024" },
+  { t: "Sailing around Africa's Cape of Good Hope instead of using the Red Sea adds about 10–14 days to an Asia–Europe trip.", s: "UNCTAD / Drewry, 2024 (approx)" },
+  { t: "About 23 million barrels of oil a day passed the Strait of Malacca in 2023 — the busiest oil chokepoint by volume.", s: "US EIA, World Oil Transit Chokepoints" },
+  { t: "In late 2023 a drought cut Panama Canal crossings from the usual 36–40 a day to 22 — a first in its history.", s: "Panama Canal Authority, Nov 2023" },
+  { t: "Drewry's World Container Index peaked at $10,377 per 40-ft box in Sept 2021 — about 7 times the pre-COVID rate.", s: "Drewry World Container Index" },
+  { t: "China, South Korea and Japan together build over 90% of the world's new ships.", s: "UNCTAD, Review of Maritime Transport" },
+  { t: "China makes more than 95% of the world's shipping containers.", s: "Industry estimates (CIMC, Dong Fang, CXIC) — approx" },
+  { t: "Alang in Gujarat is one of the world's biggest ship-breaking yards.", s: "Gujarat Maritime Board" },
+  { t: "On 26 March 2024 the ship Dali hit Baltimore's Key Bridge; the port — the biggest in the US for car shipments — was shut for weeks.", s: "Maryland Port Administration / Reuters, 2024" },
+  { t: "Vizhinjam in Kerala, opened on 2 May 2025, is India's first deep-water container transshipment port.", s: "PIB, May 2025" },
+  { t: "India is the world's third-largest oil user, after the USA and China.", s: "US EIA / IEA" },
+  { t: "Russian oil was about 2% of India's crude imports before Feb 2022; it was about one-third through 2024.", s: "Kpler data via news reports (approx)" },
+  { t: "India's emergency oil caves at Visakhapatnam, Mangaluru and Padur hold 5.33 million tonnes — about 9.5 days of crude needs.", s: "Lok Sabha answer, Feb 2024; ISPRL" },
+  { t: "On 20 April 2020, US oil (WTI) futures closed at minus $37.63 a barrel — sellers paid buyers to take oil.", s: "CME Group / Reuters" },
+  { t: "The 1973 oil embargo made oil prices about 4 times higher in a few months (about $3 → $12 a barrel).", s: "US Office of the Historian" },
+  { t: "OPEC was founded in Baghdad in Sept 1960 by Iran, Iraq, Kuwait, Saudi Arabia and Venezuela.", s: "OPEC" },
+  { t: "Saudi Aramco earned $161 billion profit in 2022 — the biggest yearly profit ever by a listed company.", s: "Saudi Aramco annual results, Mar 2023" },
+  { t: "The USA has been the world's largest crude oil producer every year since 2018.", s: "US EIA" },
+  { t: "Qatar is India's biggest LNG supplier; Petronet's Dahej is India's largest LNG terminal.", s: "PPAC / Petronet LNG" },
+  { t: "Coal India is the world's largest coal miner by output.", s: "Coal India Ltd" },
+  { t: "India crossed 100 GW of installed solar power at the end of Jan 2025.", s: "MNRE, announced 7 Feb 2025" },
+  { t: "By 30 June 2025, half of India's power capacity was non-fossil (solar, wind, hydro, nuclear) — 5 years ahead of the 2030 goal.", s: "Ministry of New & Renewable Energy, July 2025" },
+  { t: "Adani's Khavda park in Gujarat is planned at 30 GW on 538 sq km — about 5 times the size of Paris.", s: "Adani Green Energy" },
+  { t: "Bhadla Solar Park in Rajasthan (about 2,245 MW) is one of the largest solar parks in the world.", s: "MNRE / Rajasthan Renewable Energy Corp" },
+  { t: "India is the world's third-largest electricity producer.", s: "IEA / Ember" },
+  { t: "The DR Congo mines about 70% of the world's cobalt — a key battery metal.", s: "USGS Mineral Commodity Summaries 2024" },
+  { t: "Australia mines the most lithium; Chile has the biggest lithium reserves.", s: "USGS Mineral Commodity Summaries 2024" },
+  { t: "China refines about two-thirds of the world's lithium.", s: "IEA Global Critical Minerals Outlook 2024 (approx)" },
+  { t: "China mines about 70% of rare earths and does about 90% of their processing.", s: "USGS 2024; IEA 2024 (approx)" },
+  { t: "In April 2025 China put export licences on 7 rare earths and magnets — car makers worldwide, including in India, warned of shortages.", s: "China Ministry of Commerce, 4 Apr 2025; Reuters" },
+  { t: "Indonesia makes about half of the world's nickel after it banned raw ore exports in 2020.", s: "USGS Mineral Commodity Summaries 2024 (approx)" },
+  { t: "China makes about 80% of the world's tungsten — used in cutting tools and weapons.", s: "USGS Mineral Commodity Summaries 2024" },
+  { t: "China produces about 3 out of 4 tonnes of mined graphite — the main material in battery anodes.", s: "USGS Mineral Commodity Summaries 2024 (approx)" },
+  { t: "Kazakhstan mines about 40% of the world's uranium.", s: "World Nuclear Association (approx)" },
+  { t: "South Africa produces about 70% of the world's platinum.", s: "USGS Mineral Commodity Summaries 2024" },
+  { t: "Recycling aluminium uses about 95% less energy than making it new from bauxite.", s: "International Aluminium Institute" },
+  { t: "An electric car uses about 3–4 times more copper than a petrol car.", s: "Copper Development Association (approx)" },
+  { t: "China makes over half of the world's steel; India is No. 2 (since 2018).", s: "World Steel Association" },
+  { t: "India is the world's second-largest cement producer.", s: "Global Cement / Ministry of Commerce" },
+  { t: "Tata Steel bought Corus (UK) in 2007 for about $12 billion — then India's biggest foreign takeover.", s: "Tata Steel, 2007" },
+  { t: "Tata Motors bought Jaguar Land Rover from Ford in 2008 for $2.3 billion.", s: "Tata Motors, Mar 2008" },
+  { t: "Hindalco bought Novelis in 2007 for about $6 billion; Novelis is the world's biggest aluminium recycler.", s: "Hindalco / Novelis" },
+  { t: "Nvidia became the first company worth $4 trillion on 9 July 2025.", s: "Reuters / NBC News, 9 Jul 2025" },
+  { t: "Moore's law (1965): Gordon Moore said the number of parts on a chip would keep doubling about every 2 years.", s: "Intel / Electronics magazine, 1965" },
+  { t: "Foxconn of Taiwan is the world's biggest contract electronics maker — it assembles most iPhones.", s: "Foxconn (Hon Hai) annual report" },
+  { t: "India's Semiconductor Mission was approved in Dec 2021 with ₹76,000 crore of support.", s: "PIB, 15 Dec 2021" },
+  { t: "India supplies about 20% of the world's generic medicines by volume.", s: "Department of Pharmaceuticals / IBEF (approx)" },
+  { t: "India makes about 60% of the world's vaccines; Serum Institute is the biggest vaccine maker by doses.", s: "Department of Pharmaceuticals; Serum Institute (approx)" },
+  { t: "India buys about 70% of its bulk drug ingredients (APIs) from China.", s: "Department of Pharmaceuticals (approx)" },
+  { t: "India became the world's third-largest car market in 2022, passing Japan.", s: "Nikkei Asia / OICA, Jan 2023" },
+  { t: "Hero MotoCorp has been the world's largest two-wheeler maker by volume since 2001.", s: "Hero MotoCorp" },
+  { t: "The Maruti 800 was launched on 14 Dec 1983 and put India on wheels.", s: "Maruti Suzuki" },
+  { t: "Toyota kept extra chip stock after the 2011 Japan earthquake, so it coped better in the 2021 chip shortage.", s: "Reuters, Mar 2021" },
+  { t: "India is the world's largest rice exporter (about 40% of world trade); its July 2023 export ban sent rice prices to a 15-year high.", s: "FAO / Reuters, 2023 (approx)" },
+  { t: "India is the world's biggest milk producer — about a quarter of world milk.", s: "Department of Animal Husbandry / FAO (approx)" },
+  { t: "India is the world's biggest buyer of edible oils; Indonesia and Malaysia make about 85% of palm oil.", s: "USDA FAS (approx)" },
+  { t: "Ivory Coast and Ghana grow about 60% of the world's cocoa; cocoa prices passed $10,000 a tonne in 2024.", s: "ICCO / ICE futures, 2024 (approx)" },
+  { t: "India is the world's second-largest gold buyer after China and imports almost all of it.", s: "World Gold Council" },
+  { t: "In 1991 India pledged about 47 tonnes of gold with the Bank of England to avoid a default.", s: "RBI history" },
+  { t: "The Bombay Stock Exchange (1875) is Asia's oldest stock exchange.", s: "BSE" },
+  { t: "The Sensex began in 1986 with base value 100 in 1978–79.", s: "BSE / Asia Index" },
+  { t: "The Nifty 50 started at 1,000 on 3 Nov 1995.", s: "NSE Indices" },
+  { t: "NSE has been the world's largest derivatives exchange by contracts traded since 2019.", s: "Futures Industry Association (FIA)" },
+  { t: "India moved fully to T+1 settlement on 27 Jan 2023 — one of the first big markets to do so.", s: "SEBI / NSE" },
+  { t: "The 1992 Harshad Mehta scam led to SEBI getting full legal powers (SEBI Act, 1992).", s: "SEBI" },
+  { t: "On 23 March 2020 the Sensex fell 13.2% (3,935 points) in one day — its biggest single-day fall.", s: "BSE" },
+  { t: "On 18 May 2009 the Sensex jumped 17.3% after the election result — trading was stopped twice by the upper circuit.", s: "BSE" },
+  { t: "India's listed companies first crossed $5 trillion in total value in May 2024.", s: "BSE / NSE, May 2024" }
 ];
 </script>
 <script>/* GENERATED by scripts/eqc/engine.js — do not edit by hand */
@@ -6001,13 +6081,14 @@ var LN = (function () {
     $("#lnBack").onclick = home;
     $$("[data-sec]", $("#learnBody")).forEach(function (b) { b.onclick = function () { var s = b.dataset.sec; if (!L.pages[s]) { toast("Coming soon"); return; } tapSound(); page(s); }; });
   }
-  /* Did you know? — 25 facts (the same checked facts the World map used to show) */
+  /* Did you know? — 100 facts: 25 checked facts the World map used to show + 75 more with sources (SC_DYK_MORE) */
   var DYK = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 30];
   function dyk() {
-    cur = null; var day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % DYK.length;
+    cur = null; var F = DYK.map(function (n) { return { t: FACTS[n - 1] }; }).concat(window.SC_DYK_MORE || []);
+    var day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % F.length;
     $("#learnBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="lnBack">' + icon("back") + 'Learn</button><h1>Did you know?</h1>' +
-      '<div class="dykHero"><span>Fact of the day</span><p>' + esc(FACTS[DYK[day] - 1]) + '</p></div><div class="dykList">' +
-      DYK.map(function (n, i) { return '<div class="dykI"><b>' + (i + 1) + "</b><p>" + esc(FACTS[n - 1]) + "</p></div>"; }).join("") + "</div></div>";
+      '<div class="dykHero"><span>Fact of the day</span><p>' + esc(F[day].t) + "</p>" + (F[day].s ? "<small>Source: " + esc(F[day].s) + "</small>" : "") + '</div><div class="dykList">' +
+      F.map(function (f, i) { return '<div class="dykI"><b>' + (i + 1) + "</b><p>" + esc(f.t) + (f.s ? "<small>" + esc(f.s) + "</small>" : "") + "</p></div>"; }).join("") + "</div></div>";
     $("#lnBack").onclick = home;
   }
   function block(b, P) {
