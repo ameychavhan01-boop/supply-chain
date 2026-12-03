@@ -13,6 +13,8 @@ var NI = (function () {
     R.d.forEach(function (dd) { t0 += dd * 864e5; T.push(t0); DS.push(new Date(t0).toISOString().slice(0, 10)); });
     O = R.o; HI = R.h; LO = R.l; C = R.c; N = C.length;
     for (var q = 0; q < N; q++) { CH.push(q ? C[q] / C[q - 1] - 1 : 0); ATH.push(q ? Math.max(ATH[q - 1], C[q]) : C[q]); }
+    /* a cause shows only when that day's move matches the reported move (m, in %): guards against a wrong-day label in approx data */
+    for (var q2 = 0; q2 < N; q2++) { var cz0 = CA[DS[q2]]; if (cz0 && typeof cz0.m === "number" && !(CH[q2] * cz0.m > 0 && Math.abs(CH[q2] * 100 - cz0.m) <= 1)) delete CA[DS[q2]]; }
   }
   ST.home = ST.home || {}; var S = ST.home.ni = ST.home.ni || {};
   S.st = S.st || "falls"; S.rng = S.rng || "10Y"; S.p = S.p || {}; S.saved = S.saved || []; if (S.st2 === S.st) S.st2 = "";

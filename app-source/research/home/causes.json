@@ -1,0 +1,333 @@
+{
+ "note": "Every Nifty 50 day since 2015 that closed up or down 3% or more, with the main reason reported by news on that day (our own words). Checked 4 Dec 2026. Add new big days here (README step 2d). m = the % move reported by the news source (the app shows a reason only when the day's move matches it).",
+ "items": [
+  {
+   "d": "2015-01-06",
+   "s": "Oil crash",
+   "n": "Crude oil fell below $50 and worries about Greece hit world markets",
+   "src": "Business Standard (Reuters)",
+   "url": "https://www.business-standard.com/article/reuters/sensex-falls-the-most-since-rupee-crisis-in-2013-115010600334_1.html",
+   "m": -3.0
+  },
+  {
+   "d": "2015-08-24",
+   "s": "China crash",
+   "n": "China's stock market crashed about 8% and markets fell worldwide",
+   "src": "Business Standard (Reuters)",
+   "url": "https://www.business-standard.com/article/reuters/sensex-falls-nearly-6-pct-biggest-fall-in-6-1-2-years-115082400666_1.html",
+   "m": -5.92
+  },
+  {
+   "d": "2016-02-11",
+   "s": "World slowdown fear",
+   "n": "Fear of a world slowdown, plus SBI's profit fell about 62% in the quarter",
+   "src": "Business Standard (Reuters)",
+   "url": "https://www.business-standard.com/article/reuters/nifty-ends-below-7-000-sensex-slumps-more-than-3-percent-116021100595_1.html",
+   "m": -3.3
+  },
+  {
+   "d": "2016-03-01",
+   "s": "Budget relief",
+   "n": "Day after Budget: the government kept its fiscal deficit target, raising hopes of rate cuts",
+   "src": "Business Standard (Reuters)",
+   "url": "https://www.business-standard.com/article/reuters/sensex-nifty-post-best-gain-in-over-2-years-as-govt-keeps-fiscal-deficit-target-116030101049_1.html",
+   "m": 3.37
+  },
+  {
+   "d": "2019-05-20",
+   "s": "Exit polls",
+   "n": "Exit polls showed the ruling NDA winning the general election",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/article/news-cm/sensex-nifty-settle-at-record-high-as-exit-polls-predict-nda-win-119052000882_1.html",
+   "m": 3.69
+  },
+  {
+   "d": "2019-09-20",
+   "s": "Tax cut",
+   "n": "Government cut the corporate tax rate from 30% to 22% (base rate)",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/article/markets/markets-clock-best-day-in-10-yrs-after-sharp-slash-in-corporate-tax-rates-119092000901_1.html",
+   "m": 5.32
+  },
+  {
+   "d": "2020-02-28",
+   "s": "Covid fear",
+   "n": "Fear that the coronavirus would become a worldwide pandemic",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/article/markets/market-live-markets-sensex-nifty-bse-nse-coronavirus-indusind-bank-120022800118-page-3_1.html",
+   "m": -3.71
+  },
+  {
+   "d": "2020-03-09",
+   "s": "Oil war",
+   "n": "Saudi Arabia–Russia oil price war (oil fell about 30%), Covid fears and the Yes Bank crisis",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/redux-2008-for-stock-markets-sensex-falls-1-942-pts-nifty-drops-541-pts-120030901436_1.html",
+   "m": -4.9
+  },
+  {
+   "d": "2020-03-12",
+   "s": "Pandemic",
+   "n": "WHO called Covid a pandemic and the US banned travel from Europe",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/coronavirus-scare-cripples-markets-as-indices-post-biggest-single-day-drop-120031201809_1.html",
+   "m": -8.3
+  },
+  {
+   "d": "2020-03-13",
+   "s": "Circuit, then bounce",
+   "n": "Hit the 10% lower circuit at the open (45-minute halt), then bargain buying lifted it",
+   "src": "Business Standard (PTI)",
+   "url": "https://www.business-standard.com/article/pti-stories/sensex-rallies-1-325-pts-nifty-reclaims-9-900-120031300870_1.html",
+   "m": 3.81
+  },
+  {
+   "d": "2020-03-16",
+   "s": "Covid panic",
+   "n": "Global Covid panic returned; emergency rate cuts did not calm markets",
+   "src": "Business Standard (PTI)",
+   "url": "https://business-standard.com/amp/article/pti-stories/sensex-crashes-2-713-pts-as-bears-return-nifty-surrenders-9-200-mark-120031600921_1.html",
+   "m": -7.61
+  },
+  {
+   "d": "2020-03-18",
+   "s": "Recession fear",
+   "n": "Warnings of a global recession from the Covid outbreak",
+   "src": "Business Standard",
+   "url": "https://business-standard.com/article/markets/market-live-markets-sensex-nifty-bse-nse-coronavirus-yes-bank-120031800197_1.html",
+   "m": -5.56
+  },
+  {
+   "d": "2020-03-20",
+   "s": "Relief hopes",
+   "n": "World governments and central banks announced help; hopes of an Indian relief package",
+   "src": "Business Standard",
+   "url": "https://business-standard.com/article/markets/markets-rise-on-stimulus-hopes-sensex-up-1-628-pts-nifty-ends-above-8-700-120032001958_1.html",
+   "m": 5.83
+  },
+  {
+   "d": "2020-03-23",
+   "s": "Lockdowns",
+   "n": "Lockdowns spread across India — the worst one-day fall ever",
+   "src": "Business Standard (PTI)",
+   "url": "https://www.business-standard.com/amp/article/pti-stories/market-bleeds-sensex-nifty-post-worst-ever-one-day-crash-120032300935_1.html",
+   "m": -12.98
+  },
+  {
+   "d": "2020-03-25",
+   "s": "US $2 trn aid",
+   "n": "US agreed a $2 trillion relief package; hopes of Indian relief too",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/markets-surge-7-as-hopes-of-financial-stimulus-package-keeps-mood-byoyant-120032501711_1.html",
+   "m": 6.62
+  },
+  {
+   "d": "2020-03-26",
+   "s": "₹1.7 lakh Cr package",
+   "n": "Finance Minister announced a ₹1.7 lakh crore relief package for the poor",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/article/markets/mkts-extend-rally-on-stimulus-boost-sensex-up-1-411-pts-nifty-above-8-600-120032601687_1.html",
+   "m": 3.89
+  },
+  {
+   "d": "2020-03-30",
+   "s": "Cases + oil",
+   "n": "India's Covid cases crossed 1,000 and oil hit a 17-year low",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/market-tumbles-over-global-coronavirus-lockdown-slump-in-oil-prices-120033001622_1.html",
+   "m": -4.38
+  },
+  {
+   "d": "2020-03-31",
+   "s": "China data",
+   "n": "Better China factory data and a delay in the new stamp duty (last day of FY20)",
+   "src": "Business Standard (PTI)",
+   "url": "https://www.business-standard.com/article/pti-stories/sensex-rallies-1-028-pts-logs-off-fy20-with-23-80-pc-loss-120033101068_1.html",
+   "m": 3.82
+  },
+  {
+   "d": "2020-04-01",
+   "s": "Weak factories",
+   "n": "Weak factory data across Asia and fear of recession during the lockdown",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/markets-slump-4-as-investors-sentiment-remain-sombre-due-to-coronavirus-120040200039_1.html",
+   "m": -4.0
+  },
+  {
+   "d": "2020-04-07",
+   "s": "Virus peak hope",
+   "n": "Signs that Covid was peaking in hard-hit countries; big global rally",
+   "src": "Business Standard (PTI)",
+   "url": "https://www.business-standard.com/amp/article/pti-stories/sensex-zooms-2-476-pts-to-reclaim-30k-level-nifty-rallies-708-pts-120040700943_1.html",
+   "m": 8.76
+  },
+  {
+   "d": "2020-04-09",
+   "s": "Stimulus hope",
+   "n": "Hopes that the virus was near its peak and of a second relief package",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/indices-soar-4-on-stimulus-hopes-end-short-week-with-13-gain-120040901939_1.html",
+   "m": 4.15
+  },
+  {
+   "d": "2020-04-17",
+   "s": "RBI steps",
+   "n": "RBI cut the reverse repo rate and added ₹50,000 Cr of cheap loans for lenders (TLTRO 2.0)",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/rbi-measures-global-markets-surge-propel-sensex-nifty-to-one-month-high-120041701444_1.html",
+   "m": 3.05
+  },
+  {
+   "d": "2020-04-21",
+   "s": "Oil below zero",
+   "n": "US crude oil futures fell below zero for the first time",
+   "src": "Business Standard (PTI)",
+   "url": "https://www.business-standard.com/amp/article/pti-stories/benchmark-indices-tumble-over-3-as-oil-crash-fuels-more-worries-120042101096_1.html",
+   "m": -3.0
+  },
+  {
+   "d": "2020-04-30",
+   "s": "Drug hope",
+   "n": "Early trial results for a Covid drug (remdesivir) and F&O expiry buying",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/news-cm/nifty-shoots-above-9-850-on-coronavirus-drug-hopes-120043001110_1.html",
+   "m": 3.21
+  },
+  {
+   "d": "2020-05-04",
+   "s": "Lockdown extended",
+   "n": "Lockdown extended to 17 May and new US–China tension over the virus",
+   "src": "Business Standard (PTI)",
+   "url": "https://business-standard.com/article/pti-stories/benchmark-indices-tumble-nearly-6-as-us-china-tensions-rise-120050400932_1.html",
+   "m": -5.74
+  },
+  {
+   "d": "2020-05-18",
+   "s": "Package let-down",
+   "n": "Government relief package gave little quick help to demand; lockdown extended to 31 May",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/stimulus-disappoints-street-sensex-ends-1-069-pts-lower-bank-stocks-fall-120051900097_1.html",
+   "m": -3.43
+  },
+  {
+   "d": "2020-05-27",
+   "s": "Bank rally",
+   "n": "Bank shares rallied on bargain buying and short covering before expiry",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/indices-post-biggest-jump-in-7-weeks-on-banking-stocks-rally-global-cues-120052800073_1.html",
+   "m": 3.16
+  },
+  {
+   "d": "2020-12-21",
+   "s": "New virus strain",
+   "n": "A faster-spreading Covid strain in the UK led to lockdowns and flight bans",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/new-coronavirus-strain-infects-global-markets-sensex-nifty-fall-over-3-120122200030_1.html",
+   "m": -3.14
+  },
+  {
+   "d": "2021-02-01",
+   "s": "Budget 2021",
+   "n": "Growth-focused Budget — best Budget-day gain since 1997",
+   "src": "BloombergQuint",
+   "url": "https://www.bloombergquint.com/markets/best-budget-day-gains-for-sensex-nifty-in-24-years",
+   "m": 4.74
+  },
+  {
+   "d": "2021-02-26",
+   "s": "Bond yields jump",
+   "n": "US bond yields jumped and world markets fell",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/sensex-suffers-its-worst-single-day-fall-in-10-months-crashes-3-8-121022700072_1.html",
+   "m": -3.76
+  },
+  {
+   "d": "2021-04-12",
+   "s": "Second wave",
+   "n": "Record Covid cases in the second wave and fear of new lockdowns",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/here-s-why-investors-lost-rs-7-trillion-in-trade-on-monday-121041200248_1.html",
+   "m": -3.53
+  },
+  {
+   "d": "2022-02-14",
+   "s": "Ukraine fear",
+   "n": "Warnings that Russia could invade Ukraine; oil at a 7-year high",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/news-cm/market-ends-with-heavy-losses-nifty-ends-below-16-900-level-122021400978_1.html",
+   "m": -3.06
+  },
+  {
+   "d": "2022-02-15",
+   "s": "Tension eases",
+   "n": "Reports that some Russian troops were going back to base",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/markets/indian-markets-close-sharply-higher-amid-easing-geopolitical-tensions-122021501216_1.html",
+   "m": 3.03
+  },
+  {
+   "d": "2022-02-24",
+   "s": "Ukraine war",
+   "n": "Russia attacked Ukraine; Brent oil went above $100",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/article/markets/market-live-sensex-nifty-indus-towers-vodafone-russia-ukraine-crisis-122022400178_1.html",
+   "m": -4.78
+  },
+  {
+   "d": "2024-06-03",
+   "s": "Exit polls",
+   "n": "Exit polls showed a big NDA win; Nifty hit a record high",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/markets/news/modi-3-0-exit-polls-trigger-the-best-day-for-indices-in-three-years-124060301274_1.html",
+   "m": 3.25
+  },
+  {
+   "d": "2024-06-04",
+   "s": "Election result",
+   "n": "Vote count: BJP lost its own majority; NDA lead much smaller than exit polls",
+   "src": "Dawn (Reuters)",
+   "url": "https://www.dawn.com/news/1837708/indian-shares-see-worst-session-in-4-years-on-narrower-lead-for-modis-alliance",
+   "m": -5.93
+  },
+  {
+   "d": "2024-06-05",
+   "s": "Allies back NDA",
+   "n": "Allies TDP and JD(U) backed the NDA, so a stable government looked likely",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/markets/stock-market-news/bulls-stage-rs-17-trn-recovery-as-worries-about-nda-forming-govt-ease-124060501176_1.html",
+   "m": 3.36
+  },
+  {
+   "d": "2025-04-07",
+   "s": "US tariffs",
+   "n": "US 'reciprocal' tariffs and China's reply caused a world sell-off",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/markets/news/sensex-posts-worst-fall-in-10-months-tanks-2-226-pts-on-trump-tariff-woes-125040700713_1.html",
+   "m": -3.24
+  },
+  {
+   "d": "2025-05-12",
+   "s": "Ceasefire + trade truce",
+   "n": "India–Pakistan ceasefire (10 May) and a 90-day US–China tariff cut",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/markets/news/sensex-nifty-log-best-day-in-4-yrs-on-india-pak-truce-us-china-trade-deal-125051200707_1.html",
+   "m": 3.82
+  },
+  {
+   "d": "2026-03-19",
+   "s": "West Asia war",
+   "n": "Attacks on Gulf energy sites pushed oil up sharply; foreign selling and a weak rupee",
+   "src": "Business Today",
+   "url": "https://www.businesstoday.in/markets/stocks/story/sensex-nifty-hit-by-iran-missiles-5-reasons-why-stock-market-is-falling-today-521303-2026-03-19",
+   "m": -3.26
+  },
+  {
+   "d": "2026-04-08",
+   "s": "US–Iran ceasefire",
+   "n": "US and Iran agreed a two-week ceasefire and oil prices fell",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/markets/news/truce-lifts-sensex-biggest-jump-five-years-126040801221_1.html",
+   "m": 3.78
+  }
+ ]
+}
