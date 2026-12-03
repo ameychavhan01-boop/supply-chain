@@ -34,6 +34,20 @@ var NI = (function () {
   function st(arr) { var L = arr.filter(isN); if (!L.length) return null; var s = 0, mx = -Infinity, mn = Infinity, pos = 0;
     L.forEach(function (v) { s += v; if (v > mx) mx = v; if (v < mn) mn = v; if (v > 0) pos++; }); var srt = L.slice().sort(function (a, b) { return a - b; });
     return { n: L.length, avg: s / L.length, max: mx, min: mn, med: srt[Math.floor(srt.length / 2)], pos: pos / L.length }; }
+  /* monthly F&O expiry: last Thursday of the month (till Aug 2025), last Tuesday (from 1 Sep 2025); a holiday moves it to the trading day before */
+  function expiries(A, B) {
+    var out = [], seen = {};
+    for (var i = Math.max(1, A); i <= B; i++) {
+      var ym = DS[i].slice(0, 7); if (seen[ym]) continue; seen[ym] = 1;
+      var y = +ym.slice(0, 4), m = +ym.slice(5, 7), wd = ym >= "2025-09" ? 2 : 4, last = new Date(Date.UTC(y, m, 0));
+      while (last.getUTCDay() !== wd) last.setUTCDate(last.getUTCDate() - 1);
+      var tgt = last.toISOString().slice(0, 10), k = -1;
+      for (var j = i; j < N && DS[j].slice(0, 7) === ym; j++) if (DS[j] <= tgt) k = j;
+      if (k < 1 || k > B || (k === N - 1 && tgt > DS[N - 1])) continue;
+      out.push({ i: k, d: tgt, note: DS[k] !== tgt ? "moved — holiday on " + tgt.slice(8) + "/" + tgt.slice(5, 7) : "" });
+    }
+    return out;
+  }
   function idxOf(iso, after) { for (var i = 0; i < N; i++) if (after ? DS[i] > iso : DS[i] >= iso) return i; return -1; }
   function fwd(i, h) { return i + h < N ? C[i + h] / C[i] - 1 : null; }
   function win() { var y = { "1Y": 1, "3Y": 3, "5Y": 5, "10Y": 10 }[S.rng], B = N - 1, A = 0;
@@ -178,14 +192,15 @@ var NI = (function () {
           nx2 ? "One month after such a streak it was higher " + Math.round(nx2.pos * 100) + "% of the time (average " + pc(nx2.avg) + ")." : ""] : ["No " + p.n + "-day " + p.dir + " streak in this period."];
         return out;
       } },
-    next: { n: "What next", ic: "⏭", ps: [{ k: "tr", t: "seg", l: "After…", o: [["fall", "A fall from record"], ["bigdn", "A big down day"], ["bigup", "A big up day"], ["ath", "A new record"]], def: "fall" },
-      { k: "x", t: "rng", l: "Size", min: 1, max: 40, step: 0.5, def: 10, u: "%", chips: [2, 3, 5, 10, 20], hide: function (p) { return p.tr === "ath"; } }],
-      lab: function (p) { return "What happened after " + ({ fall: "a " + p.x + "% fall from the record", bigdn: "a " + p.x + "% down day", bigup: "a " + p.x + "% up day", ath: "a new record after 3+ months" })[p.tr]; },
+    next: { n: "What next", ic: "⏭", ps: [{ k: "tr", t: "seg", l: "After…", o: [["fall", "A fall from record"], ["bigdn", "A big down day"], ["bigup", "A big up day"], ["ath", "A new record"], ["dnrun", "Days down in a row"]], def: "fall" },
+      { k: "x", t: "rng", l: "Size", min: 1, max: 40, step: 0.5, def: 10, u: "%", chips: [2, 3, 5, 10, 20], hide: function (p) { return p.tr === "ath" || p.tr === "dnrun"; } },
+      { k: "n", t: "rng", l: "Down days in a row", min: 3, max: 10, step: 1, def: 5, u: "", chips: [3, 4, 5, 6, 7], hide: function (p) { return p.tr !== "dnrun"; } }],
+      lab: function (p) { return "What happened after " + ({ fall: "a " + p.x + "% fall from the record", bigdn: "a " + p.x + "% down day", bigup: "a " + p.x + "% up day", ath: "a new record after 3+ months", dnrun: p.n + " down days in a row" })[p.tr]; },
       run: function (p, A, B) {
         var x = p.x / 100, L = [], last = -99;
         if (p.tr === "fall") athFalls(x, A, B).forEach(function (e) { if (e.t >= A) L.push(e.t); });
         else for (var i = Math.max(1, A); i <= B; i++) {
-          var hit = p.tr === "bigdn" ? CH[i] <= -x : p.tr === "bigup" ? CH[i] >= x : (C[i] >= ATH[i] && i > 0 && C[i] > ATH[i - 1] && (function () { var k = i - 1; while (k > 0 && C[k] < ATH[k]) k--; return i - k >= 63; })());
+          var hit = p.tr === "dnrun" ? (function () { var k = 0; while (k < p.n && i - k >= 1 && CH[i - k] < 0) k++; return k === p.n && !(CH[i - p.n] < 0); })() : p.tr === "bigdn" ? CH[i] <= -x : p.tr === "bigup" ? CH[i] >= x : (C[i] >= ATH[i] && i > 0 && C[i] > ATH[i - 1] && (function () { var k = i - 1; while (k > 0 && C[k] < ATH[k]) k--; return i - k >= 63; })());
           if (hit && i - last >= 10) { L.push(i); last = i; }
         }
         var HZ = [["1 month", 21], ["3 months", 63], ["6 months", 126], ["1 year", 252]], out = { ranges: [], lines: [], dots: L.map(function (i) { return { i: i, c: PUR, s: 5 }; }) };
@@ -299,11 +314,12 @@ var NI = (function () {
           "Nifty price index only — dividends, costs and taxes not included. A past result, not a promise."];
         return out;
       } },
-    events: { n: "Event days", ic: "◎", ps: [{ k: "ty", t: "multi", l: "Events", o: [["rbi", "RBI policy"], ["fed", "US Fed"], ["budget", "Budget"], ["elec", "Elections"]], def: ["rbi", "fed", "budget", "elec"] }],
+    events: { n: "Event days", ic: "◎", ps: [{ k: "ty", t: "multi", l: "Events", o: [["rbi", "RBI policy"], ["fed", "US Fed"], ["budget", "Budget"], ["elec", "Elections"], ["muhurat", "Diwali Muhurat"], ["expiry", "F&O expiry"]], def: ["rbi", "fed", "budget", "elec", "muhurat"] }],
       lab: function (p) { return "Nifty on event days"; },
       run: function (p, A, B) {
-        var TY = (EV && EV.types) || {}, COL = { rbi: BLU, fed: PUR, budget: AMB, elec: RED }, L = [];
-        (p.ty || []).forEach(function (k) { var t = TY[k]; if (!t) return; t.d.forEach(function (d) { var i = idxOf(d[0], t.next); if (i < 1 || i < A || i > B || (T[i] - Date.parse(d[0] + "T00:00:00Z")) / 864e5 > 5) return; L.push({ i: i, k: k, d: d[0], note: d[1] }); }); });
+        var TY = (EV && EV.types) || {}, COL = { rbi: BLU, fed: PUR, budget: AMB, elec: RED, muhurat: GOLD, expiry: "#2DD4BF" }, L = [];
+        (p.ty || []).forEach(function (k) { var t = TY[k]; if (!t) return; t.d.forEach(function (d) { var i = idxOf(d[0], t.next); if (i < 1 || i < A || i > B || (T[i] - Date.parse(d[0] + "T00:00:00Z")) / 864e5 > 5 || (t.exact && DS[i] !== d[0])) return; L.push({ i: i, k: k, d: d[0], note: d[1] }); });
+          if (t.rule && k === "expiry") expiries(A, B).forEach(function (e) { L.push({ i: e.i, k: k, d: e.d, note: e.note }); }); });
         L.sort(function (a, b) { return a.i - b.i; });
         var norm = st(CH.slice(Math.max(1, A), B + 1).map(Math.abs)), out = { ranges: [], lines: [], dots: L.map(function (e) { return { i: e.i, c: COL[e.k], s: 4 }; }) };
         var per = Object.keys(TY).filter(function (k) { return (p.ty || []).indexOf(k) >= 0; }).map(function (k) { var X = L.filter(function (e) { return e.k === k; }); return { k: k, n: TY[k].n, s: st(X.map(function (e) { return CH[e.i]; })), a: st(X.map(function (e) { return Math.abs(CH[e.i]); })) }; });
@@ -458,7 +474,7 @@ var NI = (function () {
     r.innerHTML = '<div class="niSum">' + (o.sum || []).map(function (x, k) { return '<div class="niS" style="--k:' + k + '"><span>' + esc(x.l) + '</span><b class="' + (x.f === "pct" || x.f === "pct2" ? cls(x.v) : "") + '" data-v="' + (isN(x.v) ? x.v : "") + '" data-k="' + k + '">' + fmtV(x) + "</b>" + (x.sub ? "<small>" + esc(x.sub) + "</small>" : "") + "</div>"; }).join("") + "</div>" +
       '<div class="niIns">' + (o.ins || []).filter(Boolean).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>" +
       (o.extra || "") +
-      (head && rows.length ? '<div class="niTbl"><div class="niTh">' + head.map(function (h) { return "<span>" + esc(h) + "</span>"; }).join("") + '</div><div class="niTl">' +
+      (head && rows.length ? '<div class="niTbl"><div class="niTh" style="--n:' + head.length + '">' + head.map(function (h) { return "<span>" + esc(h) + "</span>"; }).join("") + '</div><div class="niTl">' +
         rows.slice(0, 250).map(function (x, i) { return '<button class="niTr" data-a="' + x.a + '" data-b="' + x.b + '" style="--n:' + head.length + '">' + x.cells.map(function (c) { return "<span>" + c + "</span>"; }).join("") + "</button>"; }).join("") + "</div></div>" : "") +
       (OUT2 ? '<p class="niFn niFn2"><i class="niDot ring"></i>Dots: ' + esc(STU[S.st2].lab(P(S.st2))) + " — " + esc(((OUT2.sum || [])[0] || {}).l || "") + " " + fmtV((OUT2.sum || [])[0] || {}) + "</p>" : "") +
       '<p class="niFn">Nifty 50 daily closes ' + esc(DS[0].slice(0, 4)) + "–" + esc(dP(N - 1)) + ' · <a class="srcLink" href="' + esc(R.url) + '" target="_blank" rel="noopener">' + (R.ap ? "≈ " : "") + esc(R.src) + "</a>" + (R.ap && R.note ? " · " + esc(R.note) : "") + " · calculated in the app · price index (no dividends) · history, not a forecast</p>";

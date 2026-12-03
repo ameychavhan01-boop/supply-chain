@@ -1,5 +1,5 @@
 {
- "note": "Past event days for Nifty Intelligence › Event days. The app measures the Nifty move on the same session (India events) or the NEXT Indian session (US Fed: decided at night India time). If a date was not a trading day, the next session is used. Dates: RBI = MPC policy announcement day; Fed = FOMC statement day (US date; 3 and 15 Mar 2020 were emergency cuts; the scheduled 17-18 Mar 2020 meeting was replaced).",
+ "note": "Past event days for Nifty Intelligence › Event days. The app measures the Nifty move on the same session (India events) or the NEXT Indian session (US Fed: decided at night India time). If a date was not a trading day, the next session is used. Dates: RBI = MPC policy announcement day; Fed = FOMC statement day (US date; 3 and 15 Mar 2020 were emergency cuts; the scheduled 17-18 Mar 2020 meeting was replaced). Muhurat = the special one-hour Diwali session; it is used ONLY if that exact date is in the price file (weekend sessions may be missing from approx data). Expiry days are WORKED OUT by the app from the rule (last Thursday till Aug 2025, last Tuesday from Sep 2025, earlier trading day if a holiday).",
  "types": {
   "rbi": {
    "n": "RBI policy",
@@ -596,6 +596,10 @@
    "next": false,
    "d": [
     [
+     "2016-02-29",
+     "Union Budget 2016-17"
+    ],
+    [
      "2017-02-01",
      "Union Budget 2017-18"
     ],
@@ -660,6 +664,71 @@
      "Lok Sabha election results 2024"
     ]
    ]
+  },
+  "muhurat": {
+   "n": "Diwali Muhurat",
+   "src": "Business Today & Kotak Neo Muhurat reviews; NSE holiday list (2026)",
+   "url": "https://www.businesstoday.in/markets/stocks/story/nifty-up-7-years-straight-in-muhurat-trading-will-samvat-2082-make-it-eight-498995-2025-10-21",
+   "next": false,
+   "exact": true,
+   "d": [
+    [
+     "2015-11-11",
+     "Samvat 2072"
+    ],
+    [
+     "2016-10-30",
+     "Samvat 2073 (Sunday)"
+    ],
+    [
+     "2017-10-19",
+     "Samvat 2074"
+    ],
+    [
+     "2018-11-07",
+     "Samvat 2075"
+    ],
+    [
+     "2019-10-27",
+     "Samvat 2076 (Sunday)"
+    ],
+    [
+     "2020-11-14",
+     "Samvat 2077 (Saturday)"
+    ],
+    [
+     "2021-11-04",
+     "Samvat 2078"
+    ],
+    [
+     "2022-10-24",
+     "Samvat 2079"
+    ],
+    [
+     "2023-11-12",
+     "Samvat 2080 (Sunday)"
+    ],
+    [
+     "2024-11-01",
+     "Samvat 2081"
+    ],
+    [
+     "2025-10-21",
+     "Samvat 2082"
+    ],
+    [
+     "2026-11-08",
+     "Samvat 2083 (Sunday)"
+    ]
+   ]
+  },
+  "expiry": {
+   "n": "Monthly F&O expiry",
+   "src": "NSE — Nifty monthly contracts expire on the last Thursday (till Aug 2025) and the last Tuesday (from 1 Sep 2025, SEBI circular of 26 May 2025); if that day is a holiday, the trading day before",
+   "url": "https://www.moneylife.in/article/nse-equity-fo-contracts-to-expire-on-tuesdays-bse-on-thursdays-from-1st-september/77434.html",
+   "next": false,
+   "rule": true,
+   "d": []
   }
  }
 }
