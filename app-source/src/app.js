@@ -130,11 +130,12 @@ var THEMES = {
   forest: { name: "Forest", dark: "#08140D", light: "#F1F7F1", accent: "#4ADE80" },
   royal: { name: "Royal", dark: "#120B22", light: "#F5F1FC", accent: "#C084FC" },
   noir: { name: "Noir Gold", dark: "#070605", light: "#070605", accent: "#E8A24A", skin: "noir", fixed: "dark" },
-  swiss: { name: "Swiss Editorial", dark: "#F3EEE3", light: "#F3EEE3", accent: "#E8432E", skin: "swiss", fixed: "light" }
+  swiss: { name: "Swiss Editorial", dark: "#0E0D0B", light: "#F3EEE3", accent: "#E8432E", skin: "swiss" }
 };
 function lum(hex) { var h = hex.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255; return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
 function applyTheme() {
   var s = ST.set, bg, acc, light;
+  if (!s.swiss2) { if (s.theme === "swiss") s.mode = "light"; s.swiss2 = 1; } // Swiss now has dark + light; keep the light look for anyone already using it
   if (s.theme === "custom") { bg = s.bg; acc = s.accent; light = lum(bg) > 0.55; }
   else { var t = THEMES[s.theme] || THEMES.midnight; light = t.fixed ? t.fixed === "light" : s.mode === "light"; bg = light ? t.light : t.dark; acc = t.accent; }
   document.documentElement.classList.toggle("light", light);
