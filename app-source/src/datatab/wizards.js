@@ -37,7 +37,7 @@ var MW = (function () {
     if (lc) h += '<button class="ltCont" id="mwCont"><span class="ltContK">Continue the conversation</span><b>' + esc(nm(lc)) + "</b><small>" + (lc.kind === "iv" ? "Question " + (Math.min(S.last.q || 0, lc.qa.length - 1) + 1) + " of " + lc.qa.length : "Reading") + "</small>" + icon("back") + "</button>";
     h += '<div class="mwTabs">' + [["traders", "Traders"], ["ask", "Ask the wizards"], ["hl", "My highlights"], ["notes", "Book notes"]].map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + "</button>"; }).join("") + '</div><div id="mwPane"></div></div>';
     body().innerHTML = h;
-    $("#mwBk").onclick = function () { tapSound(); LN.home(); };
+    $("#mwBk").onclick = function () { tapSound(); if (typeof BK !== "undefined") BK.render(); else LN.home(); };
     if (lc) $("#mwCont").onclick = function () { tapSound(); open(lc.id, S.last.q); };
     $$("[data-tab]", body()).forEach(function (b) { b.onclick = function () { tapSound(); tab = b.dataset.tab; $$("[data-tab]", body()).forEach(function (x) { x.classList.toggle("on", x === b); }); pane(); }; });
     pane();
@@ -62,7 +62,7 @@ var MW = (function () {
     $$("[data-del]", p).forEach(function (b) { b.onclick = function () { var k = b.dataset.del.split("|"); S.hl = S.hl.filter(function (x) { return !(x.c === k[0] && x.q === +k[1] && x.p === +k[2]); }); save(); pane(); }; });
     var q = $("#mwQ");
     if (q) { var t; q.oninput = function () { clearTimeout(t); t = setTimeout(function () { search(q.value); }, 200); };
-      $$("[data-w]", p).forEach(function (b) { b.onclick = function () { tapSound(); q.value = b.dataset.w; search(b.dataset.w); }; }); }
+      $$("[data-w]", p).forEach(function (b) { b.onclick = function () { tapSound(); q.value = b.dataset.w; search(b.dataset.w); }; }); if (pendQ) { q.value = pendQ; search(pendQ); pendQ = null; } }
   }
   function card(c) {
     if (c.kind !== "iv") return '<button class="mwCard ess" data-open="' + c.id + '"><span class="mwAv">' + icon("note") + "</span><b>" + esc(nm(c)) + "</b><small>" + mins(c.words) + " read</small></button>";
@@ -133,5 +133,7 @@ var MW = (function () {
       sc.addEventListener("scroll", function () { var max = sc.scrollHeight - sc.clientHeight; pi.style.width = (max > 0 ? 100 * sc.scrollTop / max : 100) + "%"; }, { passive: true });
     }
   }
-  return { render: render };
+  var pendQ = null;
+  function ask(q) { tab = "ask"; pendQ = q; render(); }
+  return { render: render, ask: ask, pend: function () { var q = pendQ; pendQ = null; return q; } };
 })();

@@ -87,5 +87,5 @@ var TM = (function () {
     }
     show();
   }
-  return { render: render };
+  return { render: render, open: card };
 })();

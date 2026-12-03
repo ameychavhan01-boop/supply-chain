@@ -49,6 +49,15 @@
   "missing": 90
  },
  {
+  "id": "book-intelligent-investor",
+  "kind": "book",
+  "order": 96,
+  "title": "The Intelligent Investor",
+  "date": "3 Dec 2026",
+  "file": "data/book-intelligent-investor.bin",
+  "count": 20
+ },
+ {
   "id": "book-market-wizards",
   "kind": "book",
   "order": 97,
