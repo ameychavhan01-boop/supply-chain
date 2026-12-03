@@ -5,7 +5,7 @@ Owner: Amey (JSR Enterprises). He has no coding background. Explain things in ve
 ## What this is
 An offline iPad web app (PWA) that shows supply chains (who makes what, who depends on whom), a world map and "What if?" domino effects for stocks (India NSE + world).
 Live at: https://ameychavhan01-boop.github.io/supply-chain/
-Deep links: `#chain=chips`, `#chain=oil`, `#chain=power`, `#chain=wires`, and `&node=<id>`.
+Deep links: `#chain=chips`, `#chain=oil`, `#chain=power`, `#chain=wires`, `#chain=dc`, `#chain=rail`, `#chain=solar`, and `&node=<id>`.
 Home-screen name: "Research Platform". The round EQ logo in the top-right corner was REMOVED from every screen (Amey, 3 Dec 2026); the globe button now sits in the corner. Icon: round black "EQ" badge, white letters, gold ring (was "JSR" until 2 Dec 2026; Amey asked for EQ everywhere in the app) (made by `scripts/mkicon.py`, stored in `app-source/assets/`).
 
 ## Screen layout (keep it clean)
@@ -43,7 +43,7 @@ Home-screen name: "Research Platform". The round EQ logo in the top-right corner
 - `app-source/` — the real source:
   - `src/data.js` — chips chain, top-10 country info, place notes, sea chokepoints (SC_SPOTS), trade routes, the top-100 GDP list (IMF), "Did you know" facts, chain list (SC_CHAIN_LIST with `ready` flags), data version (SC_DATA_VERSION).
   - `src/energy.js` — Oil & Gas, Power, Wires & Cables chains.
-  - `src/chains/*.js` — the other 19 chains (all 23 are ready; all 500 Nifty 500 companies are in the app). These files are GENERATED: edit the matching `scripts/chaingen/<id>.py`, then run `python3 app-source/scripts/chaingen/<id>.py app-source/src/chains/<id>.js` (it checks ids/needs/alt). `common.py` holds `N()/SH()/SR()` and reads the Nifty 500 list (size bands) from `nifty500_25nov2026.json`.
+  - `src/chains/*.js` — the other 22 chains (all 26 are ready; added 4 Dec 2026: `dc` AI & Data Centres, `rail` Railways, `solar` Solar & Wind — `scripts/chaingen/datacentre.py`, `rail.py`, `solar.py`; `s`/SH is ONLY for a real % share (it draws the bar) — put MW/GW/₹ numbers in `d` instead; all 500 Nifty 500 companies are in the app). These files are GENERATED: edit the matching `scripts/chaingen/<id>.py`, then run `python3 app-source/scripts/chaingen/<id>.py app-source/src/chains/<id>.js` (it checks ids/needs/alt). `common.py` holds `N()/SH()/SR()` and reads the Nifty 500 list (size bands) from `nifty500_25nov2026.json`.
   - `src/flows.js` — GENERATED world trade flow map (ship lanes, ports, flights, airports, pipelines, rail, cables, India factories/plants and India pipelines/freight). Edit the data in `scripts/flowgen/` (`sea.py` ship routes & ports, `land.py` flights/pipelines/rail/cables, `india.py` India sites & internal flows, `src.py` sources, `geo.py` sea-lane network), then run `python3 app-source/scripts/flowgen/mkflows.py`. Ship routes follow a hand-made sea-lane network (`geo.py`) so they never cross land; check new nodes visually. Map layers are toggled in the app's "Layers" panel (saved in `ST.layers`). Every number needs a source key from `src.py`.
   - `src/world.js` — generated world map shapes (Natural Earth, India's official borders). Do not edit by hand; rebuild with `scripts/mkmap.py` only if the map itself must change (needs the Natural Earth repo cloned).
   - `src/app.js` — all app logic (EQC dashboard `EQ`, world map module `W`, chain view `CV`, what-if, saved, settings).

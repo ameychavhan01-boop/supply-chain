@@ -36,7 +36,10 @@ window.SC_CHAIN_LIST = [
   { id: "services", name: "Business Services", group: "Services", icon: "list", ready: false },
   { id: "textile", name: "Textiles", group: "Materials", icon: "thread", ready: false },
   { id: "rare", name: "Rare Earths", group: "Metals", icon: "gem", ready: false },
-  { id: "ev", name: "EV Batteries", group: "Auto", icon: "battery", ready: false }
+  { id: "ev", name: "EV Batteries", group: "Auto", icon: "battery", ready: false },
+  { id: "dc", name: "AI & Data Centres", group: "Technology", icon: "chip", ready: false },
+  { id: "rail", name: "Railways", group: "Transport", icon: "routes", ready: false },
+  { id: "solar", name: "Solar & Wind", group: "Energy", icon: "bolt", ready: false }
 ];
 
 /* Source shortcuts */
