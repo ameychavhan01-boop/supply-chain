@@ -174,7 +174,17 @@ function showTab(t, keepChain) {
 var tabStar = document.createElement("button"); tabStar.id = "tabStar"; tabStar.setAttribute("aria-label", "Show menu"); tabStar.innerHTML = icon("star"); document.body.appendChild(tabStar);
 var quietT = 0;
 function menuQuiet() { quietT = Date.now(); }
-function menuMini(on) { if (on && Date.now() - quietT < 700) return; document.body.classList.toggle("tabsMini", !!on); }
+// Amey (3 Dec 2026): the menu stays open on the MAIN page of All chains, Learn, Data, Watchlist and Settings;
+// on their sub-pages (any page with a back button) and on every other screen it still folds into the ★.
+var MENU_KEEP = ["chains", "learn", "data", "watch", "settings"];
+function menuKeep() {
+  var t = MENU_KEEP.filter(function (id) { var e = $("#" + id); return e && !e.classList.contains("hide"); })[0];
+  if (!t || !$("#chainView").classList.contains("hide")) return false;
+  return !$$('#' + t + ' [id$="Bk"],#' + t + ' [id$="Bk2"],#' + t + ' [id$="Back"],#' + t + ' [id$="Back2"],#trm.on').some(function (b) { return b.offsetParent && b.getBoundingClientRect().width > 0; });
+}
+function menuMini(on) { if (on && (Date.now() - quietT < 700 || menuKeep())) return; document.body.classList.toggle("tabsMini", !!on); }
+// after any tap (pages re-draw on click), open the menu again if we are now on one of those main pages
+document.addEventListener("click", function () { setTimeout(function () { if (menuKeep()) document.body.classList.remove("tabsMini"); }, 60); }, true);
 tabStar.onclick = function () { tapSound(); menuQuiet(); menuMini(false); };
 document.addEventListener("pointerdown", function (ev) { if (ev.target.closest && ev.target.closest("#tabs,#tabStar")) return; menuMini(true); }, true);
 document.addEventListener("scroll", function (ev) { if (ev.target && ev.target.closest && ev.target.closest("#tabs")) return; menuMini(true); }, true);
