@@ -1,0 +1,254 @@
+{
+ "date": "2026-12-03",
+ "updated": "2026-12-03T21:55:00+05:30",
+ "note": "Late run (the 8:01 PM run could not save). TradingView daily limit was already used, so prices are from 29 Nov and Home numbers from the 5:01 PM check. No new Drive files. No Screener email in the last day.",
+ "market": {},
+ "next": [
+  {
+   "d": "4 Dec",
+   "t": "RBI interest rate decision"
+  },
+  {
+   "d": "8 Dec",
+   "t": "New SEBI deadline for Tata Steel's APL Apollo open offer papers"
+  },
+  {
+   "d": "Mid Dec",
+   "t": "India retail inflation (November)"
+  }
+ ],
+ "nextSrc": {
+  "name": "Bloomberg",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-03/india-s-rbi-set-for-a-second-consecutive-interest-rate-hike",
+  "date": "2026-12-03"
+ },
+ "news": [
+  {
+   "id": "rbi-hike",
+   "type": "policy",
+   "title": "RBI expected to raise interest rates again on 4 Dec",
+   "fact": "Most economists expect the RBI to raise its key interest rate by 0.25 percentage point on Friday 4 Dec, its second hike in a row; some expect 0.5. Inflation has risen above the RBI's comfort range. The Nifty 50 fell for a second day on 2 Dec ahead of the decision.",
+   "short": "Housing finance companies and other lenders that borrow money to lend may face higher funding costs. Home buying may slow a little if loan EMIs go up, which may weigh on property developers. Big banks may see better margins for a while, because loan rates often rise faster than deposit rates.",
+   "long": "If rates keep rising into 2027, demand for loans, homes and cars may cool. A bigger-than-expected hike would hit rate-sensitive stocks harder.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-03/india-s-rbi-set-for-a-second-consecutive-interest-rate-hike",
+     "date": "2026-12-03"
+    },
+    {
+     "name": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-11-30/india-economy-powers-ahead-as-rbi-prepares-to-raise-rates-again",
+     "date": "2026-11-30"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "banks",
+     "node": "lichsgfin",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Borrows to give home loans; higher rates may raise its cost of money"
+    },
+    {
+     "chain": "banks",
+     "node": "pnbhousing",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Borrows to give home loans; higher rates may raise its cost of money"
+    },
+    {
+     "chain": "banks",
+     "node": "bajajhfl",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Borrows to give home loans; higher rates may raise its cost of money"
+    },
+    {
+     "chain": "banks",
+     "node": "aadharhfc",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Borrows to give home loans; higher rates may raise its cost of money"
+    },
+    {
+     "chain": "construction",
+     "node": "dlf",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Sells homes; higher loan EMIs may slow buying"
+    },
+    {
+     "chain": "construction",
+     "node": "lodha",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Sells homes; higher loan EMIs may slow buying"
+    },
+    {
+     "chain": "construction",
+     "node": "godrejprop",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Sells homes; higher loan EMIs may slow buying"
+    },
+    {
+     "chain": "banks",
+     "node": "hdfcbank",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Loan rates may rise faster than deposit costs for a while"
+    },
+    {
+     "chain": "banks",
+     "node": "sbi",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Loan rates may rise faster than deposit costs for a while"
+    }
+   ]
+  },
+  {
+   "id": "apl-tata",
+   "type": "company",
+   "title": "Tata Steel reworked its APL Apollo deal",
+   "fact": "Tata Steel changed the plan for its takeover of APL Apollo Tubes, which eased worries about APL taking on more debt. APL Apollo shares rose on 2 Dec. Tata Steel's open offer price for APL shares is ₹2,301.40, and SEBI moved the deadline for the offer papers to 8 Dec.",
+   "short": "APL Apollo may stay supported while its price is below the open offer price. Tata Steel may face fewer investor worries about the deal.",
+   "long": "The open offer is expected to finish before September 2027; the final terms can still change.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-02/tata-steel-s-apl-deal-overhaul-calms-investors-steadies-stocks",
+     "date": "2026-12-02"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "steel",
+     "node": "aplapollo",
+     "kind": "direct_up",
+     "size": "medium",
+     "why": "Revised deal eased debt worries; open offer price is above recent levels"
+    },
+    {
+     "chain": "steel",
+     "node": "tatasteel",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Investors took the revised deal structure better"
+    }
+   ]
+  },
+  {
+   "id": "share-sales",
+   "type": "flows",
+   "title": "Big investors are selling shares in large deals",
+   "fact": "Large share sales outside IPOs picked up this week after strong foreign buying in November. SoftBank-linked funds offered shares of Meesho and Lenskart, Poonawalla Fincorp sought to raise money from big investors, and British American Tobacco sold part of its stake in ITC Hotels.",
+   "short": "Extra shares coming into the market may weigh on the prices of Meesho, Lenskart and ITC Hotels for a while.",
+   "long": "Many such deals show big investors are using the rally to cash out; that can slow gains in newer listed companies.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-02/softbank-bat-headline-1-5-billion-equity-deal-boom-in-india",
+     "date": "2026-12-02"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "consumer",
+     "node": "meesho",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "A large shareholder is selling shares"
+    },
+    {
+     "chain": "consumer",
+     "node": "lenskart",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "A large shareholder is selling shares"
+    },
+    {
+     "chain": "consumer",
+     "node": "itchotels",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "A large shareholder sold part of its stake"
+    }
+   ]
+  },
+  {
+   "id": "crypto-ai-fear",
+   "type": "global",
+   "title": "Bitcoin fell to a two-year low on AI security fears",
+   "fact": "Bitcoin dropped to its lowest level in two years on 3 Dec after a US government warning and tech companies' calls to upgrade encryption because of AI threats. Crypto-linked US stocks fell, while cybersecurity stocks rose. Salesforce shares also fell after a weak outlook.",
+   "short": "Global investors may stay careful with risky assets for a few days, which may slow foreign buying in India.",
+   "long": "Spending on cybersecurity and new encryption may grow, which may help IT service firms that do this work.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-03/bitcoin-falls-toward-56-000-as-crypto-remains-under-pressure",
+     "date": "2026-12-03"
+    },
+    {
+     "name": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-03/anthropic-apple-join-call-for-encryption-overhaul-on-ai-threat",
+     "date": "2026-12-03"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "us-worries",
+   "type": "global",
+   "title": "US: chip-smuggling hearing and recession warnings",
+   "fact": "Nvidia's CEO faced a US Senate hearing on 3 Dec about its AI chips reaching China illegally, after saying he had seen reports of smuggling. US employers announced the most job cuts for any November since 2022, and some strategists warn money conditions point to a US recession risk.",
+   "short": "Tighter US chip export rules may follow. Weak US data may make world markets nervous.",
+   "long": "A US slowdown may cut demand for Indian IT and export companies in 2027.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-03/nvidia-s-huang-vows-to-get-to-the-bottom-of-chip-diversion",
+     "date": "2026-12-03"
+    },
+    {
+     "name": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-03/us-companies-announce-most-november-job-cuts-in-four-years",
+     "date": "2026-12-03"
+    }
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {
+  "bloomberg": 4,
+  "screener": 0
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "apl-tata",
+    "p": "Tata Steel reworked its APL Apollo deal, which calmed debt worries. APL Apollo may stay supported while its price is below the ₹2,301.40 open offer, and Tata Steel may face fewer worries."
+   },
+   {
+    "news": "rbi-hike",
+    "p": "If the RBI raises rates on 4 Dec, big banks like HDFC Bank and SBI may earn a little more, because loan rates often rise faster than deposit rates."
+   }
+  ],
+  "down": [
+   {
+    "news": "rbi-hike",
+    "p": "A rate hike may raise borrowing costs for home-loan companies like LIC Housing Finance and PNB Housing, and higher EMIs may slow home buying for developers like DLF, Lodha and Godrej Properties."
+   },
+   {
+    "news": "share-sales",
+    "p": "Big shareholders are selling shares of Meesho, Lenskart and ITC Hotels. The extra shares may weigh on their prices for a while."
+   }
+  ]
+ }
+}
