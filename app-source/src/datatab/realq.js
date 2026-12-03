@@ -1,5 +1,5 @@
 /* ================= REAL COMPANY PRACTICE (Learn) =================
-   5 topics. Each topic = a short lesson (with a live example) + 5 questions built from the REAL numbers
+   5 topics. Each topic = a short lesson (with a live example) + 5 questions (picked at random from 7 kinds) built from the REAL numbers
    of the 50 biggest companies in the Nifty 500 card (Amey: "top 50 = Nifty 50"). Numbers are read live from
    the locked Data card, so nothing is typed by hand and every quarter's update refreshes the questions. */
 var RQ = (function () {
@@ -50,7 +50,7 @@ var RQ = (function () {
       ["Remember", "Profit cannot grow much faster than sales forever — margins have a ceiling. Long-term winners grow sales AND profit together."]]; } }
   ];
   /* ---------- question generators (each returns null if no suitable company) ---------- */
-  function Q(c, facts, q, right, wrong, why, extra) { return { c: c, facts: facts, q: q, opts: shuffle([right].concat(wrong)), right: right, why: why, extra: extra }; }
+  function Q(c, facts, q, right, wrong, why, extra) { return { c: c, facts: facts, q: q, opts: shuffle([right].concat(wrong.filter(function (w, i) { return w !== right && wrong.indexOf(w) === i; }))), right: right, why: why, extra: extra }; }
   var GEN = {
    price: [
     function (u) { var c = pick(by(TOP, function (x) { return g(x.r, "EPS") > 0 && g(x.r, "Price to Earning") ? g(x.r, "Market Capitalization") : null; }, true), u); if (!c) return null; c = c[0];
@@ -157,6 +157,59 @@ var RQ = (function () {
       return Q(c, [["Sales growth (qtr)", "+" + pc(s)], ["Profit growth (qtr)", pc(p)]], c.n + "’s sales grew " + pc(s) + " but profit fell " + pc(-p) + " vs the same quarter last year. Which is the best first step?", "Read the quarterly results and concall: check costs, one-off items, interest and tax to see why", ["Ignore it — sales grew, so all is fine", "Assume the company is a fraud", "Only look at the share price chart"],
         "Sales up but profit down means costs, interest, tax or one-offs grew faster. One bad quarter is common; the reason matters more than the number."); }]
   };
+  /* ---------- more questions (4 Dec 2026): each quiz now picks 5 at random from all generators of its topic ---------- */
+  function top3(list, fn, n, low) { /* n random companies whose fn values all differ; returns [companies, index of the highest (or lowest)] */
+    var L = shuffle(list.filter(function (c) { return isN(fn(c)); })), out = [], seen = {};
+    for (var i = 0; i < L.length && out.length < n; i++) { var k = f(fn(L[i]), 1); if (!seen[k]) { seen[k] = 1; out.push(L[i]); } }
+    if (out.length < n) return null; var b = 0; out.forEach(function (c, j) { if (low ? fn(c) < fn(out[b]) : fn(c) > fn(out[b])) b = j; }); return [out, b]; }
+  function cfr(c) { var a = g(c.r, "Cash from operations last year"), p = g(c.r, "Profit after tax last year"); return isN(a) && p > 0 ? 100 * a / p : null; }
+  var MORE = {
+   price: [
+    function (u) { var c = pick(shuffle(TOP.filter(function (x) { return g(x.r, "Market Capitalization") > 0 && g(x.r, "Current Price") > 0; })), u); if (!c) return null; c = c[0];
+      var M = g(c.r, "Market Capitalization"), P = g(c.r, "Current Price"), s = M / P, d = s < 10 ? 2 : 1;
+      return Q(c, [["Market cap", rs(M) + " Cr"], ["Price", rs(P)]], "Market cap = price × number of shares. About how many shares does " + c.n + " have?", f(s, d) + " crore shares", [f(s * 10, d) + " crore shares", f(s / 10, d) + " crore shares", f(s * 100, d) + " crore shares"],
+        "Shares = market cap ÷ price = " + rs(M) + " Cr ÷ " + rs(P) + " ≈ " + f(s, d) + " crore shares. The number of shares changes only with new shares, buybacks, splits or bonus shares — so day to day, market cap moves exactly with the price."); },
+    function (u) { var c = pick(shuffle(TOP.filter(function (x) { return g(x.r, "Market Capitalization") > 0 && g(x.r, "Price to Earning") > 0; })), u); if (!c) return null; c = c[0];
+      var M = g(c.r, "Market Capitalization"), E = g(c.r, "Price to Earning"), p = M / E;
+      return Q(c, [["Market cap", rs(M) + " Cr"], ["P/E", f(E)]], "Using market cap and P/E, about how much yearly profit does " + c.n + " make?", rs(p) + " Cr", [rs(p * 10) + " Cr", rs(p / 10) + " Cr", rs(M * E / 100) + " Cr"],
+        "P/E works for the whole company too: market cap ÷ yearly profit. So profit ≈ " + rs(M) + " Cr ÷ " + f(E) + " ≈ " + rs(p) + " Cr. Same idea as price ÷ EPS, just for all the shares together."); }],
+   value: [
+    function (u) { var c = pick(shuffle(TOP.filter(function (x) { return g(x.r, "Price to book value") > 0 && g(x.r, "Current Price") > 0; })), u); if (!c) return null; c = c[0];
+      var P = g(c.r, "Current Price"), B = g(c.r, "Price to book value"), bv = P / B, d = bv < 100 ? 1 : 0;
+      return Q(c, [["Price", rs(P)], ["Price ÷ Book (P/B)", f(B, 2)]], "Using price and P/B, about how much book value (shareholders’ money) does " + c.n + " have per share?", rs(bv, d), [rs(P * B, d), rs(bv * 10, d), rs(bv / 10, d)],
+        "Book value per share = price ÷ P/B = " + rs(P) + " ÷ " + f(B, 2) + " ≈ " + rs(bv, d) + ". A P/B of " + f(B, 2) + " means buyers pay ₹" + f(B, 2) + " for each ₹1 of the company’s net worth — more than ₹1 only makes sense if it earns a good return (ROE) on that money."); },
+    function (u) { var fn = function (x) { var e = g(x.r, "Price to Earning"); return e > 0 && e < 300 ? e : null; }, T = top3(nonfin().filter(function (x) { return !u[x.isin]; }), fn, 4); if (!T) return null;
+      var L = T[0], a = L[T[1]]; L.forEach(function (x) { u[x.isin] = 1; });
+      return Q(a, L.map(function (x) { return [x.n + " P/E", f(fn(x))]; }), "For which of these companies does the market pay the most for each ₹1 of yearly profit?", a.n, L.filter(function (x) { return x !== a; }).map(function (x) { return x.n; }),
+        "The highest P/E = people pay the most rupees for each ₹1 of profit: " + a.n + " at " + f(fn(a)) + "×. A high P/E usually means the market expects faster or safer growth — it is not automatically ‘costly’, and a low one is not automatically ‘cheap’.", L); }],
+   quality: [
+    function (u) { var fn = function (x) { var v = g(x.r, "Interest Coverage Ratio"); return v > 0 ? v : null; }, T = top3(nonfin().filter(function (x) { return !u[x.isin]; }), fn, 3, true); if (!T) return null;
+      var L = T[0], a = L[T[1]]; L.forEach(function (x) { u[x.isin] = 1; });
+      return Q(a, L.map(function (x) { return [x.n + " interest cover", f(fn(x)) + "×"]; }), "If profit fell sharply, which company would find it hardest to pay its interest?", a.n, L.filter(function (x) { return x !== a; }).map(function (x) { return x.n; }),
+        "Interest cover = operating profit ÷ interest cost. " + a.n + " has the lowest (" + f(fn(a)) + "×), so it has the least room if profit falls. Very high numbers usually mean almost no debt.", L); },
+    function (u) { var c = pick(shuffle(nonfin().filter(function (x) { return g(x.r, "Return on equity") > 0; })), u); if (!c) return null; c = c[0]; var R = g(c.r, "Return on equity");
+      return Q(c, [["ROE", pc(R, 1)]], c.n + " has a return on equity (ROE) of " + pc(R, 1) + ". What does that mean?", "It earned about ₹" + f(R, 0) + " a year for every ₹100 of shareholders’ money", ["Its share price went up " + pc(R, 1) + " this year", "It earned about ₹" + f(R, 0) + " for every ₹100 of sales", "It pays a dividend of " + pc(R, 1)],
+        "ROE = net profit ÷ shareholders’ equity (net worth). Profit as a % of sales is the net margin, and the share price change is the stock’s return — different things. A high ROE with little debt is a sign of a strong business."); }],
+   cash: [
+    function (u) { var c = pick(shuffle(nonfin().filter(function (x) { return g(x.r, "Cash from operations last year") > 0 && g(x.r, "Profit after tax last year") > 0; })), u); if (!c) return null; c = c[0];
+      var A = g(c.r, "Cash from operations last year"), B = g(c.r, "Profit after tax last year"), r = 100 * A / B;
+      return Q(c, [["Net profit last year", rs(B) + " Cr"], ["Cash from operations last year", rs(A) + " Cr"]], "What share of " + c.n + "’s profit came in as cash from operations last year?", pc(r), [pc(100 * B / A), pc(r * 2), pc(r / 2)],
+        "Cash ÷ profit = " + rs(A) + " Cr ÷ " + rs(B) + " Cr ≈ " + pc(r) + ". " + (r >= 90 ? "Around or above 100% → the profit is backed by cash (depreciation, a non-cash cost, is added back)." : "Well below 100% → find out where the money is stuck: customers, stock, or other items.") + " One year can be noisy — look at 3–5 years together."); },
+    function (u) { var T = top3(nonfin().filter(function (x) { return !u[x.isin]; }), cfr, 3); if (!T) return null; var L = T[0], a = L[T[1]]; L.forEach(function (x) { u[x.isin] = 1; });
+      var facts = []; L.forEach(function (x) { facts.push([x.n + " profit", rs(g(x.r, "Profit after tax last year")) + " Cr"]); facts.push([x.n + " cash from ops", rs(g(x.r, "Cash from operations last year")) + " Cr"]); });
+      return Q(a, facts, "Which company turned the biggest share of its profit into cash last year?", a.n, L.filter(function (x) { return x !== a; }).map(function (x) { return x.n; }),
+        "Cash ÷ profit: " + L.map(function (x) { return x.n + " ≈ " + pc(cfr(x)); }).join(", ") + ". Compare the ratio, not the size — a big company always has bigger numbers.", L); }],
+   growth: [
+    function (u) { var c = pick(shuffle(nonfin().filter(function (x) { var s = g(x.r, "Sales growth 3Years"), p = g(x.r, "Profit growth 3Years"); return s > 0 && isN(p) && p - s >= 8; })), u); if (!c) return null; c = c[0];
+      var s = g(c.r, "Sales growth 3Years"), p = g(c.r, "Profit growth 3Years");
+      return Q(c, [["Sales growth 3Y (a year)", pc(s)], ["Profit growth 3Y (a year)", pc(p)]], c.n + "’s profit grew about " + pc(p) + " a year for 3 years, but sales grew only " + pc(s) + " a year. What does that tell you?", "Its profit margin got wider — costs (or interest/tax) grew slower than sales", ["Its sales must have fallen", "Its profit margin got thinner", "Nothing — profit and sales always grow at the same speed"],
+        "When profit grows faster than sales, each ₹100 of sales leaves more profit — operating leverage, better prices, or lower interest/tax. It can also mean profit was unusually low 3 years ago. Margins have a ceiling, so this gap cannot last forever."); },
+    function (u) { var c = pick(shuffle(nonfin().filter(function (x) { var s = g(x.r, "Sales growth 3Years"), p = g(x.r, "Profit growth 3Years"); return s > 0 && isN(p) && s - p >= 8; })), u); if (!c) return null; c = c[0];
+      var s = g(c.r, "Sales growth 3Years"), p = g(c.r, "Profit growth 3Years");
+      return Q(c, [["Sales growth 3Y (a year)", pc(s)], ["Profit growth 3Y (a year)", pc(p)]], c.n + "’s sales grew about " + pc(s) + " a year for 3 years, but profit " + (p >= 0 ? "grew only " + pc(p) : "fell " + pc(-p)) + " a year. What does that tell you?", "Its profit margin got thinner — costs (or interest/tax) grew faster than sales", ["Its profit margin got wider", "Its sales must have fallen", "It means the company has no debt"],
+        "Each ₹100 of sales now leaves less profit. Find out why: higher raw-material costs, price cuts, new plants not yet full, more interest or tax — or profit was unusually high 3 years ago."); }]
+  };
+  Object.keys(MORE).forEach(function (k) { GEN[k] = GEN[k].concat(MORE[k]); });
   /* ---------- screens ---------- */
   function load() {
     if (D) return Promise.resolve(D);
@@ -196,7 +249,7 @@ var RQ = (function () {
   }
   function quiz(ti) {
     var t = TOPICS[ti], used = {}; var exm = exampleFor(t.id); if (exm) used[exm.isin] = 1;
-    var qs = GEN[t.id].map(function (fn) { try { return fn(used); } catch (e) { return null; } }).filter(Boolean);
+    var qs = [], gens = shuffle(GEN[t.id]); for (var gi = 0; gi < gens.length && qs.length < 5; gi++) { try { var qq = gens[gi](used); if (qq) qs.push(qq); } catch (e) {} }
     var k = 0, score = 0, wrong = [];
     function show() {
       if (k >= qs.length) return done();

@@ -569,7 +569,7 @@ window.SC_FACTS = [
   "About 20% of the world's oil use passed the Strait of Hormuz in 2024.",
   "India imports about 88–89% of the crude oil it uses.",
   "Reliance's Jamnagar is the world's largest single-site oil refinery (~1.4 million barrels a day).",
-  "On 14 Sep 2019 Brent jumped 14.6% in one day after drones hit Saudi Abqaiq.",
+  "On 16 Sep 2019 Brent jumped 14.6% in one day after drones hit Saudi Abqaiq on 14 Sep.",
   "Brent crude rose about 60% in March 2026 — its biggest monthly gain on record.",
   "Coal still makes about 70% of India's electricity.",
   "NTPC has 17% of India's power capacity but makes 24% of its electricity.",
