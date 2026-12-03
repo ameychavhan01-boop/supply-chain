@@ -131,16 +131,22 @@ var THEMES = {
   forest: { name: "Forest", dark: "#08140D", light: "#F1F7F1", accent: "#4ADE80" },
   royal: { name: "Royal", dark: "#120B22", light: "#F5F1FC", accent: "#C084FC" },
   noir: { name: "Noir Gold", dark: "#070605", light: "#070605", accent: "#E8A24A", skin: "noir", fixed: "dark" },
-  swiss: { name: "Swiss Editorial", dark: "#0E0D0B", light: "#F3EEE3", accent: "#E8432E", skin: "swiss" }
+  swiss: { name: "Swiss Editorial", dark: "#0E0D0B", light: "#F3EEE3", accent: "#E8432E", skin: "swiss" },
+  aurora: { name: "Aurora", dark: "#060912", light: "#060912", accent: "#5EEAD4", skin: "aurora", fixed: "dark" },
+  term: { name: "Terminal", dark: "#000000", light: "#000000", accent: "#FFB000", skin: "term", fixed: "dark" },
+  glacier: { name: "Glacier", dark: "#0A1622", light: "#EAF2F8", accent: "#2563EB", accentD: "#7DD3FC", skin: "glacier" },
+  sakura: { name: "Sakura", dark: "#1A1016", light: "#FBF1F2", accent: "#D63A72", accentD: "#FF7AA8", skin: "sakura" },
+  graphite: { name: "Graphite", dark: "#000000", light: "#F5F5F7", accent: "#1D1D1F", accentD: "#F5F5F7", skin: "graphite" }
 };
+var SKINS = Object.keys(THEMES).map(function (k) { return THEMES[k].skin; }).filter(function (x) { return x; });
 function lum(hex) { var h = hex.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255; return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
 function applyTheme() {
   var s = ST.set, bg, acc, light;
   if (!s.swiss2) { if (s.theme === "swiss") s.mode = "light"; s.swiss2 = 1; } // Swiss now has dark + light; keep the light look for anyone already using it
   if (s.theme === "custom") { bg = s.bg; acc = s.accent; light = lum(bg) > 0.55; }
-  else { var t = THEMES[s.theme] || THEMES.midnight; light = t.fixed ? t.fixed === "light" : s.mode === "light"; bg = light ? t.light : t.dark; acc = t.accent; }
+  else { var t = THEMES[s.theme] || THEMES.midnight; light = t.fixed ? t.fixed === "light" : s.mode === "light"; bg = light ? t.light : t.dark; acc = !light && t.accentD ? t.accentD : t.accent; }
   document.documentElement.classList.toggle("light", light);
-  var skin = (THEMES[s.theme] || {}).skin || ""; ["noir", "swiss"].forEach(function (k) { document.documentElement.classList.toggle("skin-" + k, skin === k); }); // whole-look themes (fonts, surfaces, lines)
+  var skin = (THEMES[s.theme] || {}).skin || ""; SKINS.forEach(function (k) { document.documentElement.classList.toggle("skin-" + k, skin === k); }); // whole-look themes (fonts, surfaces, lines)
   var r = document.documentElement.style; r.setProperty("--bg", bg); r.setProperty("--accent", acc); r.setProperty("--accent-ink", lum(acc) > 0.5 ? "#111111" : "#FFFFFF");
   var mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", bg);
 }
@@ -1185,7 +1191,7 @@ function renderSaved() {
 var UPDATE_MSG = "Please update my Supply Chain app (GitHub repo: supply-chain). Refresh market caps, revenues and market shares with sources, add new history events, and keep my design the same. Current data version: " + window.SC_DATA_VERSION + ".";
 function renderSettings() {
   var s = ST.set;
-  var h = '<h1>Settings</h1><div id="savedBox"></div><h2>Colour theme</h2><div class="swatches">' + Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<button class="sw ' + (s.theme === k ? "on" : "") + (t.skin ? " skin pv-" + t.skin : "") + '" data-th="' + k + '"><div class="pv" style="background:' + (t.fixed ? t.dark : s.mode === "light" ? t.light : t.dark) + '">' + (t.skin ? "<em>Aa</em>" : "") + '<i style="background:' + t.accent + '"></i></div><b>' + t.name + "</b>" + (t.skin ? '<small class="muted">New look</small>' : "") + "</button>"; }).join("") +
+  var h = '<h1>Settings</h1><div id="savedBox"></div><h2>Colour theme</h2><div class="swatches">' + Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<button class="sw ' + (s.theme === k ? "on" : "") + (t.skin ? " skin pv-" + t.skin : "") + '" data-th="' + k + '"><div class="pv" style="background:' + (t.fixed ? t.dark : s.mode === "light" ? t.light : t.dark) + '">' + (t.skin ? "<em>Aa</em>" : "") + '<i style="background:' + (!t.fixed && s.mode !== "light" && t.accentD ? t.accentD : t.accent) + '"></i></div><b>' + t.name + "</b>" + (t.skin ? '<small class="muted">New look</small>' : "") + "</button>"; }).join("") +
     '<button class="sw ' + (s.theme === "custom" ? "on" : "") + '" data-th="custom"><div class="pv" style="background:' + s.bg + '"><i style="background:' + s.accent + '"></i></div><b>Custom</b></button></div>' +
     '<div class="card" style="margin-top:14px"><div class="setRow' + ((THEMES[s.theme] || {}).fixed ? " hide" : "") + '"><div><b>Mode</b><div class="muted small">Dark or light</div></div><div class="seg"><button data-md="dark" class="' + (s.mode === "dark" ? "on" : "") + '">Dark</button><button data-md="light" class="' + (s.mode === "light" ? "on" : "") + '">Light</button></div></div>' +
     '<div class="setRow"><div><b>Custom background colour</b><div class="muted small">Used when theme is Custom</div></div><input type="color" id="cBg" value="' + s.bg + '"></div>' +
