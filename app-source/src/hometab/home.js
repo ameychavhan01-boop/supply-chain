@@ -29,8 +29,8 @@ var HM = (function () {
       '<div class="hmSvgW" id="hmSvgW"><svg id="hmSvg"></svg><div class="hmTip hidden" id="hmTip"></div></div></div>' +
       '<div class="hmRow3"><div class="hmBox hmTog" id="hmTog"></div><div class="hmBox hmPie" id="hmPie"></div><div class="hmBox hmPe" id="hmPe"></div></div></div>' +
       '<div class="hmSide"><div class="hmBox hmNews" id="hmNews"></div><div class="hmBox hmHelp" id="hmHelp"></div></div>' +
-      "</div></div>";
-    hello(); ticker(); pulse(); toggles(); chart(); news(); help(); locked();
+      '</div><div class="hmRowNw"><div class="hmBox nwBox" id="hmBb"></div><div class="hmBox nwBox" id="hmSc"></div></div></div>';
+    hello(); ticker(); pulse(); toggles(); chart(); news(); help(); locked(); NW.home();
     $$("#hmRng button").forEach(function (x) { x.onclick = function () { tapSound(); S.rng = x.dataset.r; save(); $$("#hmRng button").forEach(function (y) { y.classList.toggle("on", y === x); }); chart(); toggles(); }; });
     clearTimeout(clock); (function tick() { if ($("#home").classList.contains("hide")) return; clockTick(); clock = setTimeout(tick, 1000 - (Date.now() % 1000) + 5); })();
   }
@@ -171,7 +171,7 @@ var HM = (function () {
   function coMeta() { return (window.SC_DATASETS || []).filter(function (x) { return x.kind === "companies"; })[0]; }
   function lockBox(el, title) {
     el.innerHTML = '<div class="hmBh"><h3>' + title + '</h3></div><button class="hmLock">' + icon("info") + "<b>Locked</b><span>Tap to unlock with your password</span></button>";
-    $(".hmLock", el).onclick = function () { tapSound(); LOCK.askPass(function () { locked(); }); };
+    $(".hmLock", el).onclick = function () { tapSound(); LOCK.askPass(function () { locked(); NW.home(); }); };
   }
   function locked() {
     var m = coMeta(), pie = $("#hmPie"), pe = $("#hmPe");
@@ -227,6 +227,6 @@ var HM = (function () {
       '<p class="hmFn">P/E = total market cap ÷ total profit (last 4 quarters) · bar = today, line = 10-yr average · Screener.in</p>';
   }
 
-  return { render: render, redraw: function () { if (!$("#home").classList.contains("hide")) chart(); } };
+  return { render: render, redraw: function () { if (!$("#home").classList.contains("hide")) chart(); }, unlocked: function () { if (!$("#home").classList.contains("hide")) { locked(); NW.home(); } } };
 })();
 window.addEventListener("resize", function () { if (typeof HM !== "undefined") HM.redraw(); });

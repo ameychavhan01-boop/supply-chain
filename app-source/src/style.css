@@ -1613,3 +1613,24 @@ html.light #tabStar{--tab-tint:rgba(247,249,255,.72);border-color:rgba(255,255,2
 html.skin-noir #tabStar{--tab-tint:rgba(28,22,16,.62);border-color:rgba(232,162,74,.35);color:#F6C27A}
 html.skin-swiss #tabStar{--tab-tint:var(--tabtint);border:1px solid var(--ink);border-radius:6px}
 @media (prefers-reduced-motion:reduce){#tabs,#tabStar{transition:opacity .2s!important}}
+
+/* ---- News from Gmail: Bloomberg (12 h) + Screener (daily) — Home bottom row + Data pages ---- */
+.hmRowNw{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:900px){.hmRowNw{grid-template-columns:1fr}}
+.nwBox .hmBh{margin-bottom:6px}.nwAll,.nwMore{margin-left:auto;font-size:12px;font-weight:700;color:var(--accent);padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))}
+.nwMore{margin:8px auto 0;display:block}
+.nwL{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nwL button{display:flex;flex-direction:column;gap:3px;text-align:left;width:100%;padding:9px 10px;border-radius:12px;color:var(--text);border-left:3px solid transparent;transition:background .2s}
+.nwL button.big{border-left-color:var(--accent)}
+.nwL button:hover,.nwL button:active{background:var(--panel2)}
+.nwL small{font-size:10.5px;color:var(--muted);letter-spacing:.02em}.nwL small i{font-style:normal;color:var(--accent);font-weight:700}
+.nwL b{font-size:13.5px;line-height:1.3}.nwL span{font-size:12px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nwPage .nwL{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px}
+.nwQ{width:100%;max-width:560px;margin:10px 0}
+.nwChips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.nwChips button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--text)}
+.nwChips button.on{background:var(--accent);color:#111;border-color:var(--accent)}
+.nwDay{margin:18px 0 8px;font-size:14px}.nwDay small{color:var(--muted);font-weight:500}
+.nwMore2{margin:14px 0 30px}
+.nwTags{display:flex;gap:6px;flex-wrap:wrap}.nwTags span{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--panel2);color:var(--muted)}
+.nwCo{display:inline-block;padding:3px 9px;margin:0 4px 4px 0;border-radius:8px;background:var(--panel2);font-size:13px}.nwCo small{color:var(--muted)}
+.nwF{padding:8px 0;border-bottom:1px solid var(--line)}.nwF p{margin:4px 0 0}.nwCat{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}

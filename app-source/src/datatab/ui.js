@@ -73,6 +73,7 @@ var DT = (function () {
   function home() {
     view = "home"; cur = null; if (typeof CO !== "undefined") CO.off(); if (typeof RP !== "undefined") RP.off();
     function card(m) {
+      if (m.kind === "news") return '<button class="lnTopic dtCard dtNw" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon(m.src === "bloomberg" ? "globe" : "note") + "</span><b>" + esc(m.title) + "</b></button>";
       if (m.kind === "companies") return '<button class="lnTopic dtCard dtCo1" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("building") + "</span><b>" + esc(m.title) + "</b></button>";
       return '<button class="lnTopic dtCard" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("table") + "</span><b>" + esc(m.title) + "</b></button>";
     }
@@ -85,6 +86,7 @@ var DT = (function () {
   }
   function openDs(id, co) {
     var m = LIST.filter(function (x) { return x.id === id; })[0]; if (!m) { home(); return; }
+    if (m.kind === "news") { NW.open(m.src); return; }
     if (!LOCK.unlocked()) { LOCK.askPass(function () { openDs(id, co); }); return; }
     body().innerHTML = '<div class="dtLoad"><div class="spin"></div><p class="muted">Opening ' + esc(m.title) + "…</p></div>";
     if (typeof CO !== "undefined") CO.off();
