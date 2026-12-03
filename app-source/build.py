@@ -16,14 +16,16 @@ html = html.replace("/*DATA*/", rd("data.js"))
 html = html.replace("/*LEARN*/", rd("learn.js") if os.path.exists(os.path.join(SRC, "learn.js")) else "")
 # Data tab: card list + public lock info (made by scripts/data/mkdata.py). The data itself stays in locked files.
 html = html.replace("/*DATASETS*/", rd("datasets.js") if os.path.exists(os.path.join(SRC, "datasets.js")) else "")
-html = html.replace("/*EQC*/", rd("eqc.js") if os.path.exists(os.path.join(SRC, "eqc.js")) else "")
+# Home data (sector history, prices, pulse) is made fresh on every build
+import runpy; runpy.run_path(os.path.join(ROOT, "scripts", "home", "mkhome.py"), run_name="__main__")
+html = html.replace("/*EQC*/", (rd("eqc.js") if os.path.exists(os.path.join(SRC, "eqc.js")) else "") + "\n" + rd("home.js"))
 # extra chains live in src/chains/*.js (one file per chain)
 CH = sorted(f for f in os.listdir(os.path.join(SRC, "chains")) if f.endswith(".js")) if os.path.isdir(os.path.join(SRC, "chains")) else []
 READY = "(window.SC_CHAIN_LIST || []).forEach(function (c) { if (window.SC_CHAINS[c.id]) c.ready = true; });"
 html = html.replace("/*GEO*/", rd("energy.js") + "\n" + "\n".join(rd(os.path.join("chains", f)) for f in CH) + "\n" + READY + "\n" + rd("world.js") + "\n" + rd("flows.js"))
 SCRD = os.path.join(SRC, "screener")
 html = html.replace("/*SCR*/", "\n".join(rd(os.path.join("screener", f)) for f in ["terms1.js", "terms2.js", "terms3.js", "data.js"]) + "\n" + rd(os.path.join("learnx", "content.js")) + "\n" + rd(os.path.join("learnx", "bsdata.js")) + "\n" + (rd(os.path.join("learnx", "bsvideo.js")) if os.path.exists(os.path.join(SRC, "learnx", "bsvideo.js")) else ""))
-html = html.replace("/*APP*/", rd("app.js").replace("/*SCREENER_UI*/", rd(os.path.join("screener", "ui.js"))).replace("/*LEARNX_UI*/", rd(os.path.join("learnx", "ui.js"))).replace("/*BS_UI*/", rd(os.path.join("learnx", "bs.js"))).replace("/*COMPARISON_UI*/", rd("learnx/comparison.js")).replace("/*DATA_UI*/", rd(os.path.join("datatab", "ui.js")) + "\n" + rd(os.path.join("datatab", "companies.js")) + "\n" + rd(os.path.join("datatab", "reports.js")) + "\n" + rd(os.path.join("datatab", "deep.js")) + "\n" + rd(os.path.join("datatab", "realq.js")) + "\n" + rd(os.path.join("datatab", "letters.js")) + "\n" + rd(os.path.join("datatab", "wizards.js")) + "\n" + rd(os.path.join("learnx", "terms_biz.js")) + "\n" + rd(os.path.join("learnx", "terms_mkt.js")) + "\n" + rd(os.path.join("learnx", "terms.js")) + "\n" + rd(os.path.join("books", "ii_levels.js")) + "\n" + rd(os.path.join("books", "books.js")) + "\n" + rd(os.path.join("datatab", "watchlist.js"))))
+html = html.replace("/*APP*/", rd("app.js").replace("/*SCREENER_UI*/", rd(os.path.join("screener", "ui.js"))).replace("/*LEARNX_UI*/", rd(os.path.join("learnx", "ui.js"))).replace("/*BS_UI*/", rd(os.path.join("learnx", "bs.js"))).replace("/*COMPARISON_UI*/", rd("learnx/comparison.js")).replace("/*DATA_UI*/", rd(os.path.join("datatab", "ui.js")) + "\n" + rd(os.path.join("datatab", "companies.js")) + "\n" + rd(os.path.join("datatab", "reports.js")) + "\n" + rd(os.path.join("datatab", "deep.js")) + "\n" + rd(os.path.join("datatab", "realq.js")) + "\n" + rd(os.path.join("datatab", "letters.js")) + "\n" + rd(os.path.join("datatab", "wizards.js")) + "\n" + rd(os.path.join("learnx", "terms_biz.js")) + "\n" + rd(os.path.join("learnx", "terms_mkt.js")) + "\n" + rd(os.path.join("learnx", "terms.js")) + "\n" + rd(os.path.join("books", "ii_levels.js")) + "\n" + rd(os.path.join("books", "books.js")) + "\n" + rd(os.path.join("datatab", "watchlist.js")) + "\n" + rd(os.path.join("hometab", "home.js"))))
 with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
     f.write(html)
 
@@ -43,7 +45,7 @@ os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
 for f in os.listdir(os.path.join(OUT, "data")):
     if f.endswith(".bin") and f not in BINS: os.remove(os.path.join(OUT, "data", f))
 for f in BINS: shutil.copyfile(os.path.join(DS, f), os.path.join(OUT, "data", f))
-sw = """const C='supply-chain-v59';
+sw = """const C='supply-chain-v60';
 const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-512.png'""" + "".join(",'./data/" + f + "'" for f in BINS) + """];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});

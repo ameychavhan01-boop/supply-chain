@@ -1,0 +1,17 @@
+{
+  "note": "Monthly closes from TradingView (get-ohlcv, interval 1M). One number per month, oldest first, in <file>. Fetched once; the 8:01 PM task keeps the last month fresh from pulse files (see research/README.md step 2c).",
+  "fetched": "2026-12-03",
+  "series": [
+    {"id": "nifty", "name": "Nifty 50", "sym": "NSE:NIFTY", "start": "2011-01", "file": "nifty.txt", "color": "#C9CED8"},
+    {"id": "bank", "name": "Bank", "sym": "NSE:BANKNIFTY", "start": "2011-01", "file": "bank.txt", "color": "#4C8DF6"},
+    {"id": "it", "name": "IT", "sym": "NSE:CNXIT", "start": "2005-01", "file": "it.txt", "color": "#2BC9A8"}
+  ],
+  "todo": [
+    {"id": "auto", "name": "Auto", "sym": "NSE:CNXAUTO", "color": "#F5A524"},
+    {"id": "pharma", "name": "Pharma", "sym": "NSE:CNXPHARMA", "color": "#E5579A"},
+    {"id": "fmcg", "name": "FMCG", "sym": "NSE:CNXFMCG", "color": "#9B7CF4"},
+    {"id": "metal", "name": "Metal", "sym": "NSE:CNXMETAL", "color": "#A3A9B5"},
+    {"id": "energy", "name": "Energy", "sym": "NSE:CNXENERGY", "color": "#F26B3A"},
+    {"id": "realty", "name": "Realty", "sym": "NSE:CNXREALTY", "color": "#C9A227"}
+  ]
+}

@@ -146,18 +146,20 @@ function applyTheme() {
 applyTheme();
 
 /* ---------------- Tabs & routing ---------------- */
-var TABS = [["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["watch", "Watchlist", "star"], ["settings", "Settings", "gear"]];
-var curTab = "world";
+var TABS = [["home", "Home", "home"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["watch", "Watchlist", "star"], ["settings", "Settings", "gear"]];
+var curTab = "home";
 $("#tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + icon(t[2]) + t[1] + "</button>"; }).join("");
 $$("#tabs button").forEach(function (b) { b.onclick = function () { tapSound(); showTab(b.dataset.t); }; });
 function showTab(t, keepChain) {
   curTab = t; closeSide(); if (typeof SCR !== "undefined") SCR.close();
   $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === (t === "eqc" ? "data" : t)); });
-  ["eqc", "world", "chains", "chainView", "learn", "data", "watch", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
+  ["home", "eqc", "world", "chains", "chainView", "learn", "data", "watch", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
+  menuQuiet();
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
   else { $("#" + t).classList.remove("hide"); }
   if (t === "chains" && (!CV.chain || keepChain === false)) renderChains();
   if (t === "saved") { showTab("settings"); return; }
+  if (t === "home") HM.render();
   if (t === "eqc") EQ.render();
   if (t === "learn") LN.render();
   if (t === "data") DT.render();
@@ -166,6 +168,16 @@ function showTab(t, keepChain) {
   if (t === "world") setTimeout(W.resize, 30);
   updClean();
 }
+
+/* ================= MENU -> ★ (scroll or tap empty space: the menu slides to the right edge and becomes a ★ button) ================= */
+var tabStar = document.createElement("button"); tabStar.id = "tabStar"; tabStar.setAttribute("aria-label", "Show menu"); tabStar.innerHTML = icon("star"); document.body.appendChild(tabStar);
+var quietT = 0;
+function menuQuiet() { quietT = Date.now(); }
+function menuMini(on) { if (on && Date.now() - quietT < 700) return; document.body.classList.toggle("tabsMini", !!on); }
+tabStar.onclick = function () { tapSound(); menuQuiet(); menuMini(false); };
+document.addEventListener("pointerdown", function (ev) { if (ev.target.closest && ev.target.closest("#tabs,#tabStar")) return; menuMini(true); }, true);
+document.addEventListener("scroll", function (ev) { if (ev.target && ev.target.closest && ev.target.closest("#tabs")) return; menuMini(true); }, true);
+document.addEventListener("wheel", function () { menuMini(true); }, { capture: true, passive: true });
 
 /* ================= CLEAN VIEW (round globe button) ================= */
 function onMapScreen() { return !$("#world").classList.contains("hide") || !$("#chainView").classList.contains("hide"); }
@@ -1307,7 +1319,7 @@ var EQ = (function () {
     function close() { pop.classList.remove("on"); pop.classList.add("off"); veil.classList.remove("on"); setTimeout(function () { pop.remove(); }, 320); }
     $("#jX", pop).onclick = close; veil.onclick = close;
   }
-  return { render: render };
+  return { render: render, stock: function (side, i) { if (E && E[side] && E[side][i]) stock(E[side][i], side); } };
 })();
 
 
@@ -1418,13 +1430,13 @@ LOCK.start();
 function route() {
   var h = location.hash.replace(/^#/, ""), q = {}; h.split("&").forEach(function (p) { var kv = p.split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); });
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
-  if (h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "watch" || h === "saved" || h === "settings") { showTab(h); return; }
+  if (h === "home" || h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "watch" || h === "saved" || h === "settings") { showTab(h); return; }
   if (q.learn === "dyk") { showTab("learn"); LN.dyk(); return; }
   if (q.data) { showTab("data"); var dm = (window.SC_DATASETS || []).filter(function (x) { return x.id === q.data; })[0]; if (dm && dm.kind === "companies") CO.open(q.data, q.co); else if (dm && dm.kind === "report") RP.open(q.data, q.co); else DT.open(q.data, q.co); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
   if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist", "realq", "letters", "wizards", "terms", "books", "ii"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }
   if (q.learn && window.SC_LEARN && window.SC_LEARN.pages[q.learn]) { showTab("learn"); LN.open(q.learn); return; }
-  showTab("world");
+  showTab("home");
 }
 route();
 if ("serviceWorker" in navigator && location.protocol === "https:") {
