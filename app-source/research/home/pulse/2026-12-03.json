@@ -1,0 +1,8 @@
+{"date": "2026-12-03", "time": "5:01 PM IST", "source": "TradingView (get-symbol-data-batch)",
+ "nifty": {"close": 25648.5, "chg": -0.0838},
+ "sensex": {"close": 83367.37, "chg": -0.3149},
+ "nasdaq": {"close": 24689.01, "chg": -0.4477},
+ "spx": {"close": 7401.26, "chg": -0.0397},
+ "gold": {"close": 3734.45, "chg": 2.0202},
+ "vix": {"close": 15.3125, "chg": -4.8618},
+ "idx": {"NSE:NIFTY": 25648.5, "NSE:BANKNIFTY": 63275.7, "NSE:CNXIT": 32296.95, "NSE:CNXENERGY": 37256.95}}

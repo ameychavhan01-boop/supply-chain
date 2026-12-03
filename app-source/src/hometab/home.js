@@ -32,26 +32,29 @@ var HM = (function () {
       "</div></div>";
     hello(); ticker(); pulse(); toggles(); chart(); news(); help(); locked();
     $$("#hmRng button").forEach(function (x) { x.onclick = function () { tapSound(); S.rng = x.dataset.r; save(); $$("#hmRng button").forEach(function (y) { y.classList.toggle("on", y === x); }); chart(); toggles(); }; });
-    clearInterval(clock); clock = setInterval(function () { if ($("#home").classList.contains("hide")) { clearInterval(clock); return; } hello(); }, 20000);
+    clearTimeout(clock); (function tick() { if ($("#home").classList.contains("hide")) return; clockTick(); clock = setTimeout(tick, 1000 - (Date.now() % 1000) + 5); })();
   }
 
   /* ---------- greeting + Nifty 50 ---------- */
   function hello() {
     var n = new Date(), h = n.getHours(), g = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
-    var hh = h % 12 || 12, tm = hh + ":" + String(n.getMinutes()).padStart(2, "0") + " " + (h < 12 ? "AM" : "PM");
+    var tm = '<b id="hmClk">' + clk(n) + "</b>";
     var dt = n.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var P = H.pulse && H.pulse.nifty, nv = P && isN(P.close) ? P.close : H.niftyClose, nd = P && isN(P.close) ? H.pulse.date : H.pxDate, ch = P && isN(P.chg) ? P.chg : null;
-    $("#hmHello").innerHTML = "<h1>" + g + ", Amey</h1><div class=\"hmTime\"><b>" + tm + "</b><span>" + esc(dt) + "</span></div>" +
-      '<div class="hmNifty"><span>Nifty 50</span><b>' + (isN(nv) ? f2(nv) : "–") + "</b>" + (ch != null ? '<em class="' + (ch >= 0 ? "pos" : "neg") + '">' + (ch >= 0 ? "▲ " : "▼ ") + sgn(ch) + "</em>" : '<em class="hmNA">change not available</em>') +
-      (nd ? "<small>close · " + esc(dS(nd)) + "</small>" : "") + "</div>";
+    $("#hmHello").innerHTML = "<h1>" + g + ", Amey</h1><div class=\"hmTime\">" + tm + "<span>" + esc(dt) + "</span></div>" +
+      '<div class="hmNifty"><span>Nifty 50</span><b>' + (isN(nv) ? f2(nv) : "–") + "</b>" + (ch != null ? '<em class="' + (ch >= 0 ? "pos" : "neg") + '">' + (ch >= 0 ? "▲ " : "▼ ") + sgn(ch) + "</em>" : "") +
+      (nd ? "<small>" + (H.pulse && H.pulse.time && H.pulse.date === nd ? "TradingView · " + esc(H.pulse.time) + ", " : "close · ") + esc(dS(nd)) + "</small>" : "") + "</div>";
   }
+  function clk(n) { var h = n.getHours(); return (h % 12 || 12) + ":" + String(n.getMinutes()).padStart(2, "0") + '<i>:' + String(n.getSeconds()).padStart(2, "0") + "</i> " + (h < 12 ? "AM" : "PM"); }
+  var lastH = -1;
+  function clockTick() { var n = new Date(), c = $("#hmClk"); if (!c || n.getHours() !== lastH) { lastH = n.getHours(); hello(); return; } c.innerHTML = clk(n); }
 
   /* ---------- Watchlist ticker (daily close + day change) ---------- */
   function ticker() {
     var t = $("#hmTick"), W = ST.watch || [];
     if (!W.length) { t.innerHTML = '<div class="hmTickE">' + icon("star") + "Watchlist is empty — long-press any company name to add it</div>"; t.onclick = function () { tapSound(); showTab("watch"); }; return; }
     var item = function (e) { var p = e.nse && H.px[e.nse], c = p && p[0], d = p && p[1];
-      return '<span class="hmTi"' + wlA(e.n, e.nse, e.isin, e.bse) + "><b>" + esc(e.nse || e.n) + "</b>" + (isN(c) ? "<i>₹" + f2(c) + "</i>" : "<i class=\"hmNA\">no price</i>") +
+      return '<span class="hmTi"' + wlA(e.n, e.nse, e.isin, e.bse) + "><b>" + esc(e.nse || e.n) + "</b>" + (isN(c) ? "<i>₹" + f2(c) + "</i>" : "") +
         (isN(d) ? '<em class="' + (d >= 0 ? "pos" : "neg") + '">' + (d >= 0 ? "▲ " : "▼ ") + sgn(d) + "</em>" : "") + "</span>"; };
     var one = W.map(item).join(""), dur = Math.max(18, W.length * 5);
     t.innerHTML = '<div class="hmTr" style="animation-duration:' + dur + 's">' + one + one + "</div>" + (H.pxDate ? '<span class="hmTd">close ' + esc(dS(H.pxDate)) + "</span>" : "");
@@ -60,23 +63,25 @@ var HM = (function () {
 
   /* ---------- Market pulse tiles ---------- */
   function mItem(id) { return MAC && MAC.items ? MAC.items.filter(function (x) { return x.id === id; })[0] : null; }
+  function pd() { var P = H.pulse || {}, p = String(P.date || "").split("-"); return (P.time ? P.time.replace(" IST", "") + " · " : "") + (p.length === 3 ? +p[2] + " " + MON[+p[1] - 1] : ""); }
   function pulse() {
     var P = H.pulse || {}, T = [];
     var inr = mItem("inr"), br = mItem("brent"), fpi = mItem("fpi");
     T.push(inr ? { k: "inr", l: "Rupee vs $", v: inr.v.replace(" per $", ""), s: inr.prev, d: inr.asOf, src: inr.src, url: inr.url, x: inr.extra } : { l: "Rupee vs $" });
     T.push(br ? { k: "brent", l: "Crude (Brent)", v: br.v.replace(" a barrel", ""), s: br.prev, d: br.asOf, src: br.src, url: br.url, x: br.extra } : { l: "Crude (Brent)" });
-    T.push(P.gold && isN(P.gold.close) ? { l: "Gold ($/oz)", v: "$" + f0(P.gold.close), c: P.gold.chg, d: "TradingView, " + dS(P.date), src: "TradingView — TVC:GOLD", url: "https://www.tradingview.com/symbols/TVC-GOLD/" } : { l: "Gold ($/oz)" });
-    T.push(P.vix && isN(P.vix.close) ? { l: "India VIX", v: f2(P.vix.close), c: P.vix.chg, d: "TradingView, " + dS(P.date), src: "TradingView — NSE:INDIAVIX", url: "https://www.tradingview.com/symbols/NSE-INDIAVIX/", x: "Fear gauge: higher = traders expect bigger swings." } : { l: "India VIX" });
+    T.push(P.gold && isN(P.gold.close) ? { l: "Gold ($/oz)", v: "$" + f0(P.gold.close), c: P.gold.chg, d: pd(), src: "TradingView — TVC:GOLD", url: "https://www.tradingview.com/symbols/TVC-GOLD/" } : { l: "Gold ($/oz)" });
+    T.push(P.vix && isN(P.vix.close) ? { l: "India VIX", v: f2(P.vix.close), c: P.vix.chg, d: pd(), src: "TradingView — NSE:INDIAVIX", url: "https://www.tradingview.com/symbols/NSE-INDIAVIX/", x: "Fear gauge: higher = traders expect bigger swings." } : { l: "India VIX" });
     var m = E && E.market || {}, fd = MAC && MAC.dii;
     if (m.fii || m.dii || fd) {
       var fv = m.fii ? +m.fii.v : fd ? +fd.fii : null, dv = m.dii ? +m.dii.v : fd ? +fd.v : null, cr = function (v) { return isN(v) ? (v >= 0 ? "+" : "−") + "₹" + f0(Math.abs(v)) + " cr" : "–"; };
       T.push({ l: "FII / DII (net)", v: cr(fv) + " / " + cr(dv), d: (m.fii && m.fii.d) || (fd && fd.d) || "", src: (m.fii && m.fii.src) || (fd && fd.src), url: (m.fii && m.fii.url) || (fd && fd.url), flow: 1 });
-    } else if (fpi) T.push({ l: "FII this month", v: fpi.v.replace(" cr", " Cr"), s: "DII: not available", d: fpi.asOf, src: fpi.src, url: fpi.url, ap: fpi.ap, x: fpi.extra });
-    else T.push({ l: "FII / DII" });
+    } else if (fpi) T.push({ l: "FII this month", v: fpi.v.replace(" cr", " Cr"), s: fpi.prev, d: fpi.asOf, src: fpi.src, url: fpi.url, ap: fpi.ap, x: fpi.extra });
+    T = T.filter(function (t) { return t.v; });
+    var I = [["sensex", "Sensex", "BSE:SENSEX", "BSE-SENSEX"], ["nasdaq", "Nasdaq", "NASDAQ:IXIC", "NASDAQ-IXIC"], ["spx", "S&P 500", "SP:SPX", "SP-SPX"]].filter(function (x) { return P[x[0]] && isN(P[x[0]].close); });
+    I.forEach(function (x) { var q = P[x[0]]; T.push({ l: x[1], v: f2(q.close), c: q.chg, d: pd(), src: "TradingView — " + x[2], url: "https://www.tradingview.com/symbols/" + x[3] + "/", ix: 1 }); });
     $("#hmPulse").innerHTML = T.map(function (t, i) {
-      if (!t.v) return '<div class="hmTile off"><span>' + esc(t.l) + "</span><b>" + NA() + "</b></div>";
-      return '<button class="hmTile" data-pi="' + i + '"><span>' + esc(t.l) + "</span><b>" + (t.ap ? "≈ " : "") + esc(t.v) + "</b>" +
-        (isN(t.c) ? '<em class="' + (t.c >= 0 ? "pos" : "neg") + '">' + sgn(t.c) + " today</em>" : t.s ? "<em>" + esc(t.s) + "</em>" : "") + "<small>" + esc(t.d || "") + "</small></button>";
+      return '<button class="hmTile' + (t.ix ? " ix" : "") + '" data-pi="' + i + '"><span>' + esc(t.l) + "</span><b>" + (t.ap ? "≈ " : "") + esc(t.v) + "</b>" +
+        (isN(t.c) ? '<em class="' + (t.c >= 0 ? "pos" : "neg") + '">' + (t.c >= 0 ? "▲ " : "▼ ") + sgn(t.c) + "</em>" : t.s ? "<em>" + esc(t.s) + "</em>" : "") + "<small>" + esc(t.d || "") + "</small></button>";
     }).join("");
     $$("#hmPulse [data-pi]").forEach(function (b) { b.onclick = function () { tapSound(); var t = T[+b.dataset.pi];
       openModal(esc(t.l), '<p class="hmMv"><b>' + (t.ap ? "≈ " : "") + esc(t.v) + "</b></p>" + (t.s ? "<p>" + esc(t.s) + "</p>" : "") + (t.x ? '<p class="muted">' + esc(t.x) + "</p>" : "") +
