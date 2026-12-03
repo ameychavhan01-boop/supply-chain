@@ -1,0 +1,19 @@
+{
+ "note": "FII and DII net buying (+) / selling (−) in the Indian CASH market, ₹ crore, per calendar month = sum of NSE provisional daily figures. 'ap': true = the source gave a rounded figure (≈). The 8:01 PM task adds last month in the first days of each new month (README step 2e).",
+ "unit": "₹ crore",
+ "months": [
+  {"m": "2025-11", "fii": -17500, "dii": 77084, "ap": true, "src": "Tapetide — FII and DII flows, Nov 2025", "url": "https://tapetide.com/insight/reports/fii-dii-flows/2025-11"},
+  {"m": "2025-12", "fii": -34350, "dii": 79620, "ap": true, "src": "Tapetide — FII and DII flows, Dec 2025", "url": "https://tapetide.com/insight/reports/fii-dii-flows/2025-12"},
+  {"m": "2026-01", "fii": -41435.22, "dii": 69220.74, "src": "Tapetide — FII and DII flows, Feb 2026 (monthly table)", "url": "https://tapetide.com/insight/reports/fii-dii-flows/2026-02"},
+  {"m": "2026-02", "fii": -6640.76, "dii": 38423.11, "src": "Tapetide — FII and DII flows, Feb 2026", "url": "https://tapetide.com/insight/reports/fii-dii-flows/2026-02"},
+  {"m": "2026-03", "fii": -122540, "dii": 142960, "ap": true, "src": "Tapetide — FII and DII flows, Mar 2026", "url": "https://tapetide.com/insight/reports/fii-dii-flows/2026-03"},
+  {"m": "2026-04", "fii": -70135.46, "dii": 51064, "ap": true, "src": "Tapetide — FII and DII flows, Apr 2026", "url": "https://tapetide.com/insight/reports/fii-dii-flows/2026-04"},
+  {"m": "2026-05", "fii": -55963, "dii": 82669, "ap": true, "src": "Tapetide — FII and DII flows, May 2026 (Dhan agrees)", "url": "https://tapetide.com/insight/reports/fii-dii-flows/2026-05"},
+  {"m": "2026-06", "fii": -49028.63, "dii": 85800.14, "src": "Tapetide — FII and DII flows, Jul 2026 (monthly table)", "url": "https://tapetide.com/insight/reports/fii-dii-flows/2026-07"},
+  {"m": "2026-07", "fii": -5778.99, "dii": 35099.25, "src": "Tapetide — FII and DII flows, Jul 2026", "url": "https://tapetide.com/insight/reports/fii-dii-flows/2026-07"},
+  {"m": "2026-08", "fii": -7532, "dii": 58268, "ap": true, "src": "Tapetide — FII and DII flows, Aug 2026 (Dhan agrees)", "url": "https://tapetide.com/insight/reports/fii-dii-flows/2026-08"},
+  {"m": "2026-09", "fii": -44013, "dii": 76030, "ap": true, "src": "Tapetide — FII and DII flows, Oct 2026 (monthly table)", "url": "https://tapetide.com/insight/reports/fii-dii-flows/2026-10"},
+  {"m": "2026-10", "fii": -45161.71, "dii": 62220.11, "src": "Dhan — FII DII trends in Oct 2026", "url": "https://dhan.co/blog/stock-market/fii-dii-trends-in-oct-2026/"},
+  {"m": "2026-11", "fii": 135884.24, "dii": -57759.55, "ap": true, "src": "NiftyTrader month-to-27 Nov (FII +1,29,578.87 cr) + 30 Nov provisional, Ventura (FII +6,305.37, DII −2,305.55); DII to 27 Nov −55,454 (StockPil)", "url": "https://www.niftytrader.in/markets/?p=33694"}
+ ]
+}

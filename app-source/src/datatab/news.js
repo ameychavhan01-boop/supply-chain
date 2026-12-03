@@ -69,8 +69,9 @@ var NW = (function () {
     var mb = meta("bloomberg"), ms = meta("screener");
     [[bb, mb, "Bloomberg — last 12 hours", "bloomberg"], [sc, ms, "Screener — company updates", "screener"]].forEach(function (a) {
       var el = a[0], m = a[1], title = a[2], src = a[3];
-      if (!m || !m.count) { el.innerHTML = '<div class="hmBh"><h3>' + title + '</h3></div><p class="hmNA">First update comes with the next run (7:40 AM / 7:40 PM)</p>'; return; }
-      if (!LOCK.unlocked()) { lockBox(el, title); return; }
+      var info = function (t) { if (typeof HM !== "undefined" && HM.nwInfo) HM.nwInfo(src, t); };
+      if (!m || !m.count) { el.innerHTML = '<div class="hmBh"><h3>' + title + '</h3></div><p class="hmNA">First update comes with the next run (7:40 AM / 7:40 PM)</p>'; info("first update at 7:40"); return; }
+      if (!LOCK.unlocked()) { lockBox(el, title); info("locked — tap to open"); return; }
       el.innerHTML = '<div class="hmBh"><h3>' + title + '</h3></div><div class="dtLoad"><div class="spin"></div></div>';
       var lastC = (m.chunks || [])[m.chunks.length - 1] || {}, since = src === "bloomberg" ? Math.min(m.last - 12 * 3600, lastC.a || m.last) : m.last - 3 * 86400; // newest 12 hours (the whole latest batch)
       load(src, since).then(function (L) {
@@ -78,12 +79,14 @@ var NW = (function () {
         if (src === "bloomberg") {
           var N = L.filter(function (x) { return x.t >= since; }).sort(function (a, b) { return b.imp - a.imp || (b.in ? 1 : 0) - (a.in ? 1 : 0) || b.t - a.t; }).slice(0, 8);
           el.innerHTML = head + (N.length ? '<ol class="nwL">' + N.map(bRow).join("") + "</ol>" : '<p class="hmNA">No Bloomberg emails in the last 12 hours</p>');
+          info(N.length ? N.length + (N.length === 1 ? " story" : " stories") + " · last 12 hours" : "nothing in the last 12 hours");
           $$("[data-bi]", el).forEach(function (b) { b.onclick = function () { if (WL.recent && WL.recent()) return; tapSound(); bOpen(N[+b.dataset.bi]); }; });
         } else {
           var day = L.length ? L.reduce(function (a, x) { return x.day > a ? x.day : a; }, "") : "";
           var G = group(L.filter(function (x) { return x.day === day; })), more = G.length - 8;
           el.innerHTML = head.replace(esc(m.date || ""), esc(day ? dayName(day) : "")) + (G.length ? '<ol class="nwL">' + G.slice(0, 8).map(sRow).join("") + "</ol>" + (more > 0 ? '<button class="nwMore" data-all="screener">+ ' + more + " more companies</button>" : "") : '<p class="hmNA">No Screener updates yet</p>');
           $$("[data-si]", el).forEach(function (b) { b.onclick = function () { if (WL.recent && WL.recent()) return; tapSound(); sOpen(G[+b.dataset.si]); }; });
+          info(G.length ? G.length + (G.length === 1 ? " company" : " companies") + " · " + (day ? dayName(day) : "") : "no updates yet");
         }
         $$("[data-all]", el).forEach(function (b) { b.onclick = function () { tapSound(); showTab("data"); location.hash = "data=news-" + b.dataset.all; open(b.dataset.all); }; });
       }).catch(function () { el.innerHTML = '<div class="hmBh"><h3>' + title + '</h3></div><p class="hmNA">Could not open the news file — check the internet once, then it works offline</p>'; });

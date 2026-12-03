@@ -24,16 +24,40 @@ var HM = (function () {
     var b = body();
     b.innerHTML = '<div class="hmWrap" id="hmWrap"><div class="hmTick" id="hmTick"></div><div class="hmGrid">' +
       '<div class="hmMain"><div class="hmHead"><div class="hmHello" id="hmHello"></div><div class="hmPulse" id="hmPulse"></div></div>' +
+      '<div class="hmNwBar" id="hmNwBar"><button class="hmNb bb" id="hmNbB" data-p="bb"><i class="hmNi">B</i><span><b>Bloomberg</b><small id="hmNbBs">last 12 hours</small></span><u class="hmChev"></u></button>' +
+      '<button class="hmEqB" id="hmEqB" aria-label="Open EQC"><b>EQ</b><i></i></button>' +
+      '<button class="hmNb sc" id="hmNbS" data-p="sc"><i class="hmNi">S</i><span><b>Screener</b><small id="hmNbSs">company updates</small></span><u class="hmChev"></u></button>' +
+      '<div class="hmDrop l" id="hmDropB"><div class="hmBox nwBox" id="hmBb"></div></div><div class="hmDrop r" id="hmDropS"><div class="hmBox nwBox" id="hmSc"></div></div></div>' +
       '<div class="hmBox hmChart"><div class="hmBh"><h3>Sectors vs Nifty 50</h3><span class="hmSub" id="hmCsub"></span><div class="hmRng" id="hmRng">' +
       RNG.map(function (r) { return '<button data-r="' + r[0] + '"' + (S.rng === r[0] ? ' class="on"' : "") + ">" + r[0] + "</button>"; }).join("") + "</div></div>" +
       '<div class="hmSvgW" id="hmSvgW"><svg id="hmSvg"></svg><div class="hmTip hidden" id="hmTip"></div></div></div>' +
       '<div class="hmRow3"><div class="hmBox hmTog" id="hmTog"></div><div class="hmBox hmPie" id="hmPie"></div><div class="hmBox hmPe" id="hmPe"></div></div></div>' +
-      '<div class="hmSide"><div class="hmBox hmNews" id="hmNews"></div><div class="hmBox hmHelp" id="hmHelp"></div></div>' +
-      '</div><div class="hmRowNw"><div class="hmBox nwBox" id="hmBb"></div><div class="hmBox nwBox" id="hmSc"></div></div></div>';
-    hello(); ticker(); pulse(); toggles(); chart(); news(); help(); locked(); NW.home();
+      '<div class="hmSide"><div class="hmBox hmNews" id="hmNews"></div><div class="hmBox hmHelp" id="hmHelp"></div><div class="hmBox hmEvents" id="hmEvents"></div></div>' +
+      '</div><section class="niWrap" id="hmNI"></section>' +
+      '<div class="hmRow4"><div class="hmBox hxCalc" id="hmCalc"></div><div class="hmBox hxWeak" id="hmWeak"></div><div class="hmBox hxFlow" id="hmFlow"></div></div></div>';
+    hello(); ticker(); pulse(); toggles(); chart(); news(); help(); locked(); NW.home(); drops();
+    HX.events($("#hmEvents")); NI.render($("#hmNI")); HX.calc($("#hmCalc")); HX.weak($("#hmWeak")); HX.flows($("#hmFlow"));
     $$("#hmRng button").forEach(function (x) { x.onclick = function () { tapSound(); S.rng = x.dataset.r; save(); $$("#hmRng button").forEach(function (y) { y.classList.toggle("on", y === x); }); chart(); toggles(); }; });
     clearTimeout(clock); (function tick() { if ($("#home").classList.contains("hide")) return; clockTick(); clock = setTimeout(tick, 1000 - (Date.now() % 1000) + 5); })();
   }
+
+  /* ---------- Bloomberg · EQ · Screener buttons (above the big chart): tap = glass panel drops down ---------- */
+  var openP = null;
+  function drops() {
+    var bar = $("#hmNwBar"); openP = null;
+    function close() { if (!openP) return; var d = $(openP === "bb" ? "#hmDropB" : "#hmDropS"); if (d) { d.classList.remove("on"); d.classList.add("out"); setTimeout(function () { d.classList.remove("out"); }, 320); }
+      $$(".hmNb").forEach(function (x) { x.classList.remove("on"); }); openP = null; }
+    function open(k) { close(); var d = $(k === "bb" ? "#hmDropB" : "#hmDropS"); openP = k; d.classList.remove("out"); d.getBoundingClientRect(); d.classList.add("on"); $(k === "bb" ? "#hmNbB" : "#hmNbS").classList.add("on"); }
+    $$(".hmNb", bar).forEach(function (b) { b.onclick = function () { tapSound(); var k = b.dataset.p; if (openP === k) close(); else open(k); }; });
+    $("#hmEqB").onclick = function () { tapSound(); close(); window.EQ_FROM = "home"; showTab("eqc"); };
+    if (!drops.bound) { drops.bound = true;
+      document.addEventListener("pointerdown", function (e) { if (!openP || $("#home").classList.contains("hide")) return; if (e.target.closest(".hmDrop.on,.hmNb,#modal,#veil,.wlPop")) return; drops.close(); drops.eat = Date.now(); }, true);
+      // the tap that closes the panel only closes it (it does not also open what is under the finger)
+      document.addEventListener("click", function (e) { if (drops.eat && Date.now() - drops.eat < 700) { drops.eat = 0; e.stopPropagation(); e.preventDefault(); } }, true);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && drops.close) drops.close(); }); }
+    drops.close = close;
+  }
+  function nwInfo(src, txt) { var s = $(src === "bloomberg" ? "#hmNbBs" : "#hmNbSs"); if (s && txt) s.textContent = txt; }
 
   /* ---------- greeting + Nifty 50 ---------- */
   function hello() {
@@ -56,7 +80,7 @@ var HM = (function () {
     var item = function (e) { var p = e.nse && H.px[e.nse], c = p && p[0], d = p && p[1];
       return '<span class="hmTi"' + wlA(e.n, e.nse, e.isin, e.bse) + "><b>" + esc(e.nse || e.n) + "</b>" + (isN(c) ? "<i>₹" + f2(c) + "</i>" : "") +
         (isN(d) ? '<em class="' + (d >= 0 ? "pos" : "neg") + '">' + (d >= 0 ? "▲ " : "▼ ") + sgn(d) + "</em>" : "") + "</span>"; };
-    var one = W.map(item).join(""), dur = Math.max(18, W.length * 5);
+    var one = W.map(item).join(""), dur = Math.max(9, W.length * 2.5);
     t.innerHTML = '<div class="hmTr" style="animation-duration:' + dur + 's">' + one + one + "</div>" + (H.pxDate ? '<span class="hmTd">close ' + esc(dS(H.pxDate)) + "</span>" : "");
     t.onclick = function (ev) { if (ev.target.closest(".hmTi")) { tapSound(); showTab("watch"); } };
   }
@@ -227,6 +251,6 @@ var HM = (function () {
       '<p class="hmFn">P/E = total market cap ÷ total profit (last 4 quarters) · bar = today, line = 10-yr average · Screener.in</p>';
   }
 
-  return { render: render, redraw: function () { if (!$("#home").classList.contains("hide")) chart(); }, unlocked: function () { if (!$("#home").classList.contains("hide")) { locked(); NW.home(); } } };
+  return { render: render, nwInfo: nwInfo, redraw: function () { if (!$("#home").classList.contains("hide")) { chart(); NI.redraw(); HX.redraw(); } }, unlocked: function () { if (!$("#home").classList.contains("hide")) { locked(); NW.home(); } } };
 })();
 window.addEventListener("resize", function () { if (typeof HM !== "undefined") HM.redraw(); });

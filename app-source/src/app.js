@@ -151,9 +151,11 @@ var TABS = [["home", "Home", "home"], ["world", "World map", "globe"], ["chains"
 var curTab = "home";
 $("#tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + icon(t[2]) + t[1] + "</button>"; }).join("");
 $$("#tabs button").forEach(function (b) { b.onclick = function () { tapSound(); showTab(b.dataset.t); }; });
+// Home's EQ button sets window.EQ_FROM = "home" before opening EQC: EQC's back button (and the left-edge swipe) then returns to Home
 function showTab(t, keepChain) {
+  if (t !== "eqc" && curTab === "eqc") window.EQ_FROM = "data";
   curTab = t; closeSide(); if (typeof SCR !== "undefined") SCR.close();
-  $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === (t === "eqc" ? "data" : t)); });
+  $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === (t === "eqc" ? (window.EQ_FROM === "home" ? "home" : "data") : t)); });
   ["home", "eqc", "world", "chains", "chainView", "learn", "data", "watch", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
   menuQuiet(); document.body.classList.toggle("onHome", t === "home");
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
@@ -1257,7 +1259,7 @@ var EQ = (function () {
     var up = E.updated ? fmtTime(Date.parse(E.updated)) : E.date, F = E.feeds || [];
     b.innerHTML = '<div class="eqScroll" id="eqScroll"><div class="eqS" id="eqS">' +
       '<svg class="eqWires" id="eqW" aria-hidden="true"></svg>' +
-      '<div class="eqBar"><button class="btn eqBk" id="eqBk">' + icon("back") + 'Data</button><div class="eqTitle"><b>EQC</b><span>Equity Capital</span></div><small class="eqUpd">Updated ' + esc(up) + "</small></div>" +
+      '<div class="eqBar"><button class="btn eqBk" id="eqBk">' + icon("back") + (window.EQ_FROM === "home" ? "Home" : "Data") + '</button><div class="eqTitle"><b>EQC</b><span>Equity Capital</span></div><small class="eqUpd">Updated ' + esc(up) + "</small></div>" +
       '<div class="eqFeeds" id="eqFeeds">' + F.map(function (f, i) { return '<div class="eqF" data-f="' + f.k + '" style="--i:' + i + '"><b>' + esc(f.n) + "</b><small>" + esc(f.c) + "</small></div>"; }).join("") + "</div>" +
       '<div class="eqMid"><div class="eqHub" id="eqHub"><span>EQC</span></div></div>' +
       '<div class="eqDuo"><section class="eqBox up" id="eqBu"><h3><i></i>May go up</h3><div class="eqNms">' + names("up") + "</div></section>" +
@@ -1265,7 +1267,7 @@ var EQ = (function () {
       '<div class="eqDuo eqWhyR"><div class="eqSum up"><h4>Why they may go up</h4>' + sums("up") + '</div><div class="eqSum down"><h4>Why they may go down</h4>' + sums("down") + "</div></div>" +
       '<p class="eqNote">Possibilities from public news and data — not advice. <button class="srcLink" id="eqSrcs">Sources</button></p>' +
       '<div class="eqSkip" id="eqSkip">Tap to skip</div></div></div>';
-    $("#eqBk").onclick = function (ev) { ev.stopPropagation(); tapSound(); showTab("data"); };
+    $("#eqBk").onclick = function (ev) { ev.stopPropagation(); tapSound(); showTab(window.EQ_FROM === "home" ? "home" : "data"); };
     $("#eqSrcs").onclick = function (ev) { ev.stopPropagation(); openModal("Today's news and sources", E.news.map(function (n) { return '<h4 style="margin:14px 0 2px">' + esc(n.title) + '</h4><p class="muted small" style="margin:0 0 4px">' + esc(n.fact) + "</p>" + srcList(n.sources); }).join("")); };
     requestAnimationFrame(function () { play(); });
   }
