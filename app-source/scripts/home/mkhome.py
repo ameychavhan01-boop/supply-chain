@@ -37,9 +37,9 @@ def build():
     if pr:
         for r in pr["rows"]:
             if r.get("close") is not None: px[r["nse"]] = [r["close"], r.get("chg")]
-    # Nifty Intelligence: daily Nifty 50 bars (TradingView get-ohlcv, NSE:NIFTY 1D) — research/home/nifty/daily.csv "date,open,high,low,close"
+    # Nifty Intelligence: daily Nifty 50 bars (TradingView get-ohlcv, NSE:NIFTY 1D) — research/home/nifty/daily.txt "date,open,high,low,close"
     nifty = None
-    fn = os.environ.get("NIFTY_CSV") or os.path.join(RES, "home", "nifty", "daily.csv")  # NIFTY_CSV = local test file only
+    fn = os.environ.get("NIFTY_CSV") or os.path.join(RES, "home", "nifty", "daily.txt")  # NIFTY_CSV = local test file only
     if os.path.exists(fn):
         import datetime as dt
         rows = [l.strip().split(",") for l in open(fn) if l.strip() and not l.startswith("date")]
@@ -48,7 +48,7 @@ def build():
         for r in rows:
             d = dt.date.fromisoformat(r[0]); o, h, l, c = (float(x) for x in r[1:5])
             assert l <= min(o, c) + 0.01 and h >= max(o, c) - 0.01, "bad bar " + r[0]
-            if prev and d <= prev: raise SystemExit("nifty/daily.csv: dates not increasing at " + r[0])
+            if prev and d <= prev: raise SystemExit("nifty/daily.txt: dates not increasing at " + r[0])
             D.append((d - prev).days if prev else 0); prev = d
             O.append(round(o, 2)); Hh.append(round(h, 2)); L.append(round(l, 2)); C.append(round(c, 2))
         nifty = {"start": rows[0][0], "end": rows[-1][0], "d": D, "o": O, "h": Hh, "l": L, "c": C,
