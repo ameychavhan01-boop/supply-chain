@@ -1,0 +1,160 @@
+{
+ "note": "FII and DII net buying (+) / selling (−) in the Indian CASH market, ₹ crore, one row per trading day = NSE provisional figures (NSE + BSE + MSEI combined). Read on 4 Dec 2026 from Amey's screenshots of Moneycontrol's FII & DII activity page (22 Oct – 3 Dec 2026); every date's Nifty close on those cards matched our exact Nifty data. The 8:01 PM task adds each new trading day (README step 2g). A row may carry its own src + url.",
+ "unit": "₹ crore",
+ "src": "Moneycontrol — FII & DII activity (NSE provisional, cash market)",
+ "url": "https://www.moneycontrol.com/stocks/marketstats/fii_dii_activity/index.php",
+ "days": [
+  {
+   "d": "2026-10-22",
+   "fii": -3458.7,
+   "dii": 2891.32
+  },
+  {
+   "d": "2026-10-23",
+   "fii": 887.65,
+   "dii": 3235.36
+  },
+  {
+   "d": "2026-10-26",
+   "fii": -1462.49,
+   "dii": 2609.57
+  },
+  {
+   "d": "2026-10-27",
+   "fii": 4240.39,
+   "dii": -1250.03
+  },
+  {
+   "d": "2026-10-28",
+   "fii": 871.83,
+   "dii": 643.35
+  },
+  {
+   "d": "2026-10-29",
+   "fii": -943.6,
+   "dii": 1924.41
+  },
+  {
+   "d": "2026-10-30",
+   "fii": 3598.54,
+   "dii": -817.51
+  },
+  {
+   "d": "2026-11-02",
+   "fii": 3114.68,
+   "dii": -392.2
+  },
+  {
+   "d": "2026-11-03",
+   "fii": 6836.81,
+   "dii": -3678.85
+  },
+  {
+   "d": "2026-11-04",
+   "fii": 7284.03,
+   "dii": -3712.23
+  },
+  {
+   "d": "2026-11-05",
+   "fii": 14974.68,
+   "dii": -10444.54
+  },
+  {
+   "d": "2026-11-06",
+   "fii": 13749.82,
+   "dii": -5968.7
+  },
+  {
+   "d": "2026-11-08",
+   "fii": -0.25,
+   "dii": -700.31
+  },
+  {
+   "d": "2026-11-09",
+   "fii": 7212.22,
+   "dii": -7172.53
+  },
+  {
+   "d": "2026-11-11",
+   "fii": 12563.33,
+   "dii": -8434.53
+  },
+  {
+   "d": "2026-11-12",
+   "fii": 7830.6,
+   "dii": -6331.17
+  },
+  {
+   "d": "2026-11-13",
+   "fii": 5736.55,
+   "dii": -2253.58
+  },
+  {
+   "d": "2026-11-16",
+   "fii": 4864.68,
+   "dii": -3519.05
+  },
+  {
+   "d": "2026-11-17",
+   "fii": 4195.38,
+   "dii": 196.93
+  },
+  {
+   "d": "2026-11-18",
+   "fii": 5866.78,
+   "dii": -3159.9
+  },
+  {
+   "d": "2026-11-19",
+   "fii": 7411.41,
+   "dii": -1356.57
+  },
+  {
+   "d": "2026-11-20",
+   "fii": 10308.42,
+   "dii": -4859.8
+  },
+  {
+   "d": "2026-11-23",
+   "fii": 5672.99,
+   "dii": -2760.12
+  },
+  {
+   "d": "2026-11-25",
+   "fii": 4479.08,
+   "dii": 4018.72
+  },
+  {
+   "d": "2026-11-26",
+   "fii": 5843.33,
+   "dii": 5630.72
+  },
+  {
+   "d": "2026-11-27",
+   "fii": 1634.33,
+   "dii": -556.42
+  },
+  {
+   "d": "2026-11-30",
+   "fii": 6305.37,
+   "dii": -2305.55
+  },
+  {
+   "d": "2026-12-01",
+   "fii": 604.06,
+   "dii": -119.36
+  },
+  {
+   "d": "2026-12-02",
+   "fii": 1288.4,
+   "dii": 2268.03
+  },
+  {
+   "d": "2026-12-03",
+   "fii": -1096.08,
+   "dii": 18.03,
+   "src": "NSE — FII/FPI & DII trading activity (NSE, BSE and MSEI), 3 Dec 2026",
+   "url": "https://www.nseindia.com/reports/fii-dii"
+  }
+ ]
+}

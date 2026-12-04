@@ -33,10 +33,10 @@ var HM = (function () {
       '<div class="hmSvgW" id="hmSvgW"><svg id="hmSvg"></svg><div class="hmTip hidden" id="hmTip"></div></div></div>' +
       '<div class="hmRow3"><div class="hmBox hmTog" id="hmTog"></div><div class="hmBox hmPie" id="hmPie"></div><div class="hmBox hmPe" id="hmPe"></div></div></div>' +
       '<div class="hmSide"><div class="hmBox hmNews" id="hmNews"></div><div class="hmBox hmHelp" id="hmHelp"></div></div>' +
-      '</div><section class="niWrap" id="hmNI"></section>' +
-      '<div class="hmRow4"><div class="hmBox hxCalc" id="hmCalc"></div><div class="hmBox hxWeak" id="hmWeak"></div><div class="hmBox hxFlow" id="hmFlow"></div></div><div class="hmBox hmEvents hmEvRow" id="hmEvents"></div></div>';
+      '</div><div class="hmRow5"><div class="hmBox hxFlow" id="hmFlow"></div><div class="hmBox hxDaily" id="hmFlowD"></div><div class="hxAcc" id="hmAcc"></div></div>' +
+      '<section class="niWrap" id="hmNI"></section></div>';
     hello(); ticker(); pulse(); toggles(); chart(); news(); help(); locked(); NW.home(); drops();
-    HX.events($("#hmEvents")); NI.render($("#hmNI")); HX.calc($("#hmCalc")); HX.weak($("#hmWeak")); HX.flows($("#hmFlow"));
+    HX.flows($("#hmFlow")); HX.flowsD($("#hmFlowD")); HX.acc($("#hmAcc")); NI.render($("#hmNI"));
     $$("#hmRng button").forEach(function (x) { x.onclick = function () { tapSound(); S.rng = x.dataset.r; save(); $$("#hmRng button").forEach(function (y) { y.classList.toggle("on", y === x); }); chart(); toggles(); }; });
     clearTimeout(clock); (function tick() { if ($("#home").classList.contains("hide")) return; clockTick(); clock = setTimeout(tick, 1000 - (Date.now() % 1000) + 5); })();
   }

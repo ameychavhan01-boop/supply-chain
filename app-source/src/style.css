@@ -2018,3 +2018,67 @@ html.skin-term .hmHello h1{text-transform:none;font-size:24px;letter-spacing:0}h
 .csNav{display:flex;justify-content:space-between;gap:10px;margin:30px 0 14px}.csFlip svg{transform:scaleX(-1)}
 html.skin-swiss .csCard,html.skin-swiss .csMoat div,html.skin-swiss .csK,html.skin-swiss .csHard,html.skin-term .csCard,html.skin-term .csMoat div,html.skin-term .csK,html.skin-term .csHard{border-radius:3px}
 html.skin-noir .csHero h1,html.skin-swiss .csHero h1,html.skin-sakura .csHero h1{font-family:var(--serif);font-weight:500}
+
+/* ===== Home row 5 (Amey, 4 Dec 2026): FII vs DII monthly · FII vs DII every day · 3 buttons (Coming up, Compounding, Weak points) ===== */
+.hmRow5{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.65fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.hmRow5>.hmBox{height:440px}
+#hmNI{margin-bottom:80px}
+.hxDr{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--panel2)}
+.hxDr button{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);transition:background .25s,color .25s}.hxDr button.on{background:var(--accent);color:var(--accent-ink)}
+.hxFl i.t{height:3px;border-radius:2px;background:var(--text);vertical-align:3px}
+.hxDw{position:relative;flex:1;min-height:200px;margin-top:8px;touch-action:pan-y}
+#hxDs{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#hxDs text{fill:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}#hxDs text.mo{font-size:10.5px;font-weight:700;fill:var(--text);opacity:.8}#hxDs text.yl{font-size:9.5px}
+#hxDs .hxG{stroke:var(--line)}#hxDs .hxG.z{stroke:var(--muted);stroke-opacity:.65}
+#hxDs .hxMs{stroke:var(--muted);stroke-opacity:.35;stroke-dasharray:2 4}
+#hxDs .hxLast{fill:color-mix(in srgb,var(--accent) 11%,transparent)}
+#hxDs .hxDb.f{fill:#4C8DF6}#hxDs .hxDb.d{fill:#F5A524}
+#hxDs .hxDb{transform-box:fill-box;animation:hxGrow .65s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i) * 16ms)}
+#hxDs .hxDb.u{transform-origin:50% 100%}#hxDs .hxDb.dn{transform-origin:50% 0}
+#hxDs .hxNl{fill:none;stroke:var(--text);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;opacity:.92}
+#hxDs .hxNd{fill:var(--text);stroke:var(--panel-solid);stroke-width:1;animation:hxFade .4s ease both;animation-delay:calc(.5s + var(--i) * 18ms)}
+#hxDs .hxCur{stroke:var(--text);stroke-opacity:.35;stroke-dasharray:3 3}
+#hxDs .hxHot{fill:transparent;cursor:pointer}#hxDs .hxHot:hover{fill:color-mix(in srgb,var(--text) 5%,transparent)}
+@keyframes hxGrow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes hxFade{from{opacity:0}to{opacity:1}}
+.hxDi{margin:8px 0 0;display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted);line-height:1.4}.hxDi b{color:var(--text);font-weight:650}.hxDi em{font-style:normal;font-weight:700}
+.hxTip span.pos,.hxTip span.neg{font-weight:700}
+/* the 3 buttons: big glass tiles that line up with the two charts; tap = panel slides open below, the tiles shrink to a compact row */
+.hxAcc{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hxAi{display:flex;flex-direction:column;min-width:0}
+.hxAb{position:relative;display:flex;align-items:center;gap:14px;width:100%;height:138px;padding:0 20px 0 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);color:var(--text);text-align:left;overflow:hidden;
+  transition:height .55s cubic-bezier(.2,.9,.25,1),border-color .3s,box-shadow .35s,transform .15s}
+.hxAb::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 95% at 0% 0%,color-mix(in srgb,var(--c) 20%,transparent),transparent 62%);opacity:.55;transition:opacity .4s;pointer-events:none}
+.hxAb:active{transform:scale(.985)}
+.hxAb.on{border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 12px 32px color-mix(in srgb,var(--c) 20%,transparent)}.hxAb.on::before{opacity:1}
+.hxAic{position:relative;flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;font-style:normal;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 82%,#fff),color-mix(in srgb,var(--c) 72%,#000));box-shadow:0 6px 18px color-mix(in srgb,var(--c) 35%,transparent),inset 0 0 0 1px rgba(255,255,255,.16);
+  transition:width .45s cubic-bezier(.2,.9,.25,1),height .45s cubic-bezier(.2,.9,.25,1),border-radius .45s}
+.hxAic svg{width:23px;height:23px}
+.hxAb span{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.hxAb b{font-size:16.5px;line-height:1.2}
+.hxAb small{font-size:12px;color:var(--muted);line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hxAb small em{font-style:normal;font-weight:700;margin-left:3px}.hxAb small em.now{color:var(--accent)}.hxAb small em.hit{color:#F05252}.hxAb small em.hit .hxHit{width:6px;height:6px;margin-right:5px;vertical-align:1px}
+.hxAb .hmChev{position:relative}.hxAb.on .hmChev{transform:translateY(2px) rotate(225deg)}
+.hxAcc.any .hxAb{height:68px}.hxAcc.any .hxAic{width:38px;height:38px;border-radius:12px}.hxAcc.any .hxAic svg{width:19px;height:19px}.hxAcc.any .hxAb small{-webkit-line-clamp:1}
+.hxAp{height:0;overflow:hidden}
+.hxApIn{padding-top:10px}
+.hxApIn>.hmBox{opacity:0;transform:translateY(-14px) scale(.985);transform-origin:50% 0;transition:opacity .22s ease,transform .35s ease}
+.hxAi.on .hxApIn>.hmBox{opacity:1;transform:none;transition:opacity .45s ease .1s,transform .65s cubic-bezier(.2,.9,.25,1) .06s}
+.hxAi .hxEv li,.hxAi .hxWc,.hxAi .hxCalc>*{opacity:0;transform:translateY(10px);transition:opacity .2s ease,transform .3s ease}
+.hxAi.on .hxEv li,.hxAi.on .hxWc,.hxAi.on .hxCalc>*{opacity:1;transform:none;transition:opacity .4s ease,transform .55s cubic-bezier(.2,.9,.25,1)}
+.hxAi.on .hxEv li:nth-child(1),.hxAi.on .hxWc:nth-child(1),.hxAi.on .hxCalc>:nth-child(1){transition-delay:.14s}
+.hxAi.on .hxEv li:nth-child(2),.hxAi.on .hxWc:nth-child(2),.hxAi.on .hxCalc>:nth-child(2){transition-delay:.19s}
+.hxAi.on .hxEv li:nth-child(3),.hxAi.on .hxWc:nth-child(3),.hxAi.on .hxCalc>:nth-child(3){transition-delay:.24s}
+.hxAi.on .hxEv li:nth-child(4),.hxAi.on .hxWc:nth-child(4),.hxAi.on .hxCalc>:nth-child(4){transition-delay:.29s}
+.hxAi.on .hxEv li:nth-child(5),.hxAi.on .hxWc:nth-child(5),.hxAi.on .hxCalc>:nth-child(5){transition-delay:.34s}
+.hxAi.on .hxEv li:nth-child(n+6),.hxAi.on .hxWc:nth-child(n+6),.hxAi.on .hxCalc>:nth-child(n+6){transition-delay:.39s}
+.hxApIn .hxWeak{height:480px}
+.hxApIn #hxChW{flex:none;height:170px}
+.hxApIn .hxSl{grid-template-columns:1fr}
+.hxApIn .hxBig b{font-size:32px}
+@media (max-width:1100px){.hmRow5{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.hxAcc{grid-column:1/-1}.hxAb{height:76px}.hxAcc.any .hxAb{height:64px}.hxApIn .hxSl{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.hmRow5{grid-template-columns:minmax(0,1fr)}.hmRow5>.hmBox{height:380px}.hxApIn .hxSl{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#hxDs .hxDb,#hxDs .hxNd{animation:none}.hxAb,.hxAic,.hxApIn>.hmBox,.hxAi .hxEv li,.hxAi .hxWc,.hxAi .hxCalc>*{transition:none!important}}
+html.skin-swiss .hxAb,html.skin-swiss .hxAic,html.skin-swiss .hxDr,html.skin-swiss .hxDr button{border-radius:3px}
+html.skin-term .hxAb,html.skin-term .hxAic,html.skin-term .hxDr,html.skin-term .hxDr button{border-radius:2px}
+html.light .hxAb small em.now,html.light .hxEv em.now{color:color-mix(in srgb,var(--accent) 55%,#000)}

@@ -58,7 +58,7 @@ var HX = (function () {
     var eff = Math.pow(1 + c.r / 1200, 12) - 1, dbl = Math.log(2) / Math.log(1 + eff);
     $("#hxMini").innerHTML = '<div><span>You put in</span><b>' + rs(inv) + '</b></div><div><span>Growth</span><b class="pos">' + rs(gain) + '</b></div><div><span>Money ×</span><b>' + (R.v / Math.max(1, inv)).toFixed(1) + "×</b></div>";
     $("#hxNote").textContent = "Money doubles about every " + dbl.toFixed(1) + " years at " + c.r + "%. Monthly compounding, paid at the start of each month — returns in real life go up and down.";
-    draw(first);
+    draw(first); accSub();
   }
   function draw(first) {
     var svg = $("#hxCh"), w = $("#hxChW"); if (!svg || !w || !last) return; var W = w.clientWidth, Hh = w.clientHeight; if (W < 40) { requestAnimationFrame(function () { draw(first); }); return; }
@@ -95,6 +95,7 @@ var HX = (function () {
       tot += W.length;
       return '<div class="hxWc"><h4>' + (hitC[cid] ? '<i class="hxHit" title="' + esc(hitC[cid]) + '"></i>' : "") + esc(c.short || c.name) + "<small>" + W.length + "</small></h4>" + W.map(function (n) { var h = hitN[cid + ":" + n.id]; if (h) hits++;
         return '<button class="hxWn' + (h ? " hit" : "") + '" data-c="' + cid + '" data-n="' + esc(n.id) + '"><b' + (n.l ? wlA(n.n, n.nse) : "") + ">" + (h ? '<i class="hxHit"></i>' : "") + esc(n.n) + (n.c ? "<em>" + esc(n.c) + "</em>" : "") + "</b><span>" + esc(n.w || n.d || "") + "</span></button>"; }).join("") + "</div>"; }).join("");
+    weak.info = { tot: tot, ch: order.length, hits: hits };
     el.innerHTML = '<div class="hmBh"><h3>Chain weak points</h3><span class="hmSub">' + tot + " in " + order.length + " chains</span></div>" +
       (hits || Object.keys(hitC).length ? '<p class="hxLeg"><i class="hxHit"></i>in today\'s EQC news</p>' : "") + '<div class="hxWl">' + html + "</div>";
     $$(".hxWn", el).forEach(function (b) { b.onclick = function () { if (WL.recent && WL.recent()) return; tapSound(); openChain(b.dataset.c, b.dataset.n); }; });
@@ -137,13 +138,115 @@ var HX = (function () {
     if (!el) return; var I = (H.events && H.events.items) || [], td = today(), lim = new Date(Date.parse(td + "T00:00:00Z") + 14 * 864e5).toISOString().slice(0, 10);
     var up = I.filter(function (e) { return e.d >= td; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }), L = up.filter(function (e) { return e.d <= lim; });
     if (L.length < 4) L = up.slice(0, 5);
-    if (!L.length) { el.classList.add("hidden"); return; } el.classList.remove("hidden");
+    if (!L.length) { events.next = null; el.classList.add("hidden"); return; } el.classList.remove("hidden");
     function dl(d) { var n = Math.round((Date.parse(d + "T00:00:00Z") - Date.parse(td + "T00:00:00Z")) / 864e5); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : "in " + n + " days"; }
+    events.next = { n: L[0].n, when: dl(L[0].d) };
     el.innerHTML = '<div class="hmBh"><h3>Coming up</h3><span class="hmSub">official dates</span></div><ol class="hxEv">' + L.map(function (e, i) { var p = e.d.split("-"), wd = new Date(Date.parse(e.d + "T00:00:00Z")).toLocaleDateString("en-IN", { weekday: "short", timeZone: "UTC" });
       return '<li><button data-e="' + i + '" style="--c:' + (KC[e.k] || "var(--accent)") + '"><span class="hxD"><b>' + +p[2] + "</b><small>" + MON[+p[1] - 1] + "</small></span><span class=\"hxE\"><b>" + esc(e.n) + "</b><small>" + wd + (e.t ? " · " + esc(e.t) + " IST" : "") + " · " + (REG[e.r] || e.r) + '</small></span><em class="' + (dl(e.d) === "Today" ? "now" : "") + '">' + dl(e.d) + "</em></button></li>"; }).join("") + "</ol>";
     $$("[data-e]", el).forEach(function (b) { b.onclick = function () { tapSound(); var e = L[+b.dataset.e], p = e.d.split("-");
       openModal(esc(e.n), '<p class="hmMv"><b>' + +p[2] + " " + MON[+p[1] - 1] + " " + p[0] + "</b>" + (e.t ? " · " + esc(e.t) + " IST" : "") + "</p><p>" + esc(e.why || "") + '</p><a class="srcLink" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.src) + "</a>"); }; });
   }
 
-  return { calc: calc, weak: weak, flows: flows, events: events, redraw: function () { if (last) draw(); if (flows.redraw) flows.redraw(); } };
+  /* ================= FII vs DII — every trading day (research/home/fiidii_daily.json; Amey, 4 Dec 2026) =================
+     Each day: blue FII bar + orange DII bar side by side (buying above the line, selling below) and a white line = FII + DII.
+     Touch a day = numbers + that day's Nifty move; tap again = source. 1M / 3M window (saved in ST.home.fdr). */
+  function flowsD(el) {
+    var F = H.flowsD, ALL = F && F.days ? F.days : [];
+    if (!el) return; if (!ALL.length) { el.classList.add("hidden"); return; } el.classList.remove("hidden");
+    var NX = {}, N = H.nifty;
+    if (N && N.d) { var t = Date.parse(N.start + "T00:00:00Z"), pc = null; for (var q = 0; q < N.d.length; q++) { t += N.d[q] * 864e5; NX[new Date(t).toISOString().slice(0, 10)] = { c: N.c[q], ch: pc ? (N.c[q] / pc - 1) * 100 : null }; pc = N.c[q]; } }
+    S.fdr = S.fdr === "1M" ? "1M" : "3M";
+    var cr = function (v) { return (v >= 0 ? "+" : "−") + "₹" + f0(Math.abs(v)) + " cr"; }, cl = function (v) { return v >= 0 ? "pos" : "neg"; };
+    var lk = function (v) { var a = Math.abs(v); return (v >= 0 ? "+" : "−") + "₹" + (a >= 1e5 ? (a / 1e5).toFixed(2) + " L cr" : f0(a) + " cr"); };
+    function dd(iso, wd) { var p = iso.split("-"), d = new Date(Date.parse(iso + "T00:00:00Z")); return (wd ? d.toLocaleDateString("en-IN", { weekday: "short", timeZone: "UTC" }) + " " : "") + +p[2] + " " + MON[+p[1] - 1] + (wd ? " " + p[0] : ""); }
+    function paint() {
+      var A = ALL.slice(S.fdr === "1M" ? -22 : -66), n = A.length;
+      var sf = 0, sd = 0, bf = 0, bd = 0, big = A[0];
+      A.forEach(function (x) { sf += x.fii; sd += x.dii; if (x.fii > 0) bf++; if (x.dii > 0) bd++; if (Math.abs(x.fii) > Math.abs(big.fii)) big = x; });
+      var L = A[n - 1];
+      el.innerHTML = '<div class="hmBh"><h3>FII vs DII · every day</h3><span class="hmSub">net buying, ₹ crore · cash market</span><div class="hxDr" id="hxDr">' +
+        ["1M", "3M"].map(function (r) { return '<button data-r="' + r + '"' + (S.fdr === r ? ' class="on"' : "") + ">" + r + "</button>"; }).join("") + "</div></div>" +
+        '<div class="hxFl"><span><i class="f"></i>FII <b class="' + cl(sf) + '">' + lk(sf) + '</b></span><span><i class="d"></i>DII <b class="' + cl(sd) + '">' + lk(sd) + '</b></span><span><i class="t"></i>Total (line)</span><small>' + dd(A[0].d) + " – " + dd(L.d) + " · " + n + " days</small></div>" +
+        '<div class="hxDw" id="hxDw"><svg id="hxDs"></svg><div class="hxTip hidden" id="hxDt"></div></div>' +
+        '<p class="hxDi"><span><b>' + dd(L.d) + '</b> FII <em class="' + cl(L.fii) + '">' + cr(L.fii) + '</em> · DII <em class="' + cl(L.dii) + '">' + cr(L.dii) + "</em></span>" +
+        "<span>FII bought on <b>" + bf + "</b> of " + n + " days · DII on <b>" + bd + "</b> · biggest FII day <b>" + dd(big.d) + ' <em class="' + cl(big.fii) + '">' + cr(big.fii) + "</em></b></span></p>";
+      $$("#hxDr button", el).forEach(function (b) { b.onclick = function () { if (S.fdr === b.dataset.r) return; tapSound(); S.fdr = b.dataset.r; save(); paint(); }; });
+      draw(A);
+    }
+    function draw(A) {
+      var w = $("#hxDw", el), svg = $("#hxDs", el); if (!w) return; var W = w.clientWidth, Hh = w.clientHeight; if (W < 40) { requestAnimationFrame(function () { draw(A); }); return; }
+      var n = A.length, hi = 0, lo = 0; A.forEach(function (x) { hi = Math.max(hi, x.fii, x.dii, x.fii + x.dii); lo = Math.min(lo, x.fii, x.dii, x.fii + x.dii); });
+      var rg = Math.max(hi - lo, 1), st = [1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000].filter(function (v) { return rg / v <= 6; })[0] || 100000;
+      hi = Math.ceil(hi / st) * st; lo = Math.floor(lo / st) * st; if (hi === lo) hi = lo + st;
+      var m = { l: 38, r: 6, t: 10, b: 32 }, iw = W - m.l - m.r, ih = Hh - m.t - m.b, bw = iw / n, Y = function (v) { return m.t + (hi - v) / (hi - lo) * ih; }, z = Y(0);
+      var g = "", k = function (v) { return v === 0 ? "0" : (v > 0 ? "+" : "−") + (Math.abs(v) >= 1000 ? Math.abs(v) / 1000 + "k" : Math.abs(v)); };
+      for (var v = lo; v <= hi + 1e-6; v += st) g += '<line class="hxG' + (v === 0 ? " z" : "") + '" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="yl" x="' + (m.l - 6) + '" y="' + (Y(v) + 3.5).toFixed(1) + '" text-anchor="end">' + k(v) + "</text>";
+      var every = Math.max(1, Math.ceil(n / 14)), pts = [];
+      A.forEach(function (x, i) {
+        var sx = m.l + bw * i, p = x.d.split("-"), cx = sx + bw / 2, ww = Math.max(1.5, bw * 0.34), gap = Math.min(2, bw * 0.06);
+        if (i && p[1] !== A[i - 1].d.split("-")[1]) g += '<line class="hxMs" x1="' + sx.toFixed(1) + '" x2="' + sx.toFixed(1) + '" y1="' + m.t + '" y2="' + (Hh - 4) + '"/>';
+        if (i === 0 || p[1] !== A[i - 1].d.split("-")[1]) g += '<text class="mo" x="' + (sx + 3).toFixed(1) + '" y="' + (Hh - 3) + '">' + MON[+p[1] - 1] + "</text>";
+        if (i % every === 0 || i === n - 1) g += '<text x="' + cx.toFixed(1) + '" y="' + (Hh - 18) + '" text-anchor="middle">' + +p[2] + "</text>";
+        if (i === n - 1) g += '<rect class="hxLast" x="' + sx.toFixed(1) + '" y="' + m.t + '" width="' + bw.toFixed(1) + '" height="' + ih + '" rx="4"/>';
+        [["f", x.fii, cx - gap / 2 - ww], ["d", x.dii, cx + gap / 2]].forEach(function (b) { var y1 = Y(Math.max(0, b[1])), y2 = Y(Math.min(0, b[1]));
+          g += '<rect class="hxDb ' + b[0] + (b[1] >= 0 ? " u" : " dn") + '" x="' + b[2].toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + ww.toFixed(1) + '" height="' + Math.max(0.8, y2 - y1).toFixed(1) + '" rx="' + Math.min(2.5, ww / 3).toFixed(1) + '" style="--i:' + i + '"/>'; });
+        pts.push([cx, Y(x.fii + x.dii)]);
+      });
+      g += '<path class="hxNl" pathLength="1" d="' + pts.map(function (q, i) { return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("") + '"/>';
+      g += pts.map(function (q, i) { return '<circle class="hxNd" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (bw > 14 ? 2.6 : 1.8) + '" style="--i:' + i + '"/>'; }).join("");
+      g += '<line class="hxCur hidden" id="hxDc" y1="' + m.t + '" y2="' + (m.t + ih) + '"/>';
+      A.forEach(function (x, i) { g += '<rect class="hxHot" data-i="' + i + '" x="' + (m.l + bw * i).toFixed(1) + '" y="0" width="' + bw.toFixed(1) + '" height="' + Hh + '"/>'; });
+      svg.setAttribute("viewBox", "0 0 " + W + " " + Hh); svg.innerHTML = g;
+      if (!reduce()) { var Ln = $(".hxNl", svg); Ln.style.strokeDasharray = 1; Ln.style.strokeDashoffset = 1; Ln.getBoundingClientRect(); Ln.style.transition = "stroke-dashoffset 1.1s cubic-bezier(.3,.7,.2,1) .35s"; Ln.style.strokeDashoffset = 0; }
+      var tip = $("#hxDt", el), cur = $("#hxDc", el);
+      $$(".hxHot", svg).forEach(function (r) { r.onclick = r.onpointerenter = function (e) { var i = +r.dataset.i, x = A[i], nx = NX[x.d], tot = x.fii + x.dii;
+        tip.innerHTML = "<b>" + dd(x.d, true) + "</b><div>FII <em class=\"" + cl(x.fii) + "\">" + cr(x.fii) + "</em></div><div>DII <em class=\"" + cl(x.dii) + "\">" + cr(x.dii) + "</em></div><div>Total <em>" + cr(tot) + "</em></div>" +
+          (nx ? "<div>Nifty <em>" + nx.c.toLocaleString("en-IN", { minimumFractionDigits: 2 }) + (nx.ch != null ? ' <span class="' + cl(nx.ch) + '">' + (nx.ch >= 0 ? "+" : "−") + Math.abs(nx.ch).toFixed(2) + "%</span>" : "") + "</em></div>" : "") + "<small>tap again for the source</small>";
+        tip.classList.remove("hidden"); var bx = m.l + bw * i + bw / 2; cur.setAttribute("x1", bx); cur.setAttribute("x2", bx); cur.classList.remove("hidden");
+        tip.style.left = (bx > W / 2 ? bx - tip.offsetWidth - 12 : bx + 12) + "px";
+        if (e.type === "click") { if (tip.dataset.i === String(i)) { tapSound(); openModal("FII / DII — " + dd(x.d, true), "<p>Foreign investors (FII): <b>" + cr(x.fii) + "</b><br>Indian institutions (DII): <b>" + cr(x.dii) + "</b><br>Together: <b>" + cr(tot) + "</b></p>" +
+            '<p class="muted small">Net buying (+) or selling (−) in the cash market, NSE provisional figures (NSE + BSE + MSEI). Provisional numbers can change a little later.</p><a class="srcLink" href="' + esc(x.url || F.url) + '" target="_blank" rel="noopener">' + esc(x.src || F.src) + "</a>"); }
+          tip.dataset.i = String(i); } }; });
+      w.onpointerleave = function () { tip.classList.add("hidden"); cur.classList.add("hidden"); tip.dataset.i = ""; };
+      flowsD.redraw = function () { draw(A); };
+    }
+    paint();
+  }
+
+  /* ================= 3 buttons beside the FII charts: Coming up · Compounding · Chain weak points =================
+     Tap = its panel slides open below the button (height + fade/slide of the content); only one open at a time. */
+  var ACC = [
+    { k: "ev", t: "Coming up", ic: "clock", c: "#8B7CF6", box: '<div class="hmBox hmEvents" id="hmEvents"></div>' },
+    { k: "calc", t: "Compounding calculator", ic: "up", c: "#2FBF71", box: '<div class="hmBox hxCalc" id="hmCalc"></div>' },
+    { k: "weak", t: "Chain weak points", ic: "warn", c: "#F05252", box: '<div class="hmBox hxWeak" id="hmWeak"></div>' }
+  ], accOpen = null;
+  function acc(el) {
+    if (!el) return; accOpen = null;
+    el.innerHTML = ACC.map(function (a) { return '<div class="hxAi" data-k="' + a.k + '" style="--c:' + a.c + '"><button class="hxAb" aria-expanded="false"><i class="hxAic">' + icon(a.ic) + '</i><span><b>' + a.t + '</b><small id="hxAs-' + a.k + '"></small></span><u class="hmChev"></u></button>' +
+      '<div class="hxAp"><div class="hxApIn">' + a.box + "</div></div></div>"; }).join("");
+    events($("#hmEvents")); calc($("#hmCalc")); weak($("#hmWeak")); accSub();
+    $$(".hxAi", el).forEach(function (it) { $(".hxAb", it).onclick = function () { tapSound(); var k = it.dataset.k; accSet(el, accOpen === k ? null : k); }; });
+  }
+  function accSub() {
+    var e = $("#hxAs-ev"); if (e) e.innerHTML = events.next ? esc(events.next.n) + ' <em class="' + (events.next.when === "Today" ? "now" : "") + '">' + events.next.when + "</em>" : "official dates";
+    var w = $("#hxAs-weak"); if (w && weak.info) w.innerHTML = weak.info.tot + " weak links in " + weak.info.ch + " chains" + (weak.info.hits ? ' · <em class="hit"><i class="hxHit"></i>' + weak.info.hits + " in today's news</em>" : "");
+    var c = $("#hxAs-calc"); if (c && last) { var cc = S.calc; c.textContent = rs(cc.m) + " a month · " + cc.r + "% · " + cc.y + " yrs → " + rs(last.R.v / last.k); }
+  }
+  function accSet(el, k) {
+    accOpen = k;
+    $$(".hxAi", el).forEach(function (it) {
+      var on = it.dataset.k === k, p = $(".hxAp", it), b = $(".hxAb", it); if (on === it.classList.contains("on")) return;
+      it.classList.toggle("on", on); b.classList.toggle("on", on); b.setAttribute("aria-expanded", on ? "true" : "false");
+      if (reduce()) { p.style.transition = "none"; p.style.height = on ? "auto" : "0px"; return; }
+      var from = p.getBoundingClientRect().height, to = on ? p.scrollHeight : 0;
+      p.style.transition = "none"; p.style.height = from + "px"; p.getBoundingClientRect();
+      p.style.transition = "height " + (on ? ".6s cubic-bezier(.2,.9,.25,1)" : ".42s cubic-bezier(.4,0,.2,1)"); p.style.height = to + "px";
+      clearTimeout(p._t); p._t = setTimeout(function () { if (it.classList.contains("on")) p.style.height = "auto"; }, on ? 640 : 460);
+      if (on && it.dataset.k === "calc") upd(true);
+      if (on) setTimeout(function () { var r = it.getBoundingClientRect(); if (r.bottom > innerHeight - 40) it.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 420);
+    });
+    el.classList.toggle("any", !!k);
+  }
+
+  return { calc: calc, weak: weak, flows: flows, flowsD: flowsD, events: events, acc: acc, redraw: function () { if (last) draw(); if (flows.redraw) flows.redraw(); if (flowsD.redraw) flowsD.redraw(); } };
 })();
