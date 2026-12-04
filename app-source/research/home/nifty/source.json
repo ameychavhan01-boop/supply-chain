@@ -1,7 +1,0 @@
-{
-  "src": "TradingView NSE:NIFTY 1D — read from Amey's chart screenshots (3 Dec 2026)",
-  "url": "https://www.tradingview.com/symbols/NSE-NIFTY/",
-  "ap": true,
-  "note": "approx: each candle measured from the screenshot pixels (about ±0.05%); some dates inside a month can be 1–2 days off because of holidays. Exact TradingView data replaces this (then delete this file).",
-  "how": "scratch scripts tvx.py + tvmerge.py read candles + month gridlines; checked against each screenshot's last-price tag (10 of 11 within 0.06%) and overlapping screenshots (within 0.015%)."
-}
