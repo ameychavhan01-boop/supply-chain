@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-04",
+ "updated": "2026-12-04T20:25:00+05:30",
+ "note": "No new Drive files. No Screener email in the last day. FII/DII numbers for today were not found yet, so they are left out.",
+ "market": {},
+ "next": [
+  {"d": "14 Dec", "t": "India retail inflation (November)"},
+  {"d": "Feb 2027", "t": "Next RBI policy meeting"}
+ ],
+ "nextSrc": {"name": "MoSPI — CPI press release, October 2026", "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf", "date": "2026-11-12"},
+ "news": [
+  {
+   "id": "rbi-hike-50",
+   "type": "policy",
+   "title": "RBI raised interest rates by 0.5% to 6%",
+   "fact": "On 4 Dec the RBI raised its repo rate by 0.5 percentage point to 6%, its second hike in a row and bigger than most economists expected. It kept its 'calibrated tightening' stance, which leaves room for more hikes, because inflation is above its comfort range.",
+   "short": "Home-loan and other lending companies may pay more for the money they borrow, and home and car loan EMIs may rise. Property developers may see slower home buying. Big banks may earn a little more for a while, as loan rates rise faster than deposit rates.",
+   "long": "If more hikes come in 2027, demand for loans, homes and cars may cool. Lower inflation later may then help markets.",
+   "conf": "high",
+   "sources": [
+    {"name": "Upstox (RBI MPC live updates)", "url": "https://upstox.com/news/market-news/economy/rbi-mpc-meeting-live-updates-governor-sanjay-malhotra-speech-address-highlights-repo-rate-december-4-2026/liveblog-204453/", "date": "2026-12-04"},
+    {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-04/india-s-rbi-delivers-bigger-than-forecast-half-point-hike", "date": "2026-12-04"}
+   ],
+   "impacts": [
+    {"chain": "banks", "node": "lichsgfin", "kind": "direct_down", "size": "medium", "why": "Borrows to give home loans; higher rates raise its cost of money"},
+    {"chain": "banks", "node": "pnbhousing", "kind": "direct_down", "size": "medium", "why": "Borrows to give home loans; higher rates raise its cost of money"},
+    {"chain": "banks", "node": "bajajhfl", "kind": "direct_down", "size": "medium", "why": "Borrows to give home loans; higher rates raise its cost of money"},
+    {"chain": "banks", "node": "aadharhfc", "kind": "direct_down", "size": "small", "why": "Borrows to give home loans; higher rates raise its cost of money"},
+    {"chain": "banks", "node": "bajfinance", "kind": "direct_down", "size": "small", "why": "Borrows from markets and banks to lend; costlier money may squeeze margins"},
+    {"chain": "construction", "node": "dlf", "kind": "direct_down", "size": "small", "why": "Sells homes; higher loan EMIs may slow buying"},
+    {"chain": "construction", "node": "lodha", "kind": "direct_down", "size": "small", "why": "Sells homes; higher loan EMIs may slow buying"},
+    {"chain": "construction", "node": "godrejprop", "kind": "direct_down", "size": "small", "why": "Sells homes; higher loan EMIs may slow buying"},
+    {"chain": "banks", "node": "hdfcbank", "kind": "direct_up", "size": "small", "why": "Loan rates may rise faster than deposit costs for a while"},
+    {"chain": "banks", "node": "sbi", "kind": "direct_up", "size": "small", "why": "Loan rates may rise faster than deposit costs for a while"}
+   ]
+  },
+  {
+   "id": "oil-down-dec",
+   "type": "price",
+   "title": "Oil fell again, to about $90 a barrel",
+   "fact": "Brent crude fell about 2.6% on 4 Dec to $90.53 a barrel and is down about 13% in a month (TradingView, 4 Dec close).",
+   "short": "Refiners and fuel sellers (IOC, BPCL, HPCL, Reliance) may get cheaper crude, and fuel users like airlines may see lower costs. Oil producers ONGC and Oil India may earn less per barrel.",
+   "long": "If oil stays near $90, India's import bill and inflation may ease, which may help the RBI stop hiking sooner.",
+   "conf": "medium",
+   "sources": [
+    {"name": "TradingView (ICEEUR:BRN1! Brent futures)", "url": "https://www.tradingview.com/symbols/ICEEUR-BRN1!/", "date": "2026-12-04"}
+   ],
+   "impacts": [
+    {"chain": "oil", "node": "aramco", "kind": "price_down", "size": "small", "skip": ["gail"], "why": "Cheaper Gulf crude lowers the raw material cost for Indian refiners"},
+    {"chain": "oil", "node": "ongc", "kind": "price_down", "size": "small", "skip": ["gail"], "why": "ONGC sells its crude at prices linked to world oil prices"},
+    {"chain": "oil", "node": "oilindia", "kind": "price_down", "size": "small", "skip": ["gail"], "why": "Oil India sells its crude at prices linked to world oil prices"}
+   ]
+  },
+  {
+   "id": "mf-outflow",
+   "type": "flows",
+   "title": "Indian equity funds may have seen money go out in November",
+   "fact": "Nomura estimates that Indian equity mutual funds had a net outflow in November, which would be the first monthly outflow since February 2021, as investors took profits after the rally. Nomura sees it as profit-taking. The official AMFI data is not out yet.",
+   "short": "If local funds buy less, the market may lose some support on days when foreign investors sell.",
+   "long": "One month of outflows is small; a long run of outflows could make Indian stocks more volatile.",
+   "conf": "low",
+   "sources": [
+    {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-03/nomura-sees-end-to-indian-equity-funds-record-inflow-streak", "date": "2026-12-03"}
+   ],
+   "impacts": []
+  },
+  {
+   "id": "ai-selloff",
+   "type": "global",
+   "title": "AI chip stocks fell worldwide on an OpenAI revenue report",
+   "fact": "On 4 Dec a report said OpenAI's revenue is behind its internal target this quarter. AI chip stocks fell around the world: Korea's Kospi dropped about 5%, and US chip makers were lower before trading began. Bitcoin also kept falling on AI security fears.",
+   "short": "World investors may stay careful about AI and tech for a few days, which may slow foreign buying in emerging markets.",
+   "long": "If AI spending slows, demand for data-centre equipment may cool in 2027.",
+   "conf": "medium",
+   "sources": [
+    {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-04/openai-is-falling-behind-internal-revenue-target-wsj-says", "date": "2026-12-04"},
+    {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-04/bitcoin-hovers-around-two-year-low-after-ai-quantum-panic", "date": "2026-12-04"}
+   ],
+   "impacts": []
+  },
+  {
+   "id": "fed-hike-next",
+   "type": "global",
+   "title": "US Fed expected to raise rates again next week",
+   "fact": "Bond markets see a 0.25-point US Fed rate hike next week as almost certain, and economists expect at least two more hikes in the coming months. The US 10-year yield is about 5%.",
+   "short": "Higher US rates may keep foreign money cautious about markets like India and may keep pressure on the rupee.",
+   "long": "If US rates peak in 2027, foreign flows into India may improve later.",
+   "conf": "medium",
+   "sources": [
+    {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-04/traders-eye-jobs-data-as-test-for-rate-volatility-and-fed-path", "date": "2026-12-04"},
+    {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-04/economists-see-fed-hiking-twice-more-over-coming-months-survey", "date": "2026-12-04"}
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {"bloomberg": 4, "screener": 0},
+ "sum": {
+  "up": [
+   {"news": "rbi-hike-50", "p": "After the RBI's bigger hike, big banks like HDFC Bank and SBI may earn a little more for a while, because loan rates often rise faster than deposit rates."},
+   {"news": "oil-down-dec", "p": "Oil fell to about $90. Refiners like Reliance, IOC, BPCL and HPCL may pay less for crude, and fuel users like IndiGo may see lower costs."}
+  ],
+  "down": [
+   {"news": "rbi-hike-50", "p": "The RBI raised rates to 6%. Home-loan companies like LIC Housing, PNB Housing and Bajaj Housing may pay more for money, and higher EMIs may slow home buying for DLF, Lodha and Godrej Properties."},
+   {"news": "oil-down-dec", "p": "ONGC and Oil India sell crude at world prices, so lower oil may mean less money per barrel."}
+  ]
+ }
+}
