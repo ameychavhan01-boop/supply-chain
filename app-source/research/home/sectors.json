@@ -1,87 +1,79 @@
 {
- "note": "Monthly closes from TradingView (get-ohlcv, interval 1M). One number per month, oldest first, in <file>. Fetched once; the 8:01 PM task keeps the last month fresh from pulse files (see research/README.md step 2c).",
- "fetched": "2026-12-03",
- "series": [
-  {
-   "id": "nifty",
-   "name": "Nifty 50",
-   "sym": "NSE:NIFTY",
-   "start": "2011-01",
-   "file": "nifty.txt",
-   "color": "currentColor"
-  },
-  {
-   "id": "bank",
-   "name": "Bank",
-   "sym": "NSE:BANKNIFTY",
-   "start": "2011-01",
-   "file": "bank.txt",
-   "color": "#4C8DF6"
-  },
-  {
-   "id": "it",
-   "name": "IT",
-   "sym": "NSE:CNXIT",
-   "start": "2005-01",
-   "file": "it.txt",
-   "color": "#2BC9A8"
-  },
-  {
-   "id": "auto",
-   "name": "Auto",
-   "sym": "NSE:CNXAUTO",
-   "color": "#F5A524",
-   "start": "2011-01",
-   "file": "auto.txt"
-  },
-  {
-   "id": "pharma",
-   "name": "Pharma",
-   "sym": "NSE:CNXPHARMA",
-   "color": "#E5579A",
-   "start": "2011-01",
-   "file": "pharma.txt"
-  },
-  {
-   "id": "fmcg",
-   "name": "FMCG",
-   "sym": "NSE:CNXFMCG",
-   "color": "#9B7CF4",
-   "start": "2012-04",
-   "file": "fmcg.txt",
-   "ap": true,
-   "src": "Read from Amey's TradingView chart screenshots (3 Dec 2026, about 5:18 PM): monthly candles measured against the price scale, about ±1%. Replace with exact TradingView data."
-  },
-  {
-   "id": "metal",
-   "name": "Metal",
-   "sym": "NSE:CNXMETAL",
-   "color": "#8FD14F",
-   "start": "2011-07",
-   "file": "metal.txt",
-   "ap": true,
-   "src": "Read from Amey's TradingView chart screenshots (3 Dec 2026, about 5:18 PM): monthly candles measured against the price scale, about ±1%. Replace with exact TradingView data."
-  },
-  {
-   "id": "energy",
-   "name": "Energy",
-   "sym": "NSE:CNXENERGY",
-   "color": "#F2603A",
-   "start": "2009-08",
-   "file": "energy.txt",
-   "ap": true,
-   "src": "Read from Amey's TradingView chart screenshots (3 Dec 2026, about 5:18 PM): monthly candles measured against the price scale, about ±1%. Replace with exact TradingView data."
-  },
-  {
-   "id": "realty",
-   "name": "Realty",
-   "sym": "NSE:CNXREALTY",
-   "color": "#E8D44D",
-   "start": "2011-02",
-   "file": "realty.txt",
-   "ap": true,
-   "src": "Read from Amey's TradingView chart screenshots (3 Dec 2026, about 5:18 PM): monthly candles measured against the price scale, about ±1%. Replace with exact TradingView data."
-  }
- ],
- "todo": []
+  "note": "Monthly closes from TradingView (get-ohlcv, interval 1M). One number per month, oldest first, in <file>. Fetched once; the 8:01 PM task keeps the last month fresh from pulse files (see research/README.md step 2c).",
+  "fetched": "2026-12-04",
+  "series": [
+    {
+      "id": "nifty",
+      "name": "Nifty 50",
+      "sym": "NSE:NIFTY",
+      "start": "2011-01",
+      "file": "nifty.txt",
+      "color": "currentColor"
+    },
+    {
+      "id": "bank",
+      "name": "Bank",
+      "sym": "NSE:BANKNIFTY",
+      "start": "2011-01",
+      "file": "bank.txt",
+      "color": "#4C8DF6"
+    },
+    {
+      "id": "it",
+      "name": "IT",
+      "sym": "NSE:CNXIT",
+      "start": "2005-01",
+      "file": "it.txt",
+      "color": "#2BC9A8"
+    },
+    {
+      "id": "auto",
+      "name": "Auto",
+      "sym": "NSE:CNXAUTO",
+      "color": "#F5A524",
+      "start": "2011-01",
+      "file": "auto.txt"
+    },
+    {
+      "id": "pharma",
+      "name": "Pharma",
+      "sym": "NSE:CNXPHARMA",
+      "color": "#E5579A",
+      "start": "2011-01",
+      "file": "pharma.txt"
+    },
+    {
+      "id": "fmcg",
+      "name": "FMCG",
+      "sym": "NSE:CNXFMCG",
+      "color": "#9B7CF4",
+      "start": "2011-01",
+      "file": "fmcg.txt"
+    },
+    {
+      "id": "metal",
+      "name": "Metal",
+      "sym": "NSE:CNXMETAL",
+      "color": "#8FD14F",
+      "start": "2011-07",
+      "file": "metal.txt"
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "sym": "NSE:CNXENERGY",
+      "color": "#F2603A",
+      "start": "2011-01",
+      "file": "energy.txt"
+    },
+    {
+      "id": "realty",
+      "name": "Realty",
+      "sym": "NSE:CNXREALTY",
+      "color": "#E8D44D",
+      "start": "2011-01",
+      "file": "realty.txt"
+    }
+  ],
+  "todo": []
 }
