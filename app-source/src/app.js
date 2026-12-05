@@ -1474,7 +1474,7 @@ function route() {
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
   if (h === "home" || h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "watch" || h === "saved" || h === "settings") { showTab(h); return; }
   if (q.learn === "dyk") { showTab("learn"); LN.dyk(); return; }
-  if (q.data) { showTab("data"); var dm = (window.SC_DATASETS || []).filter(function (x) { return x.id === q.data; })[0]; if (dm && dm.kind === "companies") CO.open(q.data, q.co); else if (dm && dm.kind === "all") AL.open(q.data, q.co); else if (dm && dm.kind === "report") RP.open(q.data, q.co); else DT.open(q.data, q.co); return; }
+  if (q.data) { showTab("data"); var dm = (window.SC_DATASETS || []).filter(function (x) { return x.id === q.data; })[0]; if (dm && dm.kind === "companies") CO.open(q.data, q.co); else if (dm && dm.kind === "all") AL.open(q.data, q.co); else if (dm && dm.kind === "report") RP.open(q.data, q.co); else if (dm && dm.kind === "top") TP.open(q.data, q.co); else DT.open(q.data, q.co); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
   if (q.learn === "stories") { showTab("learn"); CS.render(q.co); return; }
   if (["comparison", "balancesheet", "economy", "annual", "concall", "valuation", "cases", "checklist", "realq", "letters", "wizards", "terms", "books", "ii"].indexOf(q.learn) >= 0) { showTab("learn"); LN.go(q.learn); return; }

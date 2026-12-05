@@ -38,3 +38,8 @@ No password is needed to make a card: `lock.json` holds only the public key.
 - Stops if: a part has different companies, an ISIN repeats, two parts disagree on ANY value (download all parts in one go), or a Screener column is missing.
 - Makes `datasets/<id>.bin` (light, ~40 columns for the calm screens) and `datasets/<id>-full.bin` (every column; opened only by "All numbers"; not pre-cached by the service worker).
 - Every value is copied exactly (5 Dec 2026: all 2,145,220 values re-checked against the CSVs after unlocking — 0 differences).
+
+## Top Companies (best businesses among all listed companies)
+`python3 app-source/scripts/data/mktop.py <folder of the CSV parts> --id top-2026-12 --all all-2026-12 --date "5 Dec 2026" --quarter "Sep 2026 quarter (Q2 FY27)" [--dump top.json] [--dry]`
+- Uses the same CSV parts as mkall.py (all parts must agree on every value). Gates, pillars, weights and the four time lists are written at the top of mktop.py and shown in the app.
+- `--dry` prints the funnel, cut and top names without writing. Never commit the CSVs or `--dump` output.

@@ -20,7 +20,7 @@ var RP = (function () {
       .then(function (t) { var d = JSON.parse(t); d.all = {}; ["picks", "near", "new"].forEach(function (k) { d[k].forEach(function (c) { d.all[c.i] = c; c.list = k; }); }); cache[m.id] = d; return d; });
   }
   /* ---------- Reports list: one rounded box per report ---------- */
-  function home() { if (typeof AL !== "undefined") AL.off();
+  function home() { if (typeof AL !== "undefined") AL.off(); if (typeof TP !== "undefined") TP.off();
     view = "home"; R = null;
     var L = reports();
     body().innerHTML = '<div class="scroll lnScroll"><button class="btn" id="rpBk">' + icon("back") + 'Data</button><h1 style="margin-top:14px">Reports</h1><div class="rpList">' +
@@ -29,7 +29,7 @@ var RP = (function () {
     $$("[data-r]", body()).forEach(function (b) { b.onclick = function () { tapSound(); open(b.dataset.r); }; });
   }
   var back = null;
-  function open(id, isin, bk) { if (typeof AL !== "undefined") AL.off();
+  function open(id, isin, bk) { if (typeof AL !== "undefined") AL.off(); if (typeof TP !== "undefined") TP.off();
     back = bk || null;
     var m = reports().filter(function (x) { return x.id === id; })[0]; if (!m) { home(); return; }
     if (!LOCK.unlocked()) { LOCK.askPass(function () { open(id, isin); }); return; }

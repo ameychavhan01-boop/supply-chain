@@ -1,5 +1,17 @@
 [
  {
+  "id": "top-2026-12",
+  "kind": "top",
+  "order": 0,
+  "title": "Top Companies",
+  "date": "5 Dec 2026",
+  "quarter": "Sep 2026 quarter (Q2 FY27)",
+  "file": "data/top-2026-12.bin",
+  "picked": 106,
+  "universe": 5572,
+  "all": "all-2026-12"
+ },
+ {
   "id": "all-2026-12",
   "kind": "all",
   "order": 1,

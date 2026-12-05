@@ -40,15 +40,16 @@ var WL = (function () {
   /* ---------- find a report / company data for an entry ---------- */
   function reports() { return (window.SC_DATASETS || []).filter(function (x) { return x.kind === "report"; }); }
   function lookup() {
-    if (!LOCK.unlocked()) return Promise.resolve({ rep: {}, co: {} });
-    var R = reports(), C = (window.SC_DATASETS || []).filter(function (x) { return x.kind === "companies"; });
-    return Promise.all(R.map(function (m) { return RP.data(m.id).then(function (d) { return [m, d]; }, function () { return null; }); }).concat(C.map(function (m) { return CO.data(m.id).then(function (d) { return [m, d]; }, function () { return null; }); })))
+    if (!LOCK.unlocked()) return Promise.resolve({ rep: {}, co: {}, top: {} });
+    var R = reports(), C = (window.SC_DATASETS || []).filter(function (x) { return x.kind === "companies"; }), TT = (window.SC_DATASETS || []).filter(function (x) { return x.kind === "top"; });
+    return Promise.all(R.map(function (m) { return RP.data(m.id).then(function (d) { return [m, d]; }, function () { return null; }); }).concat(C.map(function (m) { return CO.data(m.id).then(function (d) { return [m, d]; }, function () { return null; }); })).concat(TT.map(function (m) { return TP.data(m.id).then(function (d) { return [m, d]; }, function () { return null; }); })))
       .then(function (all) {
-        var rep = {}, co = {};
+        var rep = {}, co = {}, top = {};
         all.forEach(function (x) { if (!x) return; var m = x[0], d = x[1];
+          if (m.kind === "top") { d.top.forEach(function (c) { var v = { id: m.id, i: c.i, rank: c.rank }; top[c.i] = v; if (c.nse) top["NSE:" + c.nse] = v; }); return; }
           if (m.kind === "report") Object.keys(d.all).forEach(function (i) { var c = d.all[i]; var v = { id: m.id, i: c.i, deep: !!c.deep, list: c.list }; rep[c.i] = rep[c.i] || v; if (c.nse) rep["NSE:" + c.nse] = rep["NSE:" + c.nse] || v; });
           else d.cos.forEach(function (c) { var v = { id: m.id, c: c, d: d }; co[c.i] = v; if (c.nse) co["NSE:" + c.nse] = v; }); });
-        return DP.load().then(function (D) { Object.keys(rep).forEach(function (k) { if (D[rep[k].i]) rep[k].deep = true; }); return { rep: rep, co: co }; });
+        return DP.load().then(function (D) { Object.keys(rep).forEach(function (k) { if (D[rep[k].i]) rep[k].deep = true; }); return { rep: rep, co: co, top: top }; });
       });
   }
   function find(map, e) { return (e.isin && map[e.isin]) || (e.nse && map["NSE:" + e.nse]) || null; }
@@ -60,12 +61,12 @@ var WL = (function () {
     b.innerHTML = '<div class="scroll lnScroll"><h1>Watchlist <span class="wlN">' + ST.watch.length + '</span></h1><div class="wlList" id="wlList">' + ST.watch.map(row).join("") + "</div></div>";
     wire();
     lookup().then(function (L) {
-      ST.watch.forEach(function (e, i) { var r = find(L.rep, e), c = find(L.co, e), el = $('[data-wi="' + i + '"]', b); if (!el) return;
+      ST.watch.forEach(function (e, i) { var r = find(L.rep, e), c = find(L.co, e), tp = find(L.top, e), el = $('[data-wi="' + i + '"]', b); if (!el) return;
         if (c && !e.isin) { e.isin = c.c.i; e.bse = e.bse || c.c.bse; }
         var T = function (n) { var k = c && c.d.snap.indexOf(n); return c && k >= 0 ? c.c.t[k] : null; };
-        $(".wlS", el).innerHTML = r ? '<span class="wlTag rep">' + icon("check") + (r.deep ? "Deep report" : "Report") + "</span>" : '<span class="wlTag">No report yet</span>';
+        $(".wlS", el).innerHTML = (tp ? '<span class="wlTag rep">' + icon("star") + "Top #" + tp.rank + "</span>" : "") + (r ? '<span class="wlTag rep">' + icon("check") + (r.deep ? "Deep report" : "Report") + "</span>" : tp ? "" : '<span class="wlTag">No report yet</span>');
         if (c) $(".wlK", el).innerHTML = [["Mcap", T("Market Capitalization") != null ? "₹" + Math.round(T("Market Capitalization")).toLocaleString("en-IN") + " Cr" : "–"], ["P/E", T("Price to Earning") != null ? T("Price to Earning").toFixed(1) : "–"], ["ROCE", T("Return on capital employed") != null ? T("Return on capital employed").toFixed(0) + "%" : "–"]].map(function (k) { return "<span><i>" + k[0] + "</i>" + k[1] + "</span>"; }).join("") + '<span class="wlSec">' + esc(c.c.ind || c.c.ig) + "</span>";
-        el.dataset.rep = r ? r.id + "|" + r.i : ""; el.dataset.co = c ? c.id + "|" + c.c.i : "";
+        el.dataset.rep = r ? r.id + "|" + r.i : ""; el.dataset.top = tp ? tp.id + "|" + tp.i : ""; el.dataset.co = c ? c.id + "|" + c.c.i : "";
       });
       save();
     });
@@ -74,10 +75,11 @@ var WL = (function () {
   function wire() {
     $$(".wlRow", $("#watchBody")).forEach(function (r) { var e = ST.watch[+r.dataset.wi];
       $(".wlX", r).onclick = function () { tapSound(); remove(e); };
-      $(".wlOpen", r).onclick = function () { tapSound(); open(e, r.dataset.rep, r.dataset.co); }; });
+      $(".wlOpen", r).onclick = function () { tapSound(); open(e, r.dataset.rep, r.dataset.co, r.dataset.top); }; });
   }
-  function open(e, rep, co) {
+  function open(e, rep, co, top) {
     var back = { label: "Watchlist", fn: function () { showTab("watch"); } };
+    if (top && !rep) { var t = top.split("|"); back.co = t[1]; showTab("data"); TP.open(t[0], t[1], back); return; }
     if (rep) { var p = rep.split("|"); showTab("data"); RP.open(p[0], p[1], back); return; }
     var c = co ? co.split("|") : null, scr = "https://www.screener.in/company/" + encodeURIComponent(e.nse || e.bse || e.n) + "/consolidated/";
     $("#watchBody").innerHTML = '<div class="scroll lnScroll"><button class="btn" id="wlBk">' + icon("back") + 'Watchlist</button><div class="wlNo"><h1>' + esc(e.n) + '</h1><p class="muted">' + esc([e.nse && "NSE: " + e.nse, e.bse && "BSE: " + e.bse].filter(Boolean).join(" · ")) + '</p><div class="wlNoR">' + icon("note") + '<b>No report yet</b><p>This company has not been researched yet.</p></div><div class="row" style="gap:10px;flex-wrap:wrap;justify-content:center">' +

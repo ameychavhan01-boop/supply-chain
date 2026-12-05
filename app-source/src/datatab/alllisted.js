@@ -72,7 +72,7 @@ var AL = (function () {
     return fullP;
   }
   function open(id, isin) {
-    if (typeof CO !== "undefined") CO.off(); if (typeof RP !== "undefined") RP.off();
+    if (typeof CO !== "undefined") CO.off(); if (typeof RP !== "undefined") RP.off(); if (typeof TP !== "undefined") TP.off();
     var m = (window.SC_DATASETS || []).filter(function (x) { return x.id === id; })[0]; if (!m) { DT.home(); return; }
     if (!LOCK.unlocked()) { LOCK.askPass(function () { open(id, isin); }); return; }
     view = "load"; body().innerHTML = '<div class="dtLoad"><div class="spin"></div><p class="muted">Opening ' + esc(m.title) + "…</p></div>";
