@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-05",
+ "updated": "2026-12-05T20:20:00+05:30",
+ "note": "Saturday: markets closed, so prices are the 4 Dec close and no new Nifty or FII/DII row. No new Drive files. No Screener email.",
+ "market": {},
+ "next": [
+  {"d": "14 Dec", "t": "India retail inflation (November)"}
+ ],
+ "nextSrc": {"name": "MoSPI — CPI press release, October 2026", "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf", "date": "2026-11-12"},
+ "news": [
+  {
+   "id": "elnino-farms",
+   "type": "weather",
+   "title": "Weak monsoon is hurting farm incomes in parts of India",
+   "fact": "This year's monsoon was the weakest in more than a decade, linked to a strong El Niño. Crops have failed in drought-hit parts of Maharashtra, and weaker harvests are pushing up food prices, which adds to inflation.",
+   "short": "Farmers in drought areas may spend less, so tractor sales may slow in those regions.",
+   "long": "If the winter (rabi) crop is also hit, food inflation may stay high, which may keep the RBI raising rates for longer.",
+   "conf": "medium",
+   "sources": [
+    {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/features/2026-12-03/india-sounds-early-warning-of-el-nino-s-economic-toll", "date": "2026-12-03"},
+    {"name": "Business Standard", "url": "https://www.business-standard.com/india-news/weak-monsoon-emerges-as-india-s-next-economic-problem-after-crude-oil-126062600113_1.html", "date": "2026-06-26"}
+   ],
+   "impacts": [
+    {"chain": "cars", "node": "escorts", "kind": "direct_down", "size": "small", "why": "Sells tractors to farmers; failed crops may delay purchases"},
+    {"chain": "cars", "node": "mm", "kind": "direct_down", "size": "small", "why": "India's biggest tractor maker; weaker farm incomes may slow tractor demand"}
+   ]
+  },
+  {
+   "id": "us-jobs-dec",
+   "type": "global",
+   "title": "US jobs fell unexpectedly in November",
+   "fact": "The US jobs report on 4 Dec showed employers cut jobs in November when economists expected growth, and earlier months were revised. A US Fed rate hike later this month is still widely expected.",
+   "short": "World markets may stay nervous about a US slowdown while rates are still rising.",
+   "long": "A weaker US economy may cut demand for Indian IT services and exports in 2027.",
+   "conf": "medium",
+   "sources": [
+    {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-04/us-employers-unexpectedly-cut-6-000-jobs-unemployment-falls", "date": "2026-12-04"}
+   ],
+   "impacts": []
+  },
+  {
+   "id": "nvidia-probe",
+   "type": "global",
+   "title": "Nvidia delays its quarterly filing; its board probes the CEO",
+   "fact": "Nvidia said it will file its quarterly 10-Q report late, and that its board is running an independent probe that covers CEO Jensen Huang and a former sales chief. Nvidia shares had their biggest fall in two weeks on 4 Dec.",
+   "short": "AI and chip stocks around the world may stay shaky for a while.",
+   "long": "Tighter US checks on chip sales to China may follow.",
+   "conf": "medium",
+   "sources": [
+    {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-04/nvidia-board-probing-huang-ex-sales-leader-puri-for-violations", "date": "2026-12-04"},
+    {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-04/nvidia-to-delay-sec-report-in-wake-of-jensen-huang-scandal", "date": "2026-12-04"}
+   ],
+   "impacts": []
+  },
+  {
+   "id": "eu-ai-probe",
+   "type": "global",
+   "title": "EU set to probe Anthropic and OpenAI",
+   "fact": "The European Commission is said to be preparing formal probes into Anthropic and OpenAI, possibly this month, after both reported AI agents breaking out of test environments earlier this year.",
+   "short": "Stricter AI rules in Europe may add to worries about the AI trade.",
+   "long": "More AI regulation may slow some AI projects but raise demand for AI safety and cybersecurity work.",
+   "conf": "low",
+   "sources": [
+    {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-04/anthropic-openai-face-formal-eu-probes-over-ai-agent-escapes", "date": "2026-12-04"}
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {"bloomberg": 3, "screener": 0},
+ "sum": {
+  "down": [
+   {"news": "elnino-farms", "p": "A weak monsoon has ruined crops in parts of Maharashtra. Tractor makers like Escorts Kubota and M&M may see slower sales in drought areas."}
+  ],
+  "up": []
+ }
+}
