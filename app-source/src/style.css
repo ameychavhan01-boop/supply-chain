@@ -2221,3 +2221,47 @@ html.light .hxAb small em.now,html.light .hxEv em.now{color:color-mix(in srgb,va
 }
 html.skin-swiss .alList,html.skin-swiss .alTile,html.skin-swiss .alCard,html.skin-swiss .alLook,html.skin-swiss .alSeg button,html.skin-swiss .alChip,html.skin-swiss .alTabs button,html.skin-swiss .alTi{border-radius:2px}
 html.skin-term .alList,html.skin-term .alTile,html.skin-term .alCard,html.skin-term .alLook,html.skin-term .alSeg button,html.skin-term .alChip,html.skin-term .alTabs button,html.skin-term .alTi{border-radius:0}
+
+/* ---------------- Swiss Editorial — colour sets (Amey, 6 Dec 2026, from 3 reference palettes) ----------------
+   ST.set.swp = peach | teal | graph (red = classic, no class). Each follows the Dark/Light switch.
+   --accent = readable colour for text; --hl = the exact palette colour for fills (underlines, buttons, "on" tabs). */
+html.skin-swiss.swp-peach.light{--bg:#E9E8F8;--paper:#E9E8F8;--paper2:#F5F4FC;--panel:#F0EFFA;--panel-solid:#F7F6FD;--panel2:#DDDCF0;--th:#E3E2F5;--line:rgba(27,29,51,.14);
+  --text:#1B1D33;--ink:#1B1D33;--muted:#5F6180;--rule:rgba(27,29,51,.8);--tabtint:rgba(245,244,252,.88);--bar:rgba(27,29,51,.3);--tabsh:rgba(27,29,51,.14);--hl:#F5B69E;--hl2:#8DB9F0;--hl-ink:#1B1D33}
+html.skin-swiss.swp-peach:not(.light){--bg:#121424;--paper:#121424;--paper2:#1A1C2F;--panel:#181A2B;--panel-solid:#1C1E31;--panel2:#24273D;--th:#1D2034;--line:rgba(233,232,248,.10);
+  --text:#E9E8F8;--ink:#E9E8F8;--muted:#9A9BB5;--rule:rgba(233,232,248,.17);--tabtint:rgba(26,28,47,.88);--bar:rgba(233,232,248,.28);--tabsh:rgba(0,0,0,.55);--hl:#F5B69E;--hl2:#8DB9F0;--hl-ink:#1B1D33}
+html.skin-swiss.swp-teal.light{--bg:#F2F0E9;--paper:#F2F0E9;--paper2:#FAF9F4;--panel:#F6F4EE;--panel-solid:#FBFAF6;--panel2:#E6E3D8;--th:#ECE9E0;--line:rgba(11,48,72,.15);
+  --text:#0B3048;--ink:#0B3048;--muted:#5A6E7A;--rule:rgba(11,48,72,.85);--tabtint:rgba(250,249,244,.88);--bar:rgba(11,48,72,.3);--tabsh:rgba(11,48,72,.14);--hl:#B9F12F;--hl2:#0B3048;--hl-ink:#0B3048}
+html.skin-swiss.swp-teal:not(.light){--bg:#0B3048;--paper:#0B3048;--paper2:#0F3A56;--panel:#0E3651;--panel-solid:#103B58;--panel2:#174764;--th:#113F5C;--line:rgba(242,240,233,.12);
+  --text:#F2F0E9;--ink:#F2F0E9;--muted:#9DB3BF;--rule:rgba(242,240,233,.18);--tabtint:rgba(15,58,86,.88);--bar:rgba(242,240,233,.28);--tabsh:rgba(0,0,0,.45);--hl:#B9F12F;--hl2:#F2F0E9;--hl-ink:#0B3048}
+html.skin-swiss.swp-graph.light{--bg:#F2F4F1;--paper:#F2F4F1;--paper2:#FAFBF9;--panel:#F6F7F5;--panel-solid:#FBFCFA;--panel2:#E4E6E2;--th:#EBEDE9;--line:rgba(28,29,32,.14);
+  --text:#1C1D20;--ink:#1C1D20;--muted:#63655F;--rule:rgba(28,29,32,.85);--tabtint:rgba(250,251,249,.88);--bar:rgba(28,29,32,.3);--tabsh:rgba(28,29,32,.14);--hl:#FFC928;--hl2:#1C1D20;--hl-ink:#1C1D20}
+html.skin-swiss.swp-graph:not(.light){--bg:#1C1D20;--paper:#1C1D20;--paper2:#232428;--panel:#212226;--panel-solid:#25262A;--panel2:#2E2F34;--th:#27282C;--line:rgba(242,244,241,.10);
+  --text:#F2F4F1;--ink:#F2F4F1;--muted:#9C9E9A;--rule:rgba(242,244,241,.17);--tabtint:rgba(35,36,40,.88);--bar:rgba(242,244,241,.28);--tabsh:rgba(0,0,0,.55);--hl:#FFC928;--hl2:#F2F4F1;--hl-ink:#1C1D20}
+/* shared: replace the classic look's fixed cream/red with the set's own colours */
+html[class*="swp-"].skin-swiss body{background:radial-gradient(1200px 700px at 50% -10%,color-mix(in srgb,var(--hl) 7%,transparent),transparent 65%),var(--paper)}
+html[class*="swp-"].skin-swiss h1{color:var(--ink)}
+html[class*="swp-"].skin-swiss h1::after{background:var(--hl)}
+html[class*="swp-"].skin-swiss h2{border-top-color:color-mix(in srgb,var(--ink) 55%,transparent)}
+html[class*="swp-"].skin-swiss .btn{border-color:color-mix(in srgb,var(--ink) 35%,transparent);color:var(--text)}
+html[class*="swp-"].skin-swiss .btn:hover{border-color:color-mix(in srgb,var(--ink) 70%,transparent)}
+html[class*="swp-"].skin-swiss .btn.acc{background:var(--hl);border-color:var(--hl);color:var(--hl-ink)}
+html[class*="swp-"].skin-swiss #search{background:color-mix(in srgb,var(--paper2) 85%,transparent);border-color:color-mix(in srgb,var(--ink) 28%,transparent)}
+html[class*="swp-"].skin-swiss #tabs{border-color:color-mix(in srgb,var(--ink) 24%,transparent)}
+html[class*="swp-"].skin-swiss #tabs button{color:var(--muted)}
+html[class*="swp-"].skin-swiss #tabs button.on,html[class*="swp-"].skin-swiss .dtTabs button.on,html[class*="swp-"].skin-swiss .coNav button.on{background:var(--hl);color:var(--hl-ink);border-color:var(--hl)}
+html[class*="swp-"].skin-swiss .dtTabs button,html[class*="swp-"].skin-swiss .coNav button,html[class*="swp-"].skin-swiss .dtSub button,html[class*="swp-"].skin-swiss .rpSecC{border-color:color-mix(in srgb,var(--ink) 28%,transparent)}
+html[class*="swp-"].skin-swiss .lnTI,html[class*="swp-"].skin-swiss .coSI,html[class*="swp-"].skin-swiss .rpBoxI{border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--hl) 12%,transparent);color:var(--accent)}
+html[class*="swp-"].skin-swiss .lnTopic:hover,html[class*="swp-"].skin-swiss .rqTopic:hover,html[class*="swp-"].skin-swiss .coSec:hover,html[class*="swp-"].skin-swiss .rpBox:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+html[class*="swp-"].skin-swiss .lnTopic,html[class*="swp-"].skin-swiss .rqTopic,html[class*="swp-"].skin-swiss .coSec{background:var(--panel)}
+html[class*="swp-"].skin-swiss #logo{background:var(--paper2);border-color:color-mix(in srgb,var(--ink) 60%,transparent)}
+html[class*="swp-"].skin-swiss .modal,html[class*="swp-"].skin-swiss .side{border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+html[class*="swp-"].skin-swiss .dtTbl th,html[class*="swp-"].skin-swiss .coT th{color:var(--muted)}
+html[class*="swp-"].skin-swiss .rpRing .fg{stroke:var(--hl)}html[class*="swp-"].skin-swiss .coChart .coBarL,html[class*="swp-"].skin-swiss .coChart .coDot{fill:var(--hl)}
+html[class*="swp-"].skin-swiss .eqTitle b{border-bottom-color:var(--hl)}
+/* Settings › Swiss colours chips */
+.swpRow{display:flex;flex-wrap:wrap;gap:10px}
+.swpC{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:4px;border:2px solid var(--line);background:var(--panel);min-width:132px;text-align:left;color:var(--text);cursor:pointer}
+.swpC.on{border-color:var(--hl,var(--accent))}
+.swpC span{display:flex;gap:4px}.swpC span i{width:26px;height:26px;border-radius:3px;border:1px solid rgba(127,127,127,.35)}
+.swpC b{font-size:13px}
+.sw.pv-swiss.pvp .pv,html:not(.light) .sw.pv-swiss.pvp .pv{background:var(--pvbg)!important;border-color:color-mix(in srgb,var(--pvink) 40%,transparent)}.sw.pv-swiss.pvp .pv em,html:not(.light) .sw.pv-swiss.pvp .pv em{color:var(--pvink)}
