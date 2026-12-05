@@ -1,7 +1,7 @@
 /* EQC engine — turns research files into app data (src/eqc.js).
    Run: node app-source/scripts/eqc/engine.js
    Reads:  research/days/*.json   (daily news + linked chain impacts, written by the 8:01 PM research)
-           research/prices/*.json (TradingView price trend for Nifty 500, latest file used)
+           research/prices/*.json (Nifty 500 prices + trend: NSE via scripts/eqc/nseprices.py; older files TradingView; latest file used)
            research/drive/*.json  (Amey's Drive data converted: fii-dii, bulk deals, screener export)
            scripts/chaingen/nifty500_25nov2026.json (Screener.in export, fallback for results)
    Writes: src/eqc.js and research/calls.json (report card of every call)
@@ -165,7 +165,7 @@ const rP = {}, rS = {}, rR = {}; T.forEach(t => { const x = RESULTS[t] || {}; rP
 const kP = pctRank(rP), kS = pctRank(rS), kR = pctRank(rR), pRes = {};
 T.forEach(t => { const v = [kP[t], kS[t], kR[t]].filter(x => x != null); pRes[t] = v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; });
 
-// 4 Price trend: 3 and 6 month change, above/below 200-day average (TradingView)
+// 4 Price trend: 3 and 6 month change, above/below 200-day average (NSE store, TradingView until it has enough days)
 const pf = files(path.join(RES, "prices")); const PR = pf.length ? rj(path.join(RES, "prices", pf[pf.length - 1])) : null;
 const pPrice = {};
 if (PR) { const a = {}, b = {}; PR.rows.forEach(r => { a[r.nse] = r.p3m; b[r.nse] = r.p6m; }); const ka = pctRank(a), kb = pctRank(b);
@@ -185,7 +185,7 @@ const PARTS = [
   { k: "news", name: "News & domino", src: "Daily research (sources on each news point)" },
   { k: "money", name: "Money flow", src: moneySrc ? moneySrc.name + ", " + moneySrc.date : null },
   { k: "results", name: "Results", src: resultsSrc.name + ", " + resultsSrc.date },
-  { k: "price", name: "Price trend", src: PR ? "TradingView, " + PR.date : null },
+  { k: "price", name: "Price trend", src: PR ? (/NSE/.test(PR.source || "") ? "NSE" + (/TradingView/.test(PR.source) ? " + TradingView trend" : "") : "TradingView") + ", " + PR.date : null },
   { k: "risk", name: "Risk (higher = safer)", src: "Chain links in this app + results" }
 ];
 const PV = { news: pNews, money: pMoney, results: pRes, price: pPrice, risk: pRisk };

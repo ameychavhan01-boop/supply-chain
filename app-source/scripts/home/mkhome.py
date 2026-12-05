@@ -52,7 +52,7 @@ def build():
             D.append((d - prev).days if prev else 0); prev = d
             O.append(round(o, 2)); Hh.append(round(h, 2)); L.append(round(l, 2)); C.append(round(c, 2))
         nifty = {"start": rows[0][0], "end": rows[-1][0], "d": D, "o": O, "h": Hh, "l": L, "c": C,
-                 "src": "TradingView — NSE:NIFTY daily (Nifty 50 price index)", "url": "https://www.tradingview.com/symbols/NSE-NIFTY/"}
+                 "src": "TradingView NSE:NIFTY daily to 4 Dec 2026, then NSE official index data (Nifty 50 price index)", "url": "https://www.nseindia.com/reports-indices-historical-index-data"}
         meta = os.path.join(os.path.dirname(fn), "source.json")  # optional: {"src","url","ap":true,"note"} when the bars are approximate
         if not os.environ.get("NIFTY_CSV") and os.path.exists(meta):
             mt = json.load(open(meta)); nifty.update({k: mt[k] for k in ("src", "url", "ap", "note") if k in mt})

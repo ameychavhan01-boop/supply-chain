@@ -1,6 +1,6 @@
 /* ================= HOME (headquarters view) =================
    India first, global news. Every number comes from a real file:
-   - SC_HOME (scripts/home/mkhome.py): sector index history (TradingView monthly), daily prices, pulse (Gold, VIX, Nifty)
+   - SC_HOME (scripts/home/mkhome.py): sector index history (TradingView monthly; last month kept fresh from NSE), daily prices (NSE), pulse (Nifty, VIX, sectors from NSE; Gold, Sensex, Nasdaq, S&P from TradingView)
    - SC_MACRO / EQC (scripts/eqc/engine.js): rupee, crude, FII/DII, news, "may help" names
    - Companies card (locked, Screener.in): sector shares and P/E
    Missing data shows "not available". Not stock tips: "may help", never buy/sell. */
@@ -67,7 +67,7 @@ var HM = (function () {
     var P = H.pulse && H.pulse.nifty, nv = P && isN(P.close) ? P.close : H.niftyClose, nd = P && isN(P.close) ? H.pulse.date : H.pxDate, ch = P && isN(P.chg) ? P.chg : null;
     $("#hmHello").innerHTML = "<h1>" + g + ", Amey</h1><div class=\"hmTime\">" + tm + "<span>" + esc(dt) + "</span></div>" +
       '<div class="hmNifty"><span>Nifty 50</span><b>' + (isN(nv) ? f2(nv) : "–") + "</b>" + (ch != null ? '<em class="' + (ch >= 0 ? "pos" : "neg") + '">' + (ch >= 0 ? "▲ " : "▼ ") + sgn(ch) + "</em>" : "") +
-      (nd ? "<small>" + (H.pulse && H.pulse.time && H.pulse.date === nd ? "TradingView · " + esc(H.pulse.time) + ", " : "close · ") + esc(dS(nd)) + "</small>" : "") + "</div>";
+      (nd ? "<small>" + (H.pulse && H.pulse.time && H.pulse.date === nd ? esc(psrc("nifty")) + " · " + esc(H.pulse.time) + ", " : "close · ") + esc(dS(nd)) + "</small>" : "") + "</div>";
   }
   function clk(n) { var h = n.getHours(); return (h % 12 || 12) + ":" + String(n.getMinutes()).padStart(2, "0") + '<i>:' + String(n.getSeconds()).padStart(2, "0") + "</i> " + (h < 12 ? "AM" : "PM"); }
   var lastH = -1;
@@ -87,6 +87,9 @@ var HM = (function () {
 
   /* ---------- Market pulse tiles ---------- */
   function mItem(id) { return MAC && MAC.items ? MAC.items.filter(function (x) { return x.id === id; })[0] : null; }
+  /* who gave this pulse number: pulse.by = {nifty:"NSE", vix:"NSE", gold:"TradingView", ...} (older files: all TradingView) */
+  function psrc(k) { var P = H.pulse || {}; return (P.by && P.by[k]) || "TradingView"; }
+  var NSEU = "https://www.nseindia.com/market-data/live-market-indices";
   function pd() { var P = H.pulse || {}, p = String(P.date || "").split("-"); return (P.time ? P.time.replace(" IST", "") + " · " : "") + (p.length === 3 ? +p[2] + " " + MON[+p[1] - 1] : ""); }
   function pulse() {
     var P = H.pulse || {}, T = [];
@@ -94,7 +97,7 @@ var HM = (function () {
     T.push(inr ? { k: "inr", l: "Rupee vs $", v: inr.v.replace(" per $", ""), s: inr.prev, d: inr.asOf, src: inr.src, url: inr.url, x: inr.extra } : { l: "Rupee vs $" });
     T.push(br ? { k: "brent", l: "Crude (Brent)", v: br.v.replace(" a barrel", ""), s: br.prev, d: br.asOf, src: br.src, url: br.url, x: br.extra } : { l: "Crude (Brent)" });
     T.push(P.gold && isN(P.gold.close) ? { l: "Gold ($/oz)", v: "$" + f0(P.gold.close), c: P.gold.chg, d: pd(), src: "TradingView — TVC:GOLD", url: "https://www.tradingview.com/symbols/TVC-GOLD/" } : { l: "Gold ($/oz)" });
-    T.push(P.vix && isN(P.vix.close) ? { l: "India VIX", v: f2(P.vix.close), c: P.vix.chg, d: pd(), src: "TradingView — NSE:INDIAVIX", url: "https://www.tradingview.com/symbols/NSE-INDIAVIX/", x: "Fear gauge: higher = traders expect bigger swings." } : { l: "India VIX" });
+    T.push(P.vix && isN(P.vix.close) ? { l: "India VIX", v: f2(P.vix.close), c: P.vix.chg, d: pd(), src: psrc("vix") === "NSE" ? "NSE — India VIX (official index data)" : "TradingView — NSE:INDIAVIX", url: psrc("vix") === "NSE" ? NSEU : "https://www.tradingview.com/symbols/NSE-INDIAVIX/", x: "Fear gauge: higher = traders expect bigger swings." } : { l: "India VIX" });
     var m = E && E.market || {}, fd = MAC && MAC.dii;
     if (m.fii || m.dii || fd) {
       var fv = m.fii ? +m.fii.v : fd ? +fd.fii : null, dv = m.dii ? +m.dii.v : fd ? +fd.v : null, cr = function (v) { return isN(v) ? (v >= 0 ? "+" : "−") + "₹" + f0(Math.abs(v)) + " cr" : "–"; };
@@ -148,7 +151,7 @@ var HM = (function () {
     g += '<line class="hmCur hidden" id="hmCur" y1="' + m.t + '" y2="' + (m.t + ih) + '"/>';
     svg.setAttribute("viewBox", "0 0 " + W + " " + Hh); svg.innerHTML = g;
     requestAnimationFrame(function () { $$(".hmLn", svg).forEach(function (p) { p.classList.add("in"); }); });
-    $("#hmCsub").textContent = "Start = 100 · " + mlab(w.a) + " → " + dS(H.series[0].asOf) + " · TradingView";
+    $("#hmCsub").textContent = "Start = 100 · " + mlab(w.a) + " → " + dS(H.series[0].asOf) + " · TradingView" + (psrc("nifty") === "NSE" ? " + NSE (latest month)" : "");
     var tip = $("#hmTip"), cur = $("#hmCur");
     wrap.onpointermove = wrap.onpointerdown = function (ev) {
       var r = wrap.getBoundingClientRect(), i = Math.round((ev.clientX - r.left - m.l) / (iw || 1) * N); if (i < 0 || i > N) { tip.classList.add("hidden"); cur.classList.add("hidden"); return; }
