@@ -80,6 +80,7 @@ var TP = (function () {
         '<span class="rpVals"><span data-l="Mcap">' + cr(k.mcap) + '</span><span data-l="P/E">' + n(k.pe, 1) + '</span><span data-l="' + (c.fin ? "ROE 5Y" : "ROCE 5Y") + '">' + pct(c.fin ? k.roe5 : k.roce5) + '</span><span data-l="Sales 5Y" class="' + cls(k.sg5) + '">' + sg(k.sg5) + '</span><span data-l="Profit 5Y" class="' + cls(k.pg5) + '">' + sg(k.pg5) + '</span><span><span class="rpCf ' + c.conf + '">' + c.conf + "</span>" + (c.lens.length ? '<small class="tpDots">' + c.lens.map(function (x) { return '<i class="L' + x + '" title="' + LN[x] + '"></i>'; }).join("") + "</small>" : "") + "</span></span></button>"; }).join("") +
       (L.length ? "" : '<div class="card" style="margin-top:10px">No company matches these filters.</div>');
     $$("#tpRows [data-c]").forEach(function (b) { b.onclick = function () { tapSound(); company(b.dataset.c); }; });
+    if (typeof DP !== "undefined") DP.load().then(function (D) { $$("#tpRows [data-c]").forEach(function (b) { var t = b.querySelector(".rpNm b"); if (t && !t.querySelector(".dpBadge")) t.insertAdjacentHTML("beforeend", DP.badge(D, b.dataset.c)); }); });
   }
   function method() {
     function blk(t, M) { return '<div class="rpM"><h4>' + t + "</h4>" + M.map(function (p) { return '<div class="rpMP"><b>' + esc(p[0]) + " <em>" + p[1] + " points</em></b><ul>" + p[2].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>"; }

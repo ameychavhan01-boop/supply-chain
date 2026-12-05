@@ -281,7 +281,17 @@ var AL = (function () {
       '<p class="alNote muted">Screener’s own column names and tabs. Money in ₹ crore; % where Screener gives a percent.</p>';
     $$("[data-at]", box).forEach(function (b) { b.onclick = function () { tapSound(); allNums(f, isin, +b.dataset.at); }; });
   }
+  /* Screener numbers for other screens (Deep report peers): isins -> {isin: {n, nse, bse, ind, <key>: value}}. Does not change this screen. */
+  function nums(isins, keys) {
+    var m = (window.SC_DATASETS || []).filter(function (x) { return x.kind === "all"; })[0];
+    if (!m || !LOCK.unlocked()) return Promise.resolve({});
+    return load(m).then(function (x) {
+      var ix = {}, off = x.id_cols.length; keys.forEach(function (k) { x.cols.forEach(function (c, j) { if (K[k] && c.n === K[k][0]) ix[k] = off + j; }); });
+      var o = {}; isins.forEach(function (i) { var r = x.by[i]; if (!r) return; var e = { n: r[0], bse: r[1], nse: r[2], ind: r[5] }; keys.forEach(function (k) { e[k] = ix[k] == null ? null : r[ix[k]]; }); o[i] = e; });
+      return o;
+    }).catch(function () { return {}; });
+  }
   function render() { if (!d) { DT.home(); return; } if (view === "co" && coIsin) company(coIsin); else list(); }
   return { open: open, render: render, active: function () { return !!d && (view === "list" || view === "co"); }, off: function () { view = "off"; },
-    row: function (isin) { return d && d.by[isin] ? d.by[isin] : null; } };
+    row: function (isin) { return d && d.by[isin] ? d.by[isin] : null; }, nums: nums, fmt: function (x, k) { return fmt(x, K[k][1], true); } };
 })();

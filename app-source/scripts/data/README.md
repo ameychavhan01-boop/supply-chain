@@ -43,3 +43,6 @@ No password is needed to make a card: `lock.json` holds only the public key.
 `python3 app-source/scripts/data/mktop.py <folder of the CSV parts> --id top-2026-12 --all all-2026-12 --date "5 Dec 2026" --quarter "Sep 2026 quarter (Q2 FY27)" [--dump top.json] [--dry]`
 - Uses the same CSV parts as mkall.py (all parts must agree on every value). Gates, pillars, weights and the four time lists are written at the top of mktop.py and shown in the app.
 - `--dry` prints the funnel, cut and top names without writing. Never commit the CSVs or `--dump` output.
+
+## Deep reports (kind "deep")
+`mkdeep.py <folder of <ISIN>.json> --id <id> --date "<date>" [--title "<name>"] [--order <n>]` locks per-company analyses. Several deep files can exist (round 1 `deep-2026-12` from Drive PDFs; `deep-ss-2026-12` "StockScans research", order 100); the app shows every analysis a company has. Optional fields: `concalls`, `peers` + `peerIsin` (same length; Screener ISIN or ""), `peerNote`, `links`, `src`. Peer numbers in the app always come from the All listed companies card (Screener).

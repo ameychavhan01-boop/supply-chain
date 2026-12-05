@@ -204,5 +204,14 @@
   "date": "3 Dec 2026",
   "file": "data/deep-2026-12.bin",
   "companies": 14
+ },
+ {
+  "id": "deep-ss-2026-12",
+  "kind": "deep",
+  "order": 100,
+  "title": "StockScans research",
+  "date": "5 Dec 2026",
+  "file": "data/deep-ss-2026-12.bin",
+  "companies": 25
  }
 ]
