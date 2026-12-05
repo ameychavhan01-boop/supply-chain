@@ -71,16 +71,17 @@ var DT = (function () {
   }
   /* ---------- Home: one card per quarter ---------- */
   function home() {
-    view = "home"; cur = null; if (typeof CO !== "undefined") CO.off(); if (typeof RP !== "undefined") RP.off();
+    view = "home"; cur = null; if (typeof CO !== "undefined") CO.off(); if (typeof RP !== "undefined") RP.off(); if (typeof AL !== "undefined") AL.off();
     function card(m) {
       if (m.kind === "news") return '<button class="lnTopic dtCard dtNw" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon(m.src === "bloomberg" ? "globe" : "note") + "</span><b>" + esc(m.title) + "</b></button>";
+      if (m.kind === "all") return '<button class="lnTopic dtCard dtAll" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("list") + "</span><b>" + esc(m.title) + "</b></button>";
       if (m.kind === "companies") return '<button class="lnTopic dtCard dtCo1" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("building") + "</span><b>" + esc(m.title) + "</b></button>";
       return '<button class="lnTopic dtCard" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("table") + "</span><b>" + esc(m.title) + "</b></button>";
     }
     body().innerHTML = '<div class="scroll lnScroll"><h1>Data</h1>' +
       (LIST.length ? '<div class="lnTopics">' + '<button class="lnTopic dtCard dtEqc" data-ds="eqc"><span class="lnTI">' + icon("eqc") + "</span><b>EQC</b></button>" + repCard() + LIST.filter(function (m) { return m.kind !== "report" && m.kind !== "deep" && m.kind !== "letters" && m.kind !== "book"; }).map(card).join("") + "</div>"
         : '<div class="card" style="margin-top:16px">No data yet.</div>') + "</div>";
-    $$("[data-ds]", body()).forEach(function (b) { b.onclick = function () { tapSound(); var m = LIST.filter(function (x) { return x.id === b.dataset.ds; })[0]; if (b.dataset.ds === "eqc") { showTab("eqc"); location.hash = "eqc"; } else if (b.dataset.ds === "reports") RP.home(); else if (m && m.kind === "companies") CO.open(m.id); else openDs(b.dataset.ds); }; });
+    $$("[data-ds]", body()).forEach(function (b) { b.onclick = function () { tapSound(); var m = LIST.filter(function (x) { return x.id === b.dataset.ds; })[0]; if (b.dataset.ds === "eqc") { showTab("eqc"); location.hash = "eqc"; } else if (b.dataset.ds === "reports") RP.home(); else if (m && m.kind === "companies") CO.open(m.id); else if (m && m.kind === "all") AL.open(m.id); else openDs(b.dataset.ds); }; });
     function repCard() { var R = LIST.filter(function (m) { return m.kind === "report"; }); if (!R.length) return "";
       return '<button class="lnTopic dtCard dtRep" data-ds="reports"><span class="lnTI">' + icon("star") + "</span><b>Reports</b></button>"; }
   }
@@ -174,7 +175,7 @@ var DT = (function () {
     var ch = $("#dtCh"); if (ch) ch.onclick = function () { openChain(chain[0], chain[1]); };
   }
   function coCard() { return cur && LIST.filter(function (x) { return x.kind === "companies" && x.table === cur.meta.id; })[0]; }
-  function render() { if (typeof RP !== "undefined" && RP.active()) { RP.render(); return; } if (typeof CO !== "undefined" && CO.active()) { CO.render(); return; } if (view === "co" && cur) company(S.co); else if (view === "table" && cur) table(); else home(); }
+  function render() { if (typeof AL !== "undefined" && AL.active()) { AL.render(); return; } if (typeof RP !== "undefined" && RP.active()) { RP.render(); return; } if (typeof CO !== "undefined" && CO.active()) { CO.render(); return; } if (view === "co" && cur) company(S.co); else if (view === "table" && cur) table(); else home(); }
   function data(id) { var m = LIST.filter(function (x) { return x.id === id; })[0]; return m ? load(m) : Promise.reject(new Error("no data")); }
   return { render: render, open: openDs, home: home, data: data };
 })();

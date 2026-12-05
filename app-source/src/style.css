@@ -2082,3 +2082,97 @@ html.skin-noir .csHero h1,html.skin-swiss .csHero h1,html.skin-sakura .csHero h1
 html.skin-swiss .hxAb,html.skin-swiss .hxAic,html.skin-swiss .hxDr,html.skin-swiss .hxDr button{border-radius:3px}
 html.skin-term .hxAb,html.skin-term .hxAic,html.skin-term .hxDr,html.skin-term .hxDr button{border-radius:2px}
 html.light .hxAb small em.now,html.light .hxEv em.now{color:color-mix(in srgb,var(--accent) 55%,#000)}
+
+/* ---------- All listed companies (Data tab · datatab/alllisted.js) — a calm place ---------- */
+.alWrap{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.alMain{height:100%;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 24px 110px}
+.alHead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.alTT{flex:1;min-width:220px}.alTT h1{margin:0;font-size:28px;letter-spacing:-.01em}.alTT p{margin:2px 0 0;font-size:13.5px}
+.alCcBtn{display:none;position:relative}
+.alBadge{display:none;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;align-items:center;justify-content:center}
+.alBadge.on{display:inline-flex}
+.alSearch{margin:16px 0 12px}.alSearch .dtIn{width:100%;height:46px;font-size:16px;padding:0 18px}
+.alLook{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.alLook button{height:34px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted)}
+.alLook button.on{background:var(--panel-solid);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.alChips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px;min-height:30px}
+.alCount{font-size:14px;color:var(--muted);margin-right:6px}.alCount b{color:var(--text);font-size:16px;font-variant-numeric:tabular-nums}
+.alChip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 8px 0 12px;border-radius:999px;font-size:13px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--text);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.alChip svg{width:14px;height:14px;opacity:.7}
+.alClear{font-size:13px;color:var(--muted);text-decoration:underline;padding:0 6px}
+.alSort{font-size:12.5px;margin:8px 2px}
+.alList{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.alRow{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(92px,130px));align-items:center;gap:12px;text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);transition:background .15s}
+.alRow:last-child{border-bottom:0}.alRow:active{background:var(--panel2)}
+@media (hover:hover){.alRow:hover{background:color-mix(in srgb,var(--panel2) 60%,transparent)}}
+.alNm{display:flex;flex-direction:column;min-width:0}.alNm b{font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alNm small{color:var(--muted);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alV{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.alV small{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.alV b{font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alMore{display:flex;margin:18px auto 0}
+.alEmpty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:60px 20px;text-align:center}.alEmpty svg{width:34px;height:34px;opacity:.5}
+.alHint{font-size:13.5px;margin:10px 2px 12px}
+.alTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.alTile{display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:"i t n" "s s s";gap:10px 12px;align-items:center;text-align:left;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:transform .15s,border-color .2s}
+.alTile:active{transform:scale(.985)}.alTile.on{border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.alTi{grid-area:i;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}.alTi svg{width:22px;height:22px}
+.alTx{grid-area:t;display:flex;flex-direction:column;min-width:0}.alTx b{font-size:15px}.alTx small{color:var(--muted);font-size:12.5px}
+.alTn{grid-area:n;display:flex;flex-direction:column;align-items:flex-end}.alTn b{font-size:20px;font-variant-numeric:tabular-nums}.alTn small{color:var(--muted);font-size:11px}
+.alTs{grid-area:s;display:flex;gap:18px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.alTs span{display:flex;flex-direction:column}.alTs small{color:var(--muted);font-size:11px;font-weight:500}
+/* Control centre */
+.alCc{height:100%;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 18px 110px;border-left:1px solid var(--line);background:color-mix(in srgb,var(--panel-solid) 70%,transparent)}
+.alCcHead{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}.alCcHead b{font-size:18px}
+.alCcX{display:none;width:36px;height:36px;border-radius:50%;background:var(--panel2);align-items:center;justify-content:center}.alCcX svg{width:18px;height:18px}
+.alCs{padding:14px 0;border-top:1px solid var(--line)}
+.alCs h3{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.alCs .dtIn{width:100%}
+.alSeg{display:flex;flex-wrap:wrap;gap:6px}
+.alSeg button{min-height:32px;padding:5px 12px;border-radius:999px;font-size:13px;background:var(--panel2);border:1px solid var(--line);color:var(--text);text-align:left;line-height:1.25}
+.alSeg button.on{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
+.alSortRow{display:flex;gap:8px}.alSortRow .dtIn{flex:1;min-width:0}
+.alReset{width:100%;justify-content:center;margin-top:12px}
+.alNote{font-size:12px;line-height:1.45;margin:8px 0 0}
+.alScrim{display:none}
+/* company page */
+.alCo{max-width:1100px;margin:0 auto}
+.alCoTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.alCoHead{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;margin:22px 0 18px}
+.alCoHead .alTi{grid-area:auto;width:56px;height:56px;border-radius:16px}.alCoHead .alTi svg{width:28px;height:28px}
+.alCoHead h1{margin:0;font-size:30px;letter-spacing:-.01em}.alCoHead p{margin:4px 0 0;font-size:13.5px;line-height:1.5}
+.alBig{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.alBig b{font-size:26px;font-variant-numeric:tabular-nums}.alBig small{color:var(--muted);font-size:12.5px}
+.alCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.alCard{padding:16px 18px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.alCard h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.alKV{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.alKV:last-of-type{border-bottom:0}.alKV span{color:var(--muted)}.alKV b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alWide{margin-top:12px}
+.alPos{display:grid;grid-template-columns:150px minmax(80px,1fr) 110px 170px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.alPos>span:first-child{color:var(--muted)}.alPos b{text-align:right;font-variant-numeric:tabular-nums}.alPos small{color:var(--muted);font-size:12px}
+.alBar{position:relative;height:6px;border-radius:999px;background:var(--panel2)}
+.alBar i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.alAllBtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left}.alAllBtn>svg{width:22px;height:22px;color:var(--accent)}
+.alAllBtn span{flex:1;display:flex;flex-direction:column}.alAllBtn small{color:var(--muted);font-size:12.5px}
+.alAllBtn>svg:last-child{color:var(--muted);transition:transform .2s}.alAllBtn.on>svg:last-child{transform:rotate(180deg)}
+#alAllBox:not(:empty){margin-top:14px}
+.alTabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.alTabs button{height:32px;padding:0 12px;border-radius:999px;font-size:13px;background:var(--panel2);border:1px solid var(--line)}
+.alTabs button.on{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
+#alAllBox h4{margin:14px 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.alFoot{margin:22px 0 100px}
+@media (max-width:1000px){
+  .alWrap{grid-template-columns:minmax(0,1fr)}
+  .alCcBtn{display:inline-flex}.alCcX{display:inline-flex}
+  .alCc{position:absolute;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:6;background:var(--panel-solid);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .alWrap.ccOn .alCc{transform:none}
+  .alScrim{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s;display:block}
+  .alWrap.ccOn .alScrim{opacity:1;pointer-events:auto}
+}
+@media (max-width:700px){
+  .alMain{padding:10px 16px 110px}
+  .alRow{grid-template-columns:minmax(0,1fr) repeat(2,minmax(80px,110px))}.alRow .alV:nth-child(4){display:none}
+  .alPos{grid-template-columns:110px minmax(60px,1fr) 90px}.alPos small{display:none}
+  .alCoHead{grid-template-columns:44px minmax(0,1fr)}.alBig{grid-column:1/-1;align-items:flex-start;text-align:left}
+}
+html.skin-swiss .alList,html.skin-swiss .alTile,html.skin-swiss .alCard,html.skin-swiss .alLook,html.skin-swiss .alSeg button,html.skin-swiss .alChip,html.skin-swiss .alTabs button,html.skin-swiss .alTi{border-radius:2px}
+html.skin-term .alList,html.skin-term .alTile,html.skin-term .alCard,html.skin-term .alLook,html.skin-term .alSeg button,html.skin-term .alChip,html.skin-term .alTabs button,html.skin-term .alTi{border-radius:0}

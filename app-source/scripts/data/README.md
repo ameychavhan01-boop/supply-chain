@@ -31,3 +31,10 @@ No password is needed to make a card: `lock.json` holds only the public key.
 ## Reports (research)
 `python3 app-source/scripts/data/mkreport.py --csv <table CSVs> --xlsx <Excel zip/folder> --id report-mbh-2026-12 --companies companies-2026-09 --date "2 Dec 2026" [--pass-score N] [--dump report.json]`
 - Method is written at the top of mkreport.py and shown inside the report. All text about a company is generated from its numbers.
+
+## All listed companies (every company on NSE + BSE)
+`python3 app-source/scripts/data/mkall.py <folder of the CSV parts> --id all-2026-12 --quarter "Sep 2026 quarter (Q2 FY27)" --date "5 Dec 2026"`
+- Input: Amey's Screener screen of ALL listed companies, exported in parts so that every column on Screener's "Edit columns" page is covered (11 parts on 5 Dec 2026: 5,572 companies, 385 columns).
+- Stops if: a part has different companies, an ISIN repeats, two parts disagree on ANY value (download all parts in one go), or a Screener column is missing.
+- Makes `datasets/<id>.bin` (light, ~40 columns for the calm screens) and `datasets/<id>-full.bin` (every column; opened only by "All numbers"; not pre-cached by the service worker).
+- Every value is copied exactly (5 Dec 2026: all 2,145,220 values re-checked against the CSVs after unlocking — 0 differences).

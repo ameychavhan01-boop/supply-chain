@@ -1,5 +1,19 @@
 [
  {
+  "id": "all-2026-12",
+  "kind": "all",
+  "order": 1,
+  "title": "All listed companies",
+  "quarter": "Sep 2026 quarter (Q2 FY27)",
+  "date": "5 Dec 2026",
+  "file": "data/all-2026-12.bin",
+  "full": "data/all-2026-12-full.bin",
+  "companies": 5572,
+  "columns": 385,
+  "nse": 3252,
+  "sme": 1114
+ },
+ {
   "id": "news-bloomberg",
   "kind": "news",
   "src": "bloomberg",

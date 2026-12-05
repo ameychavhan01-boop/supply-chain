@@ -32,7 +32,7 @@ var CO = (function () {
   var back = null;
   function open(id, isin, bk) {
     back = bk || null;
-    if (typeof RP !== "undefined") RP.off();
+    if (typeof RP !== "undefined") RP.off(); if (typeof AL !== "undefined") AL.off();
     var m = (window.SC_DATASETS || []).filter(function (x) { return x.id === id; })[0]; if (!m) { DT.home(); return; }
     if (!LOCK.unlocked()) { LOCK.askPass(function () { open(id, isin); }); return; }
     body().innerHTML = '<div class="dtLoad"><div class="spin"></div><p class="muted">Opening ' + esc(m.title) + "…</p></div>";
