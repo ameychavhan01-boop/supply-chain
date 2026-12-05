@@ -2279,6 +2279,33 @@ html[class*="swp-"].skin-swiss .eqTitle b{border-bottom-color:var(--hl)}
 .swpC span{display:flex;gap:4px}.swpC span i{width:26px;height:26px;border-radius:3px;border:1px solid rgba(127,127,127,.35)}
 .swpC b{font-size:13px}
 .sw.pv-swiss.pvp .pv,html:not(.light) .sw.pv-swiss.pvp .pv{background:var(--pvbg)!important;border-color:color-mix(in srgb,var(--pvink) 40%,transparent)}.sw.pv-swiss.pvp .pv em,html:not(.light) .sw.pv-swiss.pvp .pv em{color:var(--pvink)}
+
+/* ---------------- Learn home v2 (6 Dec 2026): hero scene, one coloured word, glass cards, featured cards ---------------- */
+.lnV2{padding-top:0}
+.lnHero{position:relative;height:clamp(300px,38vw,440px);border-radius:28px;overflow:hidden;margin-bottom:18px;isolation:isolate;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lnArt{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.lnHeroT{position:absolute;left:clamp(22px,4vw,52px);top:clamp(26px,5vw,60px);max-width:52%;color:#F5F2EA}
+.lnKick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
+.lnHero .lnBig{font-family:-apple-system,"SF Pro Display","Inter",system-ui,sans-serif!important;font-size:clamp(38px,5.6vw,72px)!important;line-height:1!important;font-weight:700!important;letter-spacing:-.035em!important;margin:0!important;color:#F7F4EC!important;border:0!important;padding:0!important}
+.lnHero .lnBig::after{display:none!important}
+.lnHero .lnBig em{font-style:normal;color:var(--hl,var(--accent));display:block}
+.lnGlass{position:absolute;color:#F5F2EA;background:rgba(18,22,40,.38);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px rgba(0,0,0,.3)}
+#lnFact{left:clamp(22px,4vw,52px);bottom:clamp(18px,3vw,34px);width:min(420px,46%);padding:14px 18px;text-align:left;cursor:pointer}
+#lnFact span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--hl,var(--accent))}#lnFact span svg{width:14px;height:14px}
+#lnFact p{color:#F5F2EA;margin:6px 0 0;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lnCount{right:clamp(18px,3vw,34px);bottom:clamp(18px,3vw,34px);padding:12px 18px;display:flex;align-items:baseline;gap:8px}
+.lnCount b{font-size:30px;letter-spacing:-.03em;color:var(--hl,var(--accent))}.lnCount span{font-size:13px;opacity:.85}
+.lnFeats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.lnFeat{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;height:180px;padding:22px;border-radius:24px;text-align:left;background:var(--panel);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.lnFeat:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.lnFeat b{font-size:22px;letter-spacing:-.02em;position:relative}
+.lnFeat .lnTI{position:relative;width:52px;height:52px}.lnFeat .lnTI svg{width:26px;height:26px}
+.lnFArt{position:absolute;inset:0;background:radial-gradient(260px 160px at 85% 10%,color-mix(in srgb,var(--hl,var(--accent)) 30%,transparent),transparent 70%),radial-gradient(200px 140px at 0% 100%,color-mix(in srgb,var(--hl2,var(--accent)) 16%,transparent),transparent 70%);pointer-events:none}
+.lnAllH{font-size:13px!important;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px!important}
+.lnRest{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.lnTopic.lnSmall{padding:14px 16px}.lnTopic.lnSmall b{font-size:15.5px}
+@media (max-width:760px){.lnFeats{grid-template-columns:1fr}.lnFeat{height:120px}.lnHeroT{max-width:80%}#lnFact{width:auto;right:18px}.lnCount{display:none}.lnHero{height:440px}}
+html.skin-swiss .lnHero,html.skin-term .lnHero{border-radius:4px}html.skin-swiss .lnFeat{border-radius:2px}html.skin-swiss .lnGlass{border-radius:4px}
 </style>
 </head>
 <body>
@@ -6931,13 +6958,47 @@ var LN = (function () {
   function prog(id) { var p = L.pages[id], s = ST.learn[id] || {}; if (!p) return 0; return Math.round(100 * ((s.done || []).length) / p.sections.length); }
   function md(s, P) { var keys = Object.keys(P.sources || {});
     return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\{([a-z0-9_]+)\}/gi, function (m, k) { var i = keys.indexOf(k); return i < 0 ? "" : '<button class="cite" data-cite="' + k + '">' + (i + 1) + "</button>"; }); }
+  /* original hero scene (drawn, no image file): a floating island of books with a glowing reading room, clouds and stars; colours follow the theme */
+  function lnArt() {
+    var st = ""; for (var i = 0; i < 46; i++) { var x = (i * 263) % 1200, y = (i * 97) % 230, r = (i % 5 === 0) ? 1.6 : 0.9; st += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" opacity="' + (0.25 + (i % 4) * 0.15) + '"/>'; }
+    var books = [[740, 300, 330, 34, "#3B4A7A"], [760, 268, 300, 32, "#7A4B3B"], [748, 238, 318, 30, "#2F5F5A"], [772, 210, 280, 28, "#6B5B2E"], [790, 184, 248, 26, "#41356E"]]
+      .map(function (b) { return '<g><rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" rx="5" fill="' + b[4] + '"/><rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + (b[3] * 0.32) + '" rx="5" fill="#fff" opacity=".10"/><rect x="' + (b[0] + b[2] - 14) + '" y="' + (b[1] + 3) + '" width="10" height="' + (b[3] - 6) + '" rx="2" fill="#F4EEDC" opacity=".55"/></g>'; }).join("");
+    return '<svg class="lnArt" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
+      '<linearGradient id="lnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B1A"/><stop offset=".62" stop-color="#14264A"/><stop offset="1" stop-color="#3A3550"/></linearGradient>' +
+      '<radialGradient id="lnGlow" cx=".76" cy=".42" r=".42"><stop offset="0" style="stop-color:var(--hl,var(--accent))" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--hl,var(--accent))" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="lnRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2E3F"/><stop offset="1" stop-color="#0D0F18"/></linearGradient>' +
+      '<linearGradient id="lnWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7B0"/><stop offset="1" stop-color="#F3A953"/></linearGradient>' +
+      '<filter id="lnBlur"><feGaussianBlur stdDeviation="14"/></filter><filter id="lnSoft"><feGaussianBlur stdDeviation="3"/></filter></defs>' +
+      '<rect width="1200" height="460" fill="url(#lnSky)"/><g fill="#fff">' + st + '</g><rect width="1200" height="460" fill="url(#lnGlow)"/>' +
+      '<g filter="url(#lnBlur)" fill="#B9C3E6" opacity=".22"><ellipse cx="300" cy="420" rx="420" ry="60"/><ellipse cx="980" cy="440" rx="380" ry="50"/></g>' +
+      // light rays from the reading room
+      '<g opacity=".16" style="fill:var(--hl,var(--accent))"><path d="M900 150 L620 460 L700 460 Z"/><path d="M915 150 L860 460 L960 460 Z"/><path d="M930 150 L1110 460 L1200 460 Z"/></g>' +
+      // rock base under the books
+      '<path d="M720 334 Q905 318 1090 334 Q1060 380 990 404 Q930 448 905 452 Q872 440 830 402 Q760 380 720 334 Z" fill="url(#lnRock)"/>' +
+      '<path d="M720 334 Q905 318 1090 334 Q905 350 720 334 Z" fill="#4C7A4F"/>' + books +
+      // reading room: glass box with warm light
+      '<g><rect x="842" y="112" width="150" height="74" rx="10" fill="#0E1426" stroke="#F4EEDC" stroke-opacity=".35"/><rect x="850" y="120" width="134" height="58" rx="6" fill="url(#lnWin)"/>' +
+      '<path d="M832 114 Q917 84 1002 114 Z" fill="#E9E4D6" opacity=".9"/><rect x="866" y="140" width="10" height="38" fill="#7A4A2A" opacity=".55"/><rect x="900" y="132" width="34" height="46" fill="#5A3A22" opacity=".35"/>' +
+      '<rect x="850" y="120" width="134" height="58" rx="6" fill="#fff" opacity=".12" filter="url(#lnSoft)"/></g>' +
+      // small trees
+      '<g fill="#2F6B4A"><circle cx="1010" cy="172" r="13"/><circle cx="1026" cy="178" r="9"/><circle cx="822" cy="174" r="11"/></g><g fill="#5B3A26"><rect x="1008" y="182" width="4" height="10"/><rect x="820" y="183" width="3" height="9"/></g>' +
+      // front clouds
+      '<g filter="url(#lnSoft)" fill="#DCE3F5" opacity=".55"><ellipse cx="700" cy="420" rx="160" ry="26"/><ellipse cx="1120" cy="400" rx="140" ry="24"/><ellipse cx="900" cy="470" rx="240" ry="34"/></g></svg>';
+  }
   function home() {
     var ready = L.sectors.filter(function (s) { return s.ready; }).length;
-    $("#learnBody").innerHTML = '<div class="scroll lnScroll"><h1>Learn</h1>' +
-      '<div class="lnTopics"><button class="lnTopic" id="lnSec"><span class="lnTI">' + icon("list") + '</span><b>Sectors</b></button>' +
-      '<button class="lnTopic" id="lnDyk"><span class="lnTI">' + icon("info") + '</span><b>Did you know?</b></button>' +
-      '<button class="lnTopic" id="lnScr"><span class="lnTI">' + icon("search") + '</span><b>Screener</b></button>' +
-      X.map(function (x) { var p = x[0] === "fraud" && L.pages.fraud ? prog("fraud") : null; return '<button class="lnTopic" data-lx="' + x[0] + '"><span class="lnTI">' + icon(x[1]) + "</span><b>" + x[2] + "</b></button>"; }).join("") + "</div></div>";
+    // Learn home v2 (Amey, 6 Dec 2026: "make it look professional"): hero scene + one coloured word + glass fact card, 3 big featured cards, then the rest
+    var F = DYK.map(function (n) { return { t: FACTS[n - 1] }; }).concat(window.SC_DYK_MORE || []), fd = F[Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % F.length];
+    var FEAT = [["lnSec", "list", "Sectors", ""], ["", "note", "Books", "books"], ["", "star", "Company case studies", "stories"]];
+    var rest = [["lnDyk", "info", "Did you know?", ""], ["lnScr", "search", "Screener", ""]].concat(X.filter(function (x) { return x[0] !== "books" && x[0] !== "stories"; }).map(function (x) { return ["", x[1], x[2], x[0]]; }));
+    function tile(x, cls) { return '<button class="' + cls + '"' + (x[0] ? ' id="' + x[0] + '"' : "") + (x[3] ? ' data-lx="' + x[3] + '"' : "") + '><span class="lnTI">' + icon(x[1]) + "</span><b>" + x[2] + "</b>" + (cls === "lnFeat" ? '<i class="lnFArt"></i>' : "") + "</button>"; }
+    $("#learnBody").innerHTML = '<div class="scroll lnScroll lnV2"><section class="lnHero">' + lnArt() +
+      '<div class="lnHeroT"><span class="lnKick">Learn</span><h1 class="lnBig">Think like an <em>investor.</em></h1></div>' +
+      '<button class="lnGlass" id="lnFact"><span>' + icon("info") + "Fact of the day</span><p>" + esc(fd.t) + "</p></button>" +
+      '<div class="lnGlass lnCount"><b>' + (rest.length + FEAT.length) + "</b><span>courses &amp; tools</span></div></section>" +
+      '<div class="lnFeats">' + FEAT.map(function (x) { return tile(x, "lnFeat"); }).join("") + "</div>" +
+      '<h2 class="lnAllH">Everything else</h2><div class="lnRest">' + rest.map(function (x) { return tile(x, "lnTopic lnSmall"); }).join("") + "</div></div>";
+    $("#lnFact").onclick = function () { tapSound(); dyk(); };
     $("#lnSec").onclick = function () { tapSound(); sectors(); };
     $("#lnScr").onclick = function () { tapSound(); SCR.render(); };
     $("#lnDyk").onclick = function () { tapSound(); dyk(); };

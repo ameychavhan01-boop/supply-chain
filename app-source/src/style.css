@@ -2265,3 +2265,30 @@ html[class*="swp-"].skin-swiss .eqTitle b{border-bottom-color:var(--hl)}
 .swpC span{display:flex;gap:4px}.swpC span i{width:26px;height:26px;border-radius:3px;border:1px solid rgba(127,127,127,.35)}
 .swpC b{font-size:13px}
 .sw.pv-swiss.pvp .pv,html:not(.light) .sw.pv-swiss.pvp .pv{background:var(--pvbg)!important;border-color:color-mix(in srgb,var(--pvink) 40%,transparent)}.sw.pv-swiss.pvp .pv em,html:not(.light) .sw.pv-swiss.pvp .pv em{color:var(--pvink)}
+
+/* ---------------- Learn home v2 (6 Dec 2026): hero scene, one coloured word, glass cards, featured cards ---------------- */
+.lnV2{padding-top:0}
+.lnHero{position:relative;height:clamp(300px,38vw,440px);border-radius:28px;overflow:hidden;margin-bottom:18px;isolation:isolate;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lnArt{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.lnHeroT{position:absolute;left:clamp(22px,4vw,52px);top:clamp(26px,5vw,60px);max-width:52%;color:#F5F2EA}
+.lnKick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
+.lnHero .lnBig{font-family:-apple-system,"SF Pro Display","Inter",system-ui,sans-serif!important;font-size:clamp(38px,5.6vw,72px)!important;line-height:1!important;font-weight:700!important;letter-spacing:-.035em!important;margin:0!important;color:#F7F4EC!important;border:0!important;padding:0!important}
+.lnHero .lnBig::after{display:none!important}
+.lnHero .lnBig em{font-style:normal;color:var(--hl,var(--accent));display:block}
+.lnGlass{position:absolute;color:#F5F2EA;background:rgba(18,22,40,.38);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px rgba(0,0,0,.3)}
+#lnFact{left:clamp(22px,4vw,52px);bottom:clamp(18px,3vw,34px);width:min(420px,46%);padding:14px 18px;text-align:left;cursor:pointer}
+#lnFact span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--hl,var(--accent))}#lnFact span svg{width:14px;height:14px}
+#lnFact p{color:#F5F2EA;margin:6px 0 0;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lnCount{right:clamp(18px,3vw,34px);bottom:clamp(18px,3vw,34px);padding:12px 18px;display:flex;align-items:baseline;gap:8px}
+.lnCount b{font-size:30px;letter-spacing:-.03em;color:var(--hl,var(--accent))}.lnCount span{font-size:13px;opacity:.85}
+.lnFeats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.lnFeat{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;height:180px;padding:22px;border-radius:24px;text-align:left;background:var(--panel);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.lnFeat:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.lnFeat b{font-size:22px;letter-spacing:-.02em;position:relative}
+.lnFeat .lnTI{position:relative;width:52px;height:52px}.lnFeat .lnTI svg{width:26px;height:26px}
+.lnFArt{position:absolute;inset:0;background:radial-gradient(260px 160px at 85% 10%,color-mix(in srgb,var(--hl,var(--accent)) 30%,transparent),transparent 70%),radial-gradient(200px 140px at 0% 100%,color-mix(in srgb,var(--hl2,var(--accent)) 16%,transparent),transparent 70%);pointer-events:none}
+.lnAllH{font-size:13px!important;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px!important}
+.lnRest{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.lnTopic.lnSmall{padding:14px 16px}.lnTopic.lnSmall b{font-size:15.5px}
+@media (max-width:760px){.lnFeats{grid-template-columns:1fr}.lnFeat{height:120px}.lnHeroT{max-width:80%}#lnFact{width:auto;right:18px}.lnCount{display:none}.lnHero{height:440px}}
+html.skin-swiss .lnHero,html.skin-term .lnHero{border-radius:4px}html.skin-swiss .lnFeat{border-radius:2px}html.skin-swiss .lnGlass{border-radius:4px}
