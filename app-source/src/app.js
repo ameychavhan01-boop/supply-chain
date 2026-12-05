@@ -229,6 +229,7 @@ var LQ = (function () {
 })();
 // Home's EQ button sets window.EQ_FROM = "home" before opening EQC: EQC's back button (and the left-edge swipe) then returns to Home
 function showTab(t, keepChain) {
+  if (typeof CHX !== "undefined") CHX.stop();
   if (t !== "eqc" && curTab === "eqc") window.EQ_FROM = "data";
   curTab = t; closeSide(); if (typeof SCR !== "undefined") SCR.close();
   $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === (t === "eqc" ? (window.EQ_FROM === "home" ? "home" : "data") : t)); });
@@ -237,7 +238,7 @@ function showTab(t, keepChain) {
   menuQuiet(); document.body.classList.toggle("onHome", t === "home"); applyTheme(t === "home");
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
   else { $("#" + t).classList.remove("hide"); }
-  if (t === "chains" && (!CV.chain || keepChain === false)) renderChains();
+  if (t === "chains" && (!CV.chain || keepChain === false)) { renderChains(); if (keepChain !== false) CHX.intro(); }
   if (t === "saved") { showTab("settings"); return; }
   if (t === "home") HM.render();
   if (t === "eqc") EQ.render(); else if (typeof EQ !== "undefined" && EQ) EQ.stop();
@@ -817,6 +818,92 @@ function toggleStar(kind, id) {
   save(); tapSound();
 }
 
+/* ---- Soft sound effects for chain motion (made by the app, no sound files; follow the Sound effects switch) ---- */
+function sfxCtx() { if (!ST.set.sound) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; } catch (e) { return null; } }
+var NOISE = null;
+function noiseBuf(a) { if (NOISE) return NOISE; var n = a.sampleRate * 1.5, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return (NOISE = b); }
+function whoosh(dur, f0, f1, vol, delay) { // airy sweep: filtered noise
+  var a = sfxCtx(); if (!a) return; var t = a.currentTime + (delay || 0), s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = noiseBuf(a); f.type = "bandpass"; f.Q.value = 1.4; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.05, t + dur * 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t + dur + 0.05);
+}
+function tone(freq, dur, vol, delay, type, f2) {
+  var a = sfxCtx(); if (!a) return; var t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = type || "sine"; o.frequency.setValueAtTime(freq, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.04, t + Math.min(0.03, dur / 4)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+function sfxPowerOn() { [220, 330, 440, 660].forEach(function (f, i) { tone(f, 0.9, 0.022, i * 0.05); }); }
+function sfxBlip(i) { tone(1200 + (i % 6) * 90, 0.07, 0.012); }
+function sfxBoom() { tone(130, 0.9, 0.16, 0, "sine", 34); whoosh(0.7, 900, 120, 0.06); }
+function sfxChime() { tone(784, 0.5, 0.035); tone(1175, 0.6, 0.03, 0.09); }
+
+/* ================= CHAINS MOTION (Amey, 6 Dec 2026: "very very futuristic", code-made, soft sounds) =================
+   CHX.intro() = ~3 s opening film every time All chains is opened from the menu: a glowing wire globe forms in the
+   middle, lime light-lines shoot to every chain card on screen and each card powers on when its line arrives.
+   Tap anywhere = skip. Reduced motion = no film. */
+var CHX = (function () {
+  var ov = null, timers = [], raf = 0;
+  function stop() {
+    timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+    $$("#chainsList .chainCard").forEach(function (c) { c.classList.remove("chPre"); });
+    if (ov) { var o = ov; ov = null; o.classList.add("out"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 450); }
+  }
+  function intro() {
+    stop();
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var host = $("#chains"), W = innerWidth, H = innerHeight, cx = W / 2, cy = H * 0.46, R = Math.min(W, H) * 0.13;
+    var cards = $$("#chainsList .chainCard").filter(function (c) { var r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < H - 60; });
+    if (!cards.length) return;
+    var all = $$("#chainsList .chainCard"); all.forEach(function (c) { c.classList.add("chPre"); });
+    var nCh = all.length, ids = {}; Object.keys(D).forEach(function (k) { (D[k].nodes || []).forEach(function (n) { ids[n.id] = 1; }); });
+    var nCo = Object.keys(ids).length;
+    var ns = "http://www.w3.org/2000/svg", s = '<svg class="chxSvg" viewBox="0 0 ' + W + " " + H + '" xmlns="' + ns + '"><defs>' +
+      '<radialGradient id="chxGlow"><stop offset="0" stop-color="#B9F12F" stop-opacity=".55"/><stop offset=".45" stop-color="#B9F12F" stop-opacity=".12"/><stop offset="1" stop-color="#B9F12F" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle class="chxHalo" cx="' + cx + '" cy="' + cy + '" r="' + R * 2.6 + '" fill="url(#chxGlow)"/><g class="chxGlobe" style="transform-origin:' + cx + "px " + cy + 'px">';
+    s += '<circle class="chxRing" cx="' + cx + '" cy="' + cy + '" r="' + R + '" pathLength="1"/>';
+    for (var i = 1; i <= 5; i++) { var rx = R * Math.abs(Math.cos(i * Math.PI / 6)); s += '<ellipse class="chxMer" style="--i:' + i + '" cx="' + cx + '" cy="' + cy + '" rx="' + rx.toFixed(1) + '" ry="' + R + '" pathLength="1"/>'; }
+    for (var j = -2; j <= 2; j++) { if (!j) continue; var y = cy + R * j / 3, hw = Math.sqrt(R * R - Math.pow(R * j / 3, 2)); s += '<ellipse class="chxLat" style="--i:' + (j + 3) + '" cx="' + cx + '" cy="' + y.toFixed(1) + '" rx="' + hw.toFixed(1) + '" ry="' + (hw * 0.16).toFixed(1) + '" pathLength="1"/>'; }
+    s += '<ellipse class="chxLat" style="--i:3" cx="' + cx + '" cy="' + cy + '" rx="' + R + '" ry="' + (R * 0.16).toFixed(1) + '" pathLength="1"/>';
+    s += '</g><g class="chxLines">';
+    var t0 = 950, lines = [];
+    cards.forEach(function (c, k) {
+      var r = c.getBoundingClientRect(), tx = r.left + 46, ty = r.top + 44, dx = tx - cx, dy = ty - cy, dist = Math.hypot(dx, dy);
+      var sx = cx + dx / dist * R, sy = cy + dy / dist * R, mx = (sx + tx) / 2 + dy * 0.12, my = (sy + ty) / 2 - dx * 0.12;
+      var delay = t0 + k * 55 + dist * 0.35, dur = 420 + dist * 0.25;
+      lines.push({ c: c, at: delay + dur });
+      s += '<path class="chxLine" pathLength="1" style="animation-delay:' + delay + "ms;animation-duration:" + dur + 'ms" d="M' + sx.toFixed(1) + " " + sy.toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1) + '"/>' +
+        '<path class="chxComet" pathLength="1" style="animation-delay:' + delay + "ms;animation-duration:" + dur + 'ms" d="M' + sx.toFixed(1) + " " + sy.toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1) + '"/><circle class="chxDot" cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="5" style="animation-delay:' + (delay + dur) + 'ms"/>';
+    });
+    s += "</g></svg>";
+    ov = document.createElement("div"); ov.id = "chxIntro";
+    ov.innerHTML = s + '<div class="chxTxt" style="top:' + (cy + R + 34) + 'px"><b>' + nCh + ' supply chains</b><span>' + nCo.toLocaleString("en-IN") + " companies linked</span></div>";
+    host.appendChild(ov);
+    ov.addEventListener("pointerdown", function (e) { e.stopPropagation(); stop(); }, true);
+    whoosh(1.1, 300, 2400, 0.05);
+    timers.push(setTimeout(sfxPowerOn, 700));
+    lines.forEach(function (l, k) { timers.push(setTimeout(function () { l.c.classList.remove("chPre"); l.c.classList.add("chOn"); sfxBlip(k); setTimeout(function () { l.c.classList.remove("chOn"); }, 900); }, l.at)); });
+    var end = Math.max.apply(null, lines.map(function (l) { return l.at; }));
+    timers.push(setTimeout(function () { $$("#chainsList .chainCard.chPre").forEach(function (c) { c.classList.remove("chPre"); }); ov && ov.classList.add("shrink"); }, end + 150));
+    timers.push(setTimeout(stop, end + 700));
+  }
+  return { intro: intro, stop: stop };
+})();
+
+/* Animate the r of an SVG ring (works in every browser): ring(group, x, y, toR, colour, ms, width) */
+function fxRing(g, x, y, R, col, ms, w, delay) {
+  var c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 1); c.setAttribute("class", "fxRing");
+  c.style.stroke = col; c.style.strokeWidth = w || 6; c.style.opacity = 0; g.appendChild(c);
+  var t0 = performance.now() + (delay || 0);
+  (function step(now) {
+    if (!c.parentNode) return; var t = (now - t0) / ms; if (t < 0) { requestAnimationFrame(step); return; }
+    if (t >= 1) { c.parentNode.removeChild(c); return; }
+    var e = 1 - Math.pow(1 - t, 3); c.setAttribute("r", (R * e).toFixed(1)); c.style.opacity = (1 - t) * 0.9; c.style.strokeWidth = (w || 6) * (1 - t * 0.7);
+    requestAnimationFrame(step);
+  })(performance.now());
+}
+
 /* ================= CHAIN VIEW ================= */
 var CV = (function () {
   var svg = $("#chainSvg"), scene = $("#scene"), wrap = $("#canvasWrap");
@@ -857,11 +944,12 @@ var CV = (function () {
   function render() {
     var ch = st.chain; scene.innerHTML = ""; scene.classList.remove("dim");
     var L = st.view === "tree" ? layoutTree(ch) : layoutSpider(ch); st.pos = L.pos; st.bounds = L.bounds;
-    var gBg = el("g", {}, scene), gLink = el("g", {}, scene), gNode = el("g", {}, scene);
+    var gBg = el("g", {}, scene), gLink = el("g", {}, scene), gFlow = el("g", { "class": "flows" }, scene), gNode = el("g", {}, scene); st.gFx = el("g", { "class": "fx" }, scene);
+    var LVI = {}, cnt = {}; ch.levels.forEach(function (lv, i) { LVI[lv.id] = i; }); // level order -> power-on delay (110 ms per level)
     if (st.view === "tree") {
       L.labels.forEach(function (lb) {
-        el("rect", { x: lb.x - 280, y: lb.y - 14, width: (PER * NW + (PER - 1) * GX) + 340, height: lb.h + 28, rx: 22, "class": "lvlBand" }, gBg);
-        var g = el("g", { transform: "translate(" + (lb.x - 260) + "," + (lb.y + lb.h / 2 - 22) + ")" }, gBg);
+        el("rect", { x: lb.x - 280, y: lb.y - 14, width: (PER * NW + (PER - 1) * GX) + 340, height: lb.h + 28, rx: 22, "class": "lvlBand", style: "--d:" + LVI[lb.lv.id] * 110 + "ms" }, gBg);
+        var g = el("g", { "class": "lvlG", style: "--d:" + LVI[lb.lv.id] * 110 + "ms", transform: "translate(" + (lb.x - 260) + "," + (lb.y + lb.h / 2 - 22) + ")" }, gBg);
         var fo = el("foreignObject", { x: 0, y: 0, width: 44, height: 44 }, g); fo.innerHTML = '<div xmlns="http://www.w3.org/1999/xhtml" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)">' + icon(lb.lv.icon, ' width="26" height="26"') + "</div>";
         var t = el("text", { x: 56, y: 28, "class": "lvlLabel" }, g); t.textContent = lb.lv.name;
       });
@@ -884,13 +972,15 @@ var CV = (function () {
           var p1 = [a.x + a.w / 2, a.y + a.h / 2], p2 = [b.x + b.w / 2, b.y + b.h / 2], mx = (p1[0] + p2[0]) / 2 * 0.82, my2 = (p1[1] + p2[1]) / 2 * 0.82;
           d = "M" + p1[0] + " " + p1[1] + " Q" + mx + " " + my2 + " " + p2[0] + " " + p2[1];
         }
-        el("path", { d: d, "class": "link", "data-a": pid, "data-b": n.id }, gLink);
+        el("path", { d: d, "class": "link", "data-a": pid, "data-b": n.id, pathLength: 1, style: "--d:" + (LVI[n.lv] * 110 + 120) + "ms" }, gLink);
+        el("path", { d: d, "class": "flow", "data-a": pid, "data-b": n.id, style: "animation-delay:-" + (Math.random() * 1.8).toFixed(2) + "s" }, gFlow); // goods moving supplier -> buyer
       });
     });
     /* nodes */
     ch.nodes.forEach(function (n) {
       var p = st.pos[n.id], weak = ch.weak.indexOf(n.id) >= 0, starred = ST.stars.companies.indexOf(n.id) >= 0;
-      var g = el("g", { "class": "node" + (weak ? " weakN" : ""), "data-id": n.id, "data-wl": [n.n, n.nse || "", "", ""].join("|"), transform: "translate(" + p.x + "," + p.y + ")" }, gNode);
+      var ki = cnt[n.lv] = (cnt[n.lv] || 0) + 1;
+      var g = el("g", { "class": "node" + (weak ? " weakN" : ""), "data-id": n.id, "data-wl": [n.n, n.nse || "", "", ""].join("|"), style: "--d:" + (LVI[n.lv] * 110 + Math.min(ki, 18) * 16) + "ms", transform: "translate(" + p.x + "," + p.y + ")" }, gNode);
       var f = el("g", { "class": "fall" }, g);
       if (st.view === "spider") {
         var r0 = CW / 2;
@@ -1010,14 +1100,14 @@ var CV = (function () {
   function updMini() { if (!miniVp) return; var k = st.t.k; miniVp.setAttribute("x", -st.t.x / k); miniVp.setAttribute("y", -st.t.y / k); miniVp.setAttribute("width", wrap.clientWidth / k); miniVp.setAttribute("height", wrap.clientHeight / k); miniVp.setAttribute("stroke-width", 3 / k * 6); }
 
   /* ---- selection ---- */
-  function clearSel() { st.sel = null; scene.classList.remove("dim"); $$(".node", scene).forEach(function (n) { n.classList.remove("hl", "sel"); }); $$(".link", scene).forEach(function (l) { l.classList.remove("hl"); }); }
+  function clearSel() { st.sel = null; scene.classList.remove("dim"); $$(".node", scene).forEach(function (n) { n.classList.remove("hl", "sel"); }); $$(".link,.flow", scene).forEach(function (l) { l.classList.remove("hl"); }); }
   function select(id, noPanel) {
     if (st.wi) return companyPanel(id);
     clearSel(); st.sel = id; tapSound(); scene.classList.add("dim");
     var ch = st.chain, keep = {}; keep[id] = 1;
     (ch.byId[id].needs || []).forEach(function (p) { keep[p] = 1; }); (ch.down[id] || []).forEach(function (c) { keep[c] = 1; });
     $$(".node", scene).forEach(function (n) { if (keep[n.dataset.id]) n.classList.add("hl"); if (n.dataset.id === id) n.classList.add("sel"); });
-    $$(".link", scene).forEach(function (l) { if (l.dataset.a === id || l.dataset.b === id) l.classList.add("hl"); });
+    $$(".link,.flow", scene).forEach(function (l) { if (l.dataset.a === id || l.dataset.b === id) l.classList.add("hl"); });
     if (!noPanel) companyPanel(id);
   }
 
@@ -1058,6 +1148,14 @@ var CV = (function () {
     openModal("Where this number comes from", '<p style="font-size:18px;font-weight:700">' + esc(o.t) + "</p>" + (o.d ? '<p class="muted">As of: ' + esc(o.d) + "</p>" : "") + "<p>Source: " + esc(o.s) + "</p>" + (o.u ? '<a class="srcLink" href="' + esc(o.u) + '" target="_blank" rel="noopener">Open source ↗</a>' : "") + (o.ap ? '<p class="small muted" style="margin-top:14px"><span class="ap">approx</span> This number is approximate or not fully confirmed. It will be checked in the monthly update with Claude.</p>' : ""));
   }
 
+  /* ---- motion helpers (Amey, 6 Dec 2026) ---- */
+  function ringAt(id, col, R, ms, w, delay) { var p = st.pos[id]; if (!p || !st.gFx) return; fxRing(st.gFx, p.x + p.w / 2, p.y + p.h / 2, R, col, ms, w, delay); }
+  function quake() { var sv = $("#chainSvg"); sv.classList.remove("quake"); void sv.getBoundingClientRect(); sv.classList.add("quake"); setTimeout(function () { sv.classList.remove("quake"); }, 650); }
+  function boot() { // power-on: level bands, links and boxes light up from the first level to the last
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    scene.classList.add("boot"); clearTimeout(st.bootT); st.bootT = setTimeout(function () { scene.classList.remove("boot"); }, st.chain.levels.length * 110 + 1200);
+    whoosh(0.8, 500, 2200, 0.04); setTimeout(sfxPowerOn, 220);
+  }
   /* ---- WHAT IF ---- */
   var SEV = { small: { v: 0.35, n: "Small problem", d: "Slower supply for a few weeks" }, medium: { v: 0.65, n: "Medium problem", d: "Big cut in supply for months" }, full: { v: 1, n: "Full stop", d: "Supply stops completely" } };
   function askSeverity(o) {
@@ -1067,7 +1165,7 @@ var CV = (function () {
   }
   function resetWI() {
     st.wi = null; $("#wiBanner").classList.add("hide");
-    $$(".node", scene).forEach(function (n) { n.classList.remove("down", "shake", "gain", "src"); }); $$(".link", scene).forEach(function (l) { l.classList.remove("hit"); });
+    $$(".node", scene).forEach(function (n) { n.classList.remove("down", "shake", "gain", "src"); }); $$(".link,.flow", scene).forEach(function (l) { l.classList.remove("hit"); }); scene.classList.remove("wi"); if (st.gFx) st.gFx.innerHTML = "";
     (st.timers || []).forEach(clearTimeout); st.timers = [];
   }
   function runWhatIf(o, sevKey, label) {
@@ -1094,16 +1192,18 @@ var CV = (function () {
     $("#wiReset").onclick = function () { resetWI(); fit(true); }; $("#wiSum").onclick = function () { summary(); };
     st.timers = [];
     setTimeout(function () {
-      srcs.forEach(function (s) { var n = $('.node[data-id="' + s + '"]', scene); if (n) n.classList.add("src", "down"); }); dominoSound(0);
+      srcs.forEach(function (s) { var n = $('.node[data-id="' + s + '"]', scene); if (n) n.classList.add("src", "down"); });
+      scene.classList.add("wi"); sfxBoom(); quake();
+      var BR = Math.max(st.bounds.w, st.bounds.h) * 0.9; srcs.forEach(function (s) { ringAt(s, "var(--lose)", BR, 1700, 12); ringAt(s, "var(--lose)", BR * 0.8, 1700, 7, 240); ringAt(s, "#FF9A8A", BR * 0.6, 1500, 4, 480); });
       var last = 0;
       hit.forEach(function (id, i) {
         var d = 500 + ord[id] * 420 + i * 45; last = Math.max(last, d);
         st.timers.push(setTimeout(function () {
-          var n = $('.node[data-id="' + id + '"]', scene); if (n) n.classList.add(imp[id] >= 0.45 ? "down" : "shake"); dominoSound(i + 1);
-          (via[id] || []).forEach(function (u) { $$('.link[data-a="' + u + '"][data-b="' + id + '"]', scene).forEach(function (l) { l.classList.add("hit"); }); });
+          var n = $('.node[data-id="' + id + '"]', scene); if (n) n.classList.add(imp[id] >= 0.45 ? "down" : "shake"); dominoSound(i + 1); ringAt(id, imp[id] >= 0.45 ? "var(--lose)" : "var(--warn)", 170, 750, 5);
+          (via[id] || []).forEach(function (u) { $$('.link[data-a="' + u + '"][data-b="' + id + '"],.flow[data-a="' + u + '"][data-b="' + id + '"]', scene).forEach(function (l) { l.classList.add("hit"); }); });
         }, d));
       });
-      st.timers.push(setTimeout(function () { gains.forEach(function (g) { var n = $('.node[data-id="' + g + '"]', scene); if (n) n.classList.add("gain"); }); beep(660, 0.15, "sine", 0.05); }, last + 500));
+      st.timers.push(setTimeout(function () { gains.forEach(function (g, gi) { var n = $('.node[data-id="' + g + '"]', scene); if (n) n.classList.add("gain"); ringAt(g, "var(--win)", 210, 1100, 6, gi * 60); ringAt(g, "var(--win)", 140, 900, 3, 200 + gi * 60); }); if (gains.length) sfxChime(); }, last + 500));
       st.timers.push(setTimeout(summary, last + 1300));
     }, 650);
   }
@@ -1171,7 +1271,7 @@ var CV = (function () {
     api.chain = st.chain = ch; showTab("chains");
     if (!$("#chainView").classList.contains("hide")) {}
     $("#chains").classList.add("hide"); $("#chainView").classList.remove("hide"); updClean();
-    render(); bar();
+    render(); bar(); boot();
     var usedR = []; ch.nodes.forEach(function (n) { if (usedR.indexOf(n.r) < 0) usedR.push(n.r); });
     $("#roleLegend").innerHTML = usedR.map(function (r) { return '<div class="i"><span class="d" style="background:' + ROLES[r].color + '"></span>' + ROLES[r].name + "</div>"; }).join("") + '<div class="i"><span class="d" style="background:var(--weak)"></span>Weak point</div><div class="i"><span class="d" style="background:var(--accent)"></span>Market share bar</div>';
     $("#roleLegend").classList.add("hide");
