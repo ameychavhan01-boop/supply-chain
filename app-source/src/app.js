@@ -236,7 +236,7 @@ function showTab(t, keepChain) {
   if (typeof LQ !== "undefined" && LQ) LQ.sync();
   ["home", "eqc", "world", "chains", "chainView", "learn", "data", "watch", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
   menuQuiet(); document.body.classList.toggle("onHome", t === "home"); applyTheme(t === "home");
-  if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
+  if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); CV.flows(); }
   else { $("#" + t).classList.remove("hide"); }
   if (t === "chains" && (!CV.chain || keepChain === false)) { renderChains(); if (keepChain !== false) CHX.intro(); }
   if (t === "saved") { showTab("settings"); return; }
@@ -839,54 +839,139 @@ function sfxBlip(i) { tone(1200 + (i % 6) * 90, 0.07, 0.012); }
 function sfxBoom() { tone(130, 0.9, 0.16, 0, "sine", 34); whoosh(0.7, 900, 120, 0.06); }
 function sfxChime() { tone(784, 0.5, 0.035); tone(1175, 0.6, 0.03, 0.09); }
 
-/* ================= CHAINS MOTION (Amey, 6 Dec 2026: "very very futuristic", code-made, soft sounds) =================
-   CHX.intro() = ~3 s opening film every time All chains is opened from the menu: a glowing wire globe forms in the
-   middle, lime light-lines shoot to every chain card on screen and each card powers on when its line arrives.
-   Tap anywhere = skip. Reduced motion = no film. */
+/* ================= CHAINS MOTION v2 — "Cinematic 3D" (Amey, 6 Dec 2026) =================
+   CHX.intro() = opening film every time All chains is opened from the menu (~4 s, tap anywhere = skip):
+   a 3D Earth made of glowing land dots turns in space; light arcs fly between the REAL countries linked in the chains
+   (counted from every chain's "needs" links, top 40); country hubs pulse when an arc lands; the camera dives into the
+   Earth, a flash, and the chain cards fly out of the screen centre to their places. Reduced motion = no film. */
 var CHX = (function () {
-  var ov = null, timers = [], raf = 0;
-  function stop() {
-    timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
-    $$("#chainsList .chainCard").forEach(function (c) { c.classList.remove("chPre"); });
-    if (ov) { var o = ov; ov = null; o.classList.add("out"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 450); }
+  var ov = null, timers = [], raf = 0, LAND = null, NET = null;
+  function rad(d) { return d * Math.PI / 180; }
+  function landDots() { // land mask from the app's own world map shapes -> evenly spaced dots (made once)
+    if (LAND) return LAND;
+    var WD = window.SC_WORLD, c = document.createElement("canvas"), sc = 0.6; c.width = Math.round(WD.W * sc); c.height = Math.round(WD.H * sc);
+    var x = c.getContext("2d"); x.scale(sc, sc); x.fillStyle = "#fff";
+    WD.countries.forEach(function (k) { try { x.fill(new Path2D(k.d)); } catch (e) {} });
+    var img = x.getImageData(0, 0, c.width, c.height).data, out = [];
+    function ym(lat) { return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * Math.PI / 180)); }
+    for (var la = -56; la <= 80; la += 1.9) {
+      var st = 1.9 / Math.max(0.2, Math.cos(rad(la)));
+      for (var lo = -180; lo < 180; lo += st) {
+        var px = Math.round((lo + 180) * WD.W / 360 * sc), py = Math.round(WD.S * (WD.Y0 - ym(la)) * sc);
+        if (px >= 0 && py >= 0 && px < c.width && py < c.height && img[(py * c.width + px) * 4 + 3] > 100) out.push([rad(lo), rad(la)]);
+      }
+    }
+    return (LAND = out);
   }
+  function network() { // country -> country links from all chains (real data) + company count per country
+    if (NET) return NET;
+    var WD = window.SC_WORLD, C = {}, cnt = {}, ar = {}, ids = {};
+    function ym(lat) { return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * Math.PI / 180)); }
+    function inv(x, y) { var m = WD.Y0 - y / WD.S; return [x * 360 / WD.W - 180, (Math.atan(Math.exp(m / 1.25)) - Math.PI / 4) / 0.4 * 180 / Math.PI]; }
+    WD.countries.forEach(function (k) { if (k.lx != null) { var ll = inv(k.lx, k.ly); C[k.a2] = [rad(ll[0]), rad(ll[1])]; } });
+    Object.keys(D).forEach(function (cid) {
+      var ch = D[cid], by = {}; (ch.nodes || []).forEach(function (n) { by[n.id] = n; if (!ids[n.id]) { ids[n.id] = 1; if (C[n.c]) cnt[n.c] = (cnt[n.c] || 0) + 1; } });
+      (ch.nodes || []).forEach(function (n) { (n.needs || []).forEach(function (p) { var a = by[p]; if (a && a.c !== n.c && C[a.c] && C[n.c]) { var k = a.c + ">" + n.c; ar[k] = (ar[k] || 0) + 1; } }); });
+    });
+    var arcs = Object.keys(ar).sort(function (a, b) { return ar[b] - ar[a]; }).slice(0, 40).map(function (k) { var p = k.split(">"); return { a: p[0], b: p[1], n: ar[k] }; });
+    return (NET = { C: C, cnt: cnt, arcs: arcs, nCo: Object.keys(ids).length, nCt: Object.keys(cnt).length });
+  }
+  function stop() {
+    timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0;
+    $$("#chainsList .chainCard").forEach(function (c) { c.classList.remove("chPre", "chFly"); c.style.removeProperty("--fx"); c.style.removeProperty("--fy"); c.style.removeProperty("--fd"); });
+    document.body.classList.remove("chxRun");
+    if (ov) { var o = ov; ov = null; o.classList.add("out"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 500); }
+  }
+  function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
+  function easeIn(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * t; }
   function intro() {
     stop();
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var host = $("#chains"), W = innerWidth, H = innerHeight, cx = W / 2, cy = H * 0.46, R = Math.min(W, H) * 0.13;
-    var cards = $$("#chainsList .chainCard").filter(function (c) { var r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < H - 60; });
-    if (!cards.length) return;
-    var all = $$("#chainsList .chainCard"); all.forEach(function (c) { c.classList.add("chPre"); });
-    var nCh = all.length, ids = {}; Object.keys(D).forEach(function (k) { (D[k].nodes || []).forEach(function (n) { ids[n.id] = 1; }); });
-    var nCo = Object.keys(ids).length;
-    var ns = "http://www.w3.org/2000/svg", s = '<svg class="chxSvg" viewBox="0 0 ' + W + " " + H + '" xmlns="' + ns + '"><defs>' +
-      '<radialGradient id="chxGlow"><stop offset="0" stop-color="#B9F12F" stop-opacity=".55"/><stop offset=".45" stop-color="#B9F12F" stop-opacity=".12"/><stop offset="1" stop-color="#B9F12F" stop-opacity="0"/></radialGradient></defs>' +
-      '<circle class="chxHalo" cx="' + cx + '" cy="' + cy + '" r="' + R * 2.6 + '" fill="url(#chxGlow)"/><g class="chxGlobe" style="transform-origin:' + cx + "px " + cy + 'px">';
-    s += '<circle class="chxRing" cx="' + cx + '" cy="' + cy + '" r="' + R + '" pathLength="1"/>';
-    for (var i = 1; i <= 5; i++) { var rx = R * Math.abs(Math.cos(i * Math.PI / 6)); s += '<ellipse class="chxMer" style="--i:' + i + '" cx="' + cx + '" cy="' + cy + '" rx="' + rx.toFixed(1) + '" ry="' + R + '" pathLength="1"/>'; }
-    for (var j = -2; j <= 2; j++) { if (!j) continue; var y = cy + R * j / 3, hw = Math.sqrt(R * R - Math.pow(R * j / 3, 2)); s += '<ellipse class="chxLat" style="--i:' + (j + 3) + '" cx="' + cx + '" cy="' + y.toFixed(1) + '" rx="' + hw.toFixed(1) + '" ry="' + (hw * 0.16).toFixed(1) + '" pathLength="1"/>'; }
-    s += '<ellipse class="chxLat" style="--i:3" cx="' + cx + '" cy="' + cy + '" rx="' + R + '" ry="' + (R * 0.16).toFixed(1) + '" pathLength="1"/>';
-    s += '</g><g class="chxLines">';
-    var t0 = 950, lines = [];
-    cards.forEach(function (c, k) {
-      var r = c.getBoundingClientRect(), tx = r.left + 46, ty = r.top + 44, dx = tx - cx, dy = ty - cy, dist = Math.hypot(dx, dy);
-      var sx = cx + dx / dist * R, sy = cy + dy / dist * R, mx = (sx + tx) / 2 + dy * 0.12, my = (sy + ty) / 2 - dx * 0.12;
-      var delay = t0 + k * 55 + dist * 0.35, dur = 420 + dist * 0.25;
-      lines.push({ c: c, at: delay + dur });
-      s += '<path class="chxLine" pathLength="1" style="animation-delay:' + delay + "ms;animation-duration:" + dur + 'ms" d="M' + sx.toFixed(1) + " " + sy.toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1) + '"/>' +
-        '<path class="chxComet" pathLength="1" style="animation-delay:' + delay + "ms;animation-duration:" + dur + 'ms" d="M' + sx.toFixed(1) + " " + sy.toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1) + '"/><circle class="chxDot" cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="5" style="animation-delay:' + (delay + dur) + 'ms"/>';
-    });
-    s += "</g></svg>";
+    var all = $$("#chainsList .chainCard"); if (!all.length || !window.SC_WORLD) return;
+    var L = landDots(), N = network(), W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    all.forEach(function (c) { c.classList.add("chPre"); });
+    document.body.classList.add("chxRun");
     ov = document.createElement("div"); ov.id = "chxIntro";
-    ov.innerHTML = s + '<div class="chxTxt" style="top:' + (cy + R + 34) + 'px"><b>' + nCh + ' supply chains</b><span>' + nCo.toLocaleString("en-IN") + " companies linked</span></div>";
-    host.appendChild(ov);
-    ov.addEventListener("pointerdown", function (e) { e.stopPropagation(); stop(); }, true);
-    whoosh(1.1, 300, 2400, 0.05);
-    timers.push(setTimeout(sfxPowerOn, 700));
-    lines.forEach(function (l, k) { timers.push(setTimeout(function () { l.c.classList.remove("chPre"); l.c.classList.add("chOn"); sfxBlip(k); setTimeout(function () { l.c.classList.remove("chOn"); }, 900); }, l.at)); });
-    var end = Math.max.apply(null, lines.map(function (l) { return l.at; }));
-    timers.push(setTimeout(function () { $$("#chainsList .chainCard.chPre").forEach(function (c) { c.classList.remove("chPre"); }); ov && ov.classList.add("shrink"); }, end + 150));
-    timers.push(setTimeout(stop, end + 700));
+    ov.innerHTML = '<canvas></canvas><div class="chxTxt"><span class="chxK">Supply chain network</span><b><em data-n="' + all.length + '">0</em> chains</b><i><em data-n="' + N.nCo + '">0</em> companies · <em data-n="' + N.nCt + '">0</em> countries</i></div><div class="chxFlash"></div>';
+    $("#chains").appendChild(ov);
+    var cv = $("canvas", ov), x = cv.getContext("2d"); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+    ov.addEventListener("pointerdown", function (e) { e.stopPropagation(); e.preventDefault(); finish(true); }, true);
+    var stars = []; for (var i = 0; i < 220; i++) stars.push([Math.random() * W, Math.random() * H, Math.random() * 1.3 + 0.2, Math.random() * 6]);
+    var cx = W / 2, cy = H * 0.47, R0 = Math.min(W, H) * 0.3, tilt = rad(-18), T0 = performance.now(), DIVE = 2900, END = 3600, flown = false;
+    // arcs: start times + great-circle points
+    function v3(ll) { return [Math.cos(ll[1]) * Math.sin(ll[0]), Math.sin(ll[1]), Math.cos(ll[1]) * Math.cos(ll[0])]; }
+    var arcs = N.arcs.map(function (a, k) {
+      var A = v3(N.C[a.a]), B = v3(N.C[a.b]), dot = Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])), om = Math.acos(dot), pts = [];
+      for (var s = 0; s <= 36; s++) { var t = s / 36, f1 = Math.sin((1 - t) * om) / Math.sin(om || 1e-6), f2 = Math.sin(t * om) / Math.sin(om || 1e-6), h = 1 + (0.06 + om * 0.16) * Math.sin(Math.PI * t);
+        pts.push([(A[0] * f1 + B[0] * f2) * h, (A[1] * f1 + B[1] * f2) * h, (A[2] * f1 + B[2] * f2) * h]); }
+      return { pts: pts, t0: 450 + k * 48, dur: 850 + om * 260, w: Math.min(2.6, 0.9 + a.n * 0.12), b: a.b, done: false };
+    });
+    var hubs = Object.keys(N.cnt).map(function (c) { return { c: c, v: v3(N.C[c]), n: N.cnt[c], hit: 0 }; }), HB = {}; hubs.forEach(function (h) { HB[h.c] = h; });
+    whoosh(1.6, 180, 1400, 0.045); timers.push(setTimeout(sfxPowerOn, 500));
+    var txt = $(".chxTxt", ov), nums = $$("em[data-n]", ov);
+    function frame(now) {
+      var t = now - T0; raf = requestAnimationFrame(frame);
+      var intro = ease(t / 1100), dive = easeIn((t - DIVE) / 650), scale = (0.72 + 0.28 * intro) * (1 + dive * 7), R = R0 * scale, fade = 1 - Math.max(0, (t - DIVE - 250) / 400);
+      var rot = rad(78) - t * 0.00011 * Math.PI; // Asia first, turning slowly east -> west
+      x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+      // stars (drift a little, then streak during the dive)
+      x.globalCompositeOperation = "lighter";
+      stars.forEach(function (s) { var tw = 0.5 + 0.5 * Math.sin(t / 600 + s[3]), dx = (s[0] - cx) * dive * 0.6, dy = (s[1] - cy) * dive * 0.6; x.fillStyle = "rgba(255,255,255," + (0.15 + 0.35 * tw) * Math.min(1, t / 500) * fade + ")"; x.fillRect(s[0] + dx, s[1] + dy, s[2] * (1 + dive * 4), s[2] * (1 + dive * 4)); });
+      // atmosphere glow
+      var g = x.createRadialGradient(cx, cy, R * 0.8, cx, cy, R * 1.35); g.addColorStop(0, "rgba(185,241,47,0)"); g.addColorStop(0.25, "rgba(185,241,47," + 0.16 * intro * fade + ")"); g.addColorStop(1, "rgba(185,241,47,0)");
+      x.fillStyle = g; x.fillRect(cx - R * 1.5, cy - R * 1.5, R * 3, R * 3);
+      var core = x.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R); core.addColorStop(0, "rgba(40,60,20," + 0.55 * intro * fade + ")"); core.addColorStop(1, "rgba(5,8,3," + 0.7 * intro * fade + ")");
+      x.globalCompositeOperation = "source-over"; x.fillStyle = core; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill();
+      x.globalCompositeOperation = "lighter";
+      var ct = Math.cos(tilt), st2 = Math.sin(tilt), cr = Math.cos(rot), sr = Math.sin(rot);
+      function P(v) { var X = v[0] * cr - v[2] * sr, Z = v[0] * sr + v[2] * cr, Y = v[1]; var Y2 = Y * ct - Z * st2, Z2 = Y * st2 + Z * ct; return [cx + X * R, cy - Y2 * R, Z2]; }
+      // land dots
+      var reveal = Math.min(1, t / 900);
+      for (var i = 0; i < L.length; i++) {
+        var ll = L[i], cl = Math.cos(ll[1]), q = P([cl * Math.sin(ll[0]), Math.sin(ll[1]), cl * Math.cos(ll[0])]);
+        if (q[2] < 0) continue; var a = (0.18 + 0.62 * q[2]) * fade * Math.min(1, reveal * 1.6 - (1 - q[2]) * 0.6); if (a <= 0.01) continue;
+        x.fillStyle = "rgba(185,241,47," + a.toFixed(3) + ")"; var r = (0.7 + q[2] * 0.9) * Math.max(1, scale * 0.9); x.fillRect(q[0] - r / 2, q[1] - r / 2, r, r);
+      }
+      // arcs with a bright travelling head
+      arcs.forEach(function (A) {
+        var p = (t - A.t0) / A.dur; if (p <= 0) return; var tail = Math.max(0, (t - A.t0 - A.dur - 500) / 900), pe = Math.min(1, ease(p)), ps = Math.min(1, tail);
+        var n = A.pts.length - 1, i0 = Math.floor(ps * n), i1 = Math.ceil(pe * n);
+        x.lineWidth = A.w * Math.max(1, scale * 0.7); x.strokeStyle = "rgba(205,255,90," + (0.55 * fade) + ")"; x.beginPath(); var on = false;
+        for (var j = i0; j <= i1; j++) { var q = P(A.pts[j]), hid = q[2] < 0 && Math.hypot(q[0] - cx, q[1] - cy) < R; if (hid) { on = false; continue; } if (!on) { x.moveTo(q[0], q[1]); on = true; } else x.lineTo(q[0], q[1]); }
+        x.stroke();
+        if (p < 1) { var h = P(A.pts[i1]); if (!(h[2] < 0 && Math.hypot(h[0] - cx, h[1] - cy) < R)) { var hg = x.createRadialGradient(h[0], h[1], 0, h[0], h[1], 10); hg.addColorStop(0, "rgba(245,255,215," + fade + ")"); hg.addColorStop(1, "rgba(185,241,47,0)"); x.fillStyle = hg; x.fillRect(h[0] - 10, h[1] - 10, 20, 20); } }
+        else if (!A.done) { A.done = true; if (HB[A.b]) HB[A.b].hit = t; sfxBlip(arcs.indexOf(A)); }
+      });
+      // country hubs (size = companies in the chains)
+      hubs.forEach(function (hb) { var q = P(hb.v); if (q[2] < 0.05) return; var base = Math.min(7, 1.6 + Math.sqrt(hb.n) * 0.7) * Math.max(1, scale * 0.8), k = hb.hit ? Math.max(0, 1 - (t - hb.hit) / 700) : 0;
+        x.fillStyle = "rgba(235,255,190," + (0.5 + 0.5 * q[2]) * fade * intro + ")"; x.beginPath(); x.arc(q[0], q[1], base * 0.55, 0, 7); x.fill();
+        if (k > 0) { x.strokeStyle = "rgba(185,241,47," + k * fade + ")"; x.lineWidth = 1.5; x.beginPath(); x.arc(q[0], q[1], base + (1 - k) * 18, 0, 7); x.stroke(); } });
+      x.globalCompositeOperation = "source-over";
+      // counters
+      var cu = ease((t - 300) / 1600); nums.forEach(function (e) { e.textContent = Math.round(+e.dataset.n * cu).toLocaleString("en-IN"); });
+      if (t > DIVE && !txt.classList.contains("gone")) { txt.classList.add("gone"); whoosh(0.8, 2600, 160, 0.06); tone(90, 0.7, 0.08, 0.25, "sine", 40); }
+      if (t > DIVE + 420 && !flown) { flown = true; fly(); }
+      if (t > END + 600) finish(false);
+    }
+    function fly() { // flash + cards fly out of the centre
+      ov.classList.add("flash"); sfxPowerOn();
+      var cards = all.filter(function (c) { var r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < H; });
+      all.forEach(function (c) { if (cards.indexOf(c) < 0) c.classList.remove("chPre"); });
+      cards.forEach(function (c, k) {
+        var r = c.getBoundingClientRect(), dx = W / 2 - (r.left + r.width / 2), dy = H * 0.47 - (r.top + r.height / 2), d = Math.hypot(dx, dy);
+        c.style.setProperty("--fx", dx.toFixed(0) + "px"); c.style.setProperty("--fy", dy.toFixed(0) + "px"); c.style.setProperty("--fd", Math.round(d * 0.35 + k * 18) + "ms");
+        c.classList.remove("chPre"); c.classList.add("chFly");
+      });
+      timers.push(setTimeout(function () { cards.forEach(function (c) { c.classList.remove("chFly"); c.style.removeProperty("--fx"); c.style.removeProperty("--fy"); c.style.removeProperty("--fd"); }); }, 1800));
+    }
+    function finish(skip) {
+      if (!ov) return; cancelAnimationFrame(raf); raf = 0;
+      if (skip) { timers.forEach(clearTimeout); timers = []; all.forEach(function (c) { c.classList.remove("chPre", "chFly"); }); }
+      else if (!flown) { flown = true; fly(); }
+      document.body.classList.remove("chxRun");
+      var o = ov; ov = null; o.classList.add("out"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 500);
+    }
+    raf = requestAnimationFrame(frame);
   }
   return { intro: intro, stop: stop };
 })();
@@ -910,6 +995,70 @@ var CV = (function () {
   var st = { chain: null, view: "tree", sel: null, pos: {}, bounds: null, t: { x: 0, y: 0, k: 1 }, wi: null };
   var NW = 210, NH = 80, GX = 26, PER = 9;
   var api = { chain: null };
+  /* ---- Cinematic motion inside a chain (Amey, 6 Dec 2026) ----
+     Goods = glowing comets with light trails drawn on a canvas over the links (supplier -> buyer), following pan/zoom.
+     Selected company: only its own links glow. What-if: hit links turn red and fast, the rest go quiet. */
+  var fcv = document.createElement("canvas"); fcv.id = "flowCv"; wrap.appendChild(fcv);
+  var fx = fcv.getContext("2d"), fRaf = 0, fT0 = performance.now(), FDPR = Math.min(2, window.devicePixelRatio || 1);
+  var RMQ = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function mkLink(le, d, a, b) {
+    var P = (d.match(/-?\d+(?:\.\d+)?(?:e-?\d+)?/g) || []).map(Number), L = 0, px = P[0], py = P[1];
+    for (var i = 1; i <= 12; i++) { var q = bz({ P: P }, i / 12); L += Math.hypot(q[0] - px, q[1] - py); px = q[0]; py = q[1]; }
+    return { el: le, a: a, b: b, P: P, len: L, ph: Math.random(), n: Math.max(1, Math.round(L / 420)) };
+  }
+  function bz(l, t) {
+    var P = l.P, u = 1 - t;
+    if (P.length >= 8) return [u * u * u * P[0] + 3 * u * u * t * P[2] + 3 * u * t * t * P[4] + t * t * t * P[6], u * u * u * P[1] + 3 * u * u * t * P[3] + 3 * u * t * t * P[5] + t * t * t * P[7]];
+    return [u * u * P[0] + 2 * u * t * P[2] + t * t * P[4], u * u * P[1] + 2 * u * t * P[3] + t * t * P[5]];
+  }
+  function fSize() { var w = wrap.clientWidth, h = wrap.clientHeight; if (fcv.width !== Math.round(w * FDPR) || fcv.height !== Math.round(h * FDPR)) { fcv.width = Math.round(w * FDPR); fcv.height = Math.round(h * FDPR); fcv.style.width = w + "px"; fcv.style.height = h + "px"; } }
+  function flowLoop(now) {
+    fRaf = 0;
+    if (!st.chain || $("#chainView").classList.contains("hide") || document.hidden) return;
+    fRaf = requestAnimationFrame(flowLoop);
+    fSize(); var k = st.t.k; fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, fcv.width, fcv.height);
+    if (scene.classList.contains("boot") || !st.links) return;
+    fx.setTransform(FDPR * k, 0, 0, FDPR * k, FDPR * st.t.x, FDPR * st.t.y); fx.globalCompositeOperation = "lighter";
+    var dim = scene.classList.contains("dim"), wi = scene.classList.contains("wi"), t = (now - fT0) / 1000, rr = Math.max(3.4, 2 / k);
+    st.links.forEach(function (l) {
+      var hit = wi && l.el.classList.contains("hit"), hl = dim && l.el.classList.contains("hl");
+      if ((dim && !hl) || (wi && !hit)) return;
+      var col = hit ? "255,86,70" : "195,250,70", sp = (hit ? 520 : hl ? 260 : 150) / Math.max(120, l.len), big = hit || hl ? 1.35 : 1;
+      for (var c = 0; c < l.n; c++) {
+        var u = (t * sp + l.ph + c / l.n) % 1;
+        for (var j = 7; j >= 0; j--) { // trail: older points are smaller and fainter
+          var uu = u - j * 0.022 * (240 / Math.max(160, l.len)) * (hit ? 1.6 : 1); if (uu < 0) continue;
+          var q = bz(l, uu), a = (j ? 0.28 * (1 - j / 8) : 0.95) * (wi && !hit ? 0.2 : 1), r = rr * big * (j ? 1 - j / 10 : 1.15);
+          fx.fillStyle = "rgba(" + (j ? col : "245,255,225") + "," + a.toFixed(3) + ")"; fx.beginPath(); fx.arc(q[0], q[1], r, 0, 6.283); fx.fill();
+        }
+        var hq = bz(l, u), g = fx.createRadialGradient(hq[0], hq[1], 0, hq[0], hq[1], rr * 4 * big); g.addColorStop(0, "rgba(" + col + ",.3)"); g.addColorStop(1, "rgba(" + col + ",0)");
+        fx.fillStyle = g; fx.fillRect(hq[0] - rr * 4 * big, hq[1] - rr * 4 * big, rr * 8 * big, rr * 8 * big);
+      }
+    });
+    fx.globalCompositeOperation = "source-over";
+  }
+  function flowsOn() { if (RMQ) return; if (!fRaf) fRaf = requestAnimationFrame(flowLoop); }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && st.chain) flowsOn(); });
+  /* 3D swing: the chain starts tilted like a city seen from a plane, then the camera rises to look straight down */
+  function swing() {
+    if (RMQ) return; var els = [svg, fcv];
+    els.forEach(function (e) { e.classList.remove("cineGo"); e.classList.add("cine"); }); void wrap.getBoundingClientRect();
+    requestAnimationFrame(function () { els.forEach(function (e) { e.classList.add("cineGo"); e.classList.remove("cine"); }); });
+    setTimeout(function () { els.forEach(function (e) { e.classList.remove("cineGo"); }); }, 1900);
+  }
+  /* camera: frame a set of companies (used to follow the What-if wave) */
+  function frameIds(ids, ms, kmax) {
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; ids.forEach(function (id) { var p = st.pos[id]; if (!p) return; x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x + p.w); y1 = Math.max(y1, p.y + p.h); });
+    if (x0 > x1) return; var a = area(), pad = 160, k = Math.min(kmax || 1.05, Math.min(a.w / (x1 - x0 + pad * 2), a.h / (y1 - y0 + pad * 2)));
+    animT({ k: k, x: a.x + a.w / 2 - (x0 + x1) / 2 * k, y: a.y + a.h / 2 - (y0 + y1) / 2 * k }, ms || 700);
+  }
+  /* live impact counter (glass panel, bottom-left) */
+  function hud(on) {
+    var h = $("#wiHud"); if (!on) { if (h) h.parentNode.removeChild(h); return; }
+    if (!h) { h = document.createElement("div"); h.id = "wiHud"; $("#chainView").appendChild(h); }
+    h.innerHTML = '<span class="k">Impact</span><div class="r"><b id="hudHit">0</b><span>companies hit</span></div><div class="r"><b id="hudBig">0</b><span>big hits</span></div><div class="r g"><b id="hudGain">0</b><span>may gain</span></div><div class="bar"><i id="hudBar"></i></div>';
+  }
+  function hudSet(id, v) { var e = $("#" + id); if (e) { e.textContent = v; e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); } }
 
   function layoutTree(ch) {
     var pos = {}, labels = [], y = 0, rowW = PER * NW + (PER - 1) * GX;
@@ -944,7 +1093,7 @@ var CV = (function () {
   function render() {
     var ch = st.chain; scene.innerHTML = ""; scene.classList.remove("dim");
     var L = st.view === "tree" ? layoutTree(ch) : layoutSpider(ch); st.pos = L.pos; st.bounds = L.bounds;
-    var gBg = el("g", {}, scene), gLink = el("g", {}, scene), gFlow = el("g", { "class": "flows" }, scene), gNode = el("g", {}, scene); st.gFx = el("g", { "class": "fx" }, scene);
+    var gBg = el("g", {}, scene), gLink = el("g", {}, scene), gNode = el("g", {}, scene); st.gFx = el("g", { "class": "fx" }, scene); st.links = [];
     var LVI = {}, cnt = {}; ch.levels.forEach(function (lv, i) { LVI[lv.id] = i; }); // level order -> power-on delay (110 ms per level)
     if (st.view === "tree") {
       L.labels.forEach(function (lb) {
@@ -972,8 +1121,8 @@ var CV = (function () {
           var p1 = [a.x + a.w / 2, a.y + a.h / 2], p2 = [b.x + b.w / 2, b.y + b.h / 2], mx = (p1[0] + p2[0]) / 2 * 0.82, my2 = (p1[1] + p2[1]) / 2 * 0.82;
           d = "M" + p1[0] + " " + p1[1] + " Q" + mx + " " + my2 + " " + p2[0] + " " + p2[1];
         }
-        el("path", { d: d, "class": "link", "data-a": pid, "data-b": n.id, pathLength: 1, style: "--d:" + (LVI[n.lv] * 110 + 120) + "ms" }, gLink);
-        el("path", { d: d, "class": "flow", "data-a": pid, "data-b": n.id, style: "animation-delay:-" + (Math.random() * 1.8).toFixed(2) + "s" }, gFlow); // goods moving supplier -> buyer
+        var le = el("path", { d: d, "class": "link", "data-a": pid, "data-b": n.id, pathLength: 1, style: "--d:" + (LVI[n.lv] * 110 + 120) + "ms" }, gLink);
+        st.links.push(mkLink(le, d, pid, n.id)); // goods moving supplier -> buyer (drawn as comets on #flowCv)
       });
     });
     /* nodes */
@@ -1166,7 +1315,7 @@ var CV = (function () {
   function resetWI() {
     st.wi = null; $("#wiBanner").classList.add("hide");
     $$(".node", scene).forEach(function (n) { n.classList.remove("down", "shake", "gain", "src"); }); $$(".link,.flow", scene).forEach(function (l) { l.classList.remove("hit"); }); scene.classList.remove("wi"); if (st.gFx) st.gFx.innerHTML = "";
-    (st.timers || []).forEach(clearTimeout); st.timers = [];
+    (st.timers || []).forEach(clearTimeout); st.timers = []; hud(false);
   }
   function runWhatIf(o, sevKey, label) {
     resetWI(); clearSel();
@@ -1187,23 +1336,25 @@ var CV = (function () {
     var hit = Object.keys(imp).filter(function (id) { return srcs.indexOf(id) < 0 && imp[id] >= 0.15; }).sort(function (a, b) { return ord[a] - ord[b] || imp[b] - imp[a]; });
     var gains = []; srcs.forEach(function (s) { (ch.byId[s].alt || []).forEach(function (a) { if (ch.byId[a] && !(imp[a] >= 0.15) && srcs.indexOf(a) < 0 && gains.indexOf(a) < 0) gains.push(a); }); });
     st.wi = { srcs: srcs, imp: imp, hit: hit, gains: gains, via: via, label: label, sev: sevKey };
-    fit(true);
+    var big0 = hit.filter(function (id) { return imp[id] >= 0.45; }).length, nHit = 0, nBig = 0, maxOrd = 0; hit.forEach(function (id) { maxOrd = Math.max(maxOrd, ord[id]); });
+    frameIds(srcs, 900, 1.35); hud(true);
     var b = $("#wiBanner"); b.innerHTML = icon("bolt", ' width="18" height="18"') + " What if: " + esc(label) + " (" + SEV[sevKey].n + ') <button class="btn" id="wiSum" style="height:30px">Summary</button><button class="btn" id="wiReset" style="height:30px">Reset</button>'; b.classList.remove("hide");
     $("#wiReset").onclick = function () { resetWI(); fit(true); }; $("#wiSum").onclick = function () { summary(); };
     st.timers = [];
     setTimeout(function () {
       srcs.forEach(function (s) { var n = $('.node[data-id="' + s + '"]', scene); if (n) n.classList.add("src", "down"); });
-      scene.classList.add("wi"); sfxBoom(); quake();
+      scene.classList.add("wi"); sfxBoom(); quake(); var fl = document.createElement("div"); fl.className = "wiFlash"; $("#chainView").appendChild(fl); setTimeout(function () { if (fl.parentNode) fl.parentNode.removeChild(fl); }, 1200);
+      for (var od = 1; od <= maxOrd; od++) (function (od) { st.timers.push(setTimeout(function () { frameIds(srcs.concat(hit.filter(function (id) { return ord[id] <= od; })), 600); var bb = $("#hudBar"); if (bb) bb.style.width = Math.round(100 * od / maxOrd) + "%"; }, 380 + od * 420)); })(od);
       var BR = Math.max(st.bounds.w, st.bounds.h) * 0.9; srcs.forEach(function (s) { ringAt(s, "var(--lose)", BR, 1700, 12); ringAt(s, "var(--lose)", BR * 0.8, 1700, 7, 240); ringAt(s, "#FF9A8A", BR * 0.6, 1500, 4, 480); });
       var last = 0;
       hit.forEach(function (id, i) {
         var d = 500 + ord[id] * 420 + i * 45; last = Math.max(last, d);
         st.timers.push(setTimeout(function () {
-          var n = $('.node[data-id="' + id + '"]', scene); if (n) n.classList.add(imp[id] >= 0.45 ? "down" : "shake"); dominoSound(i + 1); ringAt(id, imp[id] >= 0.45 ? "var(--lose)" : "var(--warn)", 170, 750, 5);
+          var n = $('.node[data-id="' + id + '"]', scene); if (n) n.classList.add(imp[id] >= 0.45 ? "down" : "shake"); dominoSound(i + 1); nHit++; hudSet("hudHit", nHit); if (imp[id] >= 0.45) { nBig++; hudSet("hudBig", nBig); } ringAt(id, imp[id] >= 0.45 ? "var(--lose)" : "var(--warn)", 170, 750, 5);
           (via[id] || []).forEach(function (u) { $$('.link[data-a="' + u + '"][data-b="' + id + '"],.flow[data-a="' + u + '"][data-b="' + id + '"]', scene).forEach(function (l) { l.classList.add("hit"); }); });
         }, d));
       });
-      st.timers.push(setTimeout(function () { gains.forEach(function (g, gi) { var n = $('.node[data-id="' + g + '"]', scene); if (n) n.classList.add("gain"); ringAt(g, "var(--win)", 210, 1100, 6, gi * 60); ringAt(g, "var(--win)", 140, 900, 3, 200 + gi * 60); }); if (gains.length) sfxChime(); }, last + 500));
+      st.timers.push(setTimeout(function () { gains.forEach(function (g, gi) { var n = $('.node[data-id="' + g + '"]', scene); if (n) n.classList.add("gain"); ringAt(g, "var(--win)", 210, 1100, 6, gi * 60); ringAt(g, "var(--win)", 140, 900, 3, 200 + gi * 60); }); if (gains.length) sfxChime(); hudSet("hudGain", gains.length); var bb = $("#hudBar"); if (bb) bb.style.width = "100%"; fit(true); }, last + 500));
       st.timers.push(setTimeout(summary, last + 1300));
     }, 650);
   }
@@ -1271,7 +1422,7 @@ var CV = (function () {
     api.chain = st.chain = ch; showTab("chains");
     if (!$("#chainView").classList.contains("hide")) {}
     $("#chains").classList.add("hide"); $("#chainView").classList.remove("hide"); updClean();
-    render(); bar(); boot();
+    render(); bar(); boot(); swing(); flowsOn();
     var usedR = []; ch.nodes.forEach(function (n) { if (usedR.indexOf(n.r) < 0) usedR.push(n.r); });
     $("#roleLegend").innerHTML = usedR.map(function (r) { return '<div class="i"><span class="d" style="background:' + ROLES[r].color + '"></span>' + ROLES[r].name + "</div>"; }).join("") + '<div class="i"><span class="d" style="background:var(--weak)"></span>Weak point</div><div class="i"><span class="d" style="background:var(--accent)"></span>Market share bar</div>';
     $("#roleLegend").classList.add("hide");
@@ -1280,7 +1431,7 @@ var CV = (function () {
     setTimeout(function () { fit(false); if (nodeId) setTimeout(function () { select(nodeId); centerOn(nodeId, 1); }, 120); }, 40);
     location.hash = "chain=" + cid + (nodeId ? "&node=" + nodeId : "");
   }
-  api.open = open; api.resize = function () { if (st.chain) { fit(false); } }; api.askSeverity = askSeverity;
+  api.flows = flowsOn; api.open = open; api.resize = function () { if (st.chain) { fit(false); } }; api.askSeverity = askSeverity;
   api.reclamp = function () { if (st.chain && !$("#chainView").classList.contains("hide")) setTimeout(function () { animT(st.t, 350); }, 320); };
   window.addEventListener("resize", function () { if (st.chain && !$("#chainView").classList.contains("hide")) fit(false); });
   return api;

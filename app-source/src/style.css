@@ -2336,53 +2336,61 @@ html.skin-swiss.swp-lime body{background:#000}
 .lnTopic.lnSmall{padding:14px 16px}.lnTopic.lnSmall b{font-size:15.5px}
 @media (max-width:760px){.lnFeats{grid-template-columns:1fr}.lnFeat{height:120px}.pgHeroT{max-width:82%}#lnFact{width:auto;right:18px}.lnCount{display:none}.pgHero{height:400px}}
 
-/* ================= CHAINS MOTION (Amey, 6 Dec 2026: futuristic, code-made) ================= */
-/* All chains opening film: wire globe -> light lines -> cards power on (tap = skip) */
-#chxIntro{position:fixed;inset:0;z-index:35;transition:opacity .45s ease}
+/* ================= CHAINS MOTION v2 — Cinematic 3D (Amey, 6 Dec 2026) ================= */
+/* All chains opening film: 3D dotted Earth + real country arcs -> dive -> cards fly out (tap = skip) */
+#chxIntro{position:fixed;inset:0;z-index:35;background:radial-gradient(ellipse at 50% 47%,#0A0E06,#000 70%);transition:opacity .5s ease}
+#chxIntro canvas{position:absolute;inset:0}
 #chxIntro.out{opacity:0;pointer-events:none}
-.chxSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.chxRing,.chxMer,.chxLat{fill:none;stroke:#B9F12F;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:cvDraw .9s cubic-bezier(.4,0,.2,1) forwards}
-.chxRing{stroke-width:2.2}
-.chxMer{opacity:.55;animation-delay:calc(var(--i) * 70ms)}
-.chxLat{opacity:.35;animation-delay:calc(180ms + var(--i) * 60ms)}
-.chxGlobe{transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .4s ease;animation:chxPop 1s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes chxPop{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
-.chxHalo{opacity:0;animation:cvIn 1.1s ease .15s forwards}
-.chxLine{fill:none;stroke:#B9F12F;stroke-width:1.4;opacity:.5;stroke-dasharray:1;stroke-dashoffset:1;animation-name:cvDraw;animation-timing-function:cubic-bezier(.5,0,.2,1);animation-fill-mode:forwards}
-.chxComet{fill:none;stroke:#F2FFD0;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:.07 1.3;stroke-dashoffset:.07;opacity:0;animation-name:chxComet;animation-timing-function:cubic-bezier(.5,0,.2,1);animation-fill-mode:forwards}
-@keyframes chxComet{0%{opacity:1;stroke-dashoffset:.07}96%{opacity:1}100%{opacity:0;stroke-dashoffset:-1}}
-.chxDot{fill:#B9F12F;opacity:0;transform-box:fill-box;transform-origin:center;animation:chxDot .6s ease-out forwards}
-@keyframes chxDot{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(3.2)}}
-.chxTxt{position:absolute;left:0;right:0;text-align:center;display:flex;flex-direction:column;gap:6px;opacity:0;animation:chxTxt .8s ease .5s forwards;pointer-events:none}
-.chxTxt b{font-size:26px;letter-spacing:-.02em;color:#F5F5F2}
-.chxTxt span{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#B9F12F}
-@keyframes chxTxt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes chxOut{from{opacity:1}to{opacity:0}}
-#chxIntro.shrink .chxGlobe{transform:scale(.15);opacity:0}
-#chxIntro.shrink .chxHalo,#chxIntro.shrink .chxTxt{animation:chxOut .4s ease forwards}
-#chxIntro.shrink .chxLines{opacity:0;transition:opacity .45s ease}
-.chainCard.chPre{opacity:0;transform:translateY(12px) scale(.96)}
-.chainCard.chOn{animation:chOn .9s cubic-bezier(.2,1.1,.4,1) both}
-@keyframes chOn{0%{opacity:0;transform:translateY(12px) scale(.96);border-color:#B9F12F;box-shadow:0 0 0 1px #B9F12F,0 0 34px rgba(185,241,47,.45)}
-  35%{opacity:1;transform:none;border-color:#B9F12F;box-shadow:0 0 0 1px #B9F12F,0 0 26px rgba(185,241,47,.35)}100%{opacity:1;transform:none}}
+#chxIntro.flash{background:transparent;transition:background .35s ease,opacity .5s ease}
+#chxIntro.flash canvas{opacity:0;transition:opacity .35s ease}
+.chxFlash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 47%,rgba(240,255,200,.95),rgba(185,241,47,.35) 30%,transparent 65%)}
+#chxIntro.flash .chxFlash{animation:chxFlash .7s ease-out forwards}
+@keyframes chxFlash{0%{opacity:0;transform:scale(.6)}20%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.chxTxt{position:absolute;left:clamp(24px,5vw,64px);bottom:clamp(120px,16vh,180px);display:flex;flex-direction:column;gap:8px;pointer-events:none;opacity:0;animation:chxTxt .9s cubic-bezier(.2,.8,.2,1) .35s forwards;transition:opacity .35s ease,transform .5s ease}
+.chxTxt.gone{opacity:0!important;transform:translateY(-10px);animation:none}
+.chxK{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#B9F12F}
+.chxTxt b{font-size:clamp(40px,6vw,76px);line-height:1;font-weight:700;letter-spacing:-.04em;color:#F5F5F2}
+.chxTxt b em,.chxTxt i em{font-style:normal;font-variant-numeric:tabular-nums}
+.chxTxt b em{color:#B9F12F}
+.chxTxt i{font-style:normal;font-size:16px;color:rgba(245,245,242,.72);letter-spacing:.01em}
+@keyframes chxTxt{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.chxRun #searchWrap{opacity:0;pointer-events:none;transition:opacity .3s}
+.chainCard.chPre{opacity:0}
+.chainCard.chFly{animation:chFly 1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--fd,0ms)}
+@keyframes chFly{0%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.12);filter:blur(10px);border-color:#B9F12F;box-shadow:0 0 0 1px #B9F12F,0 0 40px rgba(185,241,47,.6)}
+  30%{opacity:1}60%{filter:none;border-color:#B9F12F;box-shadow:0 0 0 1px #B9F12F,0 0 26px rgba(185,241,47,.35)}100%{opacity:1;transform:none;filter:none}}
 
-/* Inside a chain: power-on, goods flowing supplier -> buyer, What-if shockwave */
+/* Inside a chain: 3D swing, power-on, glowing comets, What-if camera + impact counter */
 @keyframes cvDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes cvIn{from{opacity:0}to{opacity:1}}
+#canvasWrap{background:radial-gradient(ellipse at 50% 35%,rgba(185,241,47,.06),transparent 60%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px) 0 0/30px 30px,#000}
+#flowCv{position:absolute;left:0;top:0;pointer-events:none}
+#chainSvg,#flowCv{transform-origin:50% 62%}
+#chainSvg.cine,#flowCv.cine{transform:perspective(1500px) rotateX(56deg) scale(.78) translateY(6%);opacity:.2}
+#chainSvg.cineGo,#flowCv.cineGo{transition:transform 1.7s cubic-bezier(.2,.75,.15,1),opacity .8s ease}
+.link{stroke:rgba(185,241,47,.16);stroke-width:1.3}
 #scene.boot .lvlBand,#scene.boot .lvlG{animation:cvIn .5s ease both;animation-delay:var(--d,0ms)}
 #scene.boot .link{stroke-dasharray:1;animation:cvDraw .7s ease-out both;animation-delay:var(--d,0ms)}
 #scene.boot .node{animation:cvIn .45s ease both;animation-delay:var(--d,0ms)}
 #scene.boot .node .box{animation:cvBox 1s ease both;animation-delay:var(--d,0ms)}
 @keyframes cvBox{0%{stroke:#B9F12F;stroke-width:3}}
-#scene.boot .flows{opacity:0}
-.flows{transition:opacity .6s ease}
-.flow{fill:none;stroke:var(--accent);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:.1 46;opacity:.7;pointer-events:none;animation:cvFlow 1.8s linear infinite}
-@keyframes cvFlow{from{stroke-dashoffset:46.1}to{stroke-dashoffset:0}}
-.dim .flow:not(.hl){opacity:0}
-.flow.hl{opacity:1;stroke-width:6;animation-duration:1.2s}
-#scene.wi .flow:not(.hit){opacity:.06}
-.flow.hit{stroke:var(--lose);opacity:1;stroke-width:6;animation-duration:.75s}
+#scene.wi .link:not(.hit){opacity:.35}
 .fxRing{fill:none;pointer-events:none}
 #chainSvg.quake{animation:quake .55s cubic-bezier(.36,.07,.19,.97)}
 @keyframes quake{10%,90%{transform:translate(-1px,0)}20%,80%{transform:translate(3px,1px)}30%,50%,70%{transform:translate(-5px,-1px)}40%,60%{transform:translate(5px,1px)}}
-@media (prefers-reduced-motion:reduce){.flow{animation:none;opacity:.35}#chainSvg.quake{animation:none}}
+.wiFlash{position:absolute;inset:0;z-index:9;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,60,40,.0),rgba(255,40,30,.28) 75%);animation:wiFlash 1.1s ease-out forwards}
+@keyframes wiFlash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+#wiHud{position:absolute;left:16px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px);z-index:12;min-width:190px;padding:14px 16px 12px;border-radius:20px;color:#F5F5F2;
+  background:rgba(40,8,6,.45);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:inset 0 1px .5px rgba(255,255,255,.4),0 0 0 .5px rgba(255,120,100,.35),0 16px 40px rgba(0,0,0,.5);animation:hudIn .5s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes hudIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+#wiHud .k{display:block;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#FF8A78;margin-bottom:8px}
+#wiHud .r{display:flex;align-items:baseline;gap:8px;margin:2px 0}
+#wiHud .r b{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:36px;color:#FF6B55}
+#wiHud .r.g b{color:#5CE08A}
+#wiHud .r span{font-size:13px;color:rgba(245,245,242,.75)}
+#wiHud b.pop{animation:hudPop .35s ease}
+@keyframes hudPop{0%{transform:scale(1.35)}100%{transform:none}}
+#wiHud .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}
+#wiHud .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF6B55,#FFB35C);transition:width .4s ease}
+@media (prefers-reduced-motion:reduce){#chainSvg.quake{animation:none}.wiFlash{display:none}}
