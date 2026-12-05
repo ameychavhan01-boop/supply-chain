@@ -2336,7 +2336,7 @@ html.skin-swiss.swp-lime body{background:#000}
 .lnTopic.lnSmall{padding:14px 16px}.lnTopic.lnSmall b{font-size:15.5px}
 @media (max-width:760px){.lnFeats{grid-template-columns:1fr}.lnFeat{height:120px}.pgHeroT{max-width:82%}#lnFact{width:auto;right:18px}.lnCount{display:none}.pgHero{height:400px}}
 
-/* ================= CHAINS MOTION v2 — Cinematic 3D (Amey, 6 Dec 2026) ================= */
+/* ================= CHAINS MOTION v2 — Cinematic 3D (Amey, 6 Dec 2026) — runs ONLY in the Futuristic chains look ================= */
 /* All chains opening film: 3D dotted Earth + real country arcs -> dive -> cards fly out (tap = skip) */
 #chxIntro{position:fixed;inset:0;z-index:35;background:radial-gradient(ellipse at 50% 47%,#0A0E06,#000 70%);transition:opacity .5s ease}
 #chxIntro canvas{position:absolute;inset:0}
@@ -2363,12 +2363,10 @@ body.chxRun #searchWrap{opacity:0;pointer-events:none;transition:opacity .3s}
 /* Inside a chain: 3D swing, power-on, glowing comets, What-if camera + impact counter */
 @keyframes cvDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes cvIn{from{opacity:0}to{opacity:1}}
-#canvasWrap{background:radial-gradient(ellipse at 50% 35%,rgba(185,241,47,.06),transparent 60%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px) 0 0/30px 30px,#000}
 #flowCv{position:absolute;left:0;top:0;pointer-events:none}
 #chainSvg,#flowCv{transform-origin:50% 62%}
 #chainSvg.cine,#flowCv.cine{transform:perspective(1500px) rotateX(56deg) scale(.78) translateY(6%);opacity:.2}
 #chainSvg.cineGo,#flowCv.cineGo{transition:transform 1.7s cubic-bezier(.2,.75,.15,1),opacity .8s ease}
-.link{stroke:rgba(185,241,47,.16);stroke-width:1.3}
 #scene.boot .lvlBand,#scene.boot .lvlG{animation:cvIn .5s ease both;animation-delay:var(--d,0ms)}
 #scene.boot .link{stroke-dasharray:1;animation:cvDraw .7s ease-out both;animation-delay:var(--d,0ms)}
 #scene.boot .node{animation:cvIn .45s ease both;animation-delay:var(--d,0ms)}
@@ -2394,3 +2392,127 @@ body.chxRun #searchWrap{opacity:0;pointer-events:none;transition:opacity .3s}
 #wiHud .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}
 #wiHud .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF6B55,#FFB35C);transition:width .4s ease}
 @media (prefers-reduced-motion:reduce){#chainSvg.quake{animation:none}.wiFlash{display:none}}
+
+/* ================= CHAINS LOOK: FUTURISTIC (Settings › Chains look; Amey, 6 Dec 2026) =================
+   html.ch-fut is set by applyTheme when ST.set.chLook = "future". Changes ONLY the chains section (All chains + inside a chain).
+   Classic (default) = the rules above, untouched. Base rules use :where(html.ch-fut) so the What-if / select colours still win. */
+html.ch-fut{--mono:ui-monospace,"SF Mono","SFMono-Regular",Menlo,Consolas,monospace;--fl:#B9F12F;--fl2:rgba(185,241,47,.35);--fr:#FF5A46}
+html:not(.ch-fut) #flowCv{display:none}
+/* HUD corner brackets (cards, header, side panel) */
+.cfBrk,html.ch-fut body.inChain .side::before{position:absolute;inset:5px;pointer-events:none;--bc:rgba(185,241,47,.75);--bl:12px;
+  background:linear-gradient(var(--bc),var(--bc)) 0 0/var(--bl) 1.5px,linear-gradient(var(--bc),var(--bc)) 0 0/1.5px var(--bl),
+  linear-gradient(var(--bc),var(--bc)) 100% 0/var(--bl) 1.5px,linear-gradient(var(--bc),var(--bc)) 100% 0/1.5px var(--bl),
+  linear-gradient(var(--bc),var(--bc)) 0 100%/var(--bl) 1.5px,linear-gradient(var(--bc),var(--bc)) 0 100%/1.5px var(--bl),
+  linear-gradient(var(--bc),var(--bc)) 100% 100%/var(--bl) 1.5px,linear-gradient(var(--bc),var(--bc)) 100% 100%/1.5px var(--bl);background-repeat:no-repeat}
+@keyframes cfBlink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes cfSpin{to{transform:rotate(360deg)}}
+
+/* ---- All chains page ---- */
+html.ch-fut #chains{background:#000}
+html.ch-fut #chains::before{content:"";position:absolute;left:-60%;right:-60%;bottom:-6%;height:58%;pointer-events:none;z-index:0;
+  background:linear-gradient(rgba(185,241,47,.17) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,rgba(185,241,47,.17) 1px,transparent 1px) 0 0/72px 72px;
+  transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 5%,transparent 80%);mask-image:linear-gradient(to top,#000 5%,transparent 80%);animation:cfFloor 5s linear infinite}
+@keyframes cfFloor{to{background-position:0 72px,0 0}}
+html.ch-fut #chains::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 20%,rgba(185,241,47,.07),transparent 55%),radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.75))}
+html.ch-fut #chainsList{position:relative;z-index:1}
+.cfHead{position:relative;display:flex;align-items:center;gap:28px;margin:8px 0 6px;padding:24px 26px;border:1px solid rgba(185,241,47,.22);border-radius:6px;overflow:hidden;
+  background:linear-gradient(120deg,rgba(185,241,47,.08),rgba(0,0,0,.35) 55%),repeating-linear-gradient(90deg,rgba(185,241,47,.035) 0 1px,transparent 1px 28px)}
+.cfL{flex:1;min-width:0;position:relative;z-index:1}
+.cfK{display:flex;align-items:center;gap:10px;font:600 11px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--fl)}
+.cfK .cfV{margin-left:auto;color:#6F7468;letter-spacing:.16em}
+.cfDot{width:7px;height:7px;border-radius:50%;background:var(--fl);box-shadow:0 0 10px var(--fl);animation:cfBlink 1.6s ease-in-out infinite}
+.cfH{font-size:clamp(34px,4.6vw,56px);line-height:1;letter-spacing:-.035em;margin:12px 0 18px;font-weight:700;
+  background:linear-gradient(180deg,#FFFFFF 30%,#B9F12F 140%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cfStats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.cfS{min-width:104px;padding:9px 12px 8px;border:1px solid rgba(185,241,47,.22);border-left:2px solid var(--fl);border-radius:2px;background:rgba(185,241,47,.045)}
+.cfS b{display:block;font:700 24px/1 var(--mono);color:#F5F5F2;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cfS span{display:block;margin-top:6px;font:600 9.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#8A8F84}
+.cfS.r{border-left-color:var(--fr)}
+.cfS.r b{color:#FF7A66}
+html.ch-fut .cfBtn,html.ch-fut #chainBar .btn,html.ch-fut #wiBanner .btn,html.ch-fut body.inChain .side .btn{border-radius:3px;background:rgba(0,0,0,.55);border:1px solid var(--fl2);color:#E9F7C8;
+  font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.ch-fut .cfBtn svg,html.ch-fut #chainBar .btn svg{color:var(--fl)}
+.cfGlobe{position:relative;flex:none;width:210px;height:210px}
+.cfGlobe canvas{position:absolute;inset:0;width:100%;height:100%}
+.cfRet{position:absolute;inset:-4px;border-radius:50%;border:1px dashed rgba(185,241,47,.28);animation:cfSpin 40s linear infinite;pointer-events:none}
+.cfRet.b{inset:14px;border:1px solid transparent;border-top-color:rgba(185,241,47,.6);border-right-color:rgba(185,241,47,.15);animation-duration:6s}
+.cfGrp{display:flex;align-items:center;gap:12px;margin:30px 0 12px}
+.cfGrp .n{font:800 11px/1 var(--mono);color:#000;background:var(--fl);padding:4px 6px;border-radius:2px;box-shadow:0 0 14px rgba(185,241,47,.45)}
+html.ch-fut .cfGrp h2{margin:0;font:700 13px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:#F5F5F2}
+.cfGrp .ln{flex:1;height:1px;background:linear-gradient(90deg,rgba(185,241,47,.55),rgba(185,241,47,0))}
+.cfGrp .c{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#7D8278}
+html.ch-fut .cfCard{padding:14px 16px 12px;gap:10px;min-height:0;border-radius:4px;border:1px solid rgba(185,241,47,.17);
+  background:linear-gradient(160deg,rgba(185,241,47,.075),rgba(6,8,5,.94) 46%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:transform .2s,border-color .2s,box-shadow .2s}
+html.ch-fut .cfCard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(185,241,47,.12) 50%,transparent 62%);
+  transform:translateX(-130%);animation:cfScan 8s ease-in-out infinite;animation-delay:calc(var(--i,0) * .31s)}
+@keyframes cfScan{0%,72%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+html.ch-fut .cfCard:hover,html.ch-fut .cfCard:active{border-color:rgba(185,241,47,.6);box-shadow:0 0 0 1px rgba(185,241,47,.2),0 0 32px rgba(185,241,47,.14)}
+.cfCard .cfBrk{--bl:10px;--bc:rgba(185,241,47,.55)}
+.cfTop{display:flex;align-items:center;gap:8px;font:600 10.5px/1 var(--mono);letter-spacing:.2em;color:#7D8278}
+.cfTop i{width:6px;height:6px;border-radius:50%;background:var(--fl);box-shadow:0 0 8px var(--fl);animation:cfBlink 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.37s)}
+.cfMid{display:flex;align-items:center;gap:12px}
+html.ch-fut .cfCard .ic{flex:none;width:38px;height:38px;border-radius:3px;background:rgba(185,241,47,.06);border:1px solid rgba(185,241,47,.45);box-shadow:inset 0 0 12px rgba(185,241,47,.14)}
+html.ch-fut .cfCard .ic svg{width:21px;height:21px}
+html.ch-fut .cfCard .nm{font-size:16.5px;line-height:1.2;letter-spacing:-.01em}
+.cfMini{display:block;width:100%;height:46px;margin:2px 0}
+.cfMini path{fill:none;stroke:rgba(185,241,47,.2);stroke-width:.6}
+.cfMini path.on{stroke:#DFFF8A;stroke-width:1.2;stroke-dasharray:14 86;animation:cfFlow 2.6s linear infinite}
+@keyframes cfFlow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.cfMini circle{fill:rgba(220,255,160,.8)}
+.cfMini circle.w{fill:var(--fr)}
+.cfSt{display:flex;gap:14px;padding-top:9px;border-top:1px dashed rgba(185,241,47,.16);font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#6F7468}
+.cfSt b{color:#F5F5F2;font-weight:700;margin-right:5px;letter-spacing:.04em;font-size:11.5px}
+.cfSt b.r{color:#FF7A66}
+html.ch-fut .cfCard .star{right:8px;top:6px;width:34px;height:34px;border-radius:3px;background:transparent;border-color:transparent}
+
+/* ---- Inside a chain ---- */
+html.ch-fut #chainView{background:#000}
+html.ch-fut #canvasWrap{background:radial-gradient(ellipse at 50% 35%,rgba(185,241,47,.06),transparent 60%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px) 0 0/30px 30px,#000}
+html.ch-fut #canvasWrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.6))}
+:where(html.ch-fut) .link{stroke:rgba(185,241,47,.16);stroke-width:1.3}
+:where(html.ch-fut) .lvlBand{fill:rgba(185,241,47,.022);stroke:rgba(185,241,47,.24);stroke-width:1.2;stroke-dasharray:2 7}
+:where(html.ch-fut) .lvlLabel{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.16em;fill:var(--fl)}
+:where(html.ch-fut) .node .box{fill:rgba(9,13,6,.94);stroke:rgba(185,241,47,.3);stroke-width:1.2}
+:where(html.ch-fut) .node .brk{fill:none;stroke:var(--fl);stroke-width:2;opacity:.7}
+:where(html.ch-fut) .node .nm{fill:#F5F5F2}
+:where(html.ch-fut) .node .sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;fill:#8E9488}
+:where(html.ch-fut) .node .badge{font-family:var(--mono);font-size:9px;letter-spacing:.12em}
+:where(html.ch-fut) .node .bar0{fill:rgba(185,241,47,.12)}
+:where(html.ch-fut) .node .bar1{fill:var(--fl)}
+:where(html.ch-fut) .node.weakN .box{stroke:var(--fr);stroke-width:1.6}
+:where(html.ch-fut) .node.weakN .brk{stroke:var(--fr);opacity:.95}
+:where(html.ch-fut) .node.weakN .wring{stroke:var(--fr);stroke-width:1.6;stroke-dasharray:6 5}
+:where(html.ch-fut) .node.sel .box{stroke:var(--fl);stroke-width:2.4;filter:drop-shadow(0 0 8px rgba(185,241,47,.55))}
+:where(html.ch-fut) .node.sel .brk{opacity:1;stroke-width:2.6}
+:where(html.ch-fut) .node.down .brk{stroke:var(--lose)}
+:where(html.ch-fut) .node.gain .brk{stroke:var(--win)}
+html.ch-fut #chainBar .title{font:700 17px/1.1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+html.ch-fut #chainBar .title i{display:block;margin-bottom:4px;font:600 9.5px/1 var(--mono);font-style:normal;letter-spacing:.24em;color:var(--fl)}
+html.ch-fut #chainBar .iconbtn,html.ch-fut #zoomBtns .iconbtn{border-radius:3px;border:1px solid var(--fl2);background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.ch-fut #zoomBtns .iconbtn{color:var(--fl)}
+html.ch-fut #chainBar .btn.red{border-color:rgba(255,90,70,.75);color:#FFB3A6;background:rgba(70,8,4,.6);box-shadow:0 0 18px rgba(255,90,70,.22)}
+html.ch-fut #chainBar .btn.red svg{color:#FF7A66}
+html.ch-fut #mini{border-radius:4px;border:1px solid rgba(185,241,47,.4);background:rgba(2,6,1,.78);box-shadow:0 0 26px rgba(185,241,47,.1)}
+html.ch-fut #mini::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(185,241,47,.07) 1px,transparent 1px) 0 0/100% 15px,linear-gradient(90deg,rgba(185,241,47,.07) 1px,transparent 1px) 0 0/15px 100%}
+html.ch-fut #mini::after{content:"";position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(185,241,47,.3),rgba(185,241,47,0) 55deg,transparent);animation:cfSpin 4s linear infinite}
+html.ch-fut #mini .vp{fill:rgba(185,241,47,.1);stroke:var(--fl)}
+html.ch-fut #roleLegend{border-radius:4px;border:1px solid rgba(185,241,47,.3);background:rgba(0,0,0,.75);font:600 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+html.ch-fut #roleLegend .d{border-radius:1px;box-shadow:0 0 6px rgba(255,255,255,.25)}
+html.ch-fut #wiBanner{border-radius:4px;background:rgba(60,5,3,.82);border:1px solid var(--fr);box-shadow:0 0 30px rgba(255,90,70,.35);font:700 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.ch-fut #wiHud{border-radius:6px}
+html.ch-fut #wiHud .k{font-family:var(--mono)}
+html.ch-fut #wiHud .r b{font-family:var(--mono)}
+html.ch-fut body.inChain .side{border-radius:6px;border:1px solid rgba(185,241,47,.3);background:rgba(4,6,3,.95);box-shadow:0 0 44px rgba(185,241,47,.08),var(--shadow)}
+html.ch-fut body.inChain .side::before{content:"";z-index:3;--bc:rgba(185,241,47,.7)}
+html.ch-fut body.inChain .side .hd{border-bottom:1px dashed rgba(185,241,47,.25);background:linear-gradient(180deg,rgba(185,241,47,.07),transparent)}
+html.ch-fut body.inChain .side h3{font:700 10.5px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--fl);margin-top:20px}
+html.ch-fut body.inChain .side .pill,html.ch-fut body.inChain .side .cobtn,html.ch-fut body.inChain .side .iconbtn{border-radius:3px}
+html.ch-fut body.inChain .side .cobtn{border-color:rgba(185,241,47,.2);background:rgba(185,241,47,.04)}
+html.ch-fut body.inChain .side .btn.red{border-color:rgba(255,90,70,.75);color:#FFB3A6;background:rgba(70,8,4,.6)}
+html.ch-fut body.inChain .side .btn.acc{border-color:var(--fl);color:#000;background:var(--fl)}
+html.ch-fut body.inChain .side textarea{border-radius:3px}
+@media (max-width:760px){.cfGlobe{width:120px;height:120px;position:absolute;right:-18px;top:-14px;opacity:.55}.cfHead{padding:20px 18px}.cfS{min-width:0;flex:1 1 40%}.cfK .cfV{display:none}}
+@media (prefers-reduced-motion:reduce){html.ch-fut #chains::before,html.ch-fut .cfCard::after,.cfMini path.on,html.ch-fut #mini::after,.cfRet{animation:none}}

@@ -25,7 +25,7 @@ Object.keys(D).forEach(function (cid) {
 
 /* ---------------- Storage ---------------- */
 var KEY = "sc_v1";
-function defaults() { return { stars: { chains: [], companies: [] }, folders: [], notes: [], risks: [], set: { theme: "midnight", mode: "dark", bg: "#0B1020", accent: "#F5B83D", sound: true, view: "tree" }, lastBackup: 0, installed: Date.now(), lastUpdateAck: Date.now(), backupSnooze: 0 }; }
+function defaults() { return { stars: { chains: [], companies: [] }, folders: [], notes: [], risks: [], set: { theme: "midnight", mode: "dark", bg: "#0B1020", accent: "#F5B83D", sound: true, view: "tree", chLook: "classic" }, lastBackup: 0, installed: Date.now(), lastUpdateAck: Date.now(), backupSnooze: 0 }; }
 var ST;
 try { ST = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { ST = defaults(); }
 (function fill(d, s) { for (var k in d) { if (s[k] === undefined) s[k] = d[k]; else if (d[k] && typeof d[k] === "object" && !Array.isArray(d[k])) fill(d[k], s[k]); } })(defaults(), ST);
@@ -129,9 +129,10 @@ function closeSide() { side.classList.remove("open"); document.body.classList.re
    The other themes, Light mode and Swiss colour sets were removed from Settings; their CSS is still in style.css, unused. */
 var THEME = { bg: "#000000", accent: "#B9F12F", ink: "#0B0B0B" };
 function lum(hex) { var h = hex.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255; return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
+function FUT() { return !!(ST && ST.set && ST.set.chLook === "future"); } // Settings › Chains look: "classic" (default) or "future"
 function applyTheme(home) {
   var d = document.documentElement; home = home === undefined ? typeof curTab !== "undefined" && curTab === "home" : !!home;
-  d.classList.remove("light"); d.classList.add("th-lime"); d.classList.toggle("skin-swiss", home); d.classList.toggle("swp-lime", home);
+  d.classList.remove("light"); d.classList.add("th-lime"); d.classList.toggle("skin-swiss", home); d.classList.toggle("swp-lime", home); d.classList.toggle("ch-fut", FUT());
   var r = d.style; r.setProperty("--bg", THEME.bg); r.setProperty("--accent", THEME.accent); r.setProperty("--accent-ink", THEME.ink);
   var mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", THEME.bg);
 }
@@ -235,10 +236,10 @@ function showTab(t, keepChain) {
   $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === (t === "eqc" ? (window.EQ_FROM === "home" ? "home" : "data") : t)); });
   if (typeof LQ !== "undefined" && LQ) LQ.sync();
   ["home", "eqc", "world", "chains", "chainView", "learn", "data", "watch", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
-  menuQuiet(); document.body.classList.toggle("onHome", t === "home"); applyTheme(t === "home");
+  menuQuiet(); document.body.classList.toggle("onHome", t === "home"); document.body.classList.toggle("inChain", t === "chains"); applyTheme(t === "home");
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); CV.flows(); }
   else { $("#" + t).classList.remove("hide"); }
-  if (t === "chains" && (!CV.chain || keepChain === false)) { renderChains(); if (keepChain !== false) CHX.intro(); }
+  if (t === "chains" && (!CV.chain || keepChain === false)) { renderChains(); if (keepChain !== false && FUT()) CHX.intro(); }
   if (t === "saved") { showTab("settings"); return; }
   if (t === "home") HM.render();
   if (t === "eqc") EQ.render(); else if (typeof EQ !== "undefined" && EQ) EQ.stop();
@@ -797,6 +798,7 @@ var W = (function () {
 
 /* ================= ALL CHAINS ================= */
 function renderChains() {
+  if (FUT()) { renderChainsFut(); return; }
   var groups = {}; CL.forEach(function (c) { (groups[c.group] = groups[c.group] || []).push(c); });
   var h = '<div class="row" style="justify-content:space-between;margin-top:8px"><div><h1>All chains</h1><div class="muted">Tap a chain to see who makes what, who depends on whom.</div></div><button class="btn" id="cmpBtn">' + icon("compare") + "Compare</button></div>";
   Object.keys(groups).forEach(function (g) {
@@ -810,6 +812,49 @@ function renderChains() {
   $$(".chainCard", $("#chainsList")).forEach(function (c) { c.onclick = function (e) { if (e.target.closest("[data-star]")) return; var info = CL.filter(function (x) { return x.id === c.dataset.c; })[0]; if (!info.ready) { toast(info.name + " — coming next"); return; } openChain(c.dataset.c); }; });
   $$("[data-star]", $("#chainsList")).forEach(function (b) { b.onclick = function () { toggleStar("chains", b.dataset.star); renderChains(); }; });
   $("#cmpBtn").onclick = function () { openCompare(); };
+}
+/* ---- FUTURISTIC look for All chains (Settings › Chains look = Futuristic; Amey, 6 Dec 2026) ----
+   HUD header with real counts + a small turning dotted globe, numbered groups, holo cards with a tiny map of each chain
+   drawn from its REAL levels and links (red dots = weak points). The Classic look = renderChains above, unchanged. */
+function z2(n, w) { n = String(n); while (n.length < (w || 2)) n = "0" + n; return n; }
+function chMini(ch) {
+  var W = 240, H = 46, nL = ch.levels.length, pos = {}, links = [], h = "", dots = "", weak = "";
+  ch.levels.forEach(function (lv, i) {
+    var ns = ch.nodes.filter(function (n) { return n.lv === lv.id; }), x = nL > 1 ? 6 + i * (W - 12) / (nL - 1) : W / 2;
+    ns.forEach(function (n, j) { pos[n.id] = [x + (j % 2 ? 3 : 0), ns.length > 1 ? 5 + j * (H - 10) / (ns.length - 1) : H / 2]; });
+  });
+  ch.nodes.forEach(function (n) { (n.needs || []).forEach(function (p) { if (pos[p] && pos[n.id]) links.push([pos[p], pos[n.id]]); }); });
+  var step = Math.max(1, Math.ceil(links.length / 70));
+  links.forEach(function (l, i) {
+    if (i % step) return; var a = l[0], b = l[1], mx = ((a[0] + b[0]) / 2).toFixed(1);
+    h += '<path pathLength="100" d="M' + a[0].toFixed(1) + " " + a[1].toFixed(1) + "C" + mx + " " + a[1].toFixed(1) + " " + mx + " " + b[1].toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1) + '"' +
+      (i % (step * 9) === 0 ? ' class="on" style="animation-delay:-' + (Math.random() * 2.6).toFixed(2) + 's"' : "") + "/>";
+  });
+  ch.nodes.forEach(function (n) { var p = pos[n.id]; if (!p) return; var w = ch.weak.indexOf(n.id) >= 0, c = '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (w ? 2.3 : 1.35) + '"' + (w ? ' class="w"' : "") + "/>"; if (w) weak += c; else dots += c; });
+  return '<svg class="cfMini" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + h + dots + weak + "</svg>";
+}
+function renderChainsFut() {
+  var N = CHX.net(), groups = {}, order = [], nReady = 0, nWeak = 0, idx = 0;
+  CL.forEach(function (c) { if (!groups[c.group]) { groups[c.group] = []; order.push(c.group); } groups[c.group].push(c); if (c.ready && D[c.id]) { nReady++; nWeak += (D[c.id].weak || []).length; } });
+  var h = '<div class="cfHead"><span class="cfBrk"></span><div class="cfL"><div class="cfK"><i class="cfDot"></i>Supply chain network<span class="cfV">Data ' + esc(window.SC_DATA_VERSION || "") + "</span></div>" +
+    '<h1 class="cfH">All chains</h1><div class="cfStats">' + [[nReady, "Chains", ""], [N.nCo, "Companies", ""], [N.nCt, "Countries", ""], [nWeak, "Weak points", " r"]].map(function (s) { return '<div class="cfS' + s[2] + '"><b>' + s[0].toLocaleString("en-IN") + "</b><span>" + s[1] + "</span></div>"; }).join("") + "</div>" +
+    '<button class="btn cfBtn" id="cmpBtn">' + icon("compare") + "Compare</button></div>" +
+    '<div class="cfGlobe" aria-hidden="true"><canvas></canvas><i class="cfRet"></i><i class="cfRet b"></i></div></div>';
+  order.forEach(function (g, gi) {
+    h += '<div class="cfGrp"><span class="n">' + z2(gi + 1) + "</span><h2>" + esc(g) + '</h2><span class="ln"></span><span class="c">' + z2(groups[g].length) + " chains</span></div>" + '<div class="chainGrid cfGrid">' + groups[g].map(function (c) {
+      var ch = D[c.id], on = ST.stars.chains.indexOf(c.id) >= 0, i = idx++;
+      return '<div class="chainCard cfCard' + (c.ready ? "" : " lock") + '" data-c="' + c.id + '" style="--i:' + i + '"><span class="cfBrk"></span>' +
+        '<div class="cfTop"><i></i>CH-' + z2(i + 1) + "</div>" +
+        '<div class="cfMid"><div class="ic">' + icon(c.icon) + '</div><div class="nm">' + esc(c.name) + "</div></div>" +
+        (c.ready ? chMini(ch) + '<div class="cfSt"><span><b>' + z2(ch.nodes.length, 3) + "</b>nodes</span><span><b>" + z2(ch.levels.length) + '</b>levels</span><span><b class="r">' + z2(ch.weak.length) + "</b>weak</span></div>" : '<div class="cfSt">Coming next</div>') +
+        (c.ready ? '<button class="iconbtn star" data-star="' + c.id + '" style="color:' + (on ? "var(--accent)" : "inherit") + '">' + starIcon(on) + "</button>" : "") + "</div>";
+    }).join("") + "</div>";
+  });
+  $("#chainsList").innerHTML = h;
+  $$(".chainCard", $("#chainsList")).forEach(function (c) { c.onclick = function (e) { if (e.target.closest("[data-star]")) return; var info = CL.filter(function (x) { return x.id === c.dataset.c; })[0]; if (!info.ready) { toast(info.name + " — coming next"); return; } openChain(c.dataset.c); }; });
+  $$("[data-star]", $("#chainsList")).forEach(function (b) { b.onclick = function () { toggleStar("chains", b.dataset.star); renderChains(); }; });
+  $("#cmpBtn").onclick = function () { openCompare(); };
+  CHX.globe($(".cfGlobe canvas", $("#chainsList")));
 }
 function toggleStar(kind, id) {
   var a = ST.stars[kind], i = a.indexOf(id);
@@ -973,7 +1018,45 @@ var CHX = (function () {
     }
     raf = requestAnimationFrame(frame);
   }
-  return { intro: intro, stop: stop };
+  /* small turning dotted globe in the Futuristic All chains header: real country links travel as light pulses
+     (30 fps; stops when the page is hidden; reduced motion = one still picture) */
+  var gRaf = 0;
+  function globe(cv) {
+    cancelAnimationFrame(gRaf); gRaf = 0; if (!cv || !window.SC_WORLD) return;
+    var L = landDots(), N = network(), dpr = Math.min(2, devicePixelRatio || 1), S = cv.clientWidth || 200, x = cv.getContext("2d"), T0 = performance.now(), last = 0;
+    cv.width = Math.round(S * dpr); cv.height = Math.round(S * dpr);
+    function v3(ll) { return [Math.cos(ll[1]) * Math.sin(ll[0]), Math.sin(ll[1]), Math.cos(ll[1]) * Math.cos(ll[0])]; }
+    var arcs = N.arcs.slice(0, 16).map(function (a, k) {
+      var A = v3(N.C[a.a]), B = v3(N.C[a.b]), om = Math.acos(Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2]))), pts = [];
+      for (var s = 0; s <= 24; s++) { var t = s / 24, f1 = Math.sin((1 - t) * om) / Math.sin(om || 1e-6), f2 = Math.sin(t * om) / Math.sin(om || 1e-6), hh = 1 + (0.05 + om * 0.13) * Math.sin(Math.PI * t); pts.push([(A[0] * f1 + B[0] * f2) * hh, (A[1] * f1 + B[1] * f2) * hh, (A[2] * f1 + B[2] * f2) * hh]); }
+      return { pts: pts, ph: (k * 0.137) % 1 };
+    });
+    var hubs = Object.keys(N.cnt).map(function (c) { return { v: v3(N.C[c]), n: N.cnt[c] }; });
+    function draw(now) {
+      var t = now - T0, cx = S / 2, cy = S / 2, R = S * 0.4, rot = rad(78) - t * 0.00008 * Math.PI, tilt = rad(-18), ct = Math.cos(tilt), st2 = Math.sin(tilt), cr = Math.cos(rot), sr = Math.sin(rot);
+      function P(v) { var X = v[0] * cr - v[2] * sr, Z = v[0] * sr + v[2] * cr, Y = v[1], Y2 = Y * ct - Z * st2, Z2 = Y * st2 + Z * ct; return [cx + X * R, cy - Y2 * R, Z2]; }
+      function line(pts, a, b) { x.beginPath(); var on = false; for (var j = a; j <= b; j++) { var q = P(pts[j]); if (q[2] < 0 && Math.hypot(q[0] - cx, q[1] - cy) < R) { on = false; continue; } if (!on) { x.moveTo(q[0], q[1]); on = true; } else x.lineTo(q[0], q[1]); } x.stroke(); }
+      x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, S, S);
+      var g = x.createRadialGradient(cx, cy, R * 0.85, cx, cy, R * 1.25); g.addColorStop(0, "rgba(185,241,47,0)"); g.addColorStop(0.3, "rgba(185,241,47,.14)"); g.addColorStop(1, "rgba(185,241,47,0)"); x.fillStyle = g; x.fillRect(0, 0, S, S);
+      var core = x.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R); core.addColorStop(0, "rgba(40,60,20,.55)"); core.addColorStop(1, "rgba(5,8,3,.85)"); x.fillStyle = core; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill();
+      x.globalCompositeOperation = "lighter";
+      for (var i = 0; i < L.length; i++) { var ll = L[i], cl = Math.cos(ll[1]), q = P([cl * Math.sin(ll[0]), Math.sin(ll[1]), cl * Math.cos(ll[0])]); if (q[2] < 0) continue; x.fillStyle = "rgba(185,241,47," + (0.15 + 0.6 * q[2]).toFixed(2) + ")"; var r = 0.6 + q[2] * 0.7; x.fillRect(q[0] - r / 2, q[1] - r / 2, r, r); }
+      arcs.forEach(function (A) {
+        var u = (t / 2600 + A.ph) % 1, n = A.pts.length - 1, i1 = Math.round(u * n), i0 = Math.max(0, i1 - 8);
+        x.lineWidth = 0.7; x.strokeStyle = "rgba(205,255,90,.18)"; line(A.pts, 0, n);
+        x.lineWidth = 1.4; x.strokeStyle = "rgba(225,255,150,.85)"; line(A.pts, i0, i1);
+      });
+      hubs.forEach(function (hb) { var q = P(hb.v); if (q[2] < 0.05) return; x.fillStyle = "rgba(235,255,190," + (0.4 + 0.5 * q[2]).toFixed(2) + ")"; x.beginPath(); x.arc(q[0], q[1], Math.min(3.2, 0.9 + Math.sqrt(hb.n) * 0.3), 0, 7); x.fill(); });
+      x.globalCompositeOperation = "source-over";
+    }
+    function frame(now) {
+      if (!cv.isConnected || $("#chains").classList.contains("hide")) { gRaf = 0; return; }
+      gRaf = requestAnimationFrame(frame); if (document.hidden || now - last < 33) return; last = now; draw(now);
+    }
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { draw(T0); return; }
+    gRaf = requestAnimationFrame(frame);
+  }
+  return { intro: intro, stop: stop, net: network, globe: globe };
 })();
 
 /* Animate the r of an SVG ring (works in every browser): ring(group, x, y, toR, colour, ms, width) */
@@ -1014,6 +1097,7 @@ var CV = (function () {
   function fSize() { var w = wrap.clientWidth, h = wrap.clientHeight; if (fcv.width !== Math.round(w * FDPR) || fcv.height !== Math.round(h * FDPR)) { fcv.width = Math.round(w * FDPR); fcv.height = Math.round(h * FDPR); fcv.style.width = w + "px"; fcv.style.height = h + "px"; } }
   function flowLoop(now) {
     fRaf = 0;
+    if (!FUT()) { fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, fcv.width, fcv.height); return; }
     if (!st.chain || $("#chainView").classList.contains("hide") || document.hidden) return;
     fRaf = requestAnimationFrame(flowLoop);
     fSize(); var k = st.t.k; fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, fcv.width, fcv.height);
@@ -1037,7 +1121,7 @@ var CV = (function () {
     });
     fx.globalCompositeOperation = "source-over";
   }
-  function flowsOn() { if (RMQ) return; if (!fRaf) fRaf = requestAnimationFrame(flowLoop); }
+  function flowsOn() { if (RMQ || !FUT()) return; if (!fRaf) fRaf = requestAnimationFrame(flowLoop); }
   document.addEventListener("visibilitychange", function () { if (!document.hidden && st.chain) flowsOn(); });
   /* 3D swing: the chain starts tilted like a city seen from a plane, then the camera rises to look straight down */
   function swing() {
@@ -1091,16 +1175,16 @@ var CV = (function () {
     if (b.length > 25) b = b.slice(0, 24) + "…"; return [a, b];
   }
   function render() {
-    var ch = st.chain; scene.innerHTML = ""; scene.classList.remove("dim");
+    var ch = st.chain; scene.innerHTML = ""; scene.classList.remove("dim"); var F = st.lookR = FUT();
     var L = st.view === "tree" ? layoutTree(ch) : layoutSpider(ch); st.pos = L.pos; st.bounds = L.bounds;
     var gBg = el("g", {}, scene), gLink = el("g", {}, scene), gNode = el("g", {}, scene); st.gFx = el("g", { "class": "fx" }, scene); st.links = [];
     var LVI = {}, cnt = {}; ch.levels.forEach(function (lv, i) { LVI[lv.id] = i; }); // level order -> power-on delay (110 ms per level)
     if (st.view === "tree") {
       L.labels.forEach(function (lb) {
-        el("rect", { x: lb.x - 280, y: lb.y - 14, width: (PER * NW + (PER - 1) * GX) + 340, height: lb.h + 28, rx: 22, "class": "lvlBand", style: "--d:" + LVI[lb.lv.id] * 110 + "ms" }, gBg);
+        el("rect", { x: lb.x - 280, y: lb.y - 14, width: (PER * NW + (PER - 1) * GX) + 340, height: lb.h + 28, rx: F ? 4 : 22, "class": "lvlBand", style: "--d:" + LVI[lb.lv.id] * 110 + "ms" }, gBg);
         var g = el("g", { "class": "lvlG", style: "--d:" + LVI[lb.lv.id] * 110 + "ms", transform: "translate(" + (lb.x - 260) + "," + (lb.y + lb.h / 2 - 22) + ")" }, gBg);
-        var fo = el("foreignObject", { x: 0, y: 0, width: 44, height: 44 }, g); fo.innerHTML = '<div xmlns="http://www.w3.org/1999/xhtml" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)">' + icon(lb.lv.icon, ' width="26" height="26"') + "</div>";
-        var t = el("text", { x: 56, y: 28, "class": "lvlLabel" }, g); t.textContent = lb.lv.name;
+        var fo = el("foreignObject", { x: 0, y: 0, width: 44, height: 44 }, g); fo.innerHTML = '<div xmlns="http://www.w3.org/1999/xhtml" style="width:44px;height:44px;' + (F ? "border-radius:4px;border:1px solid rgba(185,241,47,.5);box-sizing:border-box;box-shadow:inset 0 0 14px rgba(185,241,47,.18);" : "border-radius:14px;") + 'display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) ' + (F ? 7 : 18) + '%,transparent);color:var(--accent)">' + icon(lb.lv.icon, ' width="26" height="26"') + "</div>";
+        var t = el("text", { x: 56, y: 28, "class": "lvlLabel" }, g); t.textContent = F ? "L" + z2(LVI[lb.lv.id] + 1) + " · " + lb.lv.name.toUpperCase() : lb.lv.name;
       });
     } else {
       el("circle", { cx: 0, cy: 0, r: 110, fill: "color-mix(in srgb,var(--accent) 14%,transparent)", stroke: "var(--accent)", "stroke-width": 3 }, gBg);
@@ -1144,18 +1228,19 @@ var CV = (function () {
         if (starred) { var s2 = el("text", { x: CW + 2, y: 8, fill: "var(--accent)", style: "font-size:18px" }, f); s2.textContent = "★"; }
         return;
       }
-      if (weak) el("rect", { x: -6, y: -6, width: NW + 12, height: NH + 12, rx: 18, "class": "wring" }, f);
-      el("rect", { x: 0, y: 0, width: NW, height: NH, rx: 14, "class": "box" }, f);
-      el("rect", { x: 0, y: 10, width: 5, height: NH - 20, rx: 2.5, fill: ROLES[n.r].color }, f);
+      if (weak) el("rect", { x: -6, y: -6, width: NW + 12, height: NH + 12, rx: F ? 6 : 18, "class": "wring" }, f);
+      el("rect", { x: 0, y: 0, width: NW, height: NH, rx: F ? 3 : 14, "class": "box" }, f);
+      if (F) el("path", { d: "M-4 12V-4H12M" + (NW - 12) + " -4H" + (NW + 4) + "V12M" + (NW + 4) + " " + (NH - 12) + "V" + (NH + 4) + "H" + (NW - 12) + "M12 " + (NH + 4) + "H-4V" + (NH - 12), "class": "brk" }, f);
+      el("rect", F ? { x: 0, y: 0, width: 3, height: NH, fill: ROLES[n.r].color, "class": "rstr" } : { x: 0, y: 10, width: 5, height: NH - 20, rx: 2.5, fill: ROLES[n.r].color }, f);
       var lines = wrapName(n.n), ty = lines.length > 1 ? 20 : 24;
       lines.forEach(function (ln, i) { var t = el("text", { x: 16, y: ty + i * 16, "class": "nm", style: lines.length > 1 ? "font-size:13px" : "" }, f); t.textContent = ln; });
       var sy = lines.length > 1 ? 54 : 46;
       var sub = el("text", { x: 16, y: sy, "class": "sub" }, f); sub.textContent = flag(n.c) + " " + (CNAME[n.c] || n.c) + (n.nse ? "  ·  NSE " + n.nse : "");
       var bw = n.l ? 52 : 70, bx = NW - bw - 10;
-      el("rect", { x: bx, y: NH - 22, width: bw, height: 15, rx: 7.5, fill: n.l ? "rgba(34,197,94,.18)" : "rgba(148,163,184,.2)" }, f);
-      var bt = el("text", { x: bx + bw / 2, y: NH - 11, "text-anchor": "middle", "class": "badge", fill: n.l ? "#22C55E" : "#94A3B8" }, f); bt.textContent = n.l ? "LISTED" : "UNLISTED";
-      if (n.s) { var full = NW - bw - 36; el("rect", { x: 16, y: NH - 18, width: full, height: 6, rx: 3, "class": "bar0" }, f); el("rect", { x: 16, y: NH - 18, width: Math.max(4, full * Math.min(100, n.s.v) / 100), height: 6, rx: 3, "class": "bar1" }, f); }
-      if (weak) { el("rect", { x: NW - 92, y: -20, width: 86, height: 17, rx: 8.5, fill: "var(--weak)" }, f); var wt = el("text", { x: NW - 49, y: -8, "text-anchor": "middle", "class": "badge", fill: "#fff" }, f); wt.textContent = "WEAK POINT"; }
+      el("rect", F ? { x: bx, y: NH - 22, width: bw, height: 15, rx: 2, fill: "none", stroke: n.l ? "rgba(185,241,47,.55)" : "rgba(148,163,184,.4)", "class": "bdgR" } : { x: bx, y: NH - 22, width: bw, height: 15, rx: 7.5, fill: n.l ? "rgba(34,197,94,.18)" : "rgba(148,163,184,.2)" }, f);
+      var bt = el("text", { x: bx + bw / 2, y: NH - 11, "text-anchor": "middle", "class": "badge", fill: n.l ? (F ? "#B9F12F" : "#22C55E") : "#94A3B8" }, f); bt.textContent = n.l ? "LISTED" : "UNLISTED";
+      if (n.s) { var full = NW - bw - 36; el("rect", { x: 16, y: NH - 18, width: full, height: 6, rx: F ? 0 : 3, "class": "bar0" }, f); el("rect", { x: 16, y: NH - 18, width: Math.max(4, full * Math.min(100, n.s.v) / 100), height: 6, rx: F ? 0 : 3, "class": "bar1" }, f); }
+      if (weak) { el("rect", { x: NW - 92, y: -20, width: 86, height: 17, rx: F ? 2 : 8.5, fill: "var(--weak)" }, f); var wt = el("text", { x: NW - 49, y: -8, "text-anchor": "middle", "class": "badge", fill: "#fff" }, f); wt.textContent = "WEAK POINT"; }
       if (starred) { var s = el("text", { x: NW - 10, y: 18, "text-anchor": "end", fill: "var(--accent)", style: "font-size:13px" }, f); s.textContent = "★"; }
     });
     if (st.view === "spider") {
@@ -1232,8 +1317,8 @@ var CV = (function () {
   var mini = $("#mini"), miniSvg, miniVp;
   function drawMini() {
     var b = st.bounds; mini.innerHTML = ""; miniSvg = el("svg", { viewBox: b.x + " " + b.y + " " + b.w + " " + b.h, preserveAspectRatio: "xMidYMid meet" }, mini);
-    st.chain.nodes.forEach(function (n) { var p = st.pos[n.id]; el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: st.view === "spider" ? p.w / 2 : 12, fill: ROLES[n.r].color, opacity: 0.85 }, miniSvg); });
-    miniVp = el("rect", { "class": "vp", rx: 20 }, miniSvg);
+    st.chain.nodes.forEach(function (n) { var p = st.pos[n.id]; el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: st.view === "spider" ? p.w / 2 : (FUT() ? 3 : 12), fill: ROLES[n.r].color, opacity: 0.85 }, miniSvg); });
+    miniVp = el("rect", { "class": "vp", rx: FUT() ? 4 : 20 }, miniSvg);
     /* drag on the mini map: the big view follows the finger */
     var miniDrag = false;
     function miniGo(e) {
@@ -1337,24 +1422,26 @@ var CV = (function () {
     var gains = []; srcs.forEach(function (s) { (ch.byId[s].alt || []).forEach(function (a) { if (ch.byId[a] && !(imp[a] >= 0.15) && srcs.indexOf(a) < 0 && gains.indexOf(a) < 0) gains.push(a); }); });
     st.wi = { srcs: srcs, imp: imp, hit: hit, gains: gains, via: via, label: label, sev: sevKey };
     var big0 = hit.filter(function (id) { return imp[id] >= 0.45; }).length, nHit = 0, nBig = 0, maxOrd = 0; hit.forEach(function (id) { maxOrd = Math.max(maxOrd, ord[id]); });
-    frameIds(srcs, 900, 1.35); hud(true);
+    var F = FUT(); if (F) { frameIds(srcs, 900, 1.35); hud(true); } else fit(true);
     var b = $("#wiBanner"); b.innerHTML = icon("bolt", ' width="18" height="18"') + " What if: " + esc(label) + " (" + SEV[sevKey].n + ') <button class="btn" id="wiSum" style="height:30px">Summary</button><button class="btn" id="wiReset" style="height:30px">Reset</button>'; b.classList.remove("hide");
     $("#wiReset").onclick = function () { resetWI(); fit(true); }; $("#wiSum").onclick = function () { summary(); };
     st.timers = [];
     setTimeout(function () {
       srcs.forEach(function (s) { var n = $('.node[data-id="' + s + '"]', scene); if (n) n.classList.add("src", "down"); });
+      if (!F) dominoSound(0); else {
       scene.classList.add("wi"); sfxBoom(); quake(); var fl = document.createElement("div"); fl.className = "wiFlash"; $("#chainView").appendChild(fl); setTimeout(function () { if (fl.parentNode) fl.parentNode.removeChild(fl); }, 1200);
       for (var od = 1; od <= maxOrd; od++) (function (od) { st.timers.push(setTimeout(function () { frameIds(srcs.concat(hit.filter(function (id) { return ord[id] <= od; })), 600); var bb = $("#hudBar"); if (bb) bb.style.width = Math.round(100 * od / maxOrd) + "%"; }, 380 + od * 420)); })(od);
       var BR = Math.max(st.bounds.w, st.bounds.h) * 0.9; srcs.forEach(function (s) { ringAt(s, "var(--lose)", BR, 1700, 12); ringAt(s, "var(--lose)", BR * 0.8, 1700, 7, 240); ringAt(s, "#FF9A8A", BR * 0.6, 1500, 4, 480); });
+      }
       var last = 0;
       hit.forEach(function (id, i) {
         var d = 500 + ord[id] * 420 + i * 45; last = Math.max(last, d);
         st.timers.push(setTimeout(function () {
-          var n = $('.node[data-id="' + id + '"]', scene); if (n) n.classList.add(imp[id] >= 0.45 ? "down" : "shake"); dominoSound(i + 1); nHit++; hudSet("hudHit", nHit); if (imp[id] >= 0.45) { nBig++; hudSet("hudBig", nBig); } ringAt(id, imp[id] >= 0.45 ? "var(--lose)" : "var(--warn)", 170, 750, 5);
+          var n = $('.node[data-id="' + id + '"]', scene); if (n) n.classList.add(imp[id] >= 0.45 ? "down" : "shake"); dominoSound(i + 1); if (F) { nHit++; hudSet("hudHit", nHit); if (imp[id] >= 0.45) { nBig++; hudSet("hudBig", nBig); } ringAt(id, imp[id] >= 0.45 ? "var(--lose)" : "var(--warn)", 170, 750, 5); }
           (via[id] || []).forEach(function (u) { $$('.link[data-a="' + u + '"][data-b="' + id + '"],.flow[data-a="' + u + '"][data-b="' + id + '"]', scene).forEach(function (l) { l.classList.add("hit"); }); });
         }, d));
       });
-      st.timers.push(setTimeout(function () { gains.forEach(function (g, gi) { var n = $('.node[data-id="' + g + '"]', scene); if (n) n.classList.add("gain"); ringAt(g, "var(--win)", 210, 1100, 6, gi * 60); ringAt(g, "var(--win)", 140, 900, 3, 200 + gi * 60); }); if (gains.length) sfxChime(); hudSet("hudGain", gains.length); var bb = $("#hudBar"); if (bb) bb.style.width = "100%"; fit(true); }, last + 500));
+      st.timers.push(setTimeout(function () { if (!F) { gains.forEach(function (g) { var n = $('.node[data-id="' + g + '"]', scene); if (n) n.classList.add("gain"); }); beep(660, 0.15, "sine", 0.05); return; } gains.forEach(function (g, gi) { var n = $('.node[data-id="' + g + '"]', scene); if (n) n.classList.add("gain"); ringAt(g, "var(--win)", 210, 1100, 6, gi * 60); ringAt(g, "var(--win)", 140, 900, 3, 200 + gi * 60); }); if (gains.length) sfxChime(); hudSet("hudGain", gains.length); var bb = $("#hudBar"); if (bb) bb.style.width = "100%"; fit(true); }, last + 500));
       st.timers.push(setTimeout(summary, last + 1300));
     }, 650);
   }
@@ -1378,7 +1465,7 @@ var CV = (function () {
   /* ---- toolbar ---- */
   function bar() {
     var ch = st.chain, starred = ST.stars.chains.indexOf(ch.id) >= 0;
-    $("#chainBar").innerHTML = '<button class="iconbtn" id="cbBack">' + icon("back") + '</button><span class="title">' + esc(ch.name) + '</span><button class="iconbtn" id="cbStar" style="color:' + (starred ? "var(--accent)" : "inherit") + '">' + starIcon(starred) + "</button>" +
+    $("#chainBar").innerHTML = '<button class="iconbtn" id="cbBack">' + icon("back") + '</button><span class="title">' + (FUT() ? "<i>// Supply chain · " + ch.nodes.length + " nodes · " + ch.levels.length + " levels</i>" : "") + esc(ch.name) + '</span><button class="iconbtn" id="cbStar" style="color:' + (starred ? "var(--accent)" : "inherit") + '">' + starIcon(starred) + "</button>" +
       '<span style="flex:1"></span><button class="btn red" id="cbWI">' + icon("bolt") + 'What if?</button><button class="btn" id="cbHist">' + icon("clock") + 'History</button><button class="btn" id="cbKP">' + icon("list") + 'Key points</button><button class="btn" id="cbExp">' + icon("share") + "Export</button>";
     $("#cbBack").onclick = function () { resetWI(); closeSide(); api.chain = st.chain = null; showTab("chains", false); location.hash = "chains"; };
     $("#cbStar").onclick = function () { toggleStar("chains", ch.id); bar(); };
@@ -1422,7 +1509,7 @@ var CV = (function () {
     api.chain = st.chain = ch; showTab("chains");
     if (!$("#chainView").classList.contains("hide")) {}
     $("#chains").classList.add("hide"); $("#chainView").classList.remove("hide"); updClean();
-    render(); bar(); boot(); swing(); flowsOn();
+    render(); bar(); if (FUT()) { boot(); swing(); } flowsOn();
     var usedR = []; ch.nodes.forEach(function (n) { if (usedR.indexOf(n.r) < 0) usedR.push(n.r); });
     $("#roleLegend").innerHTML = usedR.map(function (r) { return '<div class="i"><span class="d" style="background:' + ROLES[r].color + '"></span>' + ROLES[r].name + "</div>"; }).join("") + '<div class="i"><span class="d" style="background:var(--weak)"></span>Weak point</div><div class="i"><span class="d" style="background:var(--accent)"></span>Market share bar</div>';
     $("#roleLegend").classList.add("hide");
@@ -1431,7 +1518,7 @@ var CV = (function () {
     setTimeout(function () { fit(false); if (nodeId) setTimeout(function () { select(nodeId); centerOn(nodeId, 1); }, 120); }, 40);
     location.hash = "chain=" + cid + (nodeId ? "&node=" + nodeId : "");
   }
-  api.flows = flowsOn; api.open = open; api.resize = function () { if (st.chain) { fit(false); } }; api.askSeverity = askSeverity;
+  api.flows = function () { if (st.chain && st.lookR !== FUT()) { resetWI(); clearSel(); closeSide(); render(); bar(); setTimeout(function () { fit(false); }, 40); } flowsOn(); }; api.open = open; api.resize = function () { if (st.chain) { fit(false); } }; api.askSeverity = askSeverity;
   api.reclamp = function () { if (st.chain && !$("#chainView").classList.contains("hide")) setTimeout(function () { animT(st.t, 350); }, 320); };
   window.addEventListener("resize", function () { if (st.chain && !$("#chainView").classList.contains("hide")) fit(false); });
   return api;
@@ -1514,18 +1601,20 @@ var UPDATE_MSG = "Please update my Supply Chain app (GitHub repo: supply-chain).
 function renderSettings() {
   var s = ST.set;
   var h = '<h1>Settings</h1><div id="savedBox"></div><h2>General</h2><div class="card">' +
-    '<div class="setRow"><div><b>Sound effects</b><div class="muted small">Taps and domino falls</div></div><button class="toggle ' + (s.sound ? "on" : "") + '" id="tSnd"></button></div></div>' +
+    '<div class="setRow"><div><b>Sound effects</b><div class="muted small">Taps and domino falls</div></div><button class="toggle ' + (s.sound ? "on" : "") + '" id="tSnd"></button></div>' +
+    '<div class="setRow"><div><b>Chains look</b><div class="muted small">Changes only the chains section</div></div><div class="seg" id="chLk"><button data-lk="classic" class="' + (s.chLook !== "future" ? "on" : "") + '">Classic</button><button data-lk="future" class="' + (s.chLook === "future" ? "on" : "") + '">Futuristic</button></div></div></div>' +
     '<h2>Backup</h2><div class="card"><div class="setRow"><div><b>Back up now</b><div class="muted small">Saves notes, stars, folders and risk spots as a file. Reminder every Sunday 2:00 PM.<br>Last backup: ' + (ST.lastBackup ? fmtTime(ST.lastBackup) : "never") + '</div></div><button class="btn acc" id="bkNow">' + icon("down") + 'Back up</button></div>' +
     '<div class="setRow"><div><b>Restore from backup</b><div class="muted small">Pick a backup file from Files</div></div><label class="btn">' + icon("up") + 'Restore<input type="file" id="bkFile" accept=".json,application/json" class="hide"></label></div></div>' +
     '<h2>Data updates</h2><div class="card"><div class="setRow"><div><b>Data version</b><div class="muted small">' + esc(window.SC_DATA_VERSION) + " · Monthly reminder to refresh numbers with Claude</div></div><span class=\"pill a\">" + Math.max(0, 30 - Math.floor((Date.now() - ST.lastUpdateAck) / 864e5)) + ' days left</span></div>' +
     '<div class="setRow"><div><b>Message for Claude</b><div class="muted small">' + esc(UPDATE_MSG) + '</div></div><button class="btn" id="cpMsg">' + icon("copy") + "Copy</button></div></div>" +
     '<h2>Privacy</h2><div class="card"><div class="setRow"><div><b>Lock app</b><div class="muted small">The app and your Data cards are locked with your password. This iPad remembers it — tap Lock to forget it here until you type it again.</div></div><button class="btn" id="lkNow">' + icon("x") + 'Lock</button></div></div>' +
-    '<h2>Reset</h2><div class="card"><div class="setRow"><div><b>Reset to default</b><div class="muted small">Sound and view go back to default. Your notes stay.</div></div><button class="btn" id="rsSet">Reset</button></div>' +
+    '<h2>Reset</h2><div class="card"><div class="setRow"><div><b>Reset to default</b><div class="muted small">Sound, chains look and view go back to default. Your notes stay.</div></div><button class="btn" id="rsSet">Reset</button></div>' +
     '<div class="setRow"><div><b>Erase my data</b><div class="muted small">Deletes notes, stars, folders and risk spots</div></div><button class="btn red" id="rsAll">Erase</button></div></div>' +
     '<p class="muted small" style="margin:24px 0">Research Platform · EQ · Works offline. World map shapes are simplified. Numbers marked “approx” are estimates — tap any number to see its source. Not investment advice.</p>';
   var b = $("#settingsBody"); b.innerHTML = h;
   renderSaved(); // Saved now lives at the top of Settings
   $("#tSnd").onclick = function () { s.sound = !s.sound; save(); renderSettings(); tapSound(); };
+  $$("[data-lk]", b).forEach(function (x) { x.onclick = function () { if (s.chLook === x.dataset.lk || (x.dataset.lk === "classic" && !FUT())) return; s.chLook = x.dataset.lk; save(); applyTheme(); renderSettings(); tapSound(); toast(x.dataset.lk === "future" ? "Chains look: Futuristic" : "Chains look: Classic"); }; });
   $("#bkNow").onclick = backupNow;
   $("#bkFile").onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { try { var d = JSON.parse(r.result); if (!d.stars) throw 0; var keepSet = ST.set; ST = d; ST.set = d.set || keepSet; save(); applyTheme(); renderSettings(); toast("Backup restored"); } catch (e) { toast("Not a valid backup file"); } }; r.readAsText(f); };
   $("#cpMsg").onclick = function () { copyText(UPDATE_MSG); };
