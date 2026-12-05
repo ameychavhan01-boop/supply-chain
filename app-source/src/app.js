@@ -123,56 +123,118 @@ var side = $("#side");
 function openSide(hd, bd) { $(".hd", side).innerHTML = hd; $(".bd", side).innerHTML = bd; $(".bd", side).scrollTop = 0; side.classList.add("open"); document.body.classList.add("sideOpen"); }
 function closeSide() { side.classList.remove("open"); document.body.classList.remove("sideOpen"); }
 
-/* ---------------- Themes ---------------- */
-var THEMES = {
-  midnight: { name: "Midnight Gold", dark: "#0B1020", light: "#F6F3EA", accent: "#F5B83D" },
-  ocean: { name: "Ocean", dark: "#04171C", light: "#EEF7F8", accent: "#22D3EE" },
-  sunrise: { name: "Sunrise", dark: "#1A0F0A", light: "#FFF6EE", accent: "#FB7A3C" },
-  forest: { name: "Forest", dark: "#08140D", light: "#F1F7F1", accent: "#4ADE80" },
-  royal: { name: "Royal", dark: "#120B22", light: "#F5F1FC", accent: "#C084FC" },
-  noir: { name: "Noir Gold", dark: "#070605", light: "#070605", accent: "#E8A24A", skin: "noir", fixed: "dark" },
-  swiss: { name: "Swiss Editorial", dark: "#0E0D0B", light: "#F3EEE3", accent: "#E8432E", skin: "swiss" },
-  aurora: { name: "Aurora", dark: "#060912", light: "#060912", accent: "#5EEAD4", skin: "aurora", fixed: "dark" },
-  term: { name: "Terminal", dark: "#000000", light: "#000000", accent: "#FFB000", skin: "term", fixed: "dark" },
-  glacier: { name: "Glacier", dark: "#0A1622", light: "#EAF2F8", accent: "#2563EB", accentD: "#7DD3FC", skin: "glacier" },
-  sakura: { name: "Sakura", dark: "#1A1016", light: "#FBF1F2", accent: "#D63A72", accentD: "#FF7AA8", skin: "sakura" },
-  graphite: { name: "Graphite", dark: "#000000", light: "#F5F5F7", accent: "#1D1D1F", accentD: "#F5F5F7", skin: "graphite" }
-};
-/* Swiss Editorial colour sets (Amey, 6 Dec 2026): c = the 3 palette colours shown in Settings; accL/accD = readable text accent in light/dark */
-var SWP = {
-  red: { name: "Classic red", c: ["#111111", "#F3EEE3", "#E8432E"] },
-  peach: { name: "Powder & Peach", c: ["#8DB9F0", "#E9E8F8", "#F5B69E"], light: "#E9E8F8", dark: "#121424", accL: "#3F6FBF", accD: "#8DB9F0" },
-  teal: { name: "Teal & Lime", c: ["#0B3048", "#F2F0E9", "#B9F12F"], light: "#F2F0E9", dark: "#0B3048", accL: "#4A7A0C", accD: "#B9F12F" },
-  graph: { name: "Graphite & Yellow", c: ["#1C1D20", "#F2F4F1", "#FFC928"], light: "#F2F4F1", dark: "#1C1D20", accL: "#8A6200", accD: "#FFC928" }
-};
-var SKINS = Object.keys(THEMES).map(function (k) { return THEMES[k].skin; }).filter(function (x) { return x; });
+/* ---------------- Theme (Amey, 6 Dec 2026) ----------------
+   ONE look now: pure black + lime green (#B9F12F), always dark. Home ALWAYS uses the Swiss Editorial look on black
+   (classes skin-swiss + swp-lime, set by showTab); every other screen uses the normal look (rounded cards, borders).
+   The other themes, Light mode and Swiss colour sets were removed from Settings; their CSS is still in style.css, unused. */
+var THEME = { bg: "#000000", accent: "#B9F12F", ink: "#0B0B0B" };
 function lum(hex) { var h = hex.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255; return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
-function applyTheme() {
-  var s = ST.set, bg, acc, light;
-  if (!s.swiss2) { if (s.theme === "swiss") s.mode = "light"; s.swiss2 = 1; } // Swiss now has dark + light; keep the light look for anyone already using it
-  if (s.theme === "custom") { bg = s.bg; acc = s.accent; light = lum(bg) > 0.55; }
-  else { var t = THEMES[s.theme] || THEMES.midnight; light = t.fixed ? t.fixed === "light" : s.mode === "light"; bg = light ? t.light : t.dark; acc = !light && t.accentD ? t.accentD : t.accent; }
-  var skin = (THEMES[s.theme] || {}).skin || "", sp = skin === "swiss" && s.swp && s.swp !== "red" && SWP[s.swp];
-  if (sp) { bg = light ? sp.light : sp.dark; acc = light ? sp.accL : sp.accD; }
-  Object.keys(SWP).forEach(function (k) { document.documentElement.classList.toggle("swp-" + k, !!sp && s.swp === k); });
-  document.documentElement.classList.toggle("light", light); SKINS.forEach(function (k) { document.documentElement.classList.toggle("skin-" + k, skin === k); }); // whole-look themes (fonts, surfaces, lines)
-  var r = document.documentElement.style; r.setProperty("--bg", bg); r.setProperty("--accent", acc); r.setProperty("--accent-ink", lum(acc) > 0.5 ? "#111111" : "#FFFFFF");
-  var mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", bg);
+function applyTheme(home) {
+  var d = document.documentElement; home = home === undefined ? typeof curTab !== "undefined" && curTab === "home" : !!home;
+  d.classList.remove("light"); d.classList.add("th-lime"); d.classList.toggle("skin-swiss", home); d.classList.toggle("swp-lime", home);
+  var r = d.style; r.setProperty("--bg", THEME.bg); r.setProperty("--accent", THEME.accent); r.setProperty("--accent-ink", THEME.ink);
+  var mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", THEME.bg);
 }
-applyTheme();
+applyTheme(false);
 
 /* ---------------- Tabs & routing ---------------- */
 var TABS = [["home", "Home", "home"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["watch", "Watchlist", "star"], ["settings", "Settings", "gear"]];
 var curTab = "home";
 $("#tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + icon(t[2]) + t[1] + "</button>"; }).join("");
 $$("#tabs button").forEach(function (b) { b.onclick = function () { tapSound(); showTab(b.dataset.t); }; });
+/* ---- Liquid Glass menu (Amey, 6 Dec 2026: "100% like Apple — smoothness, magnify, liquid feel") ----
+   A glass lens (#tabLens) sits behind the chosen tab and is moved by a real spring (it overshoots a little and
+   stretches along the way like a drop of water). Tap a tab = the lens glides there. Press the chosen tab (or hold
+   any tab for a moment) and slide: the lens lifts, grows like a magnifying drop, follows your finger and the icons
+   under it swell; let go = the tab under the lens opens. */
+var LQ = (function () {
+  var bar = $("#tabs"), lens = document.createElement("span"); lens.id = "tabLens"; bar.insertBefore(lens, bar.firstChild);
+  var S = { x: 0, w: 86, s: 1, vx: 0, vw: 0, vs: 0, tx: 0, tw: 86, ts: 1 }, raf = 0, last = 0, drag = null, hold = 0, eat = false, ready = false;
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function B() { return $$("#tabs button"); }
+  function draw() {
+    var st = Math.max(-1, Math.min(1, S.vx / 1400)), sx = S.s * (1 + Math.abs(st) * 0.28), sy = S.s * (1 - Math.abs(st) * 0.12);
+    lens.style.width = S.w.toFixed(2) + "px";
+    lens.style.transform = "translate3d(" + S.x.toFixed(2) + "px,0,0) scale(" + sx.toFixed(4) + "," + sy.toFixed(4) + ")";
+    if (drag) mag();
+  }
+  function mag() { // icons near the lens centre swell (magnifying glass)
+    var c = S.x + S.w / 2, r = S.w * 0.95;
+    B().forEach(function (b) { var d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - c), m = Math.max(0, 1 - d / r); var sv = b.firstElementChild; if (sv) sv.style.transform = m > 0.01 ? "scale(" + (1 + 0.32 * m).toFixed(3) + ") translateY(" + (-2 * m).toFixed(2) + "px)" : ""; });
+  }
+  function unmag() { B().forEach(function (b) { if (b.firstElementChild) b.firstElementChild.style.transform = ""; }); }
+  function step(t) {
+    var dt = Math.min(0.032, (t - (last || t)) / 1000) || 0.016; last = t;
+    var k = drag ? 900 : 260, c = drag ? 52 : 24; // stiff + damped while following the finger; softer spring (small overshoot) when gliding
+    for (var i = 0; i < 4; i++) {
+      var h = dt / 4;
+      S.vx += ((S.tx - S.x) * k - S.vx * c) * h; S.x += S.vx * h;
+      S.vw += ((S.tw - S.w) * 260 - S.vw * 26) * h; S.w += S.vw * h;
+      S.vs += ((S.ts - S.s) * 320 - S.vs * 20) * h; S.s += S.vs * h;
+    }
+    draw();
+    var still = Math.abs(S.tx - S.x) < 0.3 && Math.abs(S.vx) < 4 && Math.abs(S.tw - S.w) < 0.3 && Math.abs(S.ts - S.s) < 0.002 && Math.abs(S.vs) < 0.01;
+    if (still && !drag) { S.x = S.tx; S.w = S.tw; S.s = S.ts; S.vx = S.vw = S.vs = 0; draw(); raf = 0; last = 0; return; }
+    raf = requestAnimationFrame(step);
+  }
+  function go() { if (RM) { S.x = S.tx; S.w = S.tw; S.s = S.ts; draw(); return; } if (!raf) { last = 0; raf = requestAnimationFrame(step); } }
+  function target(b) { S.tx = b.offsetLeft; S.tw = b.offsetWidth; }
+  function sync(instant) {
+    var b = $("#tabs button.on"); lens.style.opacity = b ? 1 : 0; if (!b || !b.offsetWidth) return;
+    target(b);
+    if (instant || !ready) { S.x = S.tx; S.w = S.tw; S.vx = S.vw = 0; draw(); ready = true; } else go();
+  }
+  function nearest(x) { var best = null, bd = 1e9; B().forEach(function (b) { var d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - x); if (d < bd) { bd = d; best = b; } }); return best; }
+  function px(ev) { var r = bar.getBoundingClientRect(), sc = r.width / bar.offsetWidth || 1; return (ev.clientX - r.left) / sc + bar.scrollLeft; }
+  function lift(ev) {
+    drag.on = true; bar.classList.add("lqDrag"); lens.classList.add("lift"); S.ts = 1.16; follow(ev);
+    try { bar.setPointerCapture(ev.pointerId); } catch (e) {}
+  }
+  function follow(ev) {
+    var x = px(ev), b = nearest(x), all = B(), lo = all[0].offsetLeft, hi = all[all.length - 1].offsetLeft + all[all.length - 1].offsetWidth;
+    S.tw = b.offsetWidth; S.tx = Math.max(lo - 8, Math.min(hi - S.tw + 8, x - S.tw / 2)); go();
+  }
+  function touchMode() { bar.style.touchAction = bar.scrollWidth > bar.clientWidth + 1 ? "pan-x" : "none"; }
+  bar.addEventListener("pointerdown", function (ev) {
+    var b = ev.target.closest && ev.target.closest("#tabs button"); if (!b || (ev.pointerType === "mouse" && ev.button !== 0)) return;
+    drag = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, on: false, b: b, sel: b.classList.contains("on") };
+    clearTimeout(hold);
+    if (drag.sel) { S.ts = 1.08; lens.classList.add("lift"); go(); } // the chosen tab's lens swells as soon as you touch it
+    hold = setTimeout(function () { if (drag && !drag.on) { lift(ev); } }, drag.sel ? 140 : 260);
+  });
+  bar.addEventListener("pointermove", function (ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    var dx = ev.clientX - drag.x0, dy = ev.clientY - drag.y0;
+    if (!drag.on) {
+      if (Math.abs(dx) > 6 && drag.sel) { clearTimeout(hold); lift(ev); }
+      else if (Math.abs(dx) > 8 || Math.abs(dy) > 10) { clearTimeout(hold); end(false); }
+      return;
+    }
+    ev.preventDefault(); follow(ev);
+  });
+  function end(open) {
+    clearTimeout(hold); var d = drag; drag = null; bar.classList.remove("lqDrag"); lens.classList.remove("lift"); S.ts = 1; unmag();
+    if (open && d && d.on) {
+      var b = nearest(S.x + S.w / 2); eat = true; setTimeout(function () { eat = false; }, 400);
+      if (b && !b.classList.contains("on")) { tapSound(); showTab(b.dataset.t); } else sync();
+    } else sync();
+  }
+  bar.addEventListener("pointerup", function (ev) { if (drag && ev.pointerId === drag.id) end(true); });
+  bar.addEventListener("pointercancel", function (ev) { if (drag && ev.pointerId === drag.id) end(false); });
+  bar.addEventListener("click", function (ev) { if (eat) { ev.stopPropagation(); ev.preventDefault(); eat = false; } }, true);
+  bar.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+  window.addEventListener("resize", function () { touchMode(); sync(true); });
+  touchMode();
+  return { sync: sync };
+})();
 // Home's EQ button sets window.EQ_FROM = "home" before opening EQC: EQC's back button (and the left-edge swipe) then returns to Home
 function showTab(t, keepChain) {
   if (t !== "eqc" && curTab === "eqc") window.EQ_FROM = "data";
   curTab = t; closeSide(); if (typeof SCR !== "undefined") SCR.close();
   $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === (t === "eqc" ? (window.EQ_FROM === "home" ? "home" : "data") : t)); });
+  if (typeof LQ !== "undefined" && LQ) LQ.sync();
   ["home", "eqc", "world", "chains", "chainView", "learn", "data", "watch", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
-  menuQuiet(); document.body.classList.toggle("onHome", t === "home");
+  menuQuiet(); document.body.classList.toggle("onHome", t === "home"); applyTheme(t === "home");
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); }
   else { $("#" + t).classList.remove("hide"); }
   if (t === "chains" && (!CV.chain || keepChain === false)) renderChains();
@@ -1200,28 +1262,18 @@ function renderSaved() {
 var UPDATE_MSG = "Please update my Supply Chain app (GitHub repo: supply-chain). Refresh market caps, revenues and market shares with sources, add new history events, and keep my design the same. Current data version: " + window.SC_DATA_VERSION + ".";
 function renderSettings() {
   var s = ST.set;
-  var h = '<h1>Settings</h1><div id="savedBox"></div><h2>Colour theme</h2><div class="swatches">' + Object.keys(THEMES).map(function (k) { var t = THEMES[k]; var sp = k === "swiss" && s.swp && s.swp !== "red" && SWP[s.swp]; return '<button class="sw ' + (s.theme === k ? "on" : "") + (t.skin ? " skin pv-" + t.skin : "") + (sp ? " pvp" : "") + '" data-th="' + k + '"><div class="pv" style="background:' + (t.fixed ? t.dark : s.mode === "light" ? t.light : t.dark) + (sp ? ";--pvbg:" + (s.mode === "light" ? sp.light : sp.dark) + ";--pvink:" + (s.mode === "light" ? sp.c[0] === "#8DB9F0" ? "#1B1D33" : sp.c[0] : sp.c[1]) : "") + '">' + (t.skin ? "<em>Aa</em>" : "") + '<i style="background:' + (sp ? sp.c[2] : !t.fixed && s.mode !== "light" && t.accentD ? t.accentD : t.accent) + '"></i></div><b>' + t.name + "</b>" + (t.skin ? '<small class="muted">New look</small>' : "") + "</button>"; }).join("") +
-    '<button class="sw ' + (s.theme === "custom" ? "on" : "") + '" data-th="custom"><div class="pv" style="background:' + s.bg + '"><i style="background:' + s.accent + '"></i></div><b>Custom</b></button></div>' +
-    '<div class="card" style="margin-top:14px"><div class="setRow' + ((THEMES[s.theme] || {}).fixed ? " hide" : "") + '"><div><b>Mode</b><div class="muted small">Dark or light</div></div><div class="seg"><button data-md="dark" class="' + (s.mode === "dark" ? "on" : "") + '">Dark</button><button data-md="light" class="' + (s.mode === "light" ? "on" : "") + '">Light</button></div></div>' +
-    (s.theme === "swiss" ? '<div class="setRow"><div><b>Swiss colours</b><div class="muted small">Works with Dark and Light</div></div><div class="swpRow">' + Object.keys(SWP).map(function (k) { var p = SWP[k]; return '<button class="swpC' + ((s.swp || "red") === k ? " on" : "") + '" data-swp="' + k + '"><span>' + p.c.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</span><b>" + p.name + "</b></button>"; }).join("") + "</div></div>" : "") +
-    '<div class="setRow"><div><b>Custom background colour</b><div class="muted small">Used when theme is Custom</div></div><input type="color" id="cBg" value="' + s.bg + '"></div>' +
-    '<div class="setRow"><div><b>Custom main accent colour</b><div class="muted small">Buttons, highlights, bars</div></div><input type="color" id="cAc" value="' + s.accent + '"></div>' +
+  var h = '<h1>Settings</h1><div id="savedBox"></div><h2>General</h2><div class="card">' +
     '<div class="setRow"><div><b>Sound effects</b><div class="muted small">Taps and domino falls</div></div><button class="toggle ' + (s.sound ? "on" : "") + '" id="tSnd"></button></div></div>' +
     '<h2>Backup</h2><div class="card"><div class="setRow"><div><b>Back up now</b><div class="muted small">Saves notes, stars, folders and risk spots as a file. Reminder every Sunday 2:00 PM.<br>Last backup: ' + (ST.lastBackup ? fmtTime(ST.lastBackup) : "never") + '</div></div><button class="btn acc" id="bkNow">' + icon("down") + 'Back up</button></div>' +
     '<div class="setRow"><div><b>Restore from backup</b><div class="muted small">Pick a backup file from Files</div></div><label class="btn">' + icon("up") + 'Restore<input type="file" id="bkFile" accept=".json,application/json" class="hide"></label></div></div>' +
     '<h2>Data updates</h2><div class="card"><div class="setRow"><div><b>Data version</b><div class="muted small">' + esc(window.SC_DATA_VERSION) + " · Monthly reminder to refresh numbers with Claude</div></div><span class=\"pill a\">" + Math.max(0, 30 - Math.floor((Date.now() - ST.lastUpdateAck) / 864e5)) + ' days left</span></div>' +
     '<div class="setRow"><div><b>Message for Claude</b><div class="muted small">' + esc(UPDATE_MSG) + '</div></div><button class="btn" id="cpMsg">' + icon("copy") + "Copy</button></div></div>" +
     '<h2>Privacy</h2><div class="card"><div class="setRow"><div><b>Lock app</b><div class="muted small">The app and your Data cards are locked with your password. This iPad remembers it — tap Lock to forget it here until you type it again.</div></div><button class="btn" id="lkNow">' + icon("x") + 'Lock</button></div></div>' +
-    '<h2>Reset</h2><div class="card"><div class="setRow"><div><b>Reset to default</b><div class="muted small">Theme, colours, sound and view go back to default. Your notes stay.</div></div><button class="btn" id="rsSet">Reset</button></div>' +
+    '<h2>Reset</h2><div class="card"><div class="setRow"><div><b>Reset to default</b><div class="muted small">Sound and view go back to default. Your notes stay.</div></div><button class="btn" id="rsSet">Reset</button></div>' +
     '<div class="setRow"><div><b>Erase my data</b><div class="muted small">Deletes notes, stars, folders and risk spots</div></div><button class="btn red" id="rsAll">Erase</button></div></div>' +
     '<p class="muted small" style="margin:24px 0">Research Platform · EQ · Works offline. World map shapes are simplified. Numbers marked “approx” are estimates — tap any number to see its source. Not investment advice.</p>';
   var b = $("#settingsBody"); b.innerHTML = h;
   renderSaved(); // Saved now lives at the top of Settings
-  $$("[data-th]", b).forEach(function (x) { x.onclick = function () { s.theme = x.dataset.th; save(); applyTheme(); renderSettings(); }; });
-  $$("[data-swp]", b).forEach(function (x) { x.onclick = function () { tapSound(); s.swp = x.dataset.swp; save(); applyTheme(); renderSettings(); }; });
-  $$("[data-md]", b).forEach(function (x) { x.onclick = function () { s.mode = x.dataset.md; if (s.theme === "custom") s.theme = "midnight"; save(); applyTheme(); renderSettings(); }; });
-  $("#cBg").oninput = function () { s.bg = this.value; s.theme = "custom"; save(); applyTheme(); }; $("#cBg").onchange = renderSettings;
-  $("#cAc").oninput = function () { s.accent = this.value; s.theme = "custom"; save(); applyTheme(); }; $("#cAc").onchange = renderSettings;
   $("#tSnd").onclick = function () { s.sound = !s.sound; save(); renderSettings(); tapSound(); };
   $("#bkNow").onclick = backupNow;
   $("#bkFile").onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { try { var d = JSON.parse(r.result); if (!d.stars) throw 0; var keepSet = ST.set; ST = d; ST.set = d.set || keepSet; save(); applyTheme(); renderSettings(); toast("Backup restored"); } catch (e) { toast("Not a valid backup file"); } }; r.readAsText(f); };
@@ -1375,39 +1427,51 @@ var EQ = (function () {
 
 
 /* ================= LEARN — self-education (Sectors) ================= */
+/* ---------------- Picture banner at the top of Learn and Data (Amey, 6 Dec 2026) ----------------
+   Default = a soft moving colour mix (CSS only, no image file). The small picture button lets Amey put his own photo
+   from the iPad: it is shrunk to max 1800 px, saved on THIS iPad only (localStorage "sc_hero_<key>"), and can go back to default. */
+var HERO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
+function heroImg(key) { try { return localStorage.getItem("sc_hero_" + key) || ""; } catch (e) { return ""; } }
+function pgHero(key, kick, title, word, extra) {
+  var im = heroImg(key);
+  return '<section class="pgHero" data-hero="' + key + '">' +
+    (im ? '<img class="pgImg" alt="" src="' + im + '">' : '<div class="pgImg pgMesh pgMesh-' + key + '"><i></i><i></i><i></i><i></i><i></i></div>') +
+    '<div class="pgShade"></div><div class="pgHeroT"><span class="lnKick">' + kick + '</span><h1 class="lnBig">' + title + " <em>" + word + "</em></h1></div>" + (extra || "") +
+    '<button class="pgEd" aria-label="Change picture">' + HERO_SVG + "</button></section>";
+}
+function pgHeroWire(root, again) {
+  $$(".pgHero", root).forEach(function (h) {
+    var key = h.dataset.hero, b = $(".pgEd", h);
+    function pick() {
+      var f = document.createElement("input"); f.type = "file"; f.accept = "image/*";
+      f.onchange = function () {
+        var file = f.files[0]; if (!file) return; var url = URL.createObjectURL(file), img = new Image();
+        img.onload = function () {
+          var k = Math.min(1, 1800 / img.naturalWidth, 1200 / img.naturalHeight), c = document.createElement("canvas");
+          c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+          var data = c.toDataURL("image/jpeg", 0.84);
+          try { localStorage.setItem("sc_hero_" + key, data); toast("Picture changed"); again(); } catch (e) { toast("Picture too big to save — try a smaller one"); }
+        };
+        img.onerror = function () { toast("Could not open this picture"); }; img.src = url;
+      };
+      f.click();
+    }
+    b.onclick = function (ev) {
+      ev.stopPropagation(); tapSound();
+      if (!heroImg(key)) { pick(); return; }
+      openModal("Top picture", '<div class="row"><button class="btn acc" id="hrNew">' + HERO_SVG + 'Choose a new picture</button><button class="btn" id="hrDef">Back to default</button></div>');
+      $("#hrNew").onclick = function () { closeModal(); pick(); };
+      $("#hrDef").onclick = function () { try { localStorage.removeItem("sc_hero_" + key); } catch (e) {} closeModal(); toast("Default picture"); again(); };
+    };
+  });
+}
+
 var LN = (function () {
   var L = window.SC_LEARN || { sectors: [], pages: {} }, cur = null;
   ST.learn = ST.learn || {};
   function prog(id) { var p = L.pages[id], s = ST.learn[id] || {}; if (!p) return 0; return Math.round(100 * ((s.done || []).length) / p.sections.length); }
   function md(s, P) { var keys = Object.keys(P.sources || {});
     return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\{([a-z0-9_]+)\}/gi, function (m, k) { var i = keys.indexOf(k); return i < 0 ? "" : '<button class="cite" data-cite="' + k + '">' + (i + 1) + "</button>"; }); }
-  /* original hero scene (drawn, no image file): a floating island of books with a glowing reading room, clouds and stars; colours follow the theme */
-  function lnArt() {
-    var st = ""; for (var i = 0; i < 46; i++) { var x = (i * 263) % 1200, y = (i * 97) % 230, r = (i % 5 === 0) ? 1.6 : 0.9; st += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" opacity="' + (0.25 + (i % 4) * 0.15) + '"/>'; }
-    var books = [[740, 300, 330, 34, "#3B4A7A"], [760, 268, 300, 32, "#7A4B3B"], [748, 238, 318, 30, "#2F5F5A"], [772, 210, 280, 28, "#6B5B2E"], [790, 184, 248, 26, "#41356E"]]
-      .map(function (b) { return '<g><rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" rx="5" fill="' + b[4] + '"/><rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + (b[3] * 0.32) + '" rx="5" fill="#fff" opacity=".10"/><rect x="' + (b[0] + b[2] - 14) + '" y="' + (b[1] + 3) + '" width="10" height="' + (b[3] - 6) + '" rx="2" fill="#F4EEDC" opacity=".55"/></g>'; }).join("");
-    return '<svg class="lnArt" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
-      '<linearGradient id="lnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B1A"/><stop offset=".62" stop-color="#14264A"/><stop offset="1" stop-color="#3A3550"/></linearGradient>' +
-      '<radialGradient id="lnGlow" cx=".76" cy=".42" r=".42"><stop offset="0" style="stop-color:var(--hl,var(--accent))" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--hl,var(--accent))" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="lnRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2E3F"/><stop offset="1" stop-color="#0D0F18"/></linearGradient>' +
-      '<linearGradient id="lnWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7B0"/><stop offset="1" stop-color="#F3A953"/></linearGradient>' +
-      '<filter id="lnBlur"><feGaussianBlur stdDeviation="14"/></filter><filter id="lnSoft"><feGaussianBlur stdDeviation="3"/></filter></defs>' +
-      '<rect width="1200" height="460" fill="url(#lnSky)"/><g fill="#fff">' + st + '</g><rect width="1200" height="460" fill="url(#lnGlow)"/>' +
-      '<g filter="url(#lnBlur)" fill="#B9C3E6" opacity=".22"><ellipse cx="300" cy="420" rx="420" ry="60"/><ellipse cx="980" cy="440" rx="380" ry="50"/></g>' +
-      // light rays from the reading room
-      '<g opacity=".16" style="fill:var(--hl,var(--accent))"><path d="M900 150 L620 460 L700 460 Z"/><path d="M915 150 L860 460 L960 460 Z"/><path d="M930 150 L1110 460 L1200 460 Z"/></g>' +
-      // rock base under the books
-      '<path d="M720 334 Q905 318 1090 334 Q1060 380 990 404 Q930 448 905 452 Q872 440 830 402 Q760 380 720 334 Z" fill="url(#lnRock)"/>' +
-      '<path d="M720 334 Q905 318 1090 334 Q905 350 720 334 Z" fill="#4C7A4F"/>' + books +
-      // reading room: glass box with warm light
-      '<g><rect x="842" y="112" width="150" height="74" rx="10" fill="#0E1426" stroke="#F4EEDC" stroke-opacity=".35"/><rect x="850" y="120" width="134" height="58" rx="6" fill="url(#lnWin)"/>' +
-      '<path d="M832 114 Q917 84 1002 114 Z" fill="#E9E4D6" opacity=".9"/><rect x="866" y="140" width="10" height="38" fill="#7A4A2A" opacity=".55"/><rect x="900" y="132" width="34" height="46" fill="#5A3A22" opacity=".35"/>' +
-      '<rect x="850" y="120" width="134" height="58" rx="6" fill="#fff" opacity=".12" filter="url(#lnSoft)"/></g>' +
-      // small trees
-      '<g fill="#2F6B4A"><circle cx="1010" cy="172" r="13"/><circle cx="1026" cy="178" r="9"/><circle cx="822" cy="174" r="11"/></g><g fill="#5B3A26"><rect x="1008" y="182" width="4" height="10"/><rect x="820" y="183" width="3" height="9"/></g>' +
-      // front clouds
-      '<g filter="url(#lnSoft)" fill="#DCE3F5" opacity=".55"><ellipse cx="700" cy="420" rx="160" ry="26"/><ellipse cx="1120" cy="400" rx="140" ry="24"/><ellipse cx="900" cy="470" rx="240" ry="34"/></g></svg>';
-  }
   function home() {
     var ready = L.sectors.filter(function (s) { return s.ready; }).length;
     // Learn home v2 (Amey, 6 Dec 2026: "make it look professional"): hero scene + one coloured word + glass fact card, 3 big featured cards, then the rest
@@ -1415,13 +1479,13 @@ var LN = (function () {
     var FEAT = [["lnSec", "list", "Sectors", ""], ["", "note", "Books", "books"], ["", "star", "Company case studies", "stories"]];
     var rest = [["lnDyk", "info", "Did you know?", ""], ["lnScr", "search", "Screener", ""]].concat(X.filter(function (x) { return x[0] !== "books" && x[0] !== "stories"; }).map(function (x) { return ["", x[1], x[2], x[0]]; }));
     function tile(x, cls) { return '<button class="' + cls + '"' + (x[0] ? ' id="' + x[0] + '"' : "") + (x[3] ? ' data-lx="' + x[3] + '"' : "") + '><span class="lnTI">' + icon(x[1]) + "</span><b>" + x[2] + "</b>" + (cls === "lnFeat" ? '<i class="lnFArt"></i>' : "") + "</button>"; }
-    $("#learnBody").innerHTML = '<div class="scroll lnScroll lnV2"><section class="lnHero">' + lnArt() +
-      '<div class="lnHeroT"><span class="lnKick">Learn</span><h1 class="lnBig">Think like an <em>investor.</em></h1></div>' +
+    $("#learnBody").innerHTML = '<div class="scroll lnScroll lnV2">' + pgHero("learn", "Learn", "Think like an", "investor.",
       '<button class="lnGlass" id="lnFact"><span>' + icon("info") + "Fact of the day</span><p>" + esc(fd.t) + "</p></button>" +
-      '<div class="lnGlass lnCount"><b>' + (rest.length + FEAT.length) + "</b><span>courses &amp; tools</span></div></section>" +
+      '<div class="lnGlass lnCount"><b>' + (rest.length + FEAT.length) + "</b><span>courses &amp; tools</span></div>") +
       '<div class="lnFeats">' + FEAT.map(function (x) { return tile(x, "lnFeat"); }).join("") + "</div>" +
       '<h2 class="lnAllH">Everything else</h2><div class="lnRest">' + rest.map(function (x) { return tile(x, "lnTopic lnSmall"); }).join("") + "</div></div>";
     $("#lnFact").onclick = function () { tapSound(); dyk(); };
+    pgHeroWire($("#learnBody"), home);
     $("#lnSec").onclick = function () { tapSound(); sectors(); };
     $("#lnScr").onclick = function () { tapSound(); SCR.render(); };
     $("#lnDyk").onclick = function () { tapSound(); dyk(); };

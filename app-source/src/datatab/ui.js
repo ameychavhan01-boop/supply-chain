@@ -79,10 +79,11 @@ var DT = (function () {
       if (m.kind === "companies") return '<button class="lnTopic dtCard dtCo1" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("building") + "</span><b>" + esc(m.title) + "</b></button>";
       return '<button class="lnTopic dtCard" data-ds="' + esc(m.id) + '"><span class="lnTI">' + icon("table") + "</span><b>" + esc(m.title) + "</b></button>";
     }
-    body().innerHTML = '<div class="scroll lnScroll"><h1>Data</h1>' +
+    body().innerHTML = '<div class="scroll lnScroll lnV2">' + pgHero("data", "Data", "Read the", "numbers.") +
       (LIST.length ? '<div class="lnTopics">' + '<button class="lnTopic dtCard dtEqc" data-ds="eqc"><span class="lnTI">' + icon("eqc") + "</span><b>EQC</b></button>" + repCard() + LIST.filter(function (m) { return m.kind !== "report" && m.kind !== "deep" && m.kind !== "letters" && m.kind !== "book"; }).map(card).join("") + "</div>"
         : '<div class="card" style="margin-top:16px">No data yet.</div>') + "</div>";
     $$("[data-ds]", body()).forEach(function (b) { b.onclick = function () { tapSound(); var m = LIST.filter(function (x) { return x.id === b.dataset.ds; })[0]; if (b.dataset.ds === "eqc") { showTab("eqc"); location.hash = "eqc"; } else if (b.dataset.ds === "reports") RP.home(); else if (m && m.kind === "companies") CO.open(m.id); else if (m && m.kind === "all") AL.open(m.id); else if (m && m.kind === "top") TP.open(m.id); else openDs(b.dataset.ds); }; });
+    pgHeroWire(body(), home);
     function repCard() { var R = LIST.filter(function (m) { return m.kind === "report"; }); if (!R.length) return "";
       return '<button class="lnTopic dtCard dtRep" data-ds="reports"><span class="lnTI">' + icon("star") + "</span><b>Reports</b></button>"; }
   }
