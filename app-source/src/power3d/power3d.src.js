@@ -102,7 +102,8 @@ function create(canvas) {
   const CL = new THREE.CatmullRomCurve3(KEYS.map(k => new THREE.Vector3(...k[2])), false, "centripetal");
   const pP = new THREE.Vector3(), pL = new THREE.Vector3();
   function seg(s) { s = C01(s); let i = 0; while (i < KEYS.length - 2 && s > KEYS[i + 1][0]) i++; const f = (s - KEYS[i][0]) / (KEYS[i + 1][0] - KEYS[i][0]); return { i, f: C01(f) }; }
-  let BLOOM = 0.62, W = 1, H = 1, WIDE = true, S = 0, last = 0, ASP = 1.33, FREE = null;
+  const GLIDE = 1.9;   // spring speed: 1.9 = about 3 s per stop (bigger = faster)
+  let SV = 0, BLOOM = 0.62, W = 1, H = 1, WIDE = true, S = 0, last = 0, ASP = 1.33, FREE = null;
   function pose(s, t, raw) {
     if (FREE) { cam.position.set(...FREE[0]); cam.lookAt(...FREE[1]); if (cam.fov !== FREE[2]) { cam.fov = FREE[2]; setOffset(s); } cam.updateMatrixWorld(); return; }
     const q = seg(s), u = (q.i + q.f) / (KEYS.length - 1);
@@ -132,9 +133,13 @@ function create(canvas) {
 
   /* ---------- every frame ---------- */
   function frame(raw, now) {
-    const t = RM ? 0 : now / 1000, tt = now / 1000, dt = Math.min(0.06, last ? (now - last) / 1000 : 0.016); last = now; U.t.value = RM ? 0 : tt;
+    const gap = last ? (now - last) / 1000 : 1, t = RM ? 0 : now / 1000, tt = now / 1000, dt = Math.min(0.06, last ? gap : 0.016); last = now; U.t.value = RM ? 0 : tt;
     adapt(dt); R.info.reset();
-    const tgt = C01(raw); S = RM || FREE ? tgt : S + (tgt - S) * Math.min(1, dt * 5);
+    // SLOW GLIDE (Amey, 6 Dec 2026: "make it slow so I can feel everything"): the page snaps fast, but the camera follows it with a
+    // soft spring (no bounce) and takes about 3 seconds from one stop to the next. Coming back after a while = start where the page is.
+    const tgt = C01(raw);
+    if (RM || FREE || gap > 0.3) { S = tgt; SV = 0; }
+    else { const w = GLIDE; SV += (w * w * (tgt - S) - 2 * w * SV) * dt; S += SV * dt; if (Math.abs(tgt - S) < 1e-4 && Math.abs(SV) < 1e-4) { S = tgt; SV = 0; } }
     const leave = raw > 1 ? raw - 1 : 0;
     if (Math.abs(S - OFFS) > 0.002) setOffset(S);
     pose(S, t, raw);
