@@ -70,60 +70,140 @@ var LX = (function () {
     $$("#lxF button").forEach(function (b) { b.onclick = function () { tapSound(); concall(t, b.dataset.v); }; });
   }
 
-  /* ---------- 4. Valuation lab ---------- */
-  var VL = { tab: "dcf", co: "auto", p: {} };
+  /* ---------- 4. Valuation lab ----------
+     Practice companies (made-up numbers) OR any real listed company (Amey, 7 Dec 2026): search → its Screener numbers fill in
+     (locked data, password). Every number can be typed exactly (tap it). 3 cases (bad / normal / good) are set by written rules
+     from the company's own history, so you see a RANGE, not one number. Not advice. */
+  var VL = { tab: "dcf", co: "auto", p: {}, real: null, q: "", busy: false, err: "" };
+  var VCOLS = ["Current Price", "EPS", "Price to Earning", "EPS growth 5Years", "EPS growth 10Years", "Historical PE 5Years", "Historical PE 10Years",
+    "Market Capitalization", "Number of equity shares", "Book value", "Return on equity", "Average return on equity 5Years", "Profit after tax",
+    "Free cash flow 3years", "Debt", "Cash Equivalents", "Profit growth 5Years", "Profit growth 10Years"];
   function dcfValue(cf, g1, g2, tg, r, n1, n2) { var pv = 0, x = cf, rows = []; for (var y = 1; y <= n1 + n2; y++) { x = x * (1 + (y <= n1 ? g1 : g2)); var v = x / Math.pow(1 + r, y); pv += v; rows.push([y, x, v]); }
     var tv = r > tg ? x * (1 + tg) / (r - tg) : NaN, tvp = tv / Math.pow(1 + r, n1 + n2); return { pv: pv, tvp: tvp, total: pv + tvp, rows: rows }; }
-  function coDefaults(co) { var d = DATA.build(co), V = d.V; return { name: d.cfg.short, price: V.price, shares: V.shares, cf: d.ttm.np, eps: V.eps, net: Math.round(V.mcap - V.ev), bv: V.bvps, roe: V.roe, roe3: V.roe3, g5: V.profitG5, mcap: V.mcap }; }
+  function coDefaults(co) { var d = DATA.build(co), V = d.V; return { name: d.cfg.short, price: V.price, shares: V.shares, cf: d.ttm.np, eps: V.eps, pe: V.eps > 0 ? V.price / V.eps : null, hpe: null, net: Math.round(V.mcap - V.ev), bv: V.bvps, roe: V.roe, roeAvg: V.roe3, roeL: "3-yr avg", g5: V.profitG5, pg: V.profitG5, eg: V.profitG5, mcap: V.mcap }; }
+  function realDefaults(R) {
+    function g(k) { var v = R[k]; return v == null || v === "" || isNaN(+v) ? null : +v; }
+    var f3 = g("Free cash flow 3years"), pat = g("Profit after tax"), useF = f3 != null && f3 > 0, cf = useF ? f3 / 3 : pat;
+    var eg = g("EPS growth 10Years") != null ? g("EPS growth 10Years") : g("EPS growth 5Years"), pg = g("Profit growth 10Years") != null ? g("Profit growth 10Years") : g("Profit growth 5Years");
+    return { name: R.n, real: true, price: g("Current Price"), shares: g("Number of equity shares"), cf: cf != null && cf > 0 ? Math.round(cf) : null, cfF: useF, eps: g("EPS"), pe: g("Price to Earning"),
+      hpe: g("Historical PE 10Years") || g("Historical PE 5Years"), hpeL: g("Historical PE 10Years") ? "10-yr" : "5-yr", net: Math.round((g("Cash Equivalents") || 0) - (g("Debt") || 0)),
+      bv: g("Book value"), roe: g("Return on equity"), roeAvg: g("Average return on equity 5Years"), roeL: "5-yr avg", g5: g("Profit growth 5Years"), g10: g("Profit growth 10Years"),
+      eg: eg, egL: g("EPS growth 10Years") != null ? "10-yr" : "5-yr", pg: pg, pgL: g("Profit growth 10Years") != null ? "10-yr" : "5-yr", mcap: g("Market Capitalization") };
+  }
+  function cl(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function valLab(tab) {
-    if (tab) VL.tab = tab; var lender = VL.tab === "pb"; if (lender && ["bank", "nbfc"].indexOf(VL.co) < 0) VL.co = "bank"; if (!lender && ["bank", "nbfc", "insurance"].indexOf(VL.co) >= 0) VL.co = "auto";
-    var D = coDefaults(VL.co), key = VL.tab + VL.co, P = VL.p[key] = VL.p[key] || ({
-      dcf: { cf: D.cf, g1: 12, g2: 8, tg: 5, r: 12, net: D.net, sh: D.shares, px: D.price },
-      pe: { eps: D.eps, g: 12, n: 5, xpe: 25, r: 12, px: D.price },
-      pb: { bv: D.bv, roe: 17, g: 8, coe: 13, px: D.price },
-      rdcf: { mc: D.mcap, net: D.net, cf: D.cf, r: 12, tg: 5 } })[VL.tab];
-    var cos = lender ? [["bank", "Demo Bank"], ["nbfc", "Demo Finance"]] : [["auto", "Demo Motors"], ["it", "Demo Tech"], ["cement", "Demo Cement"], ["cong", "Demo Industries"]];
-    var S = { // slider specs: key, label, min, max, step, unit, term
-      dcf: [["cf", "Cash flow this year (₹ cr) — we start from TTM net profit", 1, Math.max(50, Math.round(D.cf * 4)), 1, "", "fcf"], ["g1", "Growth, years 1–5", -10, 40, 0.5, "%", ""], ["g2", "Growth, years 6–10", -10, 30, 0.5, "%", ""], ["tg", "Growth forever after (terminal)", 0, 8, 0.5, "%", ""], ["r", "Discount rate (return you want)", 8, 20, 0.5, "%", ""], ["net", "Net cash (+) / net debt (−) (₹ cr)", -Math.max(1000, Math.abs(D.net) * 3), Math.max(1000, Math.abs(D.net) * 3), 1, "", "netcash"], ["sh", "Shares (crore)", 1, Math.max(20, D.shares * 3), 0.1, "", ""], ["px", "Today's price (₹)", 1, Math.round(D.price * 3), 1, "", "cmp"]],
-      pe: [["eps", "EPS now (₹)", 0.5, Math.round(D.eps * 4) + 1, 0.1, "", "eps"], ["g", "EPS growth per year", -10, 40, 0.5, "%", ""], ["n", "Years", 1, 10, 1, "", ""], ["xpe", "P/E at the end (exit P/E)", 5, 80, 0.5, "", "pe"], ["r", "Return you want per year", 6, 20, 0.5, "%", ""], ["px", "Today's price (₹)", 1, Math.round(D.price * 3), 1, "", "cmp"]],
-      pb: [["bv", "Book value per share (₹)", 1, Math.round(D.bv * 3), 0.1, "", "bv"], ["roe", "ROE you expect long-term (3-yr avg " + D.roe3 + "%)", 4, 30, 0.5, "%", "roe"], ["g", "Long-term growth", 0, 15, 0.5, "%", ""], ["coe", "Cost of equity (return you want)", 9, 18, 0.5, "%", ""], ["px", "Today's price (₹)", 1, Math.round(D.price * 3), 1, "", "cmp"]],
-      rdcf: [["mc", "Market cap (₹ cr)", 100, Math.round(D.mcap * 3), 1, "", "mcap"], ["net", "Net cash (+) / net debt (−) (₹ cr)", -Math.max(1000, Math.abs(D.net) * 3), Math.max(1000, Math.abs(D.net) * 3), 1, "", "netcash"], ["cf", "Cash flow this year (₹ cr)", 1, Math.max(50, Math.round(D.cf * 4)), 1, "", "fcf"], ["r", "Discount rate", 8, 20, 0.5, "%", ""], ["tg", "Terminal growth", 0, 8, 0.5, "%", ""]]
-    }[VL.tab];
+    if (tab) VL.tab = tab; var lender = VL.tab === "pb", real = VL.co === "real";
+    if (!real) { if (lender && ["bank", "nbfc"].indexOf(VL.co) < 0) VL.co = "bank"; if (!lender && ["bank", "nbfc", "insurance"].indexOf(VL.co) >= 0) VL.co = "auto"; }
+    var cos = (lender ? [["bank", "Demo Bank"], ["nbfc", "Demo Finance"]] : [["auto", "Demo Motors"], ["it", "Demo Tech"], ["cement", "Demo Cement"], ["cong", "Demo Industries"]]).concat([["real", "Real company"]]);
     var tabs = [["dcf", "DCF (cash flow)"], ["pe", "P/E based"], ["pb", "P/B for banks"], ["rdcf", "Reverse DCF"]];
     var intro = { dcf: "A company is worth all the cash it will make in future, brought back to today's money. Move the sliders and watch the fair value change.", pe: "Guess the EPS in a few years and the P/E the market may pay then → a future price. Bring it back to today with the return you want.", pb: "For banks, value comes from earning a good return on book value. Justified P/B = (ROE − growth) ÷ (cost of equity − growth).", rdcf: "Turn the question around: what growth is the market price already expecting? If it needs more than the company has ever done, be careful." }[VL.tab];
-    body(back() + '<div class="lxHead"><div><h1>Valuation lab</h1><p class="muted">' + intro + "</p></div>" + seg("lxCo", cos, VL.co) + "</div>" + seg("lxTab", tabs, VL.tab) + " " + practice() +
-      '<div class="lxVL"><div class="lxSl">' + S.map(function (s) { return '<label class="lxS"><span>' + (s[6] ? '<span class="tk lxT" data-x="' + s[6] + '">' + esc(s[1]) + "</span>" : esc(s[1])) + '<b id="sv-' + s[0] + '"></b></span><input type="range" min="' + s[2] + '" max="' + s[3] + '" step="' + s[4] + '" value="' + P[s[0]] + '" data-k="' + s[0] + '" data-u="' + s[5] + '"></label>'; }).join("") +
-      '<button class="btn" id="lxReset">Reset to ' + esc(D.name) + "</button></div><div class=\"lxOut\" id=\"lxOut\"></div></div>" +
-      '<p class="small muted">Practice numbers for learning — a model is only as good as its guesses. Small changes in growth or discount rate change the answer a lot; use a range, never one exact number. Not advice.</p>');
-    $$("#lxCo button").forEach(function (b) { b.onclick = function () { tapSound(); VL.co = b.dataset.v; valLab(); }; });
-    $$("#lxTab button").forEach(function (b) { b.onclick = function () { tapSound(); valLab(b.dataset.v); }; });
+    var head = back() + '<div class="lxHead"><div><h1>Valuation lab</h1><p class="muted">' + intro + "</p></div>" + seg("lxCo", cos, VL.co) + "</div>" + seg("lxTab", tabs, VL.tab) + " ";
+    function wire0() {
+      $$("#lxCo button").forEach(function (b) { b.onclick = function () { tapSound(); VL.co = b.dataset.v; VL.err = ""; valLab(); }; });
+      $$("#lxTab button").forEach(function (b) { b.onclick = function () { tapSound(); valLab(b.dataset.v); }; });
+    }
+    /* ----- real company: search first ----- */
+    if (real && !VL.real) {
+      var locked = !LOCK.unlocked();
+      body(head + '<span class="pill">Real Screener numbers</span><div class="lxRS card">' + (locked ? '<p><b>Your data is locked.</b></p><p class="muted">Real company numbers come from your locked Screener file.</p><button class="btn pri" id="lxUnl">' + icon("check") + "Unlock</button>" :
+        '<label class="lxQ">' + icon("search") + '<input id="lxQ" type="search" autocomplete="off" placeholder="Search any listed company — name or NSE code" value="' + esc(VL.q) + '"></label><div id="lxRes" class="lxRes"></div>' +
+        (VL.busy ? '<p class="muted"><span class="spin sm"></span> Getting the numbers…</p>' : "") + (VL.err ? '<p class="lxWarn">' + icon("warn") + " " + esc(VL.err) + "</p>" : "")) + "</div>");
+      wire0();
+      if (locked) { $("#lxUnl").onclick = function () { LOCK.askPass(function () { valLab(); }); }; return; }
+      var qi = $("#lxQ"), res = $("#lxRes"), tk = 0;
+      function run() { var my = ++tk; VL.q = qi.value; AL.vSearch(qi.value).then(function (L) { if (my !== tk) return;
+        res.innerHTML = !L ? "" : !L.length ? (qi.value.trim() ? '<p class="muted">No company found.</p>' : "") : L.map(function (c) { return '<button class="lxRI" data-i="' + esc(c.isin) + '"' + wlA(c.n, c.nse, c.isin, c.bse) + "><b>" + esc(c.n) + "</b><small>" + esc(c.nse ? "NSE: " + c.nse : "BSE: " + c.bse) + "</small></button>"; }).join("");
+        $$(".lxRI", res).forEach(function (b) { b.onclick = function () { tapSound(); VL.busy = true; VL.err = ""; valLab();
+          AL.vFull(b.dataset.i, VCOLS).then(function (R) { VL.busy = false; if (!R) { VL.err = "Could not find this company's numbers."; valLab(); return; } VL.real = R; valLab(); })
+            .catch(function (e) { VL.busy = false; VL.err = e.message || "Could not get the numbers."; valLab(); }); }; });
+      }).catch(function () { if (my === tk) res.innerHTML = '<p class="lxWarn">' + icon("warn") + ' Could not open the company list. Check the internet and try again.</p>'; }); }
+      qi.oninput = run; if (VL.q) run(); if (!VL.busy) qi.focus();
+      return;
+    }
+    var D = real ? realDefaults(VL.real) : coDefaults(VL.co), key = VL.tab + (real ? "R" + VL.real.isin : VL.co);
+    // the 3 cases come from written rules (shown on screen); "normal" also starts your sliders
+    var N_E = cl(D.eg != null ? D.eg : 12, 0, 25), N_P = cl(D.pg != null ? D.pg : 12, 0, 25), tpe = D.pe != null && D.pe > 0 ? D.pe : null;
+    var xN = Math.round((tpe != null ? (D.hpe ? Math.min(tpe, D.hpe) : tpe) : (D.hpe || 20)) * 10) / 10, xG = Math.round(Math.max(tpe || 0, xN * 1.2) * 10) / 10;
+    var roeN = D.roeAvg != null ? D.roeAvg : (D.roe != null ? D.roe : 15);
+    var P = VL.p[key] = VL.p[key] || ({
+      dcf: { cf: D.cf != null ? D.cf : 1, g1: real ? r1(N_P) : 12, g2: real ? r1(N_P / 2) : 8, tg: 5, r: 12, net: D.net || 0, sh: D.shares || 1, px: D.price || 1 },
+      pe: { eps: D.eps != null && D.eps > 0 ? D.eps : 1, g: real ? r1(N_E) : 12, n: real ? 10 : 5, xpe: real ? r1(xN) : 25, r: 12, px: D.price || 1 },
+      pb: { bv: D.bv || 1, roe: real ? r1(roeN) : 17, g: 8, coe: 13, px: D.price || 1 },
+      rdcf: { mc: D.mcap || 100, net: D.net || 0, cf: D.cf != null ? D.cf : 1, r: 12, tg: 5 } })[VL.tab];
+    function mx(v, m, f) { return Math.max(f, Math.round(Math.abs(v || 0) * m)); }
+    var S = { // slider specs: key, label, min, max, step, unit, term (any value can also be typed)
+      dcf: [["cf", "Cash flow this year (₹ cr)" + (real ? (D.cfF ? " — avg free cash flow, last 3 yrs" : " — TTM profit") : " — we start from TTM net profit"), 1, mx(D.cf, 4, 50), 1, "", "fcf"], ["g1", "Growth, years 1–5", -20, 60, 0.5, "%", ""], ["g2", "Growth, years 6–10", -20, 40, 0.5, "%", ""], ["tg", "Growth forever after (terminal)", 0, 8, 0.5, "%", ""], ["r", "Discount rate (return you want)", 6, 25, 0.5, "%", ""], ["net", "Net cash (+) / net debt (−) (₹ cr)", -mx(D.net, 3, 1000), mx(D.net, 3, 1000), 1, "", "netcash"], ["sh", "Shares (crore)", 0.1, mx(D.shares, 3, 20), 0.01, "", ""], ["px", "Today's price (₹)", 1, mx(D.price, 3, 100), 0.05, "", "cmp"]],
+      pe: [["eps", "EPS now (₹)", 0.1, mx(D.eps, 4, 10), 0.01, "", "eps"], ["g", "EPS growth per year", -20, 60, 0.5, "%", ""], ["n", "Years", 1, 20, 1, "", ""], ["xpe", "P/E at the end (exit P/E)", 3, 150, 0.5, "", "pe"], ["r", "Return you want per year", 6, 25, 0.5, "%", ""], ["px", "Today's price (₹)", 1, mx(D.price, 3, 100), 0.05, "", "cmp"]],
+      pb: [["bv", "Book value per share (₹)", 1, mx(D.bv, 3, 50), 0.01, "", "bv"], ["roe", "ROE you expect long-term (" + D.roeL + " " + (D.roeAvg == null ? "–" : r1(D.roeAvg)) + "%)", 0, 60, 0.5, "%", "roe"], ["g", "Long-term growth", 0, 20, 0.5, "%", ""], ["coe", "Cost of equity (return you want)", 6, 25, 0.5, "%", ""], ["px", "Today's price (₹)", 1, mx(D.price, 3, 100), 0.05, "", "cmp"]],
+      rdcf: [["mc", "Market cap (₹ cr)", 1, mx(D.mcap, 3, 300), 1, "", "mcap"], ["net", "Net cash (+) / net debt (−) (₹ cr)", -mx(D.net, 3, 1000), mx(D.net, 3, 1000), 1, "", "netcash"], ["cf", "Cash flow this year (₹ cr)", 1, mx(D.cf, 4, 50), 1, "", "fcf"], ["r", "Discount rate", 6, 25, 0.5, "%", ""], ["tg", "Terminal growth", 0, 8, 0.5, "%", ""]]
+    }[VL.tab];
+    S.forEach(function (s) { var v = P[s[0]]; if (v < s[2]) s[2] = v; if (v > s[3]) s[3] = v; }); // a typed value outside the range widens it
+    var pill = real ? '<span class="pill">Real Screener numbers · ' + esc(VL.real.quarter || "") + " · " + esc(VL.real.date || "") + " — the guesses are yours</span>" : practice();
+    var chip = real ? '<div class="lxCoChip"><b' + wlA(VL.real.n, VL.real.nse, VL.real.isin, VL.real.bse) + ">" + esc(VL.real.n) + "</b><small>" + esc(VL.real.nse ? "NSE: " + VL.real.nse : "BSE: " + VL.real.bse) + " · price ₹" + F(D.price) + (tpe ? " · P/E " + r1(tpe) : "") + '</small><button class="btn" id="lxChg">' + icon("search") + "Change company</button></div>" : "";
+    body(head + pill + chip +
+      '<div class="lxVL"><div class="lxSl">' + S.map(function (s) { return '<label class="lxS"><span>' + (s[6] ? '<span class="tk lxT" data-x="' + s[6] + '">' + esc(s[1]) + "</span>" : esc(s[1])) + '<b class="lxNum" id="sv-' + s[0] + '" data-k="' + s[0] + '" role="button" tabindex="0" title="Tap to type"></b></span><input type="range" min="' + s[2] + '" max="' + s[3] + '" step="' + s[4] + '" value="' + P[s[0]] + '" data-k="' + s[0] + '" data-u="' + s[5] + '"></label>'; }).join("") +
+      '<p class="small muted lxTypeHint">Tap any number to type it exactly.</p><button class="btn" id="lxReset">Reset to ' + esc(D.name) + (real ? " numbers" : "") + "</button></div><div class=\"lxOut\" id=\"lxOut\"></div></div>" +
+      '<p class="small muted">' + (real ? "Real numbers from your Screener file; the future guesses are yours. " : "Practice numbers for learning — ") + "A model is only as good as its guesses. Small changes in growth or discount rate change the answer a lot; use a range, never one exact number. Not advice.</p>");
+    wire0();
+    if (real) $("#lxChg").onclick = function () { tapSound(); VL.real = null; valLab(); };
     $("#lxReset").onclick = function () { delete VL.p[key]; valLab(); };
-    $$(".lxS input").forEach(function (inp) { inp.oninput = function () { P[inp.dataset.k] = +inp.value; out(); }; });
-    function show() { $$(".lxS input").forEach(function (inp) { var v = +inp.value, u = inp.dataset.u; $("#sv-" + inp.dataset.k).textContent = (u === "%" ? v + "%" : F(v)); }); }
+    $$(".lxS input[type=range]").forEach(function (inp) { inp.oninput = function () { P[inp.dataset.k] = +inp.value; out(); }; });
+    $$(".lxNum").forEach(function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); edit(b); }; b.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); edit(b); } }; });
+    function edit(b) { if (b.querySelector("input")) return; var k = b.dataset.k, inp = document.createElement("input"); inp.type = "number"; inp.inputMode = "decimal"; inp.step = "any"; inp.value = P[k]; inp.className = "lxNumIn"; b.textContent = ""; b.appendChild(inp); inp.focus(); inp.select();
+      var done = false; function fin(save) { if (done) return; done = true; var v = parseFloat(inp.value); if (save && isFinite(v)) { P[k] = v; var sl = $('.lxS input[data-k="' + k + '"]'); if (+sl.min > v) sl.min = v; if (+sl.max < v) sl.max = v; sl.value = v; } out(); }
+      inp.onkeydown = function (e) { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); fin(true); } else if (e.key === "Escape") fin(false); }; inp.onblur = function () { fin(true); }; inp.onclick = function (e) { e.preventDefault(); e.stopPropagation(); }; }
+    function show() { $$(".lxS input[type=range]").forEach(function (inp) { var k = inp.dataset.k, v = P[k], u = inp.dataset.u; $("#sv-" + k).textContent = (u === "%" ? r1(v) + "%" : F(Math.round(v * 100) / 100)); }); }
     function verdict(fv, px) { var m = fv / px - 1; return '<div class="lxV ' + (m > 0.15 ? "pos" : m < -0.15 ? "neg" : "") + '"><small>Fair value vs price</small><b>' + (m >= 0 ? "+" : "") + Math.round(m * 100) + "%</b><span>" + (m > 0.15 ? "Price is below this estimate — a margin of safety, if your guesses are right." : m < -0.15 ? "Price is above this estimate — the market expects more than your guesses." : "Price is close to this estimate.") + "</span></div>"; }
     function bar(parts) { var tot = parts.reduce(function (a, p) { return a + Math.max(0, p[1]); }, 0) || 1; return '<div class="lxBar">' + parts.map(function (p, i) { return '<i class="b' + i + '" style="width:' + Math.max(0, p[1]) / tot * 100 + '%"></i>'; }).join("") + '</div><div class="lxBarL">' + parts.map(function (p, i) { return '<span><i class="b' + i + '"></i>' + esc(p[0]) + " ₹" + F(Math.round(p[1])) + " cr</span>"; }).join("") + "</div>"; }
+    function pct(v, px) { var m = v / px - 1; return '<td class="' + (m > 0.15 ? "up" : m < -0.15 ? "dn" : "") + '">' + (m >= 0 ? "+" : "") + Math.round(m * 100) + "%</td>"; }
+    /* 3 cases: same years / return / net cash as your sliders; only the growth and the exit multiple change, by the rules below the table */
+    function cases(px) {
+      var rows = [], rule = "", head2 = "";
+      if (VL.tab === "pe") { head2 = "<th>EPS growth</th><th>Exit P/E</th>";
+        [["Bad", N_E / 2, xN * 0.7], ["Normal", N_E, xN], ["Good", Math.min(N_E * 1.4, 35), xG]].forEach(function (c) { var v = P.eps * Math.pow(1 + c[1] / 100, P.n) * c[2] / Math.pow(1 + P.r / 100, P.n); rows.push([c[0], r1(c[1]) + "%", r1(c[2]), v]); });
+        rule = "EPS growth: Normal = the company's " + (real ? D.egL : "past") + " EPS growth" + (D.eg == null ? " (not given → 12%)" : " (" + r1(D.eg) + "%)") + ", kept between 0% and 25% (few companies grow faster for 10 years); Bad = half; Good = 1.4× (max 35%). Exit P/E: Normal = the lower of today's P/E" + (tpe ? " (" + r1(tpe) + ")" : "") + (D.hpe ? " and its own " + D.hpeL + " average P/E (" + r1(D.hpe) + ")" : "") + "; Bad = 30% lower; Good = the higher of today's P/E and 1.2× Normal. Years (" + P.n + ") and return wanted (" + P.r + "%) are your sliders."; }
+      else if (VL.tab === "dcf") { head2 = "<th>Growth yrs 1–5</th><th>Yrs 6–10</th>";
+        [["Bad", N_P / 2], ["Normal", N_P], ["Good", Math.min(N_P * 1.4, 35)]].forEach(function (c) { var R = dcfValue(P.cf, c[1] / 100, c[1] / 200, P.tg / 100, P.r / 100, 5, 5), v = P.r > P.tg ? (R.total + P.net) / P.sh : NaN; rows.push([c[0], r1(c[1]) + "%", r1(c[1] / 2) + "%", v]); });
+        rule = "Growth: Normal = the company's " + (real ? D.pgL : "past") + " profit growth" + (D.pg == null ? " (not given → 12%)" : " (" + r1(D.pg) + "%)") + ", kept between 0% and 25%; Bad = half; Good = 1.4× (max 35%). Years 6–10 grow at half that. Cash flow, discount rate, terminal growth, net cash and shares are your sliders."; }
+      else if (VL.tab === "pb") { head2 = "<th>ROE</th><th>P/B</th>";
+        [["Bad", roeN * 0.75], ["Normal", roeN], ["Good", Math.max(D.roe != null ? D.roe : 0, roeN * 1.15)]].forEach(function (c) { var pb = P.coe > P.g ? (c[1] - P.g) / (P.coe - P.g) : NaN; rows.push([c[0], r1(c[1]) + "%", r1(pb) + "×", pb * P.bv]); });
+        rule = "ROE: Normal = the " + D.roeL + " ROE (" + (D.roeAvg == null ? "–" : r1(D.roeAvg)) + "%); Bad = 25% lower; Good = the higher of ROE now (" + (D.roe == null ? "–" : r1(D.roe)) + "%) and 1.15× Normal. Growth, cost of equity and book value are your sliders."; }
+      else return "";
+      var nv = rows[1][3];
+      return '<div class="lxCases"><small>3 cases — a range, not one number</small><div class="lnTblW"><table class="lnTbl"><thead><tr><th>Case</th>' + head2 + "<th>Value today</th><th>vs price ₹" + F(px) + "</th></tr></thead><tbody>" +
+        rows.map(function (r) { return '<tr class="c' + r[0] + '"><td><b>' + r[0] + "</b></td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>₹" + F(Math.round(r[3])) + "</td>" + (isFinite(r[3]) ? pct(r[3], px) : "<td>–</td>") + "</tr>"; }).join("") + "</tbody></table></div>" +
+        (isFinite(nv) && nv > 0 ? '<p class="lxMos">Normal value with a 25% safety cushion = <b>₹' + F(Math.round(nv * 0.75)) + "</b> (many investors want the price clearly below their value, because guesses are often wrong).</p>" : "") +
+        '<details class="lxRule"><summary>How the 3 cases are set</summary><p>' + esc(rule) + "</p></details></div>";
+    }
     function out() { show(); var o = $("#lxOut"), h = "";
       if (VL.tab === "dcf") { var R = dcfValue(P.cf, P.g1 / 100, P.g2 / 100, P.tg / 100, P.r / 100, 5, 5);
         if (!(P.r > P.tg)) h = '<div class="lxWarn">' + icon("warn") + " Discount rate must be higher than terminal growth — otherwise the value becomes infinite.</div>";
-        else { var eq = R.total + P.net, fv = eq / P.sh; h = '<div class="lxBig"><small>Fair value per share</small><b>₹' + F(Math.round(fv)) + "</b><span>vs price ₹" + F(P.px) + "</span></div>" + verdict(fv, P.px) + bar([["Next 10 years", R.pv], ["After year 10 (terminal)", R.tvp], ["Net cash", P.net]]) +
+        else if (real && D.cf == null) h = '<div class="lxWarn">' + icon("warn") + " This company had no positive free cash flow or profit, so a cash-flow value cannot start from its own numbers. Type a cash flow you expect to try it.</div>";
+        else { var eq = R.total + P.net, fv = eq / P.sh; h = '<div class="lxBig"><small>Fair value per share' + (real ? " · your guesses" : "") + "</small><b>₹" + F(Math.round(fv)) + "</b><span>vs price ₹" + F(P.px) + "</span></div>" + verdict(fv, P.px) + cases(P.px) + bar([["Next 10 years", R.pv], ["After year 10 (terminal)", R.tvp], ["Net cash", P.net]]) +
           '<div class="lxF">Value of business = ₹' + F(Math.round(R.pv)) + " + ₹" + F(Math.round(R.tvp)) + " = ₹" + F(Math.round(R.total)) + " cr<br>+ net cash ₹" + F(P.net) + " cr = ₹" + F(Math.round(eq)) + " cr ÷ " + P.sh + " cr shares = <b>₹" + F(Math.round(fv)) + "</b></div>" +
           '<div class="lnTblW"><table class="lnTbl lxYr"><thead><tr><th>Year</th><th>Cash flow</th><th>Worth today</th></tr></thead><tbody>' + R.rows.map(function (x) { return "<tr><td>" + x[0] + "</td><td>" + F(Math.round(x[1])) + "</td><td>" + F(Math.round(x[2])) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
           '<p class="lxNote">' + (R.tvp > R.pv ? "Notice: more than half the value comes from <b>after year 10</b>. That is normal — and it is why the terminal growth and discount rate matter so much." : "Most of the value comes from the next 10 years.") + "</p>"; } }
-      if (VL.tab === "pe") { var fe = P.eps * Math.pow(1 + P.g / 100, P.n), fp = fe * P.xpe, pv = fp / Math.pow(1 + P.r / 100, P.n), ir = Math.pow(fp / P.px, 1 / P.n) - 1;
-        h = '<div class="lxBig"><small>Fair value today</small><b>₹' + F(Math.round(pv)) + "</b><span>vs price ₹" + F(P.px) + "</span></div>" + verdict(pv, P.px) +
+      if (VL.tab === "pe") {
+        if (real && !(D.eps > 0)) h = '<div class="lxWarn">' + icon("warn") + " This company has no positive EPS (a loss), so the P/E method cannot start from its own numbers. Try DCF or Reverse DCF, or type an EPS you expect.</div>";
+        else { var fe = P.eps * Math.pow(1 + P.g / 100, P.n), fp = fe * P.xpe, pv = fp / Math.pow(1 + P.r / 100, P.n), ir = Math.pow(fp / P.px, 1 / P.n) - 1;
+        h = '<div class="lxBig"><small>Fair value today' + (real ? " · your guesses" : "") + "</small><b>₹" + F(Math.round(pv)) + "</b><span>vs price ₹" + F(P.px) + "</span></div>" + verdict(pv, P.px) + cases(P.px) +
           '<div class="lxF">EPS in ' + P.n + " years = ₹" + P.eps + " × (1 + " + P.g + "%)<sup>" + P.n + "</sup> = ₹" + r1(fe) + "<br>Future price = ₹" + r1(fe) + " × P/E " + P.xpe + " = ₹" + F(Math.round(fp)) + "<br>Worth today = ₹" + F(Math.round(fp)) + " ÷ (1 + " + P.r + "%)<sup>" + P.n + "</sup> = <b>₹" + F(Math.round(pv)) + "</b></div>" +
           '<div class="lxV ' + (ir * 100 >= P.r ? "pos" : "neg") + '"><small>If you buy at today\'s price</small><b>' + r1(ir * 100) + "% a year</b><span>expected return (before dividends) if these guesses come true.</span></div>" +
-          '<p class="lxNote">The exit P/E is the hidden risk: if today\'s P/E is high and it falls back to normal, it can eat most of the earnings growth.</p>'; }
+          '<p class="lxNote">The exit P/E is the hidden risk: if today\'s P/E is high and it falls back to normal, it can eat most of the earnings growth.</p>'; } }
       if (VL.tab === "pb") { var ok = P.coe > P.g, pb = ok ? (P.roe - P.g) / (P.coe - P.g) : NaN, fv2 = pb * P.bv;
-        h = !ok ? '<div class="lxWarn">' + icon("warn") + " Cost of equity must be higher than growth.</div>" : '<div class="lxBig"><small>Fair value per share</small><b>₹' + F(Math.round(fv2)) + "</b><span>justified P/B " + r1(pb) + "× · price ₹" + F(P.px) + " (P/B " + r1(P.px / P.bv) + "×)</span></div>" + verdict(fv2, P.px) +
+        h = (real ? '<p class="lxNote">This method is made for banks and finance companies. For other companies use DCF or P/E.</p>' : "") + (!ok ? '<div class="lxWarn">' + icon("warn") + " Cost of equity must be higher than growth.</div>" : '<div class="lxBig"><small>Fair value per share</small><b>₹' + F(Math.round(fv2)) + "</b><span>justified P/B " + r1(pb) + "× · price ₹" + F(P.px) + " (P/B " + r1(P.px / P.bv) + "×)</span></div>" + verdict(fv2, P.px) + cases(P.px) +
           '<div class="lxF">Justified P/B = (ROE ' + P.roe + "% − growth " + P.g + "%) ÷ (cost of equity " + P.coe + "% − growth " + P.g + "%) = <b>" + r1(pb) + "×</b><br>Fair value = " + r1(pb) + " × book value ₹" + P.bv + " = <b>₹" + F(Math.round(fv2)) + "</b></div>" +
-          '<p class="lxNote">' + (P.roe < P.coe ? "ROE below cost of equity → the bank should trade <b>below</b> book value: every rupee kept in the business earns less than shareholders want." : "ROE above cost of equity → the bank deserves a P/B above 1. The higher and more lasting the ROE, the higher the P/B.") + " Bad loans hit ROE — so asset quality decides the multiple.</p>"; }
-      if (VL.tab === "rdcf") { var target = P.mc - P.net, lo = -0.3, hi = 0.8, mid, R2;
+          '<p class="lxNote">' + (P.roe < P.coe ? "ROE below cost of equity → the bank should trade <b>below</b> book value: every rupee kept in the business earns less than shareholders want." : "ROE above cost of equity → the bank deserves a P/B above 1. The higher and more lasting the ROE, the higher the P/B.") + " Bad loans hit ROE — so asset quality decides the multiple.</p>"); }
+      if (VL.tab === "rdcf") { var target = P.mc - P.net;
+        function implied(r) { var lo = -0.3, hi = 0.8, mid = 0; for (var it = 0; it < 60; it++) { mid = (lo + hi) / 2; var R2 = dcfValue(P.cf, mid, mid, P.tg / 100, r, 5, 5); if (R2.total > target) hi = mid; else lo = mid; } return mid; }
+        function gtxt(m) { return m >= 0.79 ? "80%+" : r1(m * 100) + "%"; }
         if (!(P.r > P.tg)) h = '<div class="lxWarn">' + icon("warn") + " Discount rate must be higher than terminal growth.</div>";
         else if (target <= 0) h = '<div class="lxWarn">' + icon("warn") + " Net cash is bigger than the market cap — the market is valuing the business below zero.</div>";
-        else { for (var it = 0; it < 60; it++) { mid = (lo + hi) / 2; R2 = dcfValue(P.cf, mid, mid, P.tg / 100, P.r / 100, 5, 5); if (R2.total > target) hi = mid; else lo = mid; }
-          var gi = r1(mid * 100), past = D.g5; h = '<div class="lxBig"><small>The price expects cash flow to grow</small><b>' + (mid >= 0.79 ? "80%+" : gi + "%") + "</b><span>every year for 10 years</span></div>" +
-          '<div class="lxV ' + (past != null && gi <= past ? "pos" : "neg") + '"><small>Past 5-year profit growth</small><b>' + (past == null ? "–" : past + "%") + "</b><span>" + (past == null ? "" : gi <= past ? "The price needs growth at or below the past — achievable if the business stays strong." : "The price needs faster growth than the company has delivered — a high bar.") + "</span></div>" +
+        else { var mid = implied(P.r / 100), gi = r1(mid * 100), past = D.g5, past10 = real ? D.g10 : null, best = past10 != null ? past10 : past;
+          h = '<div class="lxBig"><small>The price expects cash flow to grow</small><b>' + gtxt(mid) + "</b><span>every year for 10 years</span></div>" +
+          '<div class="lxV ' + (best != null && gi <= best ? "pos" : "neg") + '"><small>Past profit growth</small><b>' + (past == null ? "–" : r1(past) + "%") + (past10 != null ? " · " + r1(past10) + "%" : "") + "</b><span>" + (past10 != null ? "5-yr · 10-yr. " : "5-yr. ") + (best == null ? "" : gi <= best ? "The price needs growth at or below the past — possible if the business stays strong." : "The price needs faster growth than the company has delivered — a high bar.") + "</span></div>" +
+          '<div class="lxCases"><small>3 cases — the return you want</small><div class="lnTblW"><table class="lnTbl"><thead><tr><th>Return you want</th><th>Growth the price needs</th></tr></thead><tbody>' +
+            [Math.max(P.tg + 1, P.r - 2), P.r, P.r + 2].map(function (r) { return "<tr><td>" + r + "%</td><td>" + gtxt(implied(r / 100)) + "</td></tr>"; }).join("") + "</tbody></table></div></div>" +
           '<div class="lxF">Business value the market pays = market cap ₹' + F(P.mc) + " − net cash ₹" + F(P.net) + " = ₹" + F(target) + " cr<br>We search for the growth rate that makes the DCF equal this value.</div>" +
           '<p class="lxNote">Reverse DCF is great for very popular stocks: you do not guess the value — you check whether the market\'s guess is realistic.</p>'; } }
       o.innerHTML = h; }

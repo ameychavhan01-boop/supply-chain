@@ -291,7 +291,25 @@ var AL = (function () {
       return o;
     }).catch(function () { return {}; });
   }
+  /* Valuation lab (Learn): search every listed company (light file) and read the numbers a valuation needs (-full file).
+     Locked like the rest of the data; numbers are Screener's own. */
+  var VF = null, VFP = null;
+  function allMeta() { return (window.SC_DATASETS || []).filter(function (x) { return x.kind === "all"; })[0]; }
+  function vSearch(q) {
+    var m = allMeta(); if (!m || !LOCK.unlocked()) return Promise.resolve(null);
+    return load(m).then(function (x) { q = (q || "").trim().toLowerCase(); if (!q) return []; var a = [], b = [];
+      x.rows.forEach(function (r) { var n = (r[0] || "").toLowerCase(), c = (r[2] || "").toLowerCase(), z = (r[1] || "").toLowerCase();
+        if (c === q || n === q || z === q) a.unshift(r); else if (n.indexOf(q) === 0 || c.indexOf(q) === 0) a.push(r); else if (n.indexOf(q) > 0) b.push(r); });
+      return a.concat(b).slice(0, 8).map(function (r) { return { isin: r[3], n: r[0], nse: r[2], bse: r[1] }; }); });
+  }
+  function vFull(isin, names) {
+    var m = allMeta(); if (!m || !LOCK.unlocked()) return Promise.resolve(null);
+    var p = full && meta && meta.id === m.id ? Promise.resolve(full) : VF ? Promise.resolve(VF) : VFP || (VFP = fetch(m.full).then(function (r) { if (!r.ok) throw new Error("Could not download the numbers"); return r.arrayBuffer(); }).then(unz)
+      .then(function (x) { x.by = {}; x.rows.forEach(function (r) { x.by[r[3]] = r; }); VF = x; return x; }).catch(function (e) { VFP = null; throw e; }));
+    return p.then(function (x) { var r = x.by[isin]; if (!r) return null; var off = x.id_cols.length, o = { n: r[0], bse: r[1], nse: r[2], isin: isin, date: m.date, quarter: m.quarter };
+      names.forEach(function (nm) { var j = -1; x.cols.forEach(function (c, k) { if (c.n === nm) j = k; }); o[nm] = j < 0 ? null : r[off + j]; }); return o; });
+  }
   function render() { if (!d) { DT.home(); return; } if (view === "co" && coIsin) company(coIsin); else list(); }
   return { open: open, render: render, active: function () { return !!d && (view === "list" || view === "co"); }, off: function () { view = "off"; },
-    row: function (isin) { return d && d.by[isin] ? d.by[isin] : null; }, nums: nums, fmt: function (x, k) { return fmt(x, K[k][1], true); } };
+    row: function (isin) { return d && d.by[isin] ? d.by[isin] : null; }, nums: nums, vSearch: vSearch, vFull: vFull, fmt: function (x, k) { return fmt(x, K[k][1], true); } };
 })();
