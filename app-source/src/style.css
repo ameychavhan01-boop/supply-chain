@@ -2530,3 +2530,7 @@ html.ch-fut body.inChain .side{border-radius:22px;border:1px solid rgba(255,255,
 html.ch-fut body.inChain .side .hd{border-bottom:1px solid rgba(255,255,255,.08)}
 html.ch-fut body.inChain .side h3{font:700 10.5px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#9C9CA3;margin-top:22px}
 html.ch-fut body.inChain .side .btn.acc{border-color:var(--fl);color:#000;background:var(--fl)}
+
+/* Chips scene: real 3D chip canvas + text shade (Futuristic film) */
+.cfGl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none}
+.cfShade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(35deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 30%,rgba(0,0,0,0) 55%)}
