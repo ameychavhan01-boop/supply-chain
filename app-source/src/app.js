@@ -1738,7 +1738,7 @@ var EQ = (function () {
   var anims = [], timer = null, ro = null;
   function names(side) {
     var L = E[side] || [], P = (E.pick && E.pick[side]) || L.map(function (x, i) { return i; }).slice(0, 10);
-    return P.map(function (i, k) { var x = L[i]; return '<span class="eqNm" style="--k:' + k + '"' + wlA(x.n, x.t) + ">" + esc(x.n) + "</span>"; }).join("");
+    return P.map(function (i, k) { var x = L[i]; return '<span class="eqNm" role="button" data-eqi="' + side + ":" + i + '" style="--k:' + k + '"' + wlA(x.n, x.t) + ">" + esc(x.n) + "</span>"; }).join("");
   }
   function sums(side) {
     var S = (E.sum && E.sum[side]) || [];
@@ -1837,6 +1837,7 @@ var EQ = (function () {
   }
   function play() {
     var S = $("#eqS"); if (!S) return;
+    $$(".eqNm[data-eqi]", S).forEach(function (n) { n.onclick = function () { var q = n.dataset.eqi.split(":"); if (E[q[0]] && E[q[0]][+q[1]]) { tapSound(); stock(E[q[0]][+q[1]], q[0]); } }; });
     draw(true); S.getBoundingClientRect(); // start state is painted first, so every part fades in
     requestAnimationFrame(function () { S.classList.add("go"); });
     function finish() { clearTimeout(timer); S.classList.add("done"); S.removeEventListener("pointerdown", skip); }
@@ -1845,16 +1846,19 @@ var EQ = (function () {
     timer = setTimeout(finish, 3400);
     if (window.ResizeObserver) { var last = S.clientWidth; ro = new ResizeObserver(function () { if (Math.abs(S.clientWidth - last) < 2) return; last = S.clientWidth; S.classList.add("skip", "done"); draw(false); }); ro.observe(S); }
   }
-  function srcList(S) { return S.map(function (s) { return '<div class="eqSrc"><b>' + esc(s.name) + '</b><span class="muted small">' + esc(s.date) + '</span><a class="srcLink" href="' + esc(s.url) + '" target="_blank" rel="noopener">Open ↗</a></div>'; }).join(""); }
+  function dd(d) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ""); return m ? +m[3] + " " + "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[+m[2] - 1] + " " + m[1] : d || ""; }
+  function srcList(S) { return S.map(function (s) { return '<div class="eqSrc"><b>' + esc(s.name) + '</b><span class="muted small">' + esc(dd(s.date)) + '</span><a class="srcLink" href="' + esc(s.url) + '" target="_blank" rel="noopener">Open ↗</a></div>'; }).join(""); }
   function stock(x, side) {
     var roleN = { source: "Directly affected", customer: "Domino: buyer", supplier: "Domino: supplier", rival: "Domino: rival" };
-    var bd = '<p class="muted small" style="margin-top:12px">' + (side === "up" ? "May be helped" : "May be hurt") + " by these events. This is a possibility, not a fact.</p>" +
+    var nS = 0; x.why.forEach(function (r) { nS += r.sources.length; });
+    var bd = '<div class="eqWhyHd ' + (side === "up" ? "up" : "down") + '"><b>' + (side === "up" ? "▲ Why it may go up" : "▼ Why it may go down") + "</b><span>" + x.why.length + (x.why.length === 1 ? " reason" : " reasons") + " · " + nS + (nS === 1 ? " source" : " sources") + "</span></div>" +
+      '<p class="muted small" style="margin-top:8px">From today\'s EQC update (' + esc(dd(E.date)) + "). A possibility, not a fact — not advice.</p>" +
       x.why.map(function (r) {
         return '<div class="eqWhy"><div class="row" style="justify-content:space-between"><b>' + esc(r.title) + '</b><span class="pill ' + (r.dir === "up" ? "g" : "r") + '">' + (r.dir === "up" ? "▲ may rise" : "▼ may fall") + "</span></div>" +
           '<div class="eqPath">' + r.path.map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("<i>→</i>") + "</div>" +
-          "<p>" + esc(r.why) + "</p>" + (r.cause ? '<p class="muted small">Start of the domino: ' + esc(r.cause) + "</p>" : "") +
+          (r.date ? '<p class="muted small">News of ' + esc(dd(r.date)) + "</p>" : "") + "<p>" + esc(r.why) + "</p>" + (r.cause ? '<p class="muted small">Start of the domino: ' + esc(r.cause) + "</p>" : "") +
           '<div class="row small"><span class="eqC ' + r.conf + '">' + CONFN[r.conf] + " confidence</span><span class=\"muted\">· " + roleN[r.role] + " · " + esc(r.chainName) + ' chain</span></div>' +
-          '<details class="eqDet"><summary>Sources (' + r.sources.length + ")</summary>" + srcList(r.sources) + "</details>" +
+          '<div class="eqDet"><h5>Sources (' + r.sources.length + ")</h5>" + srcList(r.sources) + "</div>" +
           '<button class="btn" data-eqch="' + r.chain + ":" + r.node + '" style="margin-top:8px">' + icon("link") + "See it in the chain</button></div>";
       }).join("") +
       '<div class="row" style="margin-top:14px"><a class="btn acc" href="https://www.screener.in/company/' + encodeURIComponent(x.t) + '/" target="_blank" rel="noopener">Open on Screener ↗</a><button class="btn" id="eqJ2"><i style="font-style:normal;font-weight:800;font-size:11px">EQ</i> ' + (x.j == null ? "–" : x.j) + " breakdown</button></div>";
