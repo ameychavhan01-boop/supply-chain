@@ -1753,7 +1753,7 @@ var EQ = (function () {
       '<svg class="eqWires" id="eqW" aria-hidden="true"></svg>' +
       '<div class="eqBar"><button class="btn eqBk" id="eqBk">' + icon("back") + (window.EQ_FROM === "home" ? "Home" : "Data") + '</button><div class="eqTitle"><b>EQC</b><span>Equity Capital</span></div><small class="eqUpd">Updated ' + esc(up) + "</small></div>" +
       '<div class="eqFeeds" id="eqFeeds">' + F.map(function (f, i) { return '<div class="eqF" data-f="' + f.k + '" style="--i:' + i + '"><b>' + esc(f.n) + "</b><small>" + esc(f.c) + "</small></div>"; }).join("") + "</div>" +
-      '<div class="eqMid"><div class="eqHub" id="eqHub"><span>EQC</span></div></div>' +
+      '<div class="eqMid"><div class="eqHub" id="eqHub" aria-label="EQC"><canvas class="eqOrb" width="300" height="300"></canvas></div></div>' +
       '<div class="eqDuo"><section class="eqBox up" id="eqBu"><h3><i></i>May go up</h3><div class="eqNms">' + names("up") + "</div></section>" +
       '<section class="eqBox down" id="eqBd"><h3><i></i>May go down</h3><div class="eqNms">' + names("down") + "</div></section></div>" +
       '<div class="eqDuo eqWhyR"><div class="eqSum up"><h4>Why they may go up</h4>' + sums("up") + '</div><div class="eqSum down"><h4>Why they may go down</h4>' + sums("down") + "</div></div>" +
@@ -1775,8 +1775,52 @@ var EQ = (function () {
       feeds: $$(".eqF", S).map(function (f) { return pt(f, "bottom"); }), up: pt($("#eqBu"), "top"), down: pt($("#eqBd"), "top") };
   }
   function curve(a, b) { var d = (b.y - a.y) * 0.62; return "M" + a.x.toFixed(1) + " " + a.y.toFixed(1) + "C" + a.x.toFixed(1) + " " + (a.y + d).toFixed(1) + " " + b.x.toFixed(1) + " " + (b.y - d).toFixed(1) + " " + b.x.toFixed(1) + " " + b.y.toFixed(1); }
+  /* the EQC hub = a small living orb (Amey, 6 Dec 2026: "like the picture I sent, and it should be alive"): glass ball with
+     pink/violet colours swirling inside, bright wobbling light rings and a blue glow. Drawn with code (no image file). */
+  function orb() {
+    var cv = $("#eqHub canvas"); if (!cv || cv._on) return; cv._on = 1;
+    var x = cv.getContext("2d"), S = 300, C = S / 2, R = 48, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now();
+    function ring(t, i, n) { // one thin, softly wobbling ring around the ball
+      var ph = i * 0.9, a1 = 4.6 + 3.2 * Math.sin(t * 0.7 + i), a2 = 3 + 2.4 * Math.cos(t * 0.5 + ph);
+      x.beginPath();
+      for (var k = 0; k <= 72; k++) { var th = k / 72 * Math.PI * 2;
+        var r = R + 6 + i * 1.35 + a1 * Math.sin(2 * th + t * 0.9 + ph) + a2 * Math.sin(3 * th - t * 0.6 + ph * 1.7) + 2.5 * Math.sin(th + t * 0.35 + ph);
+        var px = C + Math.cos(th) * r, py = C + Math.sin(th) * r * (0.96 + 0.04 * Math.sin(t + i)); if (k) x.lineTo(px, py); else x.moveTo(px, py); }
+      x.closePath(); x.strokeStyle = "rgba(" + (120 + i * 6) + "," + (110 + i * 4) + ",255," + (0.5 - i / n * 0.34).toFixed(3) + ")"; x.lineWidth = 1.3; x.stroke();
+    }
+    function blob(px, py, r, c0, c1) { var g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, c0); g.addColorStop(1, c1); x.fillStyle = g; x.fillRect(C - R, C - R, R * 2, R * 2); }
+    function frame(now) {
+      if (!cv.isConnected) { cv._on = 0; return; }
+      var t = (now - t0) / 1000; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, S, S); x.globalCompositeOperation = "source-over";
+      var pulse = 1 + 0.04 * Math.sin(t * 1.6);
+      var gl = x.createRadialGradient(C, C, R * 0.6, C, C, C); // deep blue glow
+      gl.addColorStop(0, "rgba(70,50,255," + (0.55 * pulse).toFixed(3) + ")"); gl.addColorStop(0.45, "rgba(40,30,200,.22)"); gl.addColorStop(1, "rgba(20,10,120,0)");
+      x.fillStyle = gl; x.fillRect(0, 0, S, S);
+      x.globalCompositeOperation = "lighter"; for (var i = 0; i < 14; i++) ring(t, i, 14);
+      x.globalCompositeOperation = "source-over";
+      x.save(); x.beginPath(); x.arc(C, C, R, 0, Math.PI * 2); x.clip(); // the glass ball
+      var b = x.createLinearGradient(C - R, C - R, C + R, C + R); b.addColorStop(0, "#8f7bff"); b.addColorStop(0.5, "#c86bf2"); b.addColorStop(1, "#ff8fd8");
+      x.fillStyle = b; x.fillRect(C - R, C - R, R * 2, R * 2);
+      x.globalCompositeOperation = "screen";
+      blob(C + Math.cos(t * 0.8) * R * 0.45, C + Math.sin(t * 0.6) * R * 0.4, R * 0.85, "rgba(255,150,230,.95)", "rgba(255,150,230,0)");
+      blob(C + Math.cos(t * 0.55 + 2) * R * 0.5, C + Math.sin(t * 0.75 + 1) * R * 0.5, R * 0.7, "rgba(190,210,255,.8)", "rgba(190,210,255,0)");
+      x.globalCompositeOperation = "multiply";
+      blob(C + Math.cos(t * 0.45 + 4) * R * 0.55, C + Math.sin(t * 0.5 + 3) * R * 0.55, R * 0.8, "rgba(70,40,220,.85)", "rgba(70,40,220,0)");
+      x.globalCompositeOperation = "source-over";
+      var hl = x.createRadialGradient(C - R * 0.35, C - R * 0.45, 0, C - R * 0.35, C - R * 0.45, R * 0.7); hl.addColorStop(0, "rgba(255,255,255,.45)"); hl.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = hl; x.fillRect(C - R, C - R, R * 2, R * 2);
+      var ed = x.createRadialGradient(C, C, R * 0.7, C, C, R); ed.addColorStop(0, "rgba(40,20,160,0)"); ed.addColorStop(1, "rgba(40,20,160,.45)");
+      x.fillStyle = ed; x.fillRect(C - R, C - R, R * 2, R * 2);
+      x.restore();
+      x.beginPath(); x.arc(C, C, R + 1.5, 0, Math.PI * 2); x.strokeStyle = "rgba(255,255,255,.95)"; x.lineWidth = 3; // bright rim
+      x.shadowColor = "rgba(150,140,255,1)"; x.shadowBlur = 18; x.stroke(); x.shadowBlur = 0;
+      if (!reduce) requestAnimationFrame(frame); else cv._on = 0;
+    }
+    requestAnimationFrame(frame);
+  }
   function draw(animate) {
     var g = geo(), svg = $("#eqW"); if (!g || !svg) return;
+    orb();
     anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); anims = [];
     svg.setAttribute("viewBox", "0 0 " + g.w + " " + g.h); svg.style.height = g.h + "px";
     var W = g.feeds.map(function (p) { return { d: curve(p, g.hub), c: "in" }; })

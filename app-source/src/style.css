@@ -424,12 +424,10 @@ html.light .lyPt.ap{color:#1D4ED8}
 @keyframes eqFlash{0%{border-color:color-mix(in srgb,var(--text) 22%,transparent)}35%{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}100%{border-color:color-mix(in srgb,var(--text) 22%,transparent);box-shadow:none}}
 /* hub */
 .eqMid{height:150px;display:flex;align-items:center;justify-content:center}
-.eqHub{position:relative;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1.5px solid var(--text);
+.eqHub{position:relative;width:62px;height:62px;border-radius:50%;
   opacity:0;transform:scale(.4);transition:opacity .35s ease 1.2s,transform .6s cubic-bezier(.3,1.5,.5,1) 1.2s}
-.eqHub span{font-family:var(--eqSer);font-weight:800;font-size:14px;letter-spacing:.12em}
-.eqHub::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid var(--accent);opacity:0}
+.eqHub .eqOrb{position:absolute;left:-44px;top:-44px;width:150px;height:150px;pointer-events:none}
 .eqS.go .eqHub{opacity:1;transform:none}
-.eqS.go .eqHub::after{animation:eqRing 2.6s cubic-bezier(.2,.7,.3,1) 1.35s infinite}
 @keyframes eqRing{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(2.1);opacity:0}}
 /* the two boxes */
 .eqDuo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -461,8 +459,7 @@ html.light .lyPt.ap{color:#1D4ED8}
 .eqS.go .eqSkip{opacity:.8}.eqS.done .eqSkip{opacity:0;transition-delay:0s}
 /* skip = jump to the final look */
 .eqS.skip .eqF,.eqS.skip .eqHub,.eqS.skip .eqBox,.eqS.skip .eqNm,.eqS.skip .eqSum{transition:none!important;animation:none!important}
-.eqS.skip .eqHub::after{animation:eqRing 2.6s cubic-bezier(.2,.7,.3,1) infinite!important}
-@media (prefers-reduced-motion:reduce){.eqF,.eqHub,.eqBox,.eqNm,.eqSum{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}.eqHub::after{display:none}}
+@media (prefers-reduced-motion:reduce){.eqF,.eqHub,.eqBox,.eqNm,.eqSum{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}}
 @media (max-width:820px){.eqSkip{display:none}.eqNms{grid-template-columns:1fr}.eqDuo{gap:12px}.eqMid{height:110px}.eqF{min-width:0;padding:7px 10px}.eqNm{font-size:15.5px;white-space:normal;line-height:1.25}}
 @media (max-width:520px){.eqBox{padding:12px}.eqSum h4{font-size:16px}.eqSi p{font-size:14px}}
 /* Swiss: square, printed look */
