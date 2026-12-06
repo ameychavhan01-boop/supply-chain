@@ -1745,6 +1745,44 @@ var EQ = (function () {
     return S.map(function (x, k) { return '<div class="eqSi" style="--k:' + k + '"><b>' + esc(x.t) + "</b><p>" + esc(x.p) + "</p><small>" + esc(x.names.join(" · ")) + "</small></div>"; }).join("") ||
       '<p class="muted small">No clear effect found today.</p>';
   }
+  /* Next 1 month (Amey, 6 Dec 2026): names whose numbers today look most like shares that tend to beat the Nifty 50
+     over the next month (engine: price trend, results, EQC news). Labelled "Testing" — the scorecard checks every list after 1 month. */
+  function trackLine() {
+    var T = E.track; if (!T) return "";
+    var L = T.lists || {}, m = L.m1 || { n: 0 }, u = L.up || { n: 0 }, d = L.down || { n: 0 };
+    if (!m.n && !u.n && !d.n) return "Scorecard: first results on " + esc(dd(T.due)) + " · " + (T.tracking || 0) + " names being tracked";
+    function one(k, x, lab) { return x.n ? lab + " " + Math.round(x.hit / x.n * 100) + "% right (" + x.hit + " of " + x.n + ")" : ""; }
+    return "Scorecard: " + [one("m1", m, "1 month"), one("up", u, "May go up"), one("down", d, "May go down")].filter(Boolean).join(" · ");
+  }
+  function m1Box() {
+    var M = E.m1 || []; if (!M.length) return "";
+    return '<section class="eqM1" id="eqM1"><div class="eqM1h"><h3>Next 1 month</h3><span class="eqTest">Testing</span><span style="flex:1"></span><button class="eqTrk" id="eqTrk">' + trackLine() + ' ›</button></div>' +
+      '<p class="eqM1s">May beat the Nifty 50 in the next month</p><div class="eqNms">' +
+      M.map(function (x, k) { return '<span class="eqNm" role="button" data-m1="' + k + '" style="--k:' + k + '"' + wlA(x.n, x.t) + ">" + esc(x.n) + "</span>"; }).join("") + "</div></section>";
+  }
+  function m1Panel(x) {
+    function rs(L, cls) { return L.map(function (r) { return '<div class="eqWhy ' + cls + '"><b>' + (cls === "pro" ? "▲ " : "▼ ") + esc(r.t) + '</b><div class="eqDet">' + srcList(r.s || []) + "</div></div>"; }).join(""); }
+    var bd = '<div class="eqWhyHd up"><b>Why it may beat the Nifty 50</b><span>' + x.pro.length + " for · " + x.con.length + " against</span></div>" +
+      '<p class="muted small" style="margin-top:8px">From today\'s numbers (' + esc(dd(E.date)) + '). This list is being TESTED — see the scorecard. A possibility, not a fact — not advice.</p>' +
+      '<h4 class="eqM1t">For</h4>' + (rs(x.pro, "pro") || '<p class="muted small">None</p>') +
+      '<h4 class="eqM1t">Against</h4>' + (rs(x.con, "con") || '<p class="muted small">Nothing against in today\'s numbers</p>') +
+      '<div class="row" style="margin-top:14px"><a class="btn acc" href="https://www.screener.in/company/' + encodeURIComponent(x.t) + '/" target="_blank" rel="noopener">Open on Screener ↗</a></div>';
+    openSide('<div class="t"><h2>' + esc(x.n) + '</h2><div class="muted small">NSE: ' + esc(x.t) + '</div></div><button class="iconbtn" id="eqSx">' + icon("x") + "</button>", bd);
+    $("#eqSx").onclick = closeSide;
+  }
+  function trackPanel() {
+    var T = E.track || { lists: {}, rows: [] }, L = T.lists || {};
+    var LB = { m1: "Next 1 month", up: "May go up", down: "May go down" };
+    var tiles = ["m1", "up", "down"].map(function (k) { var x = L[k] || { n: 0, hit: 0, ex: 0 };
+      return '<div class="eqTk"><small>' + LB[k] + "</small><b>" + (x.n ? Math.round(x.hit / x.n * 100) + "%" : "–") + "</b><span>" + (x.n ? x.hit + " of " + x.n + " right · avg " + (x.ex >= 0 ? "+" : "") + (x.ex * 100).toFixed(1) + "% vs Nifty" : "No results yet") + "</span></div>"; }).join("");
+    var rows = (T.rows || []).map(function (r) { var ex = r.r - r.nx, ok = r.k === "down" ? ex < 0 : ex > 0;
+      return '<div class="eqTr"><span class="' + (ok ? "g" : "r") + '">' + (ok ? "✓" : "✗") + "</span><b>" + esc(r.n) + "</b><small>" + LB[r.k] + " · " + esc(dd(r.d)) + " → " + esc(dd(r.d1)) + "</small><em>" + (r.r >= 0 ? "+" : "") + (r.r * 100).toFixed(1) + "% · Nifty " + (r.nx >= 0 ? "+" : "") + (r.nx * 100).toFixed(1) + "%</em></div>"; }).join("");
+    var bd = '<p class="muted small" style="margin-top:10px">Every name EQC shows is saved with that day\'s price and checked against the Nifty 50 one month later (first price after 28 days). Right = beat the Nifty (May go up, Next 1 month) or did worse than it (May go down). Results are never changed.</p>' +
+      '<div class="eqTks">' + tiles + "</div>" +
+      (rows ? '<h4 class="eqM1t">Checked names</h4>' + rows : '<p class="muted" style="margin-top:14px">First results on ' + esc(dd(T.due)) + ". " + (T.tracking || 0) + " names are being tracked since " + esc(dd(T.since)) + ".</p>");
+    openSide('<div class="t"><h2>Scorecard</h2><div class="muted small">How often EQC was right</div></div><button class="iconbtn" id="eqSx">' + icon("x") + "</button>", bd);
+    $("#eqSx").onclick = closeSide;
+  }
   function render() {
     var b = $("#eqcBody"); stop();
     if (!E) { b.innerHTML = '<div class="scroll"><h1>EQC</h1><p class="muted">No research yet. The first update arrives at 8:01 PM.</p></div>'; return; }
@@ -1757,6 +1795,7 @@ var EQ = (function () {
       '<div class="eqDuo"><section class="eqBox up" id="eqBu"><h3><i></i>May go up</h3><div class="eqNms">' + names("up") + "</div></section>" +
       '<section class="eqBox down" id="eqBd"><h3><i></i>May go down</h3><div class="eqNms">' + names("down") + "</div></section></div>" +
       '<div class="eqDuo eqWhyR"><div class="eqSum up"><h4>Why they may go up</h4>' + sums("up") + '</div><div class="eqSum down"><h4>Why they may go down</h4>' + sums("down") + "</div></div>" +
+      m1Box() +
       '<p class="eqNote">Possibilities from public news and data — not advice. <button class="srcLink" id="eqSrcs">Sources</button></p>' +
       '<div class="eqSkip" id="eqSkip">Tap to skip</div></div></div>';
     $("#eqBk").onclick = function (ev) { ev.stopPropagation(); tapSound(); showTab(window.EQ_FROM === "home" ? "home" : "data"); };
@@ -1837,6 +1876,8 @@ var EQ = (function () {
   }
   function play() {
     var S = $("#eqS"); if (!S) return;
+    $$(".eqNm[data-m1]", S).forEach(function (n) { n.onclick = function () { var x = (E.m1 || [])[+n.dataset.m1]; if (x) { tapSound(); m1Panel(x); } }; });
+    if ($("#eqTrk")) $("#eqTrk").onclick = function (ev) { ev.stopPropagation(); tapSound(); trackPanel(); };
     $$(".eqNm[data-eqi]", S).forEach(function (n) { n.onclick = function () { var q = n.dataset.eqi.split(":"); if (E[q[0]] && E[q[0]][+q[1]]) { tapSound(); stock(E[q[0]][+q[1]], q[0]); } }; });
     draw(true); S.getBoundingClientRect(); // start state is painted first, so every part fades in
     requestAnimationFrame(function () { S.classList.add("go"); });

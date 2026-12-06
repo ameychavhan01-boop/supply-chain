@@ -1,4 +1,4 @@
-const C='supply-chain-v86';
+const C='supply-chain-v87';
 const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-512.png','./data/2026-09.bin','./data/all-2026-12.bin','./data/book-intelligent-investor.bin','./data/book-market-wizards.bin','./data/companies-2026-09.bin','./data/deep-2026-12.bin','./data/deep-ss-2026-12.bin','./data/letters-bezos.bin','./data/mc1000-5000-2026-09.bin','./data/news-bloomberg-20261203-2010.bin','./data/news-bloomberg-20261203-2101.bin','./data/news-bloomberg-20261204-0741.bin','./data/news-bloomberg-20261204-1941.bin','./data/news-bloomberg-20261205-0741.bin','./data/news-bloomberg-20261205-1941.bin','./data/news-screener-20261203-2010.bin','./data/report-mbh-2026-12.bin','./data/top-2026-12.bin'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});

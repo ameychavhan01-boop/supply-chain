@@ -201,9 +201,6 @@ const DOWN = listed.filter(t => IMP[t].recent < 0).map(mk).sort((a, b) => a.v - 
 const CALLS = path.join(RES, "calls.json");
 const calls = fs.existsSync(CALLS) ? rj(CALLS) : [];
 const priceNow = {}; if (PR) PR.rows.forEach(r => { priceNow[r.nse] = r.close; });
-if (!calls.some(c => c.date === TODAY.date)) {
-  calls.push({ date: TODAY.date, nifty: PR && PR.nifty, up: UP.slice(0, 5).map(x => ({ t: x.t, px: priceNow[x.t] || null })), down: DOWN.slice(0, 5).map(x => ({ t: x.t, px: priceNow[x.t] || null })) });
-}
 // check old calls once enough time has passed (vs Nifty 50, so only real out-performance counts)
 const card = { checked: 0, right: 0, after: "4 weeks" };
 calls.forEach(c => { const age = dayIdx(c); if (age < 28 || !PR || !c.nifty || !PR.nifty) return; const nx = PR.nifty / c.nifty - 1;
@@ -220,7 +217,6 @@ if (fs.existsSync(MACRO_F)) { MACRO = JSON.parse(fs.readFileSync(MACRO_F, "utf8"
   if (FLOWS && FLOWS.dii != null) MACRO.dii = { v: FLOWS.dii, fii: FLOWS.fii, d: FLOWS.date, src: FLOWS.source || "NSE (file in Amey's Drive)", url: FLOWS.url };
 }
 if (ERR.length) { console.error("EQC CHECK FAILED — nothing written:\n - " + ERR.join("\n - ")); process.exit(1); }
-fs.writeFileSync(CALLS, JSON.stringify(calls, null, 1));
 
 // FII/DII from Amey's Drive file (same day) fills the market strip
 if (FLOWS && FLOWS.date === TODAY.date && !(TODAY.market && TODAY.market.fii)) {
@@ -258,6 +254,82 @@ function summary(side) {
     return { t: g.t, p: hand ? hand.p : role === "source" ? g.src : GEN[side][role] || "Linked to this news through the supply chain.", names: g.names }; });
 }
 const SUM = { up: summary("up"), down: summary("down") };
+
+/* ---------- NEXT 1 MONTH (Amey, 6 Dec 2026) ----------
+   Companies whose numbers TODAY look most like shares that tend to beat the Nifty 50 over the next month.
+   Signals (each turned into a z-score across the Nifty 500, capped at ±3):
+     6-month price move 0.30 · 3-month move 0.15 · last-month dip −0.10 (short-term pull-back inside an up-trend)
+     · distance above the 200-day average 0.10 · quarterly profit growth vs a year ago 0.15 · quarterly sales growth 0.10
+     · EQC news effect (last 7 days) 0.10.
+   Filters: needs a price and a 6-month move; EQ Score ≥ 45 when known; out if last quarter's profit fell > 25% or the
+   share is > 10% below its 200-day average. Top 10 = the list. Weights are a starting point from widely published
+   research (momentum, results surprise) — NOT yet tested on Indian data, so the app labels it "Testing" and the
+   scorecard below measures every list honestly vs the Nifty 50 after one month. Never a buy/sell tip. */
+const PROW = {}; if (PR) PR.rows.forEach(r => { PROW[r.nse] = r; });
+const fin = v => v != null && isFinite(v);
+function zmap(get) { const T = Object.keys(PROW).filter(t => UNI[t] && fin(get(t))); const v = T.map(get), m = v.reduce((a, b) => a + b, 0) / (v.length || 1);
+  const sd = Math.sqrt(v.reduce((a, b) => a + (b - m) * (b - m), 0) / (v.length || 1)) || 1; const o = {}; T.forEach(t => { o[t] = Math.max(-3, Math.min(3, (get(t) - m) / sd)); }); return o; }
+const cap = (v, a) => fin(v) ? Math.max(-a, Math.min(a, v)) : null;
+const SIG = [
+  { k: "p6m", w: 0.30, z: zmap(t => PROW[t].p6m) }, { k: "p3m", w: 0.15, z: zmap(t => PROW[t].p3m) }, { k: "p1m", w: -0.10, z: zmap(t => PROW[t].p1m) },
+  { k: "vs200", w: 0.10, z: zmap(t => PROW[t].vs200) }, { k: "prof", w: 0.15, z: zmap(t => cap(num((RESULTS[t] || {})["YOY Quarterly profit growth"]), 150)) },
+  { k: "sales", w: 0.10, z: zmap(t => cap(num((RESULTS[t] || {})["YOY Quarterly sales growth"]), 100)) },
+  { k: "news", w: 0.10, z: (() => { const o = {}; Object.keys(PROW).forEach(t => { o[t] = IMP[t] ? Math.max(-3, Math.min(3, IMP[t].recent * 4)) : 0; }); return o; })() }];
+const pct = v => (v > 0 ? "+" : "") + (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + "%";
+const fmtD = d => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ""); return m ? +m[3] + " " + "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[+m[2] - 1] + " " + m[1] : d; };
+function m1why(t) {
+  const r = PROW[t], x = RESULTS[t] || {}, pro = [], con = [];
+  const ps = [{ name: (PR && PR.source) || "Prices", date: PR && PR.date, url: "https://www.nseindia.com/get-quotes/equity?symbol=" + encodeURIComponent(t) }];
+  const rs = [{ name: resultsSrc.name, date: resultsSrc.date, url: "https://www.screener.in/company/" + encodeURIComponent(t) + "/" }];
+  if (fin(r.p6m)) (r.p6m > 0 ? pro : con).push({ t: "Share price " + (r.p6m > 0 ? "up " : "down ") + pct(r.p6m).replace(/^[+-]/, "") + " in the last 6 months", s: ps });
+  if (fin(r.p3m)) (r.p3m > 0 ? pro : con).push({ t: "Share price " + (r.p3m > 0 ? "up " : "down ") + pct(r.p3m).replace(/^[+-]/, "") + " in the last 3 months", s: ps });
+  if (fin(r.p1m) && fin(r.p6m) && r.p6m > 0 && r.p1m < 0) pro.push({ t: "Dipped " + pct(r.p1m).replace("-", "") + " in the last month while the 6-month trend is up (a pull-back, not a fall)", s: ps });
+  else if (fin(r.p1m) && r.p1m > 12) con.push({ t: "Already up " + pct(r.p1m).replace("+", "") + " in the last month — fast moves often cool off", s: ps });
+  if (fin(r.vs200)) (r.vs200 >= 0 ? pro : con).push({ t: r.vs200 >= 0 ? "Trading " + pct(r.vs200).replace("+", "") + " above its 200-day average (up-trend)" : "Trading " + pct(r.vs200).replace("-", "") + " below its 200-day average", s: ps });
+  const pg = num(x["YOY Quarterly profit growth"]), sg = num(x["YOY Quarterly sales growth"]);
+  if (fin(pg)) (pg >= 10 ? pro : pg < 0 ? con : pro).push({ t: "Last quarter's profit " + (pg >= 0 ? "up " : "down ") + pct(pg).replace(/^[+-]/, "") + " vs a year ago", s: rs });
+  if (fin(sg)) (sg >= 8 ? pro : sg < 0 ? con : pro).push({ t: "Last quarter's sales " + (sg >= 0 ? "up " : "down ") + pct(sg).replace(/^[+-]/, "") + " vs a year ago", s: rs });
+  if (IMP[t]) IMP[t].reasons.filter(w => dayIdx(w) <= 7).slice(0, 3).forEach(w => (w.dir === "up" ? pro : con).push({ t: (w.dir === "up" ? "In EQC news (may help): " : "In EQC news (may hurt): ") + w.title, s: w.sources }));
+  return { pro, con };
+}
+const M1 = [];
+if (PR) {
+  Object.keys(PROW).filter(t => UNI[t] && fin(PROW[t].close) && fin(PROW[t].p6m)).forEach(t => {
+    const j = jsr(t).s, pg = num((RESULTS[t] || {})["YOY Quarterly profit growth"]), v2 = PROW[t].vs200;
+    if ((j != null && j < 45) || (fin(pg) && pg < -25) || (fin(v2) && v2 < -10)) return;
+    let sc = 0; SIG.forEach(g => { sc += g.w * (g.z[t] || 0); });
+    M1.push({ t, sc });
+  });
+  M1.sort((a, b) => b.sc - a.sc); M1.length = Math.min(10, M1.length);
+}
+const M1OUT = M1.map(o => { const w = m1why(o.t); return { t: o.t, n: nameOf(o.t), sc: +o.sc.toFixed(2), px: PROW[o.t].close, pro: w.pro, con: w.con }; });
+
+/* ---------- SCORECARD (Amey, 6 Dec 2026): every list is checked honestly after one month ----------
+   Each day saves ALL shown names (May go up, May go down, Next 1 month) with that day's close + Nifty 50.
+   The check uses the FIRST price file 28+ days later (a fixed 1-month window) and is saved once (never changed).
+   May go up / Next 1 month = right when the share beat the Nifty 50; May go down = right when it did worse. */
+if (PR) {
+  const ix = calls.findIndex(c => c.date === TODAY.date), rec = { date: TODAY.date, prDate: PR.date, nifty: PR.nifty,
+    up: PICK.up.map(i => ({ t: UP[i].t, px: priceNow[UP[i].t] || null })), down: PICK.down.map(i => ({ t: DOWN[i].t, px: priceNow[DOWN[i].t] || null })),
+    m1: M1OUT.map(x => ({ t: x.t, px: x.px })) };
+  if (ix < 0) calls.push(rec); else if (!calls[ix].m1 && !calls[ix].done) calls[ix] = rec;
+}
+const PFC = {}; const pfile = f => PFC[f] || (PFC[f] = rj(path.join(RES, "prices", f)));
+calls.forEach(c => { if (c.done || !c.nifty) return; const from = Date.parse(c.prDate || c.date) + 28 * 864e5;
+  const f = pf.find(x => Date.parse(x.slice(0, 10)) >= from); if (!f) return; const F = pfile(f); if (!F.nifty) return;
+  const close = {}; F.rows.forEach(r => { close[r.nse] = r.close; });
+  c.d1 = F.date; c.nx = +(F.nifty / c.nifty - 1).toFixed(4);
+  ["up", "down", "m1"].forEach(k => (c[k] || []).forEach(x => { if (x.px && close[x.t]) x.r = +(close[x.t] / x.px - 1).toFixed(4); }));
+  c.done = true; });
+const TRACK = { since: calls.length ? calls[0].date : null, due: null, lists: {}, rows: [] };
+["up", "down", "m1"].forEach(k => { const L = { n: 0, hit: 0, ex: 0 }; calls.forEach(c => { if (!c.done) return; (c[k] || []).forEach(x => { if (x.r == null) return;
+  const ex = x.r - c.nx; L.n++; L.ex += ex; if (k === "down" ? ex < 0 : ex > 0) L.hit++; TRACK.rows.push({ d: c.date, d1: c.d1, k, t: x.t, n: nameOf(x.t), r: x.r, nx: c.nx }); }); });
+  L.ex = L.n ? +(L.ex / L.n).toFixed(4) : 0; TRACK.lists[k] = L; });
+TRACK.rows = TRACK.rows.sort((a, b) => (b.d > a.d ? 1 : -1)).slice(0, 120);
+const open = calls.filter(c => !c.done).map(c => Date.parse(c.prDate || c.date) + 28 * 864e5).sort();
+if (open.length) TRACK.due = new Date(open[0]).toISOString().slice(0, 10);
+TRACK.tracking = calls.filter(c => !c.done).reduce((a, c) => a + (c.up || []).length + (c.down || []).length + (c.m1 || []).length, 0);
+fs.writeFileSync(CALLS, JSON.stringify(calls, null, 1));
 // Sources used today (only the ones that really fed this update are shown)
 const pulseF = files(path.join(ROOT, "research", "home", "pulse")).filter(f => f <= TODAY.date + ".json");
 const PULSE = pulseF.length ? rj(path.join(ROOT, "research", "home", "pulse", pulseF[pulseF.length - 1])) : null;
@@ -277,7 +349,7 @@ const FEEDS = [
 if (ERR.length) { console.error("EQC CHECK FAILED — nothing written:\n - " + ERR.join("\n - ")); process.exit(1); }
 
 const OUT = {
-  pick: PICK, sum: SUM, feeds: FEEDS,
+  pick: PICK, sum: SUM, feeds: FEEDS, m1: M1OUT, track: TRACK,
   date: TODAY.date, updated: TODAY.updated || null, market: TODAY.market || {}, next: TODAY.next || [], nextSrc: TODAY.nextSrc || null, news: (TODAY.news || []).map(n => ({ id: n.id, title: n.title, fact: n.fact, short: n.short, long: n.long, conf: n.conf, type: n.type, sources: n.sources, chains: Array.from(new Set((n.impacts || []).map(i => i.chain))) })),
   up: UP, down: DOWN, parts: PARTS, card, missing: { flows: !FLOWS, deals: !DEALS, screener: !SCR }, days: DAYS.length
 };
