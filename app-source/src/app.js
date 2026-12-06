@@ -893,20 +893,30 @@ var GEO = (function () {
 
 var CF = (function () {
   var api = { last: 0 }, list = [], cv = null, x = null, raf = 0, W = 0, H = 0, dpr = 1, TW = {}, stars = [], lastI = -1, lastP = -1, T0 = performance.now(), TX = [], RAIL = [], EARTH = null;
-  /* Chips scene = real 3D chip (chip3d.js, three.js; Amey 6 Dec 2026) over 3 scroll stops: closed -> half open -> fully open.
-     The Chips scene owns XP extra pages, so page P shows scene pg2sc(P). Every other chain keeps its tower. */
-  var CI = -1, XP = 2, G = { cv: null, chip: null, bad: false, loading: false, shade: null };
-  function pg2sc(P) { return CI < 0 || P <= CI ? P : P - Math.min(XP, P - CI); }
-  function sc2pg(i) { return CI < 0 || i <= CI ? i : i + XP; }
-  function pages() { return list.length + 1 + (CI >= 0 ? XP : 0); }
-  function glInit() {
-    if (G.bad || G.chip || CI < 0) return;
-    if (!window.CHIP3D) { if (G.loading) return; G.loading = true; var el = document.createElement("script"); el.src = "chip3d.js"; el.onload = function () { G.loading = false; glInit(); }; el.onerror = function () { G.loading = false; G.bad = true; }; document.head.appendChild(el); return; }
-    if (!G.cv) { G.cv = document.createElement("canvas"); G.cv.className = "cfGl"; }
-    try { G.chip = CHIP3D.create(G.cv); } catch (e) { G.bad = true; G.chip = null; return; }
-    glPlace(); if (W) G.chip.size(W, H, wide());
+  /* Real 3D scenes (three.js) for some chains; every other chain keeps its tower (Amey 6 Dec 2026).
+     Chips = chip3d.js, 3 scroll stops (closed -> half open -> fully open).
+     Oil & Gas = oil3d.js, 4 scroll stops (inside the rig -> out over the sea -> high view with tank island + tankers -> sea opens, oil rises);
+       the camera flies smoothly between the stops, only with the finger.
+     A 3D scene owns xp extra pages, so page P shows scene pg2sc(P). */
+  var OILS = [0, 0.4, 0.7, 1];
+  function oilMap(u) { if (u <= 0) return u; if (u >= 3) return 1 + (u - 3); var k = Math.floor(u), f = u - k; return OILS[k] + (OILS[k + 1] - OILS[k]) * f; }
+  var GS = [{ id: "chips", xp: 2, file: "chip3d.js", glob: "CHIP3D", map: function (u) { return u; } },
+            { id: "oil", xp: 3, file: "oil3d.js", glob: "OIL3D", map: oilMap }];
+  GS.forEach(function (g) { g.i = -1; g.cv = null; g.obj = null; g.bad = false; g.loading = false; });
+  var G = { shade: null };
+  function act() { return GS.filter(function (g) { return g.i >= 0; }).sort(function (a, b) { return a.i - b.i; }); }
+  function pg2sc(P) { var off = 0, A = act(); for (var k = 0; k < A.length; k++) { var st = A[k].i + off; if (P <= st) return P - off; if (P <= st + A[k].xp) return A[k].i; off += A[k].xp; } return P - off; }
+  function sc2pg(i) { var off = 0; act().forEach(function (g) { if (g.i < i) off += g.xp; }); return i + off; }
+  function pages() { var n = list.length + 1; act().forEach(function (g) { n += g.xp; }); return n; }
+  function gsOf(i) { for (var k = 0; k < GS.length; k++) if (GS[k].i === i && GS[k].i >= 0) return GS[k]; return null; }
+  function glInit(g) {
+    if (!g || g.bad || g.obj || g.i < 0) return;
+    if (!window[g.glob]) { if (g.loading) return; g.loading = true; var el = document.createElement("script"); el.src = g.file; el.onload = function () { g.loading = false; glInit(g); }; el.onerror = function () { g.loading = false; g.bad = true; }; document.head.appendChild(el); return; }
+    if (!g.cv) { g.cv = document.createElement("canvas"); g.cv.className = "cfGl"; }
+    try { g.obj = window[g.glob].create(g.cv); } catch (e) { g.bad = true; g.obj = null; return; }
+    glPlace(); if (W) g.obj.size(W, H, wide());
   }
-  function glPlace() { if (!G.cv || !cv || !cv.parentNode) return; if (G.cv.previousSibling !== cv) cv.parentNode.insertBefore(G.cv, cv.nextSibling); }
+  function glPlace() { if (!cv || !cv.parentNode) return; var after = cv; act().forEach(function (g) { if (!g.cv) return; if (g.cv.previousSibling !== after) cv.parentNode.insertBefore(g.cv, after.nextSibling); after = g.cv; }); }
   var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function sc() { return $("#chainsList"); }
   function wide() { return W >= 760 && W > H * 0.9; }
@@ -927,7 +937,7 @@ var CF = (function () {
   }
   function render() {
     list = CL.filter(function (c) { return c.ready && D[c.id]; });
-    CI = -1; list.forEach(function (c, i) { if (c.id === "chips") CI = i + 1; });
+    GS.forEach(function (g) { g.i = -1; list.forEach(function (c, i) { if (c.id === g.id) g.i = i + 1; }); });
     var N = GEO.net(), s = sc(), old = $("#cfIndex"); if (old) old.parentNode.removeChild(old);
     var h = '<div class="cfFilm" style="--n:' + pages() + '"><div class="cfStage"><canvas class="cfCv"></canvas><div class="cfShade"></div>' +
       '<div class="cfT" data-s="0"><span class="cfK">Supply chain network</span><b class="cfBig">All chains</b><div class="cfNums">' +
@@ -945,14 +955,16 @@ var CF = (function () {
       '</div><div class="cfSnaps">' + new Array(pages() + 1).join("<div></div>") + "</div></div>";
     s.innerHTML = h;
     cv = $(".cfCv", s); x = cv.getContext("2d"); TX = $$(".cfT", s); RAIL = $$(".cfRail button", s); lastI = -1; lastP = -1; G.shade = $(".cfShade", s);
-    glPlace(); size(); s.scrollTop = sc2pg(Math.min(list.length, api.last || 0)) * H; glInit();
+    glPlace(); size(); s.scrollTop = sc2pg(Math.min(list.length, api.last || 0)) * H;
+    // the nearest 3D scene loads first, the others a moment later (so opening the film stays smooth)
+    var here = Math.min(list.length, api.last || 0); act().slice().sort(function (a, b) { return Math.abs(a.i - here) - Math.abs(b.i - here); }).forEach(function (g, k) { if (!k) glInit(g); else setTimeout(function () { glInit(g); }, 900 * k); });
     $$("[data-go]", s).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); enter(b.dataset.go); }; });
     $$("[data-star]", s).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); toggleStar("chains", b.dataset.star); var on = ST.stars.chains.indexOf(b.dataset.star) >= 0; b.classList.toggle("on", on); b.innerHTML = starIcon(on); }; });
     RAIL.forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); jump(+b.dataset.j); }; });
     $("#cfIdx").onclick = index; $("#cmpBtn").onclick = function () { openCompare(); };
     $(".cfStage", s).onclick = function (e) { // tap the tower = open that chain
       if (e.target.closest("button")) return; var P = s.scrollTop / H, j = Math.round(P); if (Math.abs(P - j) > 0.25) return; var i = pg2sc(j); if (i < 1) return;
-      var r = s.getBoundingClientRect(), dx = e.clientX - r.left - cx(), dy = e.clientY - r.top - cy(); if (Math.hypot(dx, dy) < rr() * (i === CI && G.chip ? 2.1 : 1.5)) enter(list[i - 1].id);
+      var r = s.getBoundingClientRect(), dx = e.clientX - r.left - cx(), dy = e.clientY - r.top - cy(); var g3 = gsOf(i); if (Math.hypot(dx, dy) < rr() * (g3 && g3.obj ? 2.1 : 1.5)) enter(list[i - 1].id);
     };
     start();
   }
@@ -963,7 +975,7 @@ var CF = (function () {
     $(".cfFilm", s).style.setProperty("--H", H + "px");
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     stars = []; for (var i = 0; i < 170; i++) stars.push([Math.random() * W, Math.random() * H, 0.3 + Math.random() * 1.2, Math.random() * 6]);
-    if (G.chip) G.chip.size(W, H, wide());
+    GS.forEach(function (g) { if (g.obj) g.obj.size(W, H, wide()); });
   }
   function start() { if (!raf) raf = requestAnimationFrame(loop); }
   function loop(now) {
@@ -972,16 +984,22 @@ var CF = (function () {
     raf = requestAnimationFrame(loop); if (document.hidden) return;
     if (s.clientHeight !== H || s.clientWidth !== W) { var keep = Math.round(s.scrollTop / (H || 1)); size(); s.scrollTop = keep * H; }
     var P = Math.max(0, Math.min(pages() - 1, s.scrollTop / H)), p = pg2sc(P);
-    draw(p, now); texts(p); chip3d(P, now);
+    draw(p, now); texts(p); gl3d(P, now);
     var j = Math.round(P); if (j !== lastP) { if (lastP >= 0) { tone(330 + j * 9, 0.18, 0.012); whoosh(0.35, 400, 1400, 0.012); } lastP = j; }
     var i = Math.round(p); if (i !== lastI) { lastI = i; RAIL.forEach(function (b, k) { b.classList.toggle("on", k === i); }); }
   }
-  /* the 3D chip: u = -1 coming in, 0 closed, 1 half open, 2 fully open, 3 gone (it opens only with the finger) */
-  function chip3d(P, now) {
-    if (!G.chip || CI < 0) { if (G.shade) G.shade.style.opacity = 0; return; }
-    var u = P - CI, d = u < 0 ? -u : u > XP ? u - XP : 0, o = d < 1 ? clamp01((1 - d) * 1.8) : 0;
-    G.cv.style.opacity = o.toFixed(3); if (G.shade) G.shade.style.opacity = o.toFixed(3);
-    if (d < 1) { try { G.chip.frame(u, now); } catch (e) { G.bad = true; G.cv.style.opacity = 0; G.chip = null; } }
+  /* the 3D scenes: u = page position inside the scene (-1 coming in, 0 .. xp = the stops, xp + 1 gone); only the visible one draws */
+  function gl3d(P, now) {
+    var sh = 0;
+    act().forEach(function (g) {
+      if (!g.obj) return;
+      var u = P - sc2pg(g.i), d = u < 0 ? -u : u > g.xp ? u - g.xp : 0, o = d < 1 ? clamp01((1 - d) * 1.8) : 0;
+      if (d >= 2) glInit(g);
+      g.cv.style.opacity = o.toFixed(3); sh = Math.max(sh, o);
+      if (d < 1) { try { g.obj.frame(g.map(u), now); } catch (e) { g.bad = true; g.cv.style.opacity = 0; g.obj = null; } }
+    });
+    act().forEach(function (g) { if (!g.obj && !g.bad && !g.loading) { var u = P - sc2pg(g.i); if (u > -2.5 && u < g.xp + 2.5) glInit(g); } });
+    if (G.shade) G.shade.style.opacity = sh.toFixed(3);
   }
   function texts(p) {
     TX.forEach(function (t, s) {
@@ -997,7 +1015,7 @@ var CF = (function () {
     var g = x.createRadialGradient(cx(), cy(), 0, cx(), cy(), Math.max(W, H) * 0.75); g.addColorStop(0, "rgba(" + c + ",.17)"); g.addColorStop(0.45, "rgba(" + c + ",.045)"); g.addColorStop(1, "rgba(0,0,0,0)");
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     stars.forEach(function (s) { var y = (s[1] - p * s[2] * 90) % H; if (y < 0) y += H; x.fillStyle = "rgba(255,255,255," + (0.12 + 0.3 * (0.5 + 0.5 * Math.sin(t / 700 + s[3]))).toFixed(3) + ")"; x.fillRect(s[0], y, s[2], s[2]); });
-    for (var s = Math.max(0, i0 - 1); s <= Math.min(list.length, i0 + 2); s++) { var q = p - s; if (Math.abs(q) >= 1) continue; if (s === 0) earth(q, t); else if (s !== CI || !G.chip) towerDraw(s, q, t); }
+    for (var s = Math.max(0, i0 - 1); s <= Math.min(list.length, i0 + 2); s++) { var q = p - s; if (Math.abs(q) >= 1) continue; if (s === 0) earth(q, t); else { var g3 = gsOf(s); if (!g3 || !g3.obj) towerDraw(s, q, t); } }
   }
   /* scene 0: dotted Earth turning, real chain links travel as light pulses between countries */
   function earth(q, t) {
