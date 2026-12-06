@@ -900,8 +900,12 @@ var CF = (function () {
      A 3D scene owns xp extra pages, so page P shows scene pg2sc(P). */
   var OILS = [0, 0.4, 0.7, 1];
   function oilMap(u) { if (u <= 0) return u; if (u >= 3) return 1 + (u - 3); var k = Math.floor(u), f = u - k; return OILS[k] + (OILS[k + 1] - OILS[k]) * f; }
+  // Power = power3d.js, 4 scroll stops (turbine hall -> cooling towers -> along the line -> city lights up) (Amey, 6 Dec 2026)
+  var POWS = [0, 0.35, 0.7, 1];
+  function powMap(u) { if (u <= 0) return u; if (u >= 3) return 1 + (u - 3); var k = Math.floor(u), f = u - k; return POWS[k] + (POWS[k + 1] - POWS[k]) * f; }
   var GS = [{ id: "chips", xp: 2, file: "chip3d.js", glob: "CHIP3D", map: function (u) { return u; } },
-            { id: "oil", xp: 3, file: "oil3d.js", glob: "OIL3D", map: oilMap }];
+            { id: "oil", xp: 3, file: "oil3d.js", glob: "OIL3D", map: oilMap },
+            { id: "power", xp: 3, file: "power3d.js", glob: "POWER3D", map: powMap }];
   GS.forEach(function (g) { g.i = -1; g.cv = null; g.obj = null; g.bad = false; g.loading = false; });
   var G = { shade: null };
   function act() { return GS.filter(function (g) { return g.i >= 0; }).sort(function (a, b) { return a.i - b.i; }); }

@@ -45,8 +45,8 @@ os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
 for f in os.listdir(os.path.join(OUT, "data")):
     if f.endswith(".bin") and f not in BINS: os.remove(os.path.join(OUT, "data", f))
 for f in BINS: shutil.copyfile(os.path.join(DS, f), os.path.join(OUT, "data", f))
-sw = """const C='supply-chain-v89';
-const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-512.png','./chip3d.js','./oil3d.js'""" + "".join(",'./data/" + f + "'" for f in BINS if not f.endswith("-full.bin")) + """];
+sw = """const C='supply-chain-v90';
+const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-512.png','./chip3d.js','./oil3d.js','./power3d.js'""" + "".join(",'./data/" + f + "'" for f in BINS if not f.endswith("-full.bin")) + """];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;if(e.request.headers.has('range')||/[.](mp4|m4a|mp3)$/i.test(new URL(e.request.url).pathname))return;const cached=()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./index.html'));const net=fetch(e.request).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));}return r;});e.waitUntil(net.catch(()=>{}));e.respondWith(new Promise(res=>{let done=false;const t=setTimeout(()=>cached().then(r=>{if(r&&!done){done=true;res(r);}}),3000);net.then(r=>{if(!done){done=true;clearTimeout(t);res(r);}}).catch(()=>cached().then(r=>{if(!done){done=true;clearTimeout(t);res(r||Response.error());}}));}));});
@@ -57,6 +57,7 @@ with open(os.path.join(OUT, "sw.js"), "w") as f:
 # 3D chip for the Chips scene of the Futuristic All chains film (loaded only when needed)
 shutil.copyfile(os.path.join(SRC, "chip3d", "chip3d.min.js"), os.path.join(OUT, "chip3d.js"))
 shutil.copyfile(os.path.join(SRC, "oil3d", "oil3d.min.js"), os.path.join(OUT, "oil3d.js"))
+shutil.copyfile(os.path.join(SRC, "power3d", "power3d.min.js"), os.path.join(OUT, "power3d.js"))
 
 # App icons: made once by scripts/mkicon.py and kept in app-source/assets/
 for n in ("icon-180.png", "icon-512.png"):
