@@ -230,7 +230,6 @@ var LQ = (function () {
 })();
 // Home's EQ button sets window.EQ_FROM = "home" before opening EQC: EQC's back button (and the left-edge swipe) then returns to Home
 function showTab(t, keepChain) {
-  if (typeof CHX !== "undefined") CHX.stop();
   if (t !== "eqc" && curTab === "eqc") window.EQ_FROM = "data";
   curTab = t; closeSide(); if (typeof SCR !== "undefined") SCR.close();
   $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === (t === "eqc" ? (window.EQ_FROM === "home" ? "home" : "data") : t)); });
@@ -239,7 +238,7 @@ function showTab(t, keepChain) {
   menuQuiet(); document.body.classList.toggle("onHome", t === "home"); document.body.classList.toggle("inChain", t === "chains"); applyTheme(t === "home");
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); CV.flows(); }
   else { $("#" + t).classList.remove("hide"); }
-  if (t === "chains" && (!CV.chain || keepChain === false)) { renderChains(); if (keepChain !== false && FUT()) CHX.intro(); }
+  if (t === "chains" && (!CV.chain || keepChain === false)) renderChains();
   if (t === "saved") { showTab("settings"); return; }
   if (t === "home") HM.render();
   if (t === "eqc") EQ.render(); else if (typeof EQ !== "undefined" && EQ) EQ.stop();
@@ -798,7 +797,8 @@ var W = (function () {
 
 /* ================= ALL CHAINS ================= */
 function renderChains() {
-  if (FUT()) { renderChainsFut(); return; }
+  $("#chainsList").classList.toggle("cfOn", FUT());
+  if (FUT()) { CF.render(); return; }
   var groups = {}; CL.forEach(function (c) { (groups[c.group] = groups[c.group] || []).push(c); });
   var h = '<div class="row" style="justify-content:space-between;margin-top:8px"><div><h1>All chains</h1><div class="muted">Tap a chain to see who makes what, who depends on whom.</div></div><button class="btn" id="cmpBtn">' + icon("compare") + "Compare</button></div>";
   Object.keys(groups).forEach(function (g) {
@@ -813,49 +813,7 @@ function renderChains() {
   $$("[data-star]", $("#chainsList")).forEach(function (b) { b.onclick = function () { toggleStar("chains", b.dataset.star); renderChains(); }; });
   $("#cmpBtn").onclick = function () { openCompare(); };
 }
-/* ---- FUTURISTIC look for All chains (Settings › Chains look = Futuristic; Amey, 6 Dec 2026) ----
-   HUD header with real counts + a small turning dotted globe, numbered groups, holo cards with a tiny map of each chain
-   drawn from its REAL levels and links (red dots = weak points). The Classic look = renderChains above, unchanged. */
 function z2(n, w) { n = String(n); while (n.length < (w || 2)) n = "0" + n; return n; }
-function chMini(ch) {
-  var W = 240, H = 46, nL = ch.levels.length, pos = {}, links = [], h = "", dots = "", weak = "";
-  ch.levels.forEach(function (lv, i) {
-    var ns = ch.nodes.filter(function (n) { return n.lv === lv.id; }), x = nL > 1 ? 6 + i * (W - 12) / (nL - 1) : W / 2;
-    ns.forEach(function (n, j) { pos[n.id] = [x + (j % 2 ? 3 : 0), ns.length > 1 ? 5 + j * (H - 10) / (ns.length - 1) : H / 2]; });
-  });
-  ch.nodes.forEach(function (n) { (n.needs || []).forEach(function (p) { if (pos[p] && pos[n.id]) links.push([pos[p], pos[n.id]]); }); });
-  var step = Math.max(1, Math.ceil(links.length / 70));
-  links.forEach(function (l, i) {
-    if (i % step) return; var a = l[0], b = l[1], mx = ((a[0] + b[0]) / 2).toFixed(1);
-    h += '<path pathLength="100" d="M' + a[0].toFixed(1) + " " + a[1].toFixed(1) + "C" + mx + " " + a[1].toFixed(1) + " " + mx + " " + b[1].toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1) + '"' +
-      (i % (step * 9) === 0 ? ' class="on" style="animation-delay:-' + (Math.random() * 2.6).toFixed(2) + 's"' : "") + "/>";
-  });
-  ch.nodes.forEach(function (n) { var p = pos[n.id]; if (!p) return; var w = ch.weak.indexOf(n.id) >= 0, c = '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (w ? 2.3 : 1.35) + '"' + (w ? ' class="w"' : "") + "/>"; if (w) weak += c; else dots += c; });
-  return '<svg class="cfMini" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + h + dots + weak + "</svg>";
-}
-function renderChainsFut() {
-  var N = CHX.net(), groups = {}, order = [], nReady = 0, nWeak = 0, idx = 0;
-  CL.forEach(function (c) { if (!groups[c.group]) { groups[c.group] = []; order.push(c.group); } groups[c.group].push(c); if (c.ready && D[c.id]) { nReady++; nWeak += (D[c.id].weak || []).length; } });
-  var h = '<div class="cfHead"><span class="cfBrk"></span><div class="cfL"><div class="cfK"><i class="cfDot"></i>Supply chain network<span class="cfV">Data ' + esc(window.SC_DATA_VERSION || "") + "</span></div>" +
-    '<h1 class="cfH">All chains</h1><div class="cfStats">' + [[nReady, "Chains", ""], [N.nCo, "Companies", ""], [N.nCt, "Countries", ""], [nWeak, "Weak points", " r"]].map(function (s) { return '<div class="cfS' + s[2] + '"><b>' + s[0].toLocaleString("en-IN") + "</b><span>" + s[1] + "</span></div>"; }).join("") + "</div>" +
-    '<button class="btn cfBtn" id="cmpBtn">' + icon("compare") + "Compare</button></div>" +
-    '<div class="cfGlobe" aria-hidden="true"><canvas></canvas><i class="cfRet"></i><i class="cfRet b"></i></div></div>';
-  order.forEach(function (g, gi) {
-    h += '<div class="cfGrp"><span class="n">' + z2(gi + 1) + "</span><h2>" + esc(g) + '</h2><span class="ln"></span><span class="c">' + z2(groups[g].length) + " chains</span></div>" + '<div class="chainGrid cfGrid">' + groups[g].map(function (c) {
-      var ch = D[c.id], on = ST.stars.chains.indexOf(c.id) >= 0, i = idx++;
-      return '<div class="chainCard cfCard' + (c.ready ? "" : " lock") + '" data-c="' + c.id + '" style="--i:' + i + '"><span class="cfBrk"></span>' +
-        '<div class="cfTop"><i></i>CH-' + z2(i + 1) + "</div>" +
-        '<div class="cfMid"><div class="ic">' + icon(c.icon) + '</div><div class="nm">' + esc(c.name) + "</div></div>" +
-        (c.ready ? chMini(ch) + '<div class="cfSt"><span><b>' + z2(ch.nodes.length, 3) + "</b>nodes</span><span><b>" + z2(ch.levels.length) + '</b>levels</span><span><b class="r">' + z2(ch.weak.length) + "</b>weak</span></div>" : '<div class="cfSt">Coming next</div>') +
-        (c.ready ? '<button class="iconbtn star" data-star="' + c.id + '" style="color:' + (on ? "var(--accent)" : "inherit") + '">' + starIcon(on) + "</button>" : "") + "</div>";
-    }).join("") + "</div>";
-  });
-  $("#chainsList").innerHTML = h;
-  $$(".chainCard", $("#chainsList")).forEach(function (c) { c.onclick = function (e) { if (e.target.closest("[data-star]")) return; var info = CL.filter(function (x) { return x.id === c.dataset.c; })[0]; if (!info.ready) { toast(info.name + " — coming next"); return; } openChain(c.dataset.c); }; });
-  $$("[data-star]", $("#chainsList")).forEach(function (b) { b.onclick = function () { toggleStar("chains", b.dataset.star); renderChains(); }; });
-  $("#cmpBtn").onclick = function () { openCompare(); };
-  CHX.globe($(".cfGlobe canvas", $("#chainsList")));
-}
 function toggleStar(kind, id) {
   var a = ST.stars[kind], i = a.indexOf(id);
   if (i >= 0) { a.splice(i, 1); ST.folders.forEach(function (f) { f.items = f.items.filter(function (x) { return !(x.k === kind && x.id === id); }); }); toast("Removed from Saved"); }
@@ -884,21 +842,31 @@ function sfxBlip(i) { tone(1200 + (i % 6) * 90, 0.07, 0.012); }
 function sfxBoom() { tone(130, 0.9, 0.16, 0, "sine", 34); whoosh(0.7, 900, 120, 0.06); }
 function sfxChime() { tone(784, 0.5, 0.035); tone(1175, 0.6, 0.03, 0.09); }
 
-/* ================= CHAINS MOTION v2 — "Cinematic 3D" (Amey, 6 Dec 2026) =================
-   CHX.intro() = opening film every time All chains is opened from the menu (~4 s, tap anywhere = skip):
-   a 3D Earth made of glowing land dots turns in space; light arcs fly between the REAL countries linked in the chains
-   (counted from every chain's "needs" links, top 40); country hubs pulse when an arc lands; the camera dives into the
-   Earth, a flash, and the chain cards fly out of the screen centre to their places. Reduced motion = no film. */
-var CHX = (function () {
-  var ov = null, timers = [], raf = 0, LAND = null, NET = null;
+/* ================= CHAINS FILM — the Futuristic chains look (Settings › Chains look = Futuristic; Amey, 6 Dec 2026) =================
+   All chains = a film that plays only as you scroll (one full screen per scene, snaps):
+   scene 0 = a dotted 3D Earth with the REAL country-to-country links of all chains (from "needs"),
+   then one screen per chain: its levels drawn as a slowly turning glass TOWER (one floor per level, one dot per company,
+   red dot = weak point, thin lines = real "needs" links) that builds floor by floor as it scrolls in and lifts apart as it leaves.
+   Each chain group has its own colour (GCOL). Tap the tower or "Enter" = open the chain. Very little text on screen.
+   Classic look = renderChains(), unchanged. */
+var GCOL = { "Technology": "#B9F12F", "Energy": "#FF9F1C", "Finance": "#4DA3FF", "Auto": "#FF5D5D", "Health": "#FF6FB5", "Consumer": "#FFC93C", "Industrials": "#8DA2FF",
+  "Farm & Food": "#6EE7A0", "Real Estate": "#E8B887", "Metals": "#C3CEDD", "Materials": "#C78BFF", "Transport": "#3EE6E0", "Services": "#FF8A65" };
+function gcol(g) { return GCOL[g] || "#B9F12F"; }
+function chCol(cid) { var c = CL.filter(function (x) { return x.id === cid; })[0]; return gcol(c && c.group); }
+function rgbOf(hex) { var h = hex.replace("#", ""); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
+function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+/* real geography for the film: land dots from the app's own world map + country links counted from every chain */
+var GEO = (function () {
+  var LAND = null, NET = null;
   function rad(d) { return d * Math.PI / 180; }
-  function landDots() { // land mask from the app's own world map shapes -> evenly spaced dots (made once)
+  function ym(lat) { return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * Math.PI / 180)); }
+  function land() {
     if (LAND) return LAND;
     var WD = window.SC_WORLD, c = document.createElement("canvas"), sc = 0.6; c.width = Math.round(WD.W * sc); c.height = Math.round(WD.H * sc);
     var x = c.getContext("2d"); x.scale(sc, sc); x.fillStyle = "#fff";
     WD.countries.forEach(function (k) { try { x.fill(new Path2D(k.d)); } catch (e) {} });
     var img = x.getImageData(0, 0, c.width, c.height).data, out = [];
-    function ym(lat) { return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * Math.PI / 180)); }
     for (var la = -56; la <= 80; la += 1.9) {
       var st = 1.9 / Math.max(0.2, Math.cos(rad(la)));
       for (var lo = -180; lo < 180; lo += st) {
@@ -908,10 +876,9 @@ var CHX = (function () {
     }
     return (LAND = out);
   }
-  function network() { // country -> country links from all chains (real data) + company count per country
+  function net() {
     if (NET) return NET;
     var WD = window.SC_WORLD, C = {}, cnt = {}, ar = {}, ids = {};
-    function ym(lat) { return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * Math.PI / 180)); }
     function inv(x, y) { var m = WD.Y0 - y / WD.S; return [x * 360 / WD.W - 180, (Math.atan(Math.exp(m / 1.25)) - Math.PI / 4) / 0.4 * 180 / Math.PI]; }
     WD.countries.forEach(function (k) { if (k.lx != null) { var ll = inv(k.lx, k.ly); C[k.a2] = [rad(ll[0]), rad(ll[1])]; } });
     Object.keys(D).forEach(function (cid) {
@@ -921,142 +888,159 @@ var CHX = (function () {
     var arcs = Object.keys(ar).sort(function (a, b) { return ar[b] - ar[a]; }).slice(0, 40).map(function (k) { var p = k.split(">"); return { a: p[0], b: p[1], n: ar[k] }; });
     return (NET = { C: C, cnt: cnt, arcs: arcs, nCo: Object.keys(ids).length, nCt: Object.keys(cnt).length });
   }
-  function stop() {
-    timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0;
-    $$("#chainsList .chainCard").forEach(function (c) { c.classList.remove("chPre", "chFly"); c.style.removeProperty("--fx"); c.style.removeProperty("--fy"); c.style.removeProperty("--fd"); });
-    document.body.classList.remove("chxRun");
-    if (ov) { var o = ov; ov = null; o.classList.add("out"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 500); }
-  }
-  function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
-  function easeIn(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * t; }
-  function intro() {
-    stop();
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var all = $$("#chainsList .chainCard"); if (!all.length || !window.SC_WORLD) return;
-    var L = landDots(), N = network(), W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
-    all.forEach(function (c) { c.classList.add("chPre"); });
-    document.body.classList.add("chxRun");
-    ov = document.createElement("div"); ov.id = "chxIntro";
-    ov.innerHTML = '<canvas></canvas><div class="chxTxt"><span class="chxK">Supply chain network</span><b><em data-n="' + all.length + '">0</em> chains</b><i><em data-n="' + N.nCo + '">0</em> companies · <em data-n="' + N.nCt + '">0</em> countries</i></div><div class="chxFlash"></div>';
-    $("#chains").appendChild(ov);
-    var cv = $("canvas", ov), x = cv.getContext("2d"); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
-    ov.addEventListener("pointerdown", function (e) { e.stopPropagation(); e.preventDefault(); finish(true); }, true);
-    var stars = []; for (var i = 0; i < 220; i++) stars.push([Math.random() * W, Math.random() * H, Math.random() * 1.3 + 0.2, Math.random() * 6]);
-    var cx = W / 2, cy = H * 0.47, R0 = Math.min(W, H) * 0.3, tilt = rad(-18), T0 = performance.now(), DIVE = 2900, END = 3600, flown = false;
-    // arcs: start times + great-circle points
-    function v3(ll) { return [Math.cos(ll[1]) * Math.sin(ll[0]), Math.sin(ll[1]), Math.cos(ll[1]) * Math.cos(ll[0])]; }
-    var arcs = N.arcs.map(function (a, k) {
-      var A = v3(N.C[a.a]), B = v3(N.C[a.b]), dot = Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])), om = Math.acos(dot), pts = [];
-      for (var s = 0; s <= 36; s++) { var t = s / 36, f1 = Math.sin((1 - t) * om) / Math.sin(om || 1e-6), f2 = Math.sin(t * om) / Math.sin(om || 1e-6), h = 1 + (0.06 + om * 0.16) * Math.sin(Math.PI * t);
-        pts.push([(A[0] * f1 + B[0] * f2) * h, (A[1] * f1 + B[1] * f2) * h, (A[2] * f1 + B[2] * f2) * h]); }
-      return { pts: pts, t0: 450 + k * 48, dur: 850 + om * 260, w: Math.min(2.6, 0.9 + a.n * 0.12), b: a.b, done: false };
+  return { land: land, net: net, rad: rad };
+})();
+
+var CF = (function () {
+  var api = { last: 0 }, list = [], cv = null, x = null, raf = 0, W = 0, H = 0, dpr = 1, TW = {}, stars = [], lastI = -1, T0 = performance.now(), TX = [], RAIL = [], EARTH = null;
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function sc() { return $("#chainsList"); }
+  function wide() { return W >= 760 && W > H * 0.9; }
+  function cx() { return wide() ? W * 0.68 : W * 0.5; }
+  function cy() { return wide() ? H * 0.46 : H * 0.34; }
+  function rr() { return wide() ? Math.min(W * 0.15, H * 0.205) : Math.min(W * 0.27, H * 0.2); }
+  function colOf(s) { return s <= 0 ? "#B9F12F" : gcol(list[Math.min(list.length, s) - 1].group); }
+  /* tower geometry of one chain (made once): floor index + spot on the floor for every company, and the real links */
+  function tower(cid) {
+    if (TW[cid]) return TW[cid];
+    var ch = D[cid], pts = [], idx = {}, links = [];
+    ch.levels.forEach(function (lv, li) {
+      var ns = ch.nodes.filter(function (n) { return n.lv === lv.id; }), m = ns.length, cols = Math.max(1, Math.ceil(Math.sqrt(m))), rows = Math.max(1, Math.ceil(m / cols));
+      ns.forEach(function (n, j) { var c = j % cols, r = Math.floor(j / cols); idx[n.id] = pts.length; pts.push({ li: li, x: cols > 1 ? -0.7 + 1.4 * c / (cols - 1) : 0, z: rows > 1 ? -0.7 + 1.4 * r / (rows - 1) : 0, w: ch.weak.indexOf(n.id) >= 0 }); });
     });
-    var hubs = Object.keys(N.cnt).map(function (c) { return { c: c, v: v3(N.C[c]), n: N.cnt[c], hit: 0 }; }), HB = {}; hubs.forEach(function (h) { HB[h.c] = h; });
-    whoosh(1.6, 180, 1400, 0.045); timers.push(setTimeout(sfxPowerOn, 500));
-    var txt = $(".chxTxt", ov), nums = $$("em[data-n]", ov);
-    function frame(now) {
-      var t = now - T0; raf = requestAnimationFrame(frame);
-      var intro = ease(t / 1100), dive = easeIn((t - DIVE) / 650), scale = (0.72 + 0.28 * intro) * (1 + dive * 7), R = R0 * scale, fade = 1 - Math.max(0, (t - DIVE - 250) / 400);
-      var rot = rad(78) - t * 0.00011 * Math.PI; // Asia first, turning slowly east -> west
-      x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-      // stars (drift a little, then streak during the dive)
-      x.globalCompositeOperation = "lighter";
-      stars.forEach(function (s) { var tw = 0.5 + 0.5 * Math.sin(t / 600 + s[3]), dx = (s[0] - cx) * dive * 0.6, dy = (s[1] - cy) * dive * 0.6; x.fillStyle = "rgba(255,255,255," + (0.15 + 0.35 * tw) * Math.min(1, t / 500) * fade + ")"; x.fillRect(s[0] + dx, s[1] + dy, s[2] * (1 + dive * 4), s[2] * (1 + dive * 4)); });
-      // atmosphere glow
-      var g = x.createRadialGradient(cx, cy, R * 0.8, cx, cy, R * 1.35); g.addColorStop(0, "rgba(185,241,47,0)"); g.addColorStop(0.25, "rgba(185,241,47," + 0.16 * intro * fade + ")"); g.addColorStop(1, "rgba(185,241,47,0)");
-      x.fillStyle = g; x.fillRect(cx - R * 1.5, cy - R * 1.5, R * 3, R * 3);
-      var core = x.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R); core.addColorStop(0, "rgba(40,60,20," + 0.55 * intro * fade + ")"); core.addColorStop(1, "rgba(5,8,3," + 0.7 * intro * fade + ")");
-      x.globalCompositeOperation = "source-over"; x.fillStyle = core; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill();
-      x.globalCompositeOperation = "lighter";
-      var ct = Math.cos(tilt), st2 = Math.sin(tilt), cr = Math.cos(rot), sr = Math.sin(rot);
-      function P(v) { var X = v[0] * cr - v[2] * sr, Z = v[0] * sr + v[2] * cr, Y = v[1]; var Y2 = Y * ct - Z * st2, Z2 = Y * st2 + Z * ct; return [cx + X * R, cy - Y2 * R, Z2]; }
-      // land dots
-      var reveal = Math.min(1, t / 900);
-      for (var i = 0; i < L.length; i++) {
-        var ll = L[i], cl = Math.cos(ll[1]), q = P([cl * Math.sin(ll[0]), Math.sin(ll[1]), cl * Math.cos(ll[0])]);
-        if (q[2] < 0) continue; var a = (0.18 + 0.62 * q[2]) * fade * Math.min(1, reveal * 1.6 - (1 - q[2]) * 0.6); if (a <= 0.01) continue;
-        x.fillStyle = "rgba(185,241,47," + a.toFixed(3) + ")"; var r = (0.7 + q[2] * 0.9) * Math.max(1, scale * 0.9); x.fillRect(q[0] - r / 2, q[1] - r / 2, r, r);
-      }
-      // arcs with a bright travelling head
-      arcs.forEach(function (A) {
-        var p = (t - A.t0) / A.dur; if (p <= 0) return; var tail = Math.max(0, (t - A.t0 - A.dur - 500) / 900), pe = Math.min(1, ease(p)), ps = Math.min(1, tail);
-        var n = A.pts.length - 1, i0 = Math.floor(ps * n), i1 = Math.ceil(pe * n);
-        x.lineWidth = A.w * Math.max(1, scale * 0.7); x.strokeStyle = "rgba(205,255,90," + (0.55 * fade) + ")"; x.beginPath(); var on = false;
-        for (var j = i0; j <= i1; j++) { var q = P(A.pts[j]), hid = q[2] < 0 && Math.hypot(q[0] - cx, q[1] - cy) < R; if (hid) { on = false; continue; } if (!on) { x.moveTo(q[0], q[1]); on = true; } else x.lineTo(q[0], q[1]); }
-        x.stroke();
-        if (p < 1) { var h = P(A.pts[i1]); if (!(h[2] < 0 && Math.hypot(h[0] - cx, h[1] - cy) < R)) { var hg = x.createRadialGradient(h[0], h[1], 0, h[0], h[1], 10); hg.addColorStop(0, "rgba(245,255,215," + fade + ")"); hg.addColorStop(1, "rgba(185,241,47,0)"); x.fillStyle = hg; x.fillRect(h[0] - 10, h[1] - 10, 20, 20); } }
-        else if (!A.done) { A.done = true; if (HB[A.b]) HB[A.b].hit = t; sfxBlip(arcs.indexOf(A)); }
-      });
-      // country hubs (size = companies in the chains)
-      hubs.forEach(function (hb) { var q = P(hb.v); if (q[2] < 0.05) return; var base = Math.min(7, 1.6 + Math.sqrt(hb.n) * 0.7) * Math.max(1, scale * 0.8), k = hb.hit ? Math.max(0, 1 - (t - hb.hit) / 700) : 0;
-        x.fillStyle = "rgba(235,255,190," + (0.5 + 0.5 * q[2]) * fade * intro + ")"; x.beginPath(); x.arc(q[0], q[1], base * 0.55, 0, 7); x.fill();
-        if (k > 0) { x.strokeStyle = "rgba(185,241,47," + k * fade + ")"; x.lineWidth = 1.5; x.beginPath(); x.arc(q[0], q[1], base + (1 - k) * 18, 0, 7); x.stroke(); } });
-      x.globalCompositeOperation = "source-over";
-      // counters
-      var cu = ease((t - 300) / 1600); nums.forEach(function (e) { e.textContent = Math.round(+e.dataset.n * cu).toLocaleString("en-IN"); });
-      if (t > DIVE && !txt.classList.contains("gone")) { txt.classList.add("gone"); whoosh(0.8, 2600, 160, 0.06); tone(90, 0.7, 0.08, 0.25, "sine", 40); }
-      if (t > DIVE + 420 && !flown) { flown = true; fly(); }
-      if (t > END + 600) finish(false);
-    }
-    function fly() { // flash + cards fly out of the centre
-      ov.classList.add("flash"); sfxPowerOn();
-      var cards = all.filter(function (c) { var r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < H; });
-      all.forEach(function (c) { if (cards.indexOf(c) < 0) c.classList.remove("chPre"); });
-      cards.forEach(function (c, k) {
-        var r = c.getBoundingClientRect(), dx = W / 2 - (r.left + r.width / 2), dy = H * 0.47 - (r.top + r.height / 2), d = Math.hypot(dx, dy);
-        c.style.setProperty("--fx", dx.toFixed(0) + "px"); c.style.setProperty("--fy", dy.toFixed(0) + "px"); c.style.setProperty("--fd", Math.round(d * 0.35 + k * 18) + "ms");
-        c.classList.remove("chPre"); c.classList.add("chFly");
-      });
-      timers.push(setTimeout(function () { cards.forEach(function (c) { c.classList.remove("chFly"); c.style.removeProperty("--fx"); c.style.removeProperty("--fy"); c.style.removeProperty("--fd"); }); }, 1800));
-    }
-    function finish(skip) {
-      if (!ov) return; cancelAnimationFrame(raf); raf = 0;
-      if (skip) { timers.forEach(clearTimeout); timers = []; all.forEach(function (c) { c.classList.remove("chPre", "chFly"); }); }
-      else if (!flown) { flown = true; fly(); }
-      document.body.classList.remove("chxRun");
-      var o = ov; ov = null; o.classList.add("out"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 500);
-    }
-    raf = requestAnimationFrame(frame);
+    ch.nodes.forEach(function (n) { (n.needs || []).forEach(function (p) { if (idx[p] != null && idx[n.id] != null) links.push([idx[p], idx[n.id]]); }); });
+    return (TW[cid] = { L: ch.levels.length, pts: pts, links: links });
   }
-  /* small turning dotted globe in the Futuristic All chains header: real country links travel as light pulses
-     (30 fps; stops when the page is hidden; reduced motion = one still picture) */
-  var gRaf = 0;
-  function globe(cv) {
-    cancelAnimationFrame(gRaf); gRaf = 0; if (!cv || !window.SC_WORLD) return;
-    var L = landDots(), N = network(), dpr = Math.min(2, devicePixelRatio || 1), S = cv.clientWidth || 200, x = cv.getContext("2d"), T0 = performance.now(), last = 0;
-    cv.width = Math.round(S * dpr); cv.height = Math.round(S * dpr);
-    function v3(ll) { return [Math.cos(ll[1]) * Math.sin(ll[0]), Math.sin(ll[1]), Math.cos(ll[1]) * Math.cos(ll[0])]; }
-    var arcs = N.arcs.slice(0, 16).map(function (a, k) {
-      var A = v3(N.C[a.a]), B = v3(N.C[a.b]), om = Math.acos(Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2]))), pts = [];
-      for (var s = 0; s <= 24; s++) { var t = s / 24, f1 = Math.sin((1 - t) * om) / Math.sin(om || 1e-6), f2 = Math.sin(t * om) / Math.sin(om || 1e-6), hh = 1 + (0.05 + om * 0.13) * Math.sin(Math.PI * t); pts.push([(A[0] * f1 + B[0] * f2) * hh, (A[1] * f1 + B[1] * f2) * hh, (A[2] * f1 + B[2] * f2) * hh]); }
-      return { pts: pts, ph: (k * 0.137) % 1 };
+  function render() {
+    list = CL.filter(function (c) { return c.ready && D[c.id]; });
+    var N = GEO.net(), s = sc(), old = $("#cfIndex"); if (old) old.parentNode.removeChild(old);
+    var h = '<div class="cfFilm" style="--n:' + (list.length + 1) + '"><div class="cfStage"><canvas class="cfCv"></canvas>' +
+      '<div class="cfT" data-s="0"><span class="cfK">Supply chain network</span><b class="cfBig">All chains</b><div class="cfNums">' +
+      [[list.length, "chains"], [N.nCo, "companies"], [N.nCt, "countries"]].map(function (v) { return "<span><em>" + v[0].toLocaleString("en-IN") + "</em>" + v[1] + "</span>"; }).join("") +
+      '</div><span class="cfScroll"><i></i>Scroll</span></div>';
+    list.forEach(function (c, i) {
+      var ch = D[c.id], cnt = {}, on = ST.stars.chains.indexOf(c.id) >= 0; ch.nodes.forEach(function (n) { if (n.c && n.c.length === 2 && n.c !== "ZZ" && n.c !== "WW") cnt[n.c] = (cnt[n.c] || 0) + 1; });
+      var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 4);
+      h += '<div class="cfT" data-s="' + (i + 1) + '" style="--c:' + gcol(c.group) + '"><span class="cfK">' + z2(i + 1) + " / " + z2(list.length) + " · " + esc(c.group) + '</span><b class="cfBig">' + esc(c.name) + "</b>" +
+        '<div class="cfNums"><span><em>' + ch.nodes.length + "</em>companies</span><span><em>" + ch.levels.length + '</em>levels</span><span class="r"><em>' + ch.weak.length + '</em>weak points</span><span class="fl">' + top.map(flag).join(" ") + "</span></div>" +
+        '<div class="cfAct"><button class="cfGo" data-go="' + c.id + '">Enter' + icon("back") + '</button><button class="cfStar' + (on ? " on" : "") + '" data-star="' + c.id + '">' + starIcon(on) + "</button></div></div>";
     });
-    var hubs = Object.keys(N.cnt).map(function (c) { return { v: v3(N.C[c]), n: N.cnt[c] }; });
-    function draw(now) {
-      var t = now - T0, cx = S / 2, cy = S / 2, R = S * 0.4, rot = rad(78) - t * 0.00008 * Math.PI, tilt = rad(-18), ct = Math.cos(tilt), st2 = Math.sin(tilt), cr = Math.cos(rot), sr = Math.sin(rot);
-      function P(v) { var X = v[0] * cr - v[2] * sr, Z = v[0] * sr + v[2] * cr, Y = v[1], Y2 = Y * ct - Z * st2, Z2 = Y * st2 + Z * ct; return [cx + X * R, cy - Y2 * R, Z2]; }
-      function line(pts, a, b) { x.beginPath(); var on = false; for (var j = a; j <= b; j++) { var q = P(pts[j]); if (q[2] < 0 && Math.hypot(q[0] - cx, q[1] - cy) < R) { on = false; continue; } if (!on) { x.moveTo(q[0], q[1]); on = true; } else x.lineTo(q[0], q[1]); } x.stroke(); }
-      x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, S, S);
-      var g = x.createRadialGradient(cx, cy, R * 0.85, cx, cy, R * 1.25); g.addColorStop(0, "rgba(185,241,47,0)"); g.addColorStop(0.3, "rgba(185,241,47,.14)"); g.addColorStop(1, "rgba(185,241,47,0)"); x.fillStyle = g; x.fillRect(0, 0, S, S);
-      var core = x.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R); core.addColorStop(0, "rgba(40,60,20,.55)"); core.addColorStop(1, "rgba(5,8,3,.85)"); x.fillStyle = core; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill();
-      x.globalCompositeOperation = "lighter";
-      for (var i = 0; i < L.length; i++) { var ll = L[i], cl = Math.cos(ll[1]), q = P([cl * Math.sin(ll[0]), Math.sin(ll[1]), cl * Math.cos(ll[0])]); if (q[2] < 0) continue; x.fillStyle = "rgba(185,241,47," + (0.15 + 0.6 * q[2]).toFixed(2) + ")"; var r = 0.6 + q[2] * 0.7; x.fillRect(q[0] - r / 2, q[1] - r / 2, r, r); }
-      arcs.forEach(function (A) {
-        var u = (t / 2600 + A.ph) % 1, n = A.pts.length - 1, i1 = Math.round(u * n), i0 = Math.max(0, i1 - 8);
-        x.lineWidth = 0.7; x.strokeStyle = "rgba(205,255,90,.18)"; line(A.pts, 0, n);
-        x.lineWidth = 1.4; x.strokeStyle = "rgba(225,255,150,.85)"; line(A.pts, i0, i1);
-      });
-      hubs.forEach(function (hb) { var q = P(hb.v); if (q[2] < 0.05) return; x.fillStyle = "rgba(235,255,190," + (0.4 + 0.5 * q[2]).toFixed(2) + ")"; x.beginPath(); x.arc(q[0], q[1], Math.min(3.2, 0.9 + Math.sqrt(hb.n) * 0.3), 0, 7); x.fill(); });
-      x.globalCompositeOperation = "source-over";
-    }
-    function frame(now) {
-      if (!cv.isConnected || $("#chains").classList.contains("hide")) { gRaf = 0; return; }
-      gRaf = requestAnimationFrame(frame); if (document.hidden || now - last < 33) return; last = now; draw(now);
-    }
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { draw(T0); return; }
-    gRaf = requestAnimationFrame(frame);
+    h += '<div class="cfRail">' + list.map(function (c, i) { return i; }).concat([list.length]).map(function (i) { return '<button data-j="' + i + '" style="--c:' + colOf(i) + '"></button>'; }).join("") + "</div>" +
+      '<div class="cfTop"><button class="cfB" id="cfIdx">' + icon("list") + "All " + list.length + '</button><button class="cfB" id="cmpBtn">' + icon("compare") + "Compare</button></div>" +
+      '</div><div class="cfSnaps">' + new Array(list.length + 2).join("<div></div>") + "</div></div>";
+    s.innerHTML = h;
+    cv = $(".cfCv", s); x = cv.getContext("2d"); TX = $$(".cfT", s); RAIL = $$(".cfRail button", s); lastI = -1;
+    size(); s.scrollTop = Math.min(list.length, api.last || 0) * H;
+    $$("[data-go]", s).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); enter(b.dataset.go); }; });
+    $$("[data-star]", s).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); toggleStar("chains", b.dataset.star); var on = ST.stars.chains.indexOf(b.dataset.star) >= 0; b.classList.toggle("on", on); b.innerHTML = starIcon(on); }; });
+    RAIL.forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); jump(+b.dataset.j); }; });
+    $("#cfIdx").onclick = index; $("#cmpBtn").onclick = function () { openCompare(); };
+    $(".cfStage", s).onclick = function (e) { // tap the tower = open that chain
+      if (e.target.closest("button")) return; var p = s.scrollTop / H, i = Math.round(p); if (i < 1 || Math.abs(p - i) > 0.25) return;
+      var r = s.getBoundingClientRect(), dx = e.clientX - r.left - cx(), dy = e.clientY - r.top - cy(); if (Math.hypot(dx, dy) < rr() * 1.5) enter(list[i - 1].id);
+    };
+    start();
   }
-  return { intro: intro, stop: stop, net: network, globe: globe };
+  function enter(cid) { var i = 0; list.forEach(function (c, k) { if (c.id === cid) i = k + 1; }); api.last = i; tapSound(); openChain(cid); }
+  function jump(i, instant) { var s = sc(); s.scrollTo({ top: i * H, behavior: instant || RM ? "auto" : "smooth" }); }
+  function size() {
+    var s = sc(); W = s.clientWidth; H = s.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+    $(".cfFilm", s).style.setProperty("--H", H + "px");
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    stars = []; for (var i = 0; i < 170; i++) stars.push([Math.random() * W, Math.random() * H, 0.3 + Math.random() * 1.2, Math.random() * 6]);
+  }
+  function start() { if (!raf) raf = requestAnimationFrame(loop); }
+  function loop(now) {
+    raf = 0; var s = sc();
+    if (!cv || !cv.isConnected || !FUT() || $("#chains").classList.contains("hide")) return;
+    raf = requestAnimationFrame(loop); if (document.hidden) return;
+    if (s.clientHeight !== H || s.clientWidth !== W) { var keep = Math.round(s.scrollTop / (H || 1)); size(); s.scrollTop = keep * H; }
+    var p = Math.max(0, Math.min(list.length, s.scrollTop / H));
+    draw(p, now); texts(p);
+    var i = Math.round(p); if (i !== lastI) { if (lastI >= 0) { tone(330 + i * 9, 0.18, 0.012); whoosh(0.35, 400, 1400, 0.012); } lastI = i; RAIL.forEach(function (b, k) { b.classList.toggle("on", k === i); }); }
+  }
+  function texts(p) {
+    TX.forEach(function (t, s) {
+      var q = p - s, a = Math.abs(q);
+      if (a >= 1) { if (t.style.visibility !== "hidden") t.style.visibility = "hidden"; return; }
+      t.style.visibility = "visible"; t.style.opacity = Math.max(0, 1 - a * 2.4).toFixed(3); t.style.transform = "translate3d(0," + (-q * 170).toFixed(1) + "px,0)"; t.style.pointerEvents = a < 0.4 ? "auto" : "none";
+    });
+  }
+  function draw(p, now) {
+    var t = RM ? 0 : now - T0, i0 = Math.floor(p), f = p - i0, c0 = rgbOf(colOf(i0)), c1 = rgbOf(colOf(Math.min(list.length, i0 + 1)));
+    var c = [0, 1, 2].map(function (k) { return Math.round(c0[k] + (c1[k] - c0[k]) * f); }).join(",");
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.globalCompositeOperation = "source-over"; x.fillStyle = "#000"; x.fillRect(0, 0, W, H);
+    var g = x.createRadialGradient(cx(), cy(), 0, cx(), cy(), Math.max(W, H) * 0.75); g.addColorStop(0, "rgba(" + c + ",.17)"); g.addColorStop(0.45, "rgba(" + c + ",.045)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    stars.forEach(function (s) { var y = (s[1] - p * s[2] * 90) % H; if (y < 0) y += H; x.fillStyle = "rgba(255,255,255," + (0.12 + 0.3 * (0.5 + 0.5 * Math.sin(t / 700 + s[3]))).toFixed(3) + ")"; x.fillRect(s[0], y, s[2], s[2]); });
+    for (var s = Math.max(0, i0 - 1); s <= Math.min(list.length, i0 + 2); s++) { var q = p - s; if (Math.abs(q) >= 1) continue; if (s === 0) earth(q, t); else towerDraw(s, q, t); }
+  }
+  /* scene 0: dotted Earth turning, real chain links travel as light pulses between countries */
+  function earth(q, t) {
+    var L = GEO.land(), N = GEO.net(), a = 1 - Math.max(0, q), R = Math.min(W, H) * (wide() ? 0.33 : 0.3) * (1 - Math.max(0, q) * 0.35), X0 = cx(), Y0 = cy() - Math.max(0, q) * H * 0.25;
+    var rot = GEO.rad(78) - t * 0.00009 * Math.PI, tilt = GEO.rad(-18), ct = Math.cos(tilt), st2 = Math.sin(tilt), cr = Math.cos(rot), sr = Math.sin(rot);
+    function v3(ll) { return [Math.cos(ll[1]) * Math.sin(ll[0]), Math.sin(ll[1]), Math.cos(ll[1]) * Math.cos(ll[0])]; }
+    if (!EARTH) EARTH = N.arcs.slice(0, 24).map(function (ar, k) {
+      var A = v3(N.C[ar.a]), B = v3(N.C[ar.b]), om = Math.acos(Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2]))), pts = [];
+      for (var s = 0; s <= 28; s++) { var u = s / 28, f1 = Math.sin((1 - u) * om) / Math.sin(om || 1e-6), f2 = Math.sin(u * om) / Math.sin(om || 1e-6), hh = 1 + (0.05 + om * 0.14) * Math.sin(Math.PI * u); pts.push([(A[0] * f1 + B[0] * f2) * hh, (A[1] * f1 + B[1] * f2) * hh, (A[2] * f1 + B[2] * f2) * hh]); }
+      return { pts: pts, ph: (k * 0.173) % 1 };
+    });
+    function P(v) { var X = v[0] * cr - v[2] * sr, Z = v[0] * sr + v[2] * cr, Y = v[1], Y2 = Y * ct - Z * st2, Z2 = Y * st2 + Z * ct; return [X0 + X * R, Y0 - Y2 * R, Z2]; }
+    var core = x.createRadialGradient(X0 - R * 0.3, Y0 - R * 0.35, R * 0.1, X0, Y0, R); core.addColorStop(0, "rgba(40,60,20," + 0.5 * a + ")"); core.addColorStop(1, "rgba(4,7,3," + 0.85 * a + ")");
+    x.fillStyle = core; x.beginPath(); x.arc(X0, Y0, R, 0, 7); x.fill();
+    x.strokeStyle = "rgba(185,241,47," + 0.25 * a + ")"; x.lineWidth = 1; x.beginPath(); x.arc(X0, Y0, R * 1.06, 0, 7); x.stroke();
+    x.globalCompositeOperation = "lighter";
+    for (var i = 0; i < L.length; i++) { var ll = L[i], cl = Math.cos(ll[1]), qq = P([cl * Math.sin(ll[0]), Math.sin(ll[1]), cl * Math.cos(ll[0])]); if (qq[2] < 0) continue; x.fillStyle = "rgba(185,241,47," + ((0.14 + 0.6 * qq[2]) * a).toFixed(3) + ")"; var r = 0.8 + qq[2] * 1.1; x.fillRect(qq[0] - r / 2, qq[1] - r / 2, r, r); }
+    function line(pts, i0, i1) { x.beginPath(); var on = false; for (var j = i0; j <= i1; j++) { var w = P(pts[j]); if (w[2] < 0 && Math.hypot(w[0] - X0, w[1] - Y0) < R) { on = false; continue; } if (!on) { x.moveTo(w[0], w[1]); on = true; } else x.lineTo(w[0], w[1]); } x.stroke(); }
+    EARTH.forEach(function (A) { var u = (t / 3200 + A.ph) % 1, n = A.pts.length - 1, i1 = Math.round(u * n); x.lineWidth = 0.8; x.strokeStyle = "rgba(205,255,90," + 0.16 * a + ")"; line(A.pts, 0, n); x.lineWidth = 1.6; x.strokeStyle = "rgba(230,255,160," + 0.8 * a + ")"; line(A.pts, Math.max(0, i1 - 7), i1); });
+    Object.keys(N.cnt).forEach(function (k) { var w = P(v3(N.C[k])); if (w[2] < 0.05) return; x.fillStyle = "rgba(235,255,190," + ((0.4 + 0.5 * w[2]) * a).toFixed(3) + ")"; x.beginPath(); x.arc(w[0], w[1], Math.min(4, 1 + Math.sqrt(N.cnt[k]) * 0.4), 0, 7); x.fill(); });
+    x.globalCompositeOperation = "source-over";
+  }
+  /* one chain = a glass tower: floor per level (top = first level), dot per company, red = weak point, lines = real links */
+  function towerDraw(s, q, t) {
+    var c = list[s - 1], T = tower(c.id), col = rgbOf(gcol(c.group)).join(","), L = T.L, CX = cx(), CY = cy(), R = rr(), F = 5, PL = 0.9;
+    var yaw = (RM ? 0.7 : t * 0.00016) + s * 0.9 + q * 1.7, pit = 0.52 + (q < 0 ? -q * 0.4 : q * 0.12), ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(pit), sb = Math.sin(pit);
+    var gap = L > 1 ? Math.min(0.5, 2.2 / (L - 1)) : 0, spread = 1 + Math.max(0, q) * 1.4, lift = Math.max(0, q) * 1.2, fade = q > 0 ? 1 - q : 1, k = q < 0 ? q + 1 : 1, FY = [];
+    for (var li = 0; li < L; li++) { var ef = q < 0 ? clamp01((k - li * (0.45 / L)) / 0.55) : 1; ef = 1 - Math.pow(1 - ef, 3); FY.push({ y: ((L - 1) / 2 - li) * gap * spread + lift + (1 - ef) * 1.8, a: ef * fade }); }
+    function P(px, py, pz) { var X = px * ca - pz * sa, Z = px * sa + pz * ca, up = py * cb - Z * sb, d = Z * cb + py * sb, f = F / (F - d); return [CX + X * f * R, CY - up * f * R, f]; }
+    // shadow on the ground
+    var gy = P(0, FY[L - 1].y - 0.55, 0), sh = x.createRadialGradient(gy[0], gy[1], 0, gy[0], gy[1], R * 1.3); sh.addColorStop(0, "rgba(" + col + "," + 0.18 * fade + ")"); sh.addColorStop(1, "rgba(" + col + ",0)");
+    x.save(); x.translate(gy[0], gy[1]); x.scale(1, 0.32); x.translate(-gy[0], -gy[1]); x.fillStyle = sh; x.beginPath(); x.arc(gy[0], gy[1], R * 1.3, 0, 7); x.fill(); x.restore();
+    // glass pillars at the 4 corners
+    var top = FY[0], bot = FY[L - 1];
+    x.lineWidth = 1; x.strokeStyle = "rgba(" + col + "," + (0.22 * Math.min(top.a, bot.a)).toFixed(3) + ")"; x.beginPath();
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (k2) { var a1 = P(k2[0] * PL, top.y, k2[1] * PL), b1 = P(k2[0] * PL, bot.y, k2[1] * PL); x.moveTo(a1[0], a1[1]); x.lineTo(b1[0], b1[1]); }); x.stroke();
+    // links between floors (one path, thin)
+    x.lineWidth = 0.8; x.strokeStyle = "rgba(" + col + "," + (0.2 * fade).toFixed(3) + ")"; x.beginPath();
+    T.links.forEach(function (lk) { var A = T.pts[lk[0]], B = T.pts[lk[1]]; if (FY[A.li].a < 0.95 || FY[B.li].a < 0.95) return; var a1 = P(A.x * PL, FY[A.li].y, A.z * PL), b1 = P(B.x * PL, FY[B.li].y, B.z * PL); x.moveTo(a1[0], a1[1]); x.lineTo(b1[0], b1[1]); }); x.stroke();
+    // floors from the bottom up (upper floors sit over lower ones)
+    x.font = "600 10px ui-monospace,Menlo,monospace";
+    for (li = L - 1; li >= 0; li--) {
+      var fy = FY[li]; if (fy.a <= 0.01) continue;
+      var cn = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (k2) { return P(k2[0] * PL, fy.y, k2[1] * PL); });
+      x.beginPath(); cn.forEach(function (w, j) { if (j) x.lineTo(w[0], w[1]); else x.moveTo(w[0], w[1]); }); x.closePath();
+      x.fillStyle = "rgba(" + col + "," + (0.075 * fy.a).toFixed(3) + ")"; x.fill();
+      x.lineWidth = 1.2; x.strokeStyle = "rgba(" + col + "," + (0.55 * fy.a).toFixed(3) + ")"; x.stroke();
+      var lx = cn.reduce(function (m, w) { return w[0] < m[0] ? w : m; }, cn[0]);
+      x.fillStyle = "rgba(" + col + "," + (0.7 * fy.a).toFixed(3) + ")"; x.fillText("L" + z2(li + 1), lx[0] - 34, lx[1] + 3);
+      T.pts.forEach(function (pt) {
+        if (pt.li !== li) return; var w = P(pt.x * PL, fy.y, pt.z * PL), r = (1.5 + w[2] * 1.3) * R / 250;
+        if (pt.w) { x.fillStyle = "rgba(255,77,61," + fy.a.toFixed(3) + ")"; x.beginPath(); x.arc(w[0], w[1], r * 1.5, 0, 7); x.fill(); x.strokeStyle = "rgba(255,77,61," + (0.6 * fy.a).toFixed(3) + ")"; x.lineWidth = 1; x.beginPath(); x.arc(w[0], w[1], r * 3, 0, 7); x.stroke(); }
+        else { x.fillStyle = "rgba(240,246,230," + (0.85 * fy.a).toFixed(3) + ")"; x.beginPath(); x.arc(w[0], w[1], r, 0, 7); x.fill(); }
+      });
+    }
+  }
+  /* "All 26": giant list of every chain, tap = jump there */
+  function index() {
+    var o = document.createElement("div"); o.id = "cfIndex";
+    o.innerHTML = '<button class="iconbtn" id="cfIxX">' + icon("x") + '</button><div class="cfIxG">' + list.map(function (c, i) { return '<button data-j="' + (i + 1) + '" style="--c:' + gcol(c.group) + ";--k:" + i + '"><i>' + z2(i + 1) + "</i><b>" + esc(c.name) + "</b><span>" + esc(c.group) + "</span></button>"; }).join("") + "</div>";
+    $("#chains").appendChild(o); requestAnimationFrame(function () { o.classList.add("on"); }); tapSound();
+    function close() { o.classList.remove("on"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 350); }
+    $("#cfIxX", o).onclick = close;
+    $$("[data-j]", o).forEach(function (b) { b.onclick = function () { jump(+b.dataset.j, true); close(); }; });
+  }
+  api.render = render;
+  return api;
 })();
 
 /* Animate the r of an SVG ring (works in every browser): ring(group, x, y, toR, colour, ms, width) */
@@ -1078,57 +1062,154 @@ var CV = (function () {
   var st = { chain: null, view: "tree", sel: null, pos: {}, bounds: null, t: { x: 0, y: 0, k: 1 }, wi: null };
   var NW = 210, NH = 80, GX = 26, PER = 9;
   var api = { chain: null };
-  /* ---- Cinematic motion inside a chain (Amey, 6 Dec 2026) ----
-     Goods = glowing comets with light trails drawn on a canvas over the links (supplier -> buyer), following pan/zoom.
-     Selected company: only its own links glow. What-if: hit links turn red and fast, the rest go quiet. */
-  var fcv = document.createElement("canvas"); fcv.id = "flowCv"; wrap.appendChild(fcv);
-  var fx = fcv.getContext("2d"), fRaf = 0, fT0 = performance.now(), FDPR = Math.min(2, window.devicePixelRatio || 1);
+  /* ---- LEVELS view (Futuristic look; Amey, 6 Dec 2026): walk down a chain one level at a time ----
+     Scroll = next level (snaps). The level's companies stand as big cards on a curved 3D wall; the level above floats
+     small at the top, with thin lines from the companies that supply this level. No moving lights.
+     Tap a card = it comes forward + its panel. "Full map" in the bar = the whole chain on one screen (st.mode "map").
+     What-if here = a domino film that walks down the levels by itself (flDomino). */
   var RMQ = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function mkLink(le, d, a, b) {
-    var P = (d.match(/-?\d+(?:\.\d+)?(?:e-?\d+)?/g) || []).map(Number), L = 0, px = P[0], py = P[1];
-    for (var i = 1; i <= 12; i++) { var q = bz({ P: P }, i / 12); L += Math.hypot(q[0] - px, q[1] - py); px = q[0]; py = q[1]; }
-    return { el: le, a: a, b: b, P: P, len: L, ph: Math.random(), n: Math.max(1, Math.round(L / 420)) };
-  }
-  function bz(l, t) {
-    var P = l.P, u = 1 - t;
-    if (P.length >= 8) return [u * u * u * P[0] + 3 * u * u * t * P[2] + 3 * u * t * t * P[4] + t * t * t * P[6], u * u * u * P[1] + 3 * u * u * t * P[3] + 3 * u * t * t * P[5] + t * t * t * P[7]];
-    return [u * u * P[0] + 2 * u * t * P[2] + t * t * P[4], u * u * P[1] + 2 * u * t * P[3] + t * t * P[5]];
-  }
-  function fSize() { var w = wrap.clientWidth, h = wrap.clientHeight; if (fcv.width !== Math.round(w * FDPR) || fcv.height !== Math.round(h * FDPR)) { fcv.width = Math.round(w * FDPR); fcv.height = Math.round(h * FDPR); fcv.style.width = w + "px"; fcv.style.height = h + "px"; } }
-  function flowLoop(now) {
-    fRaf = 0;
-    if (!FUT()) { fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, fcv.width, fcv.height); return; }
-    if (!st.chain || $("#chainView").classList.contains("hide") || document.hidden) return;
-    fRaf = requestAnimationFrame(flowLoop);
-    fSize(); var k = st.t.k; fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, fcv.width, fcv.height);
-    if (scene.classList.contains("boot") || !st.links) return;
-    fx.setTransform(FDPR * k, 0, 0, FDPR * k, FDPR * st.t.x, FDPR * st.t.y); fx.globalCompositeOperation = "lighter";
-    var dim = scene.classList.contains("dim"), wi = scene.classList.contains("wi"), t = (now - fT0) / 1000, rr = Math.max(3.4, 2 / k);
-    st.links.forEach(function (l) {
-      var hit = wi && l.el.classList.contains("hit"), hl = dim && l.el.classList.contains("hl");
-      if ((dim && !hl) || (wi && !hit)) return;
-      var col = hit ? "255,86,70" : "195,250,70", sp = (hit ? 520 : hl ? 260 : 150) / Math.max(120, l.len), big = hit || hl ? 1.35 : 1;
-      for (var c = 0; c < l.n; c++) {
-        var u = (t * sp + l.ph + c / l.n) % 1;
-        for (var j = 7; j >= 0; j--) { // trail: older points are smaller and fainter
-          var uu = u - j * 0.022 * (240 / Math.max(160, l.len)) * (hit ? 1.6 : 1); if (uu < 0) continue;
-          var q = bz(l, uu), a = (j ? 0.28 * (1 - j / 8) : 0.95) * (wi && !hit ? 0.2 : 1), r = rr * big * (j ? 1 - j / 10 : 1.15);
-          fx.fillStyle = "rgba(" + (j ? col : "245,255,225") + "," + a.toFixed(3) + ")"; fx.beginPath(); fx.arc(q[0], q[1], r, 0, 6.283); fx.fill();
-        }
-        var hq = bz(l, u), g = fx.createRadialGradient(hq[0], hq[1], 0, hq[0], hq[1], rr * 4 * big); g.addColorStop(0, "rgba(" + col + ",.3)"); g.addColorStop(1, "rgba(" + col + ",0)");
-        fx.fillStyle = g; fx.fillRect(hq[0] - rr * 4 * big, hq[1] - rr * 4 * big, rr * 8 * big, rr * 8 * big);
-      }
+  var FLb = document.createElement("div"); FLb.id = "chFloors"; FLb.className = "hide"; $("#chainView").insertBefore(FLb, $("#chainBar"));
+  var fl = { raf: 0, p: -1, lastI: -1, dirty: 0, sel: null, world: null, linesFor: -1, so: false };
+  function flOn() { return FUT() && st.mode === "floors"; }
+  function flCard(id) { return fl.cards ? fl.cards[id] : null; }
+  function flBuild() {
+    var ch = st.chain, col = chCol(ch.id), L = ch.levels.length; fl.lv = {}; fl.byLv = []; fl.cards = {}; fl.sel = null; fl.p = -1; fl.lastI = -1; fl.linesFor = -1; fl.so = false; fl.ready = false;
+    var h = '<div id="flScroll"><div class="flFilm" style="--n:' + L + ";--c:" + col + ";--rgb:" + rgbOf(col).join(",") + '"><div class="flStage"><div class="flGlow"></div><svg class="flLines"></svg><div class="flWorld">';
+    ch.levels.forEach(function (lv, li) {
+      var ns = ch.nodes.filter(function (n) { return n.lv === lv.id; }); fl.byLv.push(ns.map(function (n) { return n.id; })); ns.forEach(function (n) { fl.lv[n.id] = li; });
+      h += '<div class="flFloor" data-l="' + li + '"><div class="flWall">' + ns.map(function (n) {
+        var weak = ch.weak.indexOf(n.id) >= 0, on = ST.stars.companies.indexOf(n.id) >= 0;
+        return '<div class="flCard' + (weak ? " weak" : "") + '" data-id="' + esc(n.id) + '"' + wlA(n.n, n.nse) + '><div class="flIn"><span class="rc" style="background:' + ROLES[n.r].color + '"></span><span class="fg">' + flag(n.c) + "</span><b>" + esc(n.n) + "</b><i>" + (n.nse ? "NSE " + esc(n.nse) : esc(CNAME[n.c] || n.c)) + "</i>" + (weak ? "<em>Weak</em>" : "") + "<u>" + (on ? "★" : "") + "</u></div></div>";
+      }).join("") + "</div></div>";
     });
-    fx.globalCompositeOperation = "source-over";
+    h += '</div><div class="flHds">' + ch.levels.map(function (lv, li) { return '<div class="flHd" data-l="' + li + '"><span class="flNo">' + z2(li + 1) + '</span><span class="flK">Level ' + (li + 1) + " of " + L + "</span><b>" + esc(lv.name) + '</b><span class="flC">' + icon(lv.icon) + fl.byLv[li].length + " companies</span></div>"; }).join("") + "</div>" +
+      '<div class="flRail">' + ch.levels.map(function (lv, li) { return '<button data-fl="' + li + '" aria-label="' + esc(lv.name) + '">' + icon(lv.icon) + "</button>"; }).join("") + "</div>" +
+      '</div><div class="flSnaps">' + new Array(L + 1).join("<div></div>") + "</div></div></div>";
+    FLb.innerHTML = h;
+    fl.sc = $("#flScroll", FLb); fl.world = $(".flWorld", FLb); fl.svg = $(".flLines", FLb); fl.floors = $$(".flFloor", FLb); fl.heads = $$(".flHd", FLb); fl.rail = $$(".flRail button", FLb); fl.n = L;
+    $$(".flCard", FLb).forEach(function (c) { fl.cards[c.dataset.id] = c; });
+    flLayout();
   }
-  function flowsOn() { if (RMQ || !FUT()) return; if (!fRaf) fRaf = requestAnimationFrame(flowLoop); }
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && st.chain) flowsOn(); });
-  /* 3D swing: the chain starts tilted like a city seen from a plane, then the camera rises to look straight down */
-  function swing() {
-    if (RMQ) return; var els = [svg, fcv];
-    els.forEach(function (e) { e.classList.remove("cineGo"); e.classList.add("cine"); }); void wrap.getBoundingClientRect();
-    requestAnimationFrame(function () { els.forEach(function (e) { e.classList.add("cineGo"); e.classList.remove("cine"); }); });
-    setTimeout(function () { els.forEach(function (e) { e.classList.remove("cineGo"); }); }, 1900);
+  function flLayout() {
+    var sc = fl.sc; fl.W = sc.clientWidth; fl.H = sc.clientHeight; if (!fl.H) return;
+    $(".flFilm", FLb).style.setProperty("--H", fl.H + "px");
+    fl.wide = fl.W >= 900; fl.cx = fl.wide ? fl.W * 0.27 + (fl.W * 0.73 - 70) / 2 : fl.W / 2; fl.cy = fl.wide ? fl.H * 0.6 : fl.H * 0.64; fl.gy = fl.H * 0.215;
+    fl.world.style.perspectiveOrigin = fl.cx.toFixed(0) + "px " + (fl.H * 0.5).toFixed(0) + "px";
+    var wallW = fl.wide ? fl.W * 0.73 - 130 : fl.W - 70, maxH = fl.H * (fl.wide ? 0.5 : 0.5);
+    fl.floors.forEach(function (f) {
+      var cards = $$(".flCard", f), n = cards.length, cmp = n > 18 || !fl.wide, gp = cmp ? (fl.wide ? 9 : 8) : 14, cw = cmp ? (fl.wide ? 138 : Math.min(170, Math.floor((wallW - gp) / 2))) : 172, chh = cmp ? (fl.wide ? 58 : 52) : 92;
+      var colsMax = Math.max(1, Math.floor((wallW + gp) / (cw + gp))), rows = Math.max(1, Math.ceil(n / colsMax)), cols = Math.ceil(n / rows);
+      var tot = rows * (chh + gp) - gp, half = Math.max(cw, cols * (cw + gp) - gp) / 2, Rw = half / Math.sin(0.45);
+      f._s = Math.min(1, maxH / tot, (fl.W - 20) / (half * 2 + 40));
+      cards.forEach(function (c, j) {
+        var r = Math.floor(j / cols), inRow = Math.min(cols, n - r * cols), off = (j - r * cols - (inRow - 1) / 2) * (cw + gp), th = Math.asin(Math.max(-1, Math.min(1, off / Rw)));
+        var z = Rw * (1 - Math.cos(th)), y = (r - (rows - 1) / 2) * (chh + gp);
+        c.classList.toggle("cmp", cmp); c.style.width = cw + "px"; c.style.height = chh + "px";
+        c.style.transform = "translate3d(" + (off - cw / 2).toFixed(1) + "px," + (y - chh / 2).toFixed(1) + "px," + z.toFixed(1) + "px) rotateY(" + (-th).toFixed(4) + "rad)";
+      });
+    });
+    fl.p = -1; fl.linesFor = -1;
+  }
+  function kf(d) { // floor pose by distance from the current level: [y, scale, opacity, tilt]
+    var K = [[-2, -0.12 * fl.H, 0.3, 0, 40], [-1, fl.gy, 0.42, fl.wide ? 0.5 : 0, 26], [0, fl.cy, 1, 1, 0], [1, fl.H * 1.18, 0.86, 0, -40]];
+    if (d <= -2) return K[0].slice(1); if (d >= 1) return K[3].slice(1);
+    for (var i = 0; i < 3; i++) if (d <= K[i + 1][0]) { var a = K[i], b = K[i + 1], f = (d - a[0]) / (b[0] - a[0]); return [1, 2, 3, 4].map(function (j) { return a[j] + (b[j] - a[j]) * f; }); }
+  }
+  function flPos(p) {
+    fl.floors.forEach(function (f, li) {
+      var d = li - p; if (d < -2.2 || d > 1.2) { if (f.style.display !== "none") f.style.display = "none"; return; }
+      f.style.display = ""; var k = kf(d);
+      f.style.transform = "translate3d(" + fl.cx.toFixed(1) + "px," + k[0].toFixed(1) + "px,0) rotateX(" + k[3].toFixed(2) + "deg) scale(" + (k[1] * (f._s || 1)).toFixed(4) + ")";
+      f.style.setProperty("--o", k[2].toFixed(3)); f.style.pointerEvents = k[2] > 0.3 ? "auto" : "none";
+    });
+    fl.heads.forEach(function (h, li) {
+      var q = p - li, a = Math.abs(q); if (a >= 1) { if (h.style.visibility !== "hidden") h.style.visibility = "hidden"; return; }
+      h.style.visibility = "visible"; h.style.opacity = Math.max(0, 1 - a * 1.8).toFixed(3); h.style.transform = "translate3d(0," + (-q * 80).toFixed(1) + "px,0)";
+    });
+  }
+  function hitC(c) { return c.classList.contains("down") || c.classList.contains("shake") || c.classList.contains("src"); }
+  function flLines(p) { // thin lines: suppliers on the level above -> companies on this level
+    var svg = fl.svg, i = Math.round(p), now = performance.now();
+    if (!fl.wide || i < 1 || Math.abs(p - i) > 0.04) { if (fl.linesFor !== -1) { svg.classList.add("off"); fl.linesFor = -1; } return; }
+    if (fl.linesFor === i && now > fl.dirty) return;
+    var fresh = fl.linesFor !== i; fl.linesFor = i; svg.classList.remove("off");
+    var sr = svg.getBoundingClientRect(), ch = st.chain, up = {}, h = "";
+    fl.byLv[i - 1].forEach(function (id) { up[id] = 1; });
+    fl.byLv[i].forEach(function (id) {
+      var bc = flCard(id), br = bc.getBoundingClientRect();
+      (ch.byId[id].needs || []).forEach(function (pid) {
+        if (!up[pid]) return; var ac = flCard(pid), ar = ac.getBoundingClientRect();
+        var x1 = ar.left + ar.width / 2 - sr.left, y1 = ar.bottom - sr.top, x2 = br.left + br.width / 2 - sr.left, y2 = br.top - sr.top, my = (y1 + y2) / 2;
+        var cls = hitC(bc) && hitC(ac) ? "hit" : fl.sel && (fl.sel === id || fl.sel === pid) ? "hl" : "";
+        h += '<path pathLength="1" class="' + cls + (fresh ? " gr" : "") + '" d="M' + x1.toFixed(1) + " " + y1.toFixed(1) + "C" + x1.toFixed(1) + " " + my.toFixed(1) + " " + x2.toFixed(1) + " " + my.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1) + '"/>';
+      });
+    });
+    svg.innerHTML = h;
+  }
+  function flLoop(now) {
+    fl.raf = 0; if (!flOn() || !st.chain || !fl.world || FLb.classList.contains("hide") || $("#chainView").classList.contains("hide")) return;
+    fl.raf = requestAnimationFrame(flLoop); if (document.hidden) return;
+    var sc = fl.sc; if (sc.clientHeight !== fl.H || sc.clientWidth !== fl.W) { var keep = Math.round(sc.scrollTop / (fl.H || 1)); flLayout(); sc.scrollTop = keep * fl.H; }
+    var so = document.body.classList.contains("sideOpen") && fl.wide;
+    if (so !== fl.so) { fl.so = so; fl.world.style.transform = so ? "translateX(" + (-(fl.cx - (fl.W - 452) / 2)).toFixed(0) + "px)" : ""; FLb.classList.toggle("so", so); fl.dirty = now + 650; }
+    var p = Math.max(0, Math.min(fl.n - 1, sc.scrollTop / fl.H));
+    if (p !== fl.p) { fl.p = p; flPos(p); }
+    flLines(p);
+    var i = Math.round(p); if (i !== fl.lastI) { fl.lastI = i; fl.rail.forEach(function (b, k) { b.classList.toggle("on", k === i); }); if (fl.ready) { tone(240 + i * 40, 0.2, 0.014); whoosh(0.3, 300, 900, 0.012); } fl.ready = true; }
+  }
+  function flStart() { if (!fl.raf) fl.raf = requestAnimationFrame(flLoop); }
+  function flGoLevel(li, instant) { if (!fl.sc) return; fl.sc.scrollTo({ top: li * fl.H, behavior: instant || RMQ ? "auto" : "smooth" }); }
+  function flGo(id) { var li = fl.lv[id]; if (li == null) return; var far = Math.abs(li - fl.p) > 0.05; flGoLevel(li); setTimeout(function () { flSelect(id); }, far ? 750 : 0); }
+  function flSelect(id) {
+    if (st.wi) { companyPanel(id); return; }
+    flClear(); fl.sel = st.sel = id; tapSound();
+    var ch = st.chain, keep = {}; keep[id] = 1; (ch.byId[id].needs || []).forEach(function (p) { keep[p] = 1; }); (ch.down[id] || []).forEach(function (c) { keep[c] = 1; });
+    fl.world.classList.add("dim"); Object.keys(keep).forEach(function (k) { var c = flCard(k); if (c) c.classList.add(k === id ? "sel" : "hl"); });
+    fl.dirty = performance.now() + 700; companyPanel(id);
+  }
+  function flClear() { fl.sel = null; if (!fl.world) return; fl.world.classList.remove("dim"); $$(".flCard.sel,.flCard.hl", FLb).forEach(function (c) { c.classList.remove("sel", "hl"); }); fl.dirty = performance.now() + 300; }
+  function flStar(id) { var c = flCard(id); if (c) $("u", c).textContent = ST.stars.companies.indexOf(id) >= 0 ? "★" : ""; }
+  FLb.addEventListener("click", function (e) {
+    if (typeof WL !== "undefined" && WL.recent()) return;
+    var b = e.target.closest("[data-fl]"); if (b) { flGoLevel(+b.dataset.fl); return; }
+    var c = e.target.closest(".flCard");
+    if (c) {
+      var id = c.dataset.id;
+      if (st.wiPick) { st.wiPick = false; $("#wiBanner").classList.add("hide"); askSeverity({ node: id }); return; }
+      if (fl.lv[id] !== Math.round(fl.p)) { flGo(id); return; }
+      flSelect(id); return;
+    }
+    if (st.wi) { resetWI(); closeSide(); flClear(); } else { flClear(); closeSide(); }
+  });
+  /* Levels <-> Full map */
+  function setMode(m, nodeId) {
+    st.mode = m; var f = m === "floors"; $("#chainView").classList.toggle("flMode", f); FLb.classList.toggle("hide", !f);
+    if (f) { flBuild(); if (nodeId && fl.lv[nodeId] != null) { flGoLevel(fl.lv[nodeId], true); setTimeout(function () { flSelect(nodeId); }, 260); } flStart(); }
+    else { FLb.innerHTML = ""; fl.world = null; fl.cards = null; if (FUT()) boot(); }
+  }
+  /* What-if in Levels = a domino film: it walks down the levels by itself, following the wave */
+  function flDomino(srcs, hit, imp, ord, gains) {
+    var nHit = 0, nBig = 0, byL = {}, T;
+    function at(ms, fn) { st.timers.push(setTimeout(fn, ms)); }
+    function mark(id) { var c = flCard(id); if (c) c.classList.add.apply(c.classList, [].slice.call(arguments, 1)); fl.dirty = performance.now() + 500; }
+    hit.forEach(function (id) { var l = fl.lv[id]; if (l != null) (byL[l] = byL[l] || []).push(id); });
+    var lv = Object.keys(byL).map(Number).sort(function (a, b) { return Math.min.apply(null, byL[a].map(function (id) { return ord[id]; })) - Math.min.apply(null, byL[b].map(function (id) { return ord[id]; })) || a - b; });
+    flGoLevel(fl.lv[srcs[0]]);
+    at(800, function () {
+      srcs.forEach(function (id) { mark(id, "src", "down"); }); sfxBoom(); dominoSound(0);
+      var stg = $(".flStage", FLb); if (stg) { stg.classList.remove("quake"); void stg.offsetWidth; stg.classList.add("quake"); }
+      var fx = document.createElement("div"); fx.className = "wiFlash"; $("#chainView").appendChild(fx); setTimeout(function () { if (fx.parentNode) fx.parentNode.removeChild(fx); }, 1200);
+    });
+    T = 1900;
+    lv.forEach(function (l, k) {
+      at(T, function () { flGoLevel(l); var bb = $("#hudBar"); if (bb) bb.style.width = Math.round(100 * (k + 1) / (lv.length + 1)) + "%"; });
+      byL[l].forEach(function (id, j) { at(T + 750 + j * 120, function () { var big = imp[id] >= 0.45; mark(id, big ? "down" : "shake"); dominoSound(nHit + 1); nHit++; hudSet("hudHit", nHit); if (big) { nBig++; hudSet("hudBig", nBig); } }); });
+      T += 750 + byL[l].length * 120 + 650;
+    });
+    if (gains.length) { at(T, function () { flGoLevel(fl.lv[gains[0]]); }); at(T + 750, function () { gains.forEach(function (g) { mark(g, "gain"); }); sfxChime(); hudSet("hudGain", gains.length); }); T += 1600; }
+    else at(T, function () { hudSet("hudGain", 0); });
+    at(T, function () { var bb = $("#hudBar"); if (bb) bb.style.width = "100%"; });
+    at(T + 700, summary);
   }
   /* camera: frame a set of companies (used to follow the What-if wave) */
   function frameIds(ids, ms, kmax) {
@@ -1177,7 +1258,7 @@ var CV = (function () {
   function render() {
     var ch = st.chain; scene.innerHTML = ""; scene.classList.remove("dim"); var F = st.lookR = FUT();
     var L = st.view === "tree" ? layoutTree(ch) : layoutSpider(ch); st.pos = L.pos; st.bounds = L.bounds;
-    var gBg = el("g", {}, scene), gLink = el("g", {}, scene), gNode = el("g", {}, scene); st.gFx = el("g", { "class": "fx" }, scene); st.links = [];
+    var gBg = el("g", {}, scene), gLink = el("g", {}, scene), gNode = el("g", {}, scene); st.gFx = el("g", { "class": "fx" }, scene);
     var LVI = {}, cnt = {}; ch.levels.forEach(function (lv, i) { LVI[lv.id] = i; }); // level order -> power-on delay (110 ms per level)
     if (st.view === "tree") {
       L.labels.forEach(function (lb) {
@@ -1205,8 +1286,7 @@ var CV = (function () {
           var p1 = [a.x + a.w / 2, a.y + a.h / 2], p2 = [b.x + b.w / 2, b.y + b.h / 2], mx = (p1[0] + p2[0]) / 2 * 0.82, my2 = (p1[1] + p2[1]) / 2 * 0.82;
           d = "M" + p1[0] + " " + p1[1] + " Q" + mx + " " + my2 + " " + p2[0] + " " + p2[1];
         }
-        var le = el("path", { d: d, "class": "link", "data-a": pid, "data-b": n.id, pathLength: 1, style: "--d:" + (LVI[n.lv] * 110 + 120) + "ms" }, gLink);
-        st.links.push(mkLink(le, d, pid, n.id)); // goods moving supplier -> buyer (drawn as comets on #flowCv)
+        el("path", { d: d, "class": "link", "data-a": pid, "data-b": n.id, pathLength: 1, style: "--d:" + (LVI[n.lv] * 110 + 120) + "ms" }, gLink);
       });
     });
     /* nodes */
@@ -1334,7 +1414,7 @@ var CV = (function () {
   function updMini() { if (!miniVp) return; var k = st.t.k; miniVp.setAttribute("x", -st.t.x / k); miniVp.setAttribute("y", -st.t.y / k); miniVp.setAttribute("width", wrap.clientWidth / k); miniVp.setAttribute("height", wrap.clientHeight / k); miniVp.setAttribute("stroke-width", 3 / k * 6); }
 
   /* ---- selection ---- */
-  function clearSel() { st.sel = null; scene.classList.remove("dim"); $$(".node", scene).forEach(function (n) { n.classList.remove("hl", "sel"); }); $$(".link,.flow", scene).forEach(function (l) { l.classList.remove("hl"); }); }
+  function clearSel() { st.sel = null; flClear(); scene.classList.remove("dim"); $$(".node", scene).forEach(function (n) { n.classList.remove("hl", "sel"); }); $$(".link,.flow", scene).forEach(function (l) { l.classList.remove("hl"); }); }
   function select(id, noPanel) {
     if (st.wi) return companyPanel(id);
     clearSel(); st.sel = id; tapSound(); scene.classList.add("dim");
@@ -1368,8 +1448,8 @@ var CV = (function () {
       notes.map(function (x) { return '<div class="note"><div class="meta">' + fmtTime(x.ts) + '<button data-del="' + x.id + '">Delete</button></div>' + esc(x.text).replace(/\n/g, "<br>") + "</div>"; }).join("");
     openSide(hd, bd);
     $("#cpX").onclick = function () { closeSide(); clearSel(); };
-    $("#cpStar").onclick = function () { toggleStar("companies", id); render(); if (st.sel) select(id, true); companyPanel(id); };
-    $$("[data-go]", side).forEach(function (b) { b.onclick = function () { select(b.dataset.go); centerOn(b.dataset.go); }; });
+    $("#cpStar").onclick = function () { toggleStar("companies", id); render(); flStar(id); if (flOn()) { companyPanel(id); return; } if (st.sel) select(id, true); companyPanel(id); };
+    $$("[data-go]", side).forEach(function (b) { b.onclick = function () { if (flOn()) flGo(b.dataset.go); else { select(b.dataset.go); centerOn(b.dataset.go); } }; });
     $$("[data-src]", side).forEach(function (b) { b.onclick = function () { showSource(JSON.parse(b.dataset.src)); }; });
     $("#cpWI").onclick = function () { askSeverity({ node: id }); };
     $$("[data-och]", side).forEach(function (b) { b.onclick = function () { openChain(b.dataset.och, id); }; });
@@ -1401,6 +1481,7 @@ var CV = (function () {
     st.wi = null; $("#wiBanner").classList.add("hide");
     $$(".node", scene).forEach(function (n) { n.classList.remove("down", "shake", "gain", "src"); }); $$(".link,.flow", scene).forEach(function (l) { l.classList.remove("hit"); }); scene.classList.remove("wi"); if (st.gFx) st.gFx.innerHTML = "";
     (st.timers || []).forEach(clearTimeout); st.timers = []; hud(false);
+    if (fl.cards) { $$(".flCard", FLb).forEach(function (c) { c.classList.remove("down", "shake", "gain", "src"); }); fl.dirty = performance.now() + 300; }
   }
   function runWhatIf(o, sevKey, label) {
     resetWI(); clearSel();
@@ -1426,6 +1507,7 @@ var CV = (function () {
     var b = $("#wiBanner"); b.innerHTML = icon("bolt", ' width="18" height="18"') + " What if: " + esc(label) + " (" + SEV[sevKey].n + ') <button class="btn" id="wiSum" style="height:30px">Summary</button><button class="btn" id="wiReset" style="height:30px">Reset</button>'; b.classList.remove("hide");
     $("#wiReset").onclick = function () { resetWI(); fit(true); }; $("#wiSum").onclick = function () { summary(); };
     st.timers = [];
+    if (F && st.mode === "floors") { flDomino(srcs, hit, imp, ord, gains); return; }
     setTimeout(function () {
       srcs.forEach(function (s) { var n = $('.node[data-id="' + s + '"]', scene); if (n) n.classList.add("src", "down"); });
       if (!F) dominoSound(0); else {
@@ -1466,12 +1548,13 @@ var CV = (function () {
   function bar() {
     var ch = st.chain, starred = ST.stars.chains.indexOf(ch.id) >= 0;
     $("#chainBar").innerHTML = '<button class="iconbtn" id="cbBack">' + icon("back") + '</button><span class="title">' + (FUT() ? "<i>// Supply chain · " + ch.nodes.length + " nodes · " + ch.levels.length + " levels</i>" : "") + esc(ch.name) + '</span><button class="iconbtn" id="cbStar" style="color:' + (starred ? "var(--accent)" : "inherit") + '">' + starIcon(starred) + "</button>" +
-      '<span style="flex:1"></span><button class="btn red" id="cbWI">' + icon("bolt") + 'What if?</button><button class="btn" id="cbHist">' + icon("clock") + 'History</button><button class="btn" id="cbKP">' + icon("list") + 'Key points</button><button class="btn" id="cbExp">' + icon("share") + "Export</button>";
+      '<span style="flex:1"></span>' + (FUT() ? '<button class="btn" id="cbMode">' + (st.mode === "floors" ? icon("fit") + "Full map" : icon("list") + "Levels") + "</button>" : "") + '<button class="btn red" id="cbWI">' + icon("bolt") + 'What if?</button><button class="btn" id="cbHist">' + icon("clock") + 'History</button><button class="btn" id="cbKP">' + icon("list") + 'Key points</button><button class="btn" id="cbExp">' + icon("share") + "Export</button>";
     $("#cbBack").onclick = function () { resetWI(); closeSide(); api.chain = st.chain = null; showTab("chains", false); location.hash = "chains"; };
     $("#cbStar").onclick = function () { toggleStar("chains", ch.id); bar(); };
     $$("[data-v]", $("#chainBar")).forEach(function (b) { b.onclick = function () { st.view = ST.set.view = b.dataset.v; save(); resetWI(); closeSide(); render(); bar(); fit(true); tapSound(); }; });
     $("#cbWI").onclick = function () { if (st.wi) { resetWI(); fit(true); return; } st.wiPick = true; var b = $("#wiBanner"); b.innerHTML = icon("bolt", ' width="18" height="18"') + ' Tap any company to make it fail <button class="btn" id="wiCancel" style="height:30px">Cancel</button>'; b.classList.remove("hide"); $("#wiCancel").onclick = function () { st.wiPick = false; b.classList.add("hide"); }; };
     $("#cbHist").onclick = history;
+    if ($("#cbMode")) $("#cbMode").onclick = function () { resetWI(); closeSide(); clearSel(); setMode(st.mode === "floors" ? "map" : "floors"); bar(); if (st.mode === "map") setTimeout(function () { fit(false); }, 40); tapSound(); };
     $("#cbKP").onclick = function () { var t = ch.keyPoints.join("\n"); openModal("Key points — copy to Apple Notes", '<pre class="kp">' + esc(t) + '</pre><div class="row" style="margin-top:14px"><button class="btn acc" id="kpCopy">' + icon("copy") + "Copy</button></div>"); $("#kpCopy").onclick = function () { copyText(t); }; };
     $("#cbExp").onclick = exportImage;
   }
@@ -1509,16 +1592,16 @@ var CV = (function () {
     api.chain = st.chain = ch; showTab("chains");
     if (!$("#chainView").classList.contains("hide")) {}
     $("#chains").classList.add("hide"); $("#chainView").classList.remove("hide"); updClean();
-    render(); bar(); if (FUT()) { boot(); swing(); } flowsOn();
+    render(); st.mode = FUT() ? "floors" : "map"; bar(); setMode(st.mode, nodeId);
     var usedR = []; ch.nodes.forEach(function (n) { if (usedR.indexOf(n.r) < 0) usedR.push(n.r); });
     $("#roleLegend").innerHTML = usedR.map(function (r) { return '<div class="i"><span class="d" style="background:' + ROLES[r].color + '"></span>' + ROLES[r].name + "</div>"; }).join("") + '<div class="i"><span class="d" style="background:var(--weak)"></span>Weak point</div><div class="i"><span class="d" style="background:var(--accent)"></span>Market share bar</div>';
     $("#roleLegend").classList.add("hide");
     $("#zoomBtns").innerHTML = '<button class="iconbtn" id="zLeg" title="Legend">' + icon("info") + '</button><button class="iconbtn" id="zIn">' + icon("plus") + '</button><button class="iconbtn" id="zOut">' + icon("minus") + '</button><button class="iconbtn" id="zFit">' + icon("fit") + "</button>";
     $("#zLeg").onclick = function () { $("#roleLegend").classList.toggle("hide"); }; $("#zIn").onclick = function () { zoomBy(1.25); }; $("#zOut").onclick = function () { zoomBy(0.8); }; $("#zFit").onclick = function () { fit(true); };
-    setTimeout(function () { fit(false); if (nodeId) setTimeout(function () { select(nodeId); centerOn(nodeId, 1); }, 120); }, 40);
+    setTimeout(function () { fit(false); if (nodeId && st.mode === "map") setTimeout(function () { select(nodeId); centerOn(nodeId, 1); }, 120); }, 40);
     location.hash = "chain=" + cid + (nodeId ? "&node=" + nodeId : "");
   }
-  api.flows = function () { if (st.chain && st.lookR !== FUT()) { resetWI(); clearSel(); closeSide(); render(); bar(); setTimeout(function () { fit(false); }, 40); } flowsOn(); }; api.open = open; api.resize = function () { if (st.chain) { fit(false); } }; api.askSeverity = askSeverity;
+  api.flows = function () { if (!st.chain) return; if (st.lookR !== FUT()) { resetWI(); clearSel(); closeSide(); render(); st.mode = FUT() ? "floors" : "map"; bar(); setMode(st.mode); setTimeout(function () { fit(false); }, 40); } else if (st.mode === "floors") flStart(); }; api.open = open; api.resize = function () { if (st.chain) { fit(false); } }; api.askSeverity = askSeverity;
   api.reclamp = function () { if (st.chain && !$("#chainView").classList.contains("hide")) setTimeout(function () { animT(st.t, 350); }, 320); };
   window.addEventListener("resize", function () { if (st.chain && !$("#chainView").classList.contains("hide")) fit(false); });
   return api;
