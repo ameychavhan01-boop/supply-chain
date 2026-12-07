@@ -131,7 +131,7 @@ Node: `id, lv (level id), n (name), c (2-letter country code), l (listed true/fa
 - Session 2 (outline): annual reports · concalls & management · moats & competition · forensic accounting · advanced valuation · multibagger patterns · portfolio & mindset. Session 3 (outline): banks/NBFC/insurance · cyclicals · economy & cycles · special situations · ground-level research (supply chains) · own screens & process · own philosophy + paper portfolio.
 - Study companies all week: **Pidilite** (quality) + **String Metaverse** (BSE 534535, ISIN INE958L01034, from Multibagger Hunt). Real numbers from the locked Screener data (Amey allowed reading it for lessons).
 - Level test (7 Dec 2026): TA 8/10, FA 7/10 = good intermediate (not a beginner — skip slow basics). Gaps to go DEEP on: cash flow / free cash flow, working capital (debtor days), cyclical low-P/E trap, false breakouts, weekly vs daily charts. Add short "Fundamentals + Technicals" parts. He follows Buffett and Peter Lynch.
-- Progress: Day 1 starting (7 Dec 2026). Update this line as days are finished.
+- Progress: Day 1 DONE 7 Dec 2026 (Part 2 questions 3/4 — missed: low tax → EPS goes DOWN when tax normalises; app practice 5/5; homework Pidilite OPM FY22–26 = 19, 17, 22, 23, 24% read correctly; teach-back 4/4). Next: Day 2 Balance sheet. Update this line as days are finished.
 
 ## Linked things
 - Notion database "🌐 Supply Chain Daily News" (Amey OS) — its 6:36 AM scheduled task was turned OFF on 30 Nov 2026 (Amey's choice; EQC replaces it).
