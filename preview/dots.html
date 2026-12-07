@@ -6,12 +6,13 @@
 <title>Dots preview</title>
 <style>
 :root{--bg:#0B0B0D;--blue:#4A8FE8;--gold:#F2B04A;--white:#F4F1EA}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 #sky,#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 #film{position:fixed;inset:0;overflow-y:scroll;-webkit-overflow-scrolling:touch;overscroll-behavior:none;scrollbar-width:none;z-index:2}
+.pg{position:relative;width:100%}
 #film::-webkit-scrollbar{display:none}
 .pg{width:1px}
-.tx{text-shadow:0 2px 28px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);position:fixed;left:max(48px,5vw);top:50%;max-width:min(520px,44vw);display:flex;flex-direction:column;gap:18px;z-index:3;visibility:hidden;will-change:transform,opacity}
+.tx{text-shadow:0 2px 28px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);position:absolute;left:max(48px,5vw);width:min(560px,44vw);display:flex;flex-direction:column;gap:18px;z-index:3;}
 .k{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 .big{font-size:clamp(46px,6.4vw,92px);line-height:.92;font-weight:200;letter-spacing:-.05em;margin:0}
 .big b{font-weight:700;color:var(--gold)}
@@ -30,7 +31,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--white);font-fami
 #rail button.on::before{width:26px;background:var(--gold)}
 #tag{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:5;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:#0B0B0D;background:var(--gold);padding:7px 12px;border-radius:999px}
 #fps{position:fixed;right:12px;bottom:10px;z-index:5;font:11px ui-monospace,Menlo,monospace;color:#55555c}
-@media (max-width:760px){.tx{left:22px;right:22px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 70px);max-width:none;gap:12px}.big{font-size:44px}.nums{gap:8px 16px}.nums em{font-size:24px}#rail{right:4px}}
+@media (max-width:760px){.tx{left:22px;right:22px;width:auto;max-width:none;gap:12px}.big{font-size:44px}.nums{gap:8px 16px}.nums em{font-size:24px}#rail{right:4px}}
 </style></head>
 <body>
 <canvas id="sky"></canvas><canvas id="gl"></canvas>
@@ -241,16 +242,19 @@ function stars() { STARS = []; for (var i = 0; i < (big ? 520 : 300); i++) STARS
 
 /* ---------- page, texts, rail ---------- */
 var film = document.getElementById("film"), rail = document.getElementById("rail"), TX = [];
-/* scroll length: each shape stays still for HOLD screens, each change takes TR screens (Amey: slow, only with the finger, no jumping) */
-var HOLD = 0.8, TR = 2.6, PER = HOLD + TR;
-film.innerHTML = '<div class="pg"></div>';
-function len() { film.firstChild.style.height = ((SCENES.length - 1) * PER + HOLD + 1) * H + "px"; }
+/* WEBSITE SCROLLING (Amey): the page scrolls normally with the finger; the words are part of the page and scroll away.
+   Each shape rests for HOLD screens, each change takes TR screens of scrolling (long). The dots also have a speed limit
+   (MAXV changes per second), so a fast flick still shows the whole break-apart and build-up slowly. */
+var HOLD = 1.3, TR = 4, PER = HOLD + TR, MAXV = 0.45;
 function s2p(s) { var k = Math.floor(s / PER), r = s - k * PER; return Math.min(SCENES.length - 1, r < HOLD ? k : k + (r - HOLD) / TR); }
+var page = document.createElement("div"); page.className = "pg"; film.appendChild(page);
+function len() { page.style.height = ((SCENES.length - 1) * PER + HOLD + 1) * H + "px";
+  TX.forEach(function (d, i) { var top = i * PER * H + (wide() ? H * 0.5 - d.offsetHeight / 2 : H - d.offsetHeight - 70); d.style.top = Math.max(i ? 0 : 20, top) + "px"; }); }
 SCENES.forEach(function (s, i) {
   var d = document.createElement("div"); d.className = "tx";
   d.innerHTML = '<span class="k">' + s.k + '</span><h1 class="big">' + s.n + '</h1><div class="nums">' + s.nums.map(function (v) { return '<span class="' + (v[2] || "") + '"><em>' + v[0] + "</em>" + v[1] + "</span>"; }).join("") + "</div>" +
     (s.go ? '<a class="go" href="' + s.go + '">Enter →</a>' : "") + (s.scroll ? '<span class="sc"><i></i>Scroll</span>' : "");
-  document.body.appendChild(d); TX.push(d);
+  page.appendChild(d); TX.push(d);
   var b = document.createElement("button"); b.setAttribute("aria-label", "Go to " + s.id); b.onclick = function () { film.scrollTo({ top: i * PER * H, behavior: "smooth" }); }; rail.appendChild(b);
 });
 var RB = rail.querySelectorAll("button");
@@ -268,8 +272,9 @@ var ps = 0, last = performance.now(), T0 = last, fr = 0, fT = last, slow = 0, RM
 function frame(now) {
   requestAnimationFrame(frame);
   var dt = Math.min(0.1, (now - last) / 1000); last = now;
-  var p = Math.max(0, s2p(film.scrollTop / H));
-  ps += (p - ps) * (RM ? 1 : 1 - Math.exp(-dt * 11)); if (Math.abs(p - ps) < 0.0003) ps = p;
+  var p = Math.max(0, s2p(film.scrollTop / H)), dd = p - ps, st = dd * (RM ? 1 : 1 - Math.exp(-dt * 5));
+  if (!RM && Math.abs(st) > MAXV * dt) st = (st > 0 ? 1 : -1) * MAXV * dt; // speed limit
+  ps += st; if (Math.abs(p - ps) < 0.0003) ps = p;
   var a = Math.min(SCENES.length - 1, Math.floor(ps + 1e-6)), f = ps - a, b = Math.min(SCENES.length - 1, a + 1); if (a === b) f = 0;
   setPair(a, b);
   var t = RM ? 0 : now - T0, wd = wide(), cx = wd ? W * 0.63 : W * 0.5, cy = wd ? H * 0.5 : H * 0.37, K = wd ? Math.min(W * 0.255, H * 0.4) : Math.min(W * 0.44, H * 0.26);
@@ -288,8 +293,6 @@ function frame(now) {
   gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uC, cx, cy); gl.uniform2f(U.uSpan, W / 2 / K, H / 2 / K);
   gl.drawArrays(gl.POINTS, 0, DRAW);
   // texts slide up and fade
-  TX.forEach(function (d, i) { var q = ps - i, aq = Math.abs(q); if (aq >= 1) { d.style.visibility = "hidden"; return; }
-    d.style.visibility = "visible"; d.style.opacity = Math.max(0, 1 - aq * 3.2).toFixed(3); d.style.transform = "translate3d(0," + (-q * 220 - (wd ? 0.5 : 0) * d.offsetHeight).toFixed(1) + "px,0)"; d.style.pointerEvents = aq < 0.4 ? "auto" : "none"; });
   var j = Math.round(ps); RB.forEach(function (bt, k) { bt.classList.toggle("on", k === j); });
   // auto speed: if frames get slow, draw fewer dots (the dots are in random order, so any first part is an even mix)
   fr++; if (now - fT > 1500) { var fps = fr * 1000 / (now - fT); if (fps < 42 && DRAW > NPT * 0.4 && now - T0 > 3000 && !/full/.test(location.search)) { if (++slow >= 2) { DRAW = Math.round(DRAW * 0.8); slow = 0; } } else slow = 0;
