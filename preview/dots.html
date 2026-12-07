@@ -11,7 +11,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--white);font-fami
 #film{position:fixed;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;z-index:2}
 #film::-webkit-scrollbar{display:none}
 .pg{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always}
-.tx{position:fixed;left:max(48px,5vw);top:50%;max-width:min(520px,44vw);display:flex;flex-direction:column;gap:18px;z-index:3;visibility:hidden;will-change:transform,opacity}
+.tx{text-shadow:0 2px 28px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);position:fixed;left:max(48px,5vw);top:50%;max-width:min(520px,44vw);display:flex;flex-direction:column;gap:18px;z-index:3;visibility:hidden;will-change:transform,opacity}
 .k{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 .big{font-size:clamp(46px,6.4vw,92px);line-height:.92;font-weight:200;letter-spacing:-.05em;margin:0}
 .big b{font-weight:700;color:var(--gold)}
@@ -47,7 +47,7 @@ var LAND = [-71.2,-54.6,-68.8,-54.6,-66.4,-54.6,-72.5,-53.2,-73.6,-51.8,-71.3,-5
 var SCENES = [
   { id: "earth", v: [0, 0.3, 0.95], k: "Supply chain network", n: "All <b>chains</b>", nums: [["26", "chains"]], scroll: 1 },
   { id: "chips", v: [0.55, 0.95, 1.05], k: "01 / 26 · Technology", n: "Chips /<br>Semiconductors", nums: [["78", "companies"], ["8", "levels", "bl"], ["6", "weak points"]], go: "../#chain=chips" },
-  { id: "oil", v: [0.42, 0.2, 1.12], k: "02 / 26 · Energy", n: "Oil &amp; Gas", nums: [["56", "companies"], ["6", "levels", "bl"], ["4", "weak points"]], go: "../#chain=oil" },
+  { id: "oil", v: [0.42, 0.2, 0.98], k: "02 / 26 · Energy", n: "Oil &amp; Gas", nums: [["56", "companies"], ["6", "levels", "bl"], ["4", "weak points"]], go: "../#chain=oil" },
   { id: "power", v: [0.5, 0.16, 1.02], k: "03 / 26 · Energy", n: "Power &amp; Electrical<br>Equipment", nums: [["68", "companies"], ["6", "levels", "bl"], ["5", "weak points"]], go: "../#chain=power" }
 ];
 
@@ -165,43 +165,68 @@ var MAKE = {
   }
 };
 
-/* ---------- WebGL: one draw call for all dots ---------- */
-var cv = document.getElementById("gl"), gl = cv.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false }) || cv.getContext("experimental-webgl");
+/* ---------- WebGL: one draw call for all dots (v2: full screen) ----------
+   Every dot has: aA = its place in shape A, aB = in shape B, aC = its place in the full-screen star cloud, aR = 4 random numbers.
+   Scroll from A to B: dots LEAVE A (left side first, speeding up) into the cloud, swirl, then LAND in B (bottom first, slowing down).
+   12% of the dots never join a shape: floating dust. Dots close to the camera become big soft lights. */
+var cv = document.getElementById("gl"), gl = cv.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: "high-performance" }) || cv.getContext("experimental-webgl");
 var VS = [
   "attribute vec3 aA; attribute vec3 aB; attribute vec3 aC; attribute vec4 aR;",
-  "uniform float uF, uT, uYaw, uPit, uK, uPS; uniform vec2 uRes, uC; varying vec3 vCol; varying float vA;",
+  "uniform float uF, uT, uYA, uPA, uKA, uYB, uPB, uKB, uK, uPS, uSw; uniform vec2 uRes, uC, uSpan; uniform vec3 uM;",
+  "varying vec3 vCol; varying float vA;",
+  "vec3 view(vec3 p, float y, float x){ float c = cos(y), s = sin(y); p = vec3(p.x * c - p.z * s, p.y, p.x * s + p.z * c); c = cos(x); s = sin(x); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }",
   "void main(){",
-  "  float d = aR.x * 0.38; float f = clamp((uF - d) / 0.62, 0.0, 1.0); f = f * f * (3.0 - 2.0 * f);",
-  "  vec3 p = mix(mix(aA, aC, f), mix(aC, aB, f), f);",
-  "  float sc = sin(3.14159 * f);",
-  "  p += 0.012 * vec3(sin(uT * 0.0011 + aR.w * 6.28), cos(uT * 0.0013 + aR.w * 4.0), sin(uT * 0.0009 + aR.w * 2.0));",
-  "  float y = uYaw + sc * (aR.w - 0.5) * 1.6, cy = cos(y), sy = sin(y);",
-  "  vec3 q = vec3(p.x * cy - p.z * sy, p.y, p.x * sy + p.z * cy);",
-  "  float cp = cos(uPit), sp = sin(uPit); q = vec3(q.x, q.y * cp - q.z * sp, q.y * sp + q.z * cp);",
-  "  float s = 4.0 / (4.0 - q.z);",
-  "  vec2 px = uC + vec2(q.x, -q.y) * s * uK;",
+  "  vec3 A = view(aA, uYA, uPA) * uKA, B = view(aB, uYB, uPB) * uKB;",
+  "  float tc = uT * 0.00004 + aR.w * 0.3, cc = cos(tc), sc = sin(tc);",
+  "  vec3 C = vec3(aC.x * max(uSpan.x, 1.6), aC.y * max(uSpan.y, 1.6), aC.z);",
+  "  float sr = uT * 0.00012 + (1.2 - length(aC.xy)) * 0.6; C.xy = mat2(cos(sr), sin(sr), -sin(sr), cos(sr)) * C.xy;",
+  "  C.xz = vec2(C.x * cc - C.z * sc * 0.4, C.x * sc * 0.25 + C.z);",
+  "  C.xy += 0.12 * vec2(sin(uT * 0.00031 + aR.w * 40.0), cos(uT * 0.00027 + aR.x * 40.0));",
+  "  float dust = step(aR.w, 0.12);",
+  "  float dA = 0.24 * clamp(0.5 + A.x * 0.3, 0.0, 1.0) + 0.08 * aR.x;",
+  "  float dB = 0.24 * clamp(0.5 - B.y * 0.3, 0.0, 1.0) + 0.08 * aR.y;",
+  "  float u1 = clamp((uF - dA) / 0.24, 0.0, 1.0), u2 = clamp((uF - 0.44 - dB) / 0.24, 0.0, 1.0);",
+  "  float e1 = u1 * u1 * (3.0 - 2.0 * u1) * (0.6 + 0.4 * u1), e2 = 1.0 - pow(1.0 - u2, 3.0);",
+  "  vec3 p = mix(mix(A, C, e1), B, e2);",
+  "  float fl = max(e1 * (1.0 - e2), dust);",
+  "  float tw = (e1 * (1.0 - e1) + e2 * (1.0 - e2)) * 4.0 * (1.0 - dust) * (aR.w > 0.5 ? 1.0 : -1.0) * 0.9;",
+  "  p.xy = mat2(cos(tw), sin(tw), -sin(tw), cos(tw)) * p.xy;",
+  "  p += (0.006 + 0.22 * fl) * vec3(sin(uT * 0.0009 + p.y * 1.7 + aR.w * 6.3), cos(uT * 0.0008 + p.x * 1.5 + aR.x * 6.3), sin(uT * 0.0007 + p.z * 1.3 + aR.y * 6.3));",
+  "  p = mix(p, C, dust);",
+  "  p.z = min(p.z, 3.25);",
+  "  float s = 4.0 / (4.0 - p.z);",
+  "  vec2 px = uC + vec2(p.x, -p.y) * s * uK;",
+  "  vec2 dm = px - uM.xy; float dd = length(dm) + 0.001; px += dm / dd * uM.z * 70.0 * pow(max(0.0, 1.0 - dd / 170.0), 2.0);",
   "  gl_Position = vec4(px / uRes * 2.0 - 1.0, 0.0, 1.0); gl_Position.y = -gl_Position.y;",
-  "  gl_PointSize = (1.0 + aR.z * 1.5) * s * uPS * (1.0 - 0.25 * sc);",
-  "  float g = smoothstep(-0.45, 0.45, q.x * 0.85 + q.y * 0.35 + (aR.y - 0.5) * 0.9);",
-  "  vCol = mix(vec3(0.29, 0.56, 0.91), vec3(0.95, 0.69, 0.29), g);",
-  "  if (aR.y > 0.9) vCol = vec3(0.96, 0.95, 0.92);",
-  "  vA = (0.38 + 0.62 * clamp((q.z + 1.2) / 2.4, 0.0, 1.0)) * (0.55 + 0.45 * aR.z) * (1.0 - 0.35 * sc);",
+  "  gl_PointSize = min(46.0, (1.3 + aR.z * 2.2) * s * uPS * (dust > 0.5 ? 0.85 : 1.0 + 0.2 * fl));",
+  "  float g = smoothstep(-0.55, 0.55, p.x * 0.75 + p.y * 0.3 + (aR.y - 0.5) * 0.85);",
+  "  vec3 col = mix(vec3(0.29, 0.56, 0.91), vec3(0.95, 0.69, 0.29), g);",
+  "  if (aR.y > 0.88) col = vec3(0.96, 0.95, 0.92);",
+  "  float band = exp(-pow(p.x * 0.8 - p.y * 0.45 - uSw, 2.0) * 5.0) * (1.0 - fl);",
+  "  col = mix(col, vec3(1.0, 0.97, 0.9), band * 0.6);",
+  "  float a = (0.42 + 0.58 * clamp((p.z + 1.3) / 2.6, 0.0, 1.0)) * (0.5 + 0.5 * aR.z);",
+  "  a *= (1.0 + band * 0.9) * mix(1.0, 1.25, fl) * min(1.0, 2.0 / (s * s)) * (dust > 0.5 ? 0.55 : 1.0);",
+  "  vCol = col; vA = a;",
   "}"].join("\n");
 var FS = ["precision mediump float; varying vec3 vCol; varying float vA;",
-  "void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c, c); if (d > 0.25) discard; float a = vA * (1.0 - smoothstep(0.02, 0.25, d)); gl_FragColor = vec4(vCol * a, 1.0); }"].join("\n");
+  "void main(){ vec2 c = (gl_PointCoord - 0.5) * 2.0; float d = dot(c, c); if (d > 1.0) discard;",
+  "  float a = vA * (exp(-d * 4.5) * 0.85 + exp(-d * 18.0) * 0.6); gl_FragColor = vec4(vCol * a, 1.0); }"].join("\n");
 function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }
 var prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
-var U = {}; ["uF", "uT", "uYaw", "uPit", "uK", "uPS", "uRes", "uC"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+var U = {}; ["uF", "uT", "uYA", "uPA", "uKA", "uYB", "uPB", "uKB", "uK", "uPS", "uSw", "uRes", "uC", "uSpan", "uM"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 function buf(name, data, n) { var b = gl.createBuffer(), loc = gl.getAttribLocation(prog, name); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0); return b; }
 
-var W = 0, H = 0, DPR = 1, big = innerWidth * innerHeight > 600000, NPT = big ? 26000 : 16000;
+var W = 0, H = 0, DPR = 1, big = innerWidth * innerHeight > 600000, NPT = big ? 60000 : 34000, DRAW = NPT;
 var SH = SCENES.map(function () { return null; });
 function shape(i) { return SH[i] || (SH[i] = MAKE[SCENES[i].id](NPT)); }
 var R = new Float32Array(NPT * 4), Cl = new Float32Array(NPT * 3), rr = rng(7);
 for (var i = 0; i < NPT; i++) {
-  R[i * 4] = rr(); R[i * 4 + 1] = rr(); R[i * 4 + 2] = Math.pow(rr(), 2.2); R[i * 4 + 3] = rr();
-  var u = rr() * 2 - 1, t = rr() * 6.2832, c = Math.sqrt(1 - u * u), m = 1.15 + Math.pow(rr(), 0.9) * 2.3;
-  Cl[i * 3] = c * Math.cos(t) * m * 1.5; Cl[i * 3 + 1] = u * m * 0.95; Cl[i * 3 + 2] = c * Math.sin(t) * m * 0.8;
+  R[i * 4] = rr(); R[i * 4 + 1] = rr(); R[i * 4 + 2] = Math.pow(rr(), 2.4); R[i * 4 + 3] = rr();
+  // star cloud fills the whole screen (x, y = -1.15 .. 1.15 of the half screen), depth from far away to just past the camera
+  // 58%: a swirling galaxy around the middle (spiral arms), 42%: spread over the whole screen
+  if (rr() < 0.58) { var arm = Math.floor(rr() * 3), rad = Math.pow(rr(), 0.75) * 0.95, an = arm * 2.094 + rad * 4.2 + (rr() - 0.5) * 0.9 * (1.1 - rad);
+    Cl[i * 3] = Math.cos(an) * rad * 1.05 + (rr() - 0.5) * 0.08; Cl[i * 3 + 1] = Math.sin(an) * rad * 0.62 + (rr() - 0.5) * 0.08; Cl[i * 3 + 2] = (rr() - 0.5) * 1.2 + Math.sin(an) * rad * 0.8; }
+  else { Cl[i * 3] = (rr() * 2 - 1) * 1.15; Cl[i * 3 + 1] = (rr() * 2 - 1) * 1.15; Cl[i * 3 + 2] = -3.2 + Math.pow(rr(), 1.6) * 6.4; }
 }
 var bA = buf("aA", shape(0), 3), bB = buf("aB", shape(0), 3); buf("aC", Cl, 3); buf("aR", R, 4);
 gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
@@ -234,32 +259,45 @@ function size() {
 addEventListener("resize", size); size();
 function wide() { return W >= 760 && W > H * 0.9; }
 
-var ps = 0, last = performance.now(), T0 = last, fr = 0, fT = last, RM = matchMedia("(prefers-reduced-motion: reduce)").matches, mx = 0, my = 0, tmx = 0, tmy = 0;
-addEventListener("pointermove", function (e) { tmx = e.clientX / W - 0.5; tmy = e.clientY / H - 0.5; });
+/* finger / mouse pushes the dots away */
+var M = { x: -999, y: -999, s: 0, ts: 0, at: 0 };
+function poke(x, y) { M.x = x; M.y = y; M.ts = 1; M.at = performance.now(); }
+addEventListener("pointermove", function (e) { poke(e.clientX, e.clientY); }, { passive: true });
+addEventListener("pointerdown", function (e) { poke(e.clientX, e.clientY); }, { passive: true });
+addEventListener("touchmove", function (e) { var t = e.touches[0]; if (t) poke(t.clientX, t.clientY); }, { passive: true });
+addEventListener("touchstart", function (e) { var t = e.touches[0]; if (t) poke(t.clientX, t.clientY); }, { passive: true });
+
+var ps = 0, last = performance.now(), T0 = last, fr = 0, fT = last, slow = 0, RM = matchMedia("(prefers-reduced-motion: reduce)").matches, sw = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   var dt = Math.min(0.1, (now - last) / 1000); last = now;
   var p = Math.max(0, Math.min(SCENES.length - 1, film.scrollTop / H));
-  ps += (p - ps) * (RM ? 1 : 1 - Math.exp(-dt * 6.5)); if (Math.abs(p - ps) < 0.0005) ps = p;
-  mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
+  ps += (p - ps) * (RM ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(p - ps) < 0.0004) ps = p;
   var a = Math.min(SCENES.length - 1, Math.floor(ps + 1e-6)), f = ps - a, b = Math.min(SCENES.length - 1, a + 1); if (a === b) f = 0;
   setPair(a, b);
-  var t = RM ? 0 : now - T0, cx = wide() ? W * 0.66 : W * 0.5, cy = wide() ? H * 0.5 : H * 0.34, K = wide() ? Math.min(W * 0.2, H * 0.34) : Math.min(W * 0.36, H * 0.2);
+  var t = RM ? 0 : now - T0, wd = wide(), cx = wd ? W * 0.63 : W * 0.5, cy = wd ? H * 0.5 : H * 0.37, K = wd ? Math.min(W * 0.255, H * 0.4) : Math.min(W * 0.44, H * 0.26);
+  if (now - M.at > 900) M.ts = 0; M.s += (M.ts - M.s) * 0.08;
   // sky
   sx.setTransform(DPR, 0, 0, DPR, 0, 0); sx.fillStyle = "#0B0B0D"; sx.fillRect(0, 0, W, H);
-  var gr = sx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.7); gr.addColorStop(0, "rgba(74,143,232,.07)"); gr.addColorStop(0.5, "rgba(242,176,74,.025)"); gr.addColorStop(1, "rgba(0,0,0,0)"); sx.fillStyle = gr; sx.fillRect(0, 0, W, H);
-  STARS.forEach(function (s) { var y = ((s[1] * H - ps * s[2] * 70) % H + H) % H; sx.fillStyle = "rgba(244,241,234," + (0.1 + 0.28 * (0.5 + 0.5 * Math.sin(t / 900 + s[3]))).toFixed(3) + ")"; sx.fillRect(s[0] * W + mx * s[2] * 8, y, s[2], s[2]); });
+  var gr = sx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.75); gr.addColorStop(0, "rgba(74,143,232,.075)"); gr.addColorStop(0.5, "rgba(242,176,74,.022)"); gr.addColorStop(1, "rgba(0,0,0,0)"); sx.fillStyle = gr; sx.fillRect(0, 0, W, H);
+  STARS.forEach(function (s) { var y = ((s[1] * H - ps * s[2] * 70) % H + H) % H; sx.fillStyle = "rgba(244,241,234," + (0.08 + 0.26 * (0.5 + 0.5 * Math.sin(t / 900 + s[3]))).toFixed(3) + ")"; sx.fillRect(s[0] * W, y, s[2], s[2]); });
   // dots
+  var va = SCENES[a].v, vb = SCENES[b].v, sway = 0.5 * Math.sin(t * 0.0002);
+  sw = -2.6 + ((t / 1000) % 8) * 0.75; // the shine moves across every 8 s
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-  var va = SCENES[a].v, vb = SCENES[b].v, e = f * f * (3 - 2 * f); function mixv(k) { return va[k] + (vb[k] - va[k]) * e; }
-  gl.uniform1f(U.uF, f); gl.uniform1f(U.uT, t); gl.uniform1f(U.uYaw, mixv(0) + 0.55 * Math.sin(t * 0.00022) + Math.sin(Math.PI * f) * 1.2 + mx * 0.5); gl.uniform1f(U.uPit, mixv(1) + my * 0.25);
-  gl.uniform1f(U.uK, K * mixv(2)); gl.uniform1f(U.uPS, DPR * Math.max(0.85, Math.min(1.5, K / 230))); gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uC, cx, cy);
-  gl.drawArrays(gl.POINTS, 0, NPT);
+  gl.uniform1f(U.uF, f); gl.uniform1f(U.uT, t); gl.uniform1f(U.uSw, sw);
+  gl.uniform1f(U.uYA, va[0] + sway - f * 0.6); gl.uniform1f(U.uPA, va[1]); gl.uniform1f(U.uKA, va[2]);
+  gl.uniform1f(U.uYB, vb[0] + sway + (1 - f) * 0.6); gl.uniform1f(U.uPB, vb[1]); gl.uniform1f(U.uKB, vb[2]);
+  gl.uniform1f(U.uK, K); gl.uniform1f(U.uPS, DPR * Math.max(0.9, Math.min(1.5, K / 260)));
+  gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uC, cx, cy); gl.uniform2f(U.uSpan, W / 2 / K, H / 2 / K); gl.uniform3f(U.uM, M.x, M.y, M.s);
+  gl.drawArrays(gl.POINTS, 0, DRAW);
   // texts slide up and fade
   TX.forEach(function (d, i) { var q = ps - i, aq = Math.abs(q); if (aq >= 1) { d.style.visibility = "hidden"; return; }
-    d.style.visibility = "visible"; d.style.opacity = Math.max(0, 1 - aq * 2.4).toFixed(3); d.style.transform = "translate3d(0," + (-q * 170 - (wide() ? 0.5 : 0) * d.offsetHeight).toFixed(1) + "px,0)"; d.style.pointerEvents = aq < 0.4 ? "auto" : "none"; });
-  var j = Math.round(ps); RB.forEach(function (b, k) { b.classList.toggle("on", k === j); });
-  fr++; if (now - fT > 1000) { document.getElementById("fps").textContent = fr + " fps · " + NPT.toLocaleString() + " dots"; fr = 0; fT = now; }
+    d.style.visibility = "visible"; d.style.opacity = Math.max(0, 1 - aq * 2.4).toFixed(3); d.style.transform = "translate3d(0," + (-q * 170 - (wd ? 0.5 : 0) * d.offsetHeight).toFixed(1) + "px,0)"; d.style.pointerEvents = aq < 0.4 ? "auto" : "none"; });
+  var j = Math.round(ps); RB.forEach(function (bt, k) { bt.classList.toggle("on", k === j); });
+  // auto speed: if frames get slow, draw fewer dots (the dots are in random order, so any first part is an even mix)
+  fr++; if (now - fT > 1500) { var fps = fr * 1000 / (now - fT); if (fps < 42 && DRAW > NPT * 0.4 && now - T0 > 3000 && !/full/.test(location.search)) { if (++slow >= 2) { DRAW = Math.round(DRAW * 0.8); slow = 0; } } else slow = 0;
+    document.getElementById("fps").textContent = Math.round(fps) + " fps · " + DRAW.toLocaleString() + " dots"; fr = 0; fT = now; }
 }
 requestAnimationFrame(frame);
 </script>
