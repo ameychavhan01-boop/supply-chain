@@ -8,9 +8,9 @@
 :root{--bg:#0B0B0D;--blue:#4A8FE8;--gold:#F2B04A;--white:#F4F1EA}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 #sky,#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
-#film{position:fixed;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;z-index:2}
+#film{position:fixed;inset:0;overflow-y:scroll;-webkit-overflow-scrolling:touch;overscroll-behavior:none;scrollbar-width:none;z-index:2}
 #film::-webkit-scrollbar{display:none}
-.pg{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always}
+.pg{width:1px}
 .tx{text-shadow:0 2px 28px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);position:fixed;left:max(48px,5vw);top:50%;max-width:min(520px,44vw);display:flex;flex-direction:column;gap:18px;z-index:3;visibility:hidden;will-change:transform,opacity}
 .k{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 .big{font-size:clamp(46px,6.4vw,92px);line-height:.92;font-weight:200;letter-spacing:-.05em;margin:0}
@@ -172,7 +172,7 @@ var MAKE = {
 var cv = document.getElementById("gl"), gl = cv.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: "high-performance" }) || cv.getContext("experimental-webgl");
 var VS = [
   "attribute vec3 aA; attribute vec3 aB; attribute vec3 aC; attribute vec4 aR;",
-  "uniform float uF, uT, uYA, uPA, uKA, uYB, uPB, uKB, uK, uPS, uSw; uniform vec2 uRes, uC, uSpan; uniform vec3 uM;",
+  "uniform float uF, uT, uYA, uPA, uKA, uYB, uPB, uKB, uK, uPS, uSw; uniform vec2 uRes, uC, uSpan;",
   "varying vec3 vCol; varying float vA;",
   "vec3 view(vec3 p, float y, float x){ float c = cos(y), s = sin(y); p = vec3(p.x * c - p.z * s, p.y, p.x * s + p.z * c); c = cos(x); s = sin(x); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }",
   "void main(){",
@@ -182,10 +182,11 @@ var VS = [
   "  float sr = uT * 0.00012 + (1.2 - length(aC.xy)) * 0.6; C.xy = mat2(cos(sr), sin(sr), -sin(sr), cos(sr)) * C.xy;",
   "  C.xz = vec2(C.x * cc - C.z * sc * 0.4, C.x * sc * 0.25 + C.z);",
   "  C.xy += 0.12 * vec2(sin(uT * 0.00031 + aR.w * 40.0), cos(uT * 0.00027 + aR.x * 40.0));",
+  "  C.z += (uF - 0.5) * 1.8 * (1.0 - step(aR.w, 0.12));",
   "  float dust = step(aR.w, 0.12);",
-  "  float dA = 0.24 * clamp(0.5 + A.x * 0.3, 0.0, 1.0) + 0.08 * aR.x;",
-  "  float dB = 0.24 * clamp(0.5 - B.y * 0.3, 0.0, 1.0) + 0.08 * aR.y;",
-  "  float u1 = clamp((uF - dA) / 0.24, 0.0, 1.0), u2 = clamp((uF - 0.44 - dB) / 0.24, 0.0, 1.0);",
+  "  float dA = 0.34 * clamp(0.5 + A.x * 0.32, 0.0, 1.0) + 0.06 * aR.x;",
+  "  float dB = 0.32 * clamp(0.5 - B.y * 0.32, 0.0, 1.0) + 0.06 * aR.y;",
+  "  float u1 = clamp((uF - dA) / 0.2, 0.0, 1.0), u2 = clamp((uF - 0.42 - dB) / 0.2, 0.0, 1.0);",
   "  float e1 = u1 * u1 * (3.0 - 2.0 * u1) * (0.6 + 0.4 * u1), e2 = 1.0 - pow(1.0 - u2, 3.0);",
   "  vec3 p = mix(mix(A, C, e1), B, e2);",
   "  float fl = max(e1 * (1.0 - e2), dust);",
@@ -196,7 +197,6 @@ var VS = [
   "  p.z = min(p.z, 3.25);",
   "  float s = 4.0 / (4.0 - p.z);",
   "  vec2 px = uC + vec2(p.x, -p.y) * s * uK;",
-  "  vec2 dm = px - uM.xy; float dd = length(dm) + 0.001; px += dm / dd * uM.z * 70.0 * pow(max(0.0, 1.0 - dd / 170.0), 2.0);",
   "  gl_Position = vec4(px / uRes * 2.0 - 1.0, 0.0, 1.0); gl_Position.y = -gl_Position.y;",
   "  gl_PointSize = min(46.0, (1.3 + aR.z * 2.2) * s * uPS * (dust > 0.5 ? 0.85 : 1.0 + 0.2 * fl));",
   "  float g = smoothstep(-0.55, 0.55, p.x * 0.75 + p.y * 0.3 + (aR.y - 0.5) * 0.85);",
@@ -213,7 +213,7 @@ var FS = ["precision mediump float; varying vec3 vCol; varying float vA;",
   "  float a = vA * (exp(-d * 4.5) * 0.85 + exp(-d * 18.0) * 0.6); gl_FragColor = vec4(vCol * a, 1.0); }"].join("\n");
 function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }
 var prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
-var U = {}; ["uF", "uT", "uYA", "uPA", "uKA", "uYB", "uPB", "uKB", "uK", "uPS", "uSw", "uRes", "uC", "uSpan", "uM"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+var U = {}; ["uF", "uT", "uYA", "uPA", "uKA", "uYB", "uPB", "uKB", "uK", "uPS", "uSw", "uRes", "uC", "uSpan"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 function buf(name, data, n) { var b = gl.createBuffer(), loc = gl.getAttribLocation(prog, name); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0); return b; }
 
 var W = 0, H = 0, DPR = 1, big = innerWidth * innerHeight > 600000, NPT = big ? 60000 : 34000, DRAW = NPT;
@@ -241,42 +241,38 @@ function stars() { STARS = []; for (var i = 0; i < (big ? 520 : 300); i++) STARS
 
 /* ---------- page, texts, rail ---------- */
 var film = document.getElementById("film"), rail = document.getElementById("rail"), TX = [];
-film.innerHTML = SCENES.map(function () { return '<div class="pg"></div>'; }).join("");
+/* scroll length: each shape stays still for HOLD screens, each change takes TR screens (Amey: slow, only with the finger, no jumping) */
+var HOLD = 0.8, TR = 2.6, PER = HOLD + TR;
+film.innerHTML = '<div class="pg"></div>';
+function len() { film.firstChild.style.height = ((SCENES.length - 1) * PER + HOLD + 1) * H + "px"; }
+function s2p(s) { var k = Math.floor(s / PER), r = s - k * PER; return Math.min(SCENES.length - 1, r < HOLD ? k : k + (r - HOLD) / TR); }
 SCENES.forEach(function (s, i) {
   var d = document.createElement("div"); d.className = "tx";
   d.innerHTML = '<span class="k">' + s.k + '</span><h1 class="big">' + s.n + '</h1><div class="nums">' + s.nums.map(function (v) { return '<span class="' + (v[2] || "") + '"><em>' + v[0] + "</em>" + v[1] + "</span>"; }).join("") + "</div>" +
     (s.go ? '<a class="go" href="' + s.go + '">Enter →</a>' : "") + (s.scroll ? '<span class="sc"><i></i>Scroll</span>' : "");
   document.body.appendChild(d); TX.push(d);
-  var b = document.createElement("button"); b.setAttribute("aria-label", "Go to " + s.id); b.onclick = function () { film.scrollTo({ top: i * H, behavior: "smooth" }); }; rail.appendChild(b);
+  var b = document.createElement("button"); b.setAttribute("aria-label", "Go to " + s.id); b.onclick = function () { film.scrollTo({ top: i * PER * H, behavior: "smooth" }); }; rail.appendChild(b);
 });
 var RB = rail.querySelectorAll("button");
 
 function size() {
   W = innerWidth; H = innerHeight; DPR = Math.min(2, devicePixelRatio || 1);
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); sky.width = cv.width; sky.height = cv.height;
-  gl.viewport(0, 0, cv.width, cv.height); stars();
+  gl.viewport(0, 0, cv.width, cv.height); stars(); len();
 }
 addEventListener("resize", size); size();
 function wide() { return W >= 760 && W > H * 0.9; }
 
-/* finger / mouse pushes the dots away */
-var M = { x: -999, y: -999, s: 0, ts: 0, at: 0 };
-function poke(x, y) { M.x = x; M.y = y; M.ts = 1; M.at = performance.now(); }
-addEventListener("pointermove", function (e) { poke(e.clientX, e.clientY); }, { passive: true });
-addEventListener("pointerdown", function (e) { poke(e.clientX, e.clientY); }, { passive: true });
-addEventListener("touchmove", function (e) { var t = e.touches[0]; if (t) poke(t.clientX, t.clientY); }, { passive: true });
-addEventListener("touchstart", function (e) { var t = e.touches[0]; if (t) poke(t.clientX, t.clientY); }, { passive: true });
 
 var ps = 0, last = performance.now(), T0 = last, fr = 0, fT = last, slow = 0, RM = matchMedia("(prefers-reduced-motion: reduce)").matches, sw = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   var dt = Math.min(0.1, (now - last) / 1000); last = now;
-  var p = Math.max(0, Math.min(SCENES.length - 1, film.scrollTop / H));
-  ps += (p - ps) * (RM ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(p - ps) < 0.0004) ps = p;
+  var p = Math.max(0, s2p(film.scrollTop / H));
+  ps += (p - ps) * (RM ? 1 : 1 - Math.exp(-dt * 11)); if (Math.abs(p - ps) < 0.0003) ps = p;
   var a = Math.min(SCENES.length - 1, Math.floor(ps + 1e-6)), f = ps - a, b = Math.min(SCENES.length - 1, a + 1); if (a === b) f = 0;
   setPair(a, b);
   var t = RM ? 0 : now - T0, wd = wide(), cx = wd ? W * 0.63 : W * 0.5, cy = wd ? H * 0.5 : H * 0.37, K = wd ? Math.min(W * 0.255, H * 0.4) : Math.min(W * 0.44, H * 0.26);
-  if (now - M.at > 900) M.ts = 0; M.s += (M.ts - M.s) * 0.08;
   // sky
   sx.setTransform(DPR, 0, 0, DPR, 0, 0); sx.fillStyle = "#0B0B0D"; sx.fillRect(0, 0, W, H);
   var gr = sx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.75); gr.addColorStop(0, "rgba(74,143,232,.075)"); gr.addColorStop(0.5, "rgba(242,176,74,.022)"); gr.addColorStop(1, "rgba(0,0,0,0)"); sx.fillStyle = gr; sx.fillRect(0, 0, W, H);
@@ -289,11 +285,11 @@ function frame(now) {
   gl.uniform1f(U.uYA, va[0] + sway - f * 0.6); gl.uniform1f(U.uPA, va[1]); gl.uniform1f(U.uKA, va[2]);
   gl.uniform1f(U.uYB, vb[0] + sway + (1 - f) * 0.6); gl.uniform1f(U.uPB, vb[1]); gl.uniform1f(U.uKB, vb[2]);
   gl.uniform1f(U.uK, K); gl.uniform1f(U.uPS, DPR * Math.max(0.9, Math.min(1.5, K / 260)));
-  gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uC, cx, cy); gl.uniform2f(U.uSpan, W / 2 / K, H / 2 / K); gl.uniform3f(U.uM, M.x, M.y, M.s);
+  gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uC, cx, cy); gl.uniform2f(U.uSpan, W / 2 / K, H / 2 / K);
   gl.drawArrays(gl.POINTS, 0, DRAW);
   // texts slide up and fade
   TX.forEach(function (d, i) { var q = ps - i, aq = Math.abs(q); if (aq >= 1) { d.style.visibility = "hidden"; return; }
-    d.style.visibility = "visible"; d.style.opacity = Math.max(0, 1 - aq * 2.4).toFixed(3); d.style.transform = "translate3d(0," + (-q * 170 - (wd ? 0.5 : 0) * d.offsetHeight).toFixed(1) + "px,0)"; d.style.pointerEvents = aq < 0.4 ? "auto" : "none"; });
+    d.style.visibility = "visible"; d.style.opacity = Math.max(0, 1 - aq * 3.2).toFixed(3); d.style.transform = "translate3d(0," + (-q * 220 - (wd ? 0.5 : 0) * d.offsetHeight).toFixed(1) + "px,0)"; d.style.pointerEvents = aq < 0.4 ? "auto" : "none"; });
   var j = Math.round(ps); RB.forEach(function (bt, k) { bt.classList.toggle("on", k === j); });
   // auto speed: if frames get slow, draw fewer dots (the dots are in random order, so any first part is an even mix)
   fr++; if (now - fT > 1500) { var fps = fr * 1000 / (now - fT); if (fps < 42 && DRAW > NPT * 0.4 && now - T0 > 3000 && !/full/.test(location.search)) { if (++slow >= 2) { DRAW = Math.round(DRAW * 0.8); slow = 0; } } else slow = 0;
