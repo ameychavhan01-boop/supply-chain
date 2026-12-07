@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-07",
+  "updated": "2026-12-07T20:40:00+05:30",
+  "note": "Prices from NSE (Nifty 50 closed 25,921.2, up 0.87%; Nifty IT up 4.62%). TradingView did not connect, so world prices (Sensex, Nasdaq, S&P, gold, Brent, rupee) are left out tonight. No new Drive files. No Screener email. FII/DII numbers for today were not found yet, so they are left out.",
+  "market": {},
+  "next": [{"d": "9 Dec", "t": "US Fed rate decision"}, {"d": "14 Dec", "t": "India retail inflation (November)"}],
+  "nextSrc": {"name": "Bloomberg — central banks' year-end decisions", "url": "https://www.bloomberg.com/news/articles/2026-12-05/fed-bank-of-canada-to-kick-off-year-end-round-of-rate-hikes", "date": "2026-12-05"},
+  "news": [
+    {
+      "id": "fujairah-tankers",
+      "type": "conflict",
+      "title": "Three tankers attacked near Fujairah, one of them Indian-flagged",
+      "fact": "Three tankers were attacked near the UAE port of Fujairah, including one flying India's flag. Fujairah sits just outside the Strait of Hormuz and is a key stop for ships carrying Gulf oil.",
+      "short": "Ship owners may charge more to sail in the Gulf, so Indian tanker owners may earn higher freight rates.",
+      "long": "If attacks keep going, sea insurance and freight costs for Gulf oil may stay high, which makes crude costlier for Indian refiners.",
+      "conf": "low",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-07/attacks-on-tankers-near-fujairah-a-threat-to-oil-shuttling-trade", "date": "2026-12-07"}],
+      "impacts": [
+        {"chain": "oil", "node": "geship", "kind": "direct_up", "size": "small", "why": "Owns oil tankers; Gulf risk often pushes tanker hire rates up"},
+        {"chain": "oil", "node": "sci", "kind": "direct_up", "size": "small", "why": "India's state tanker owner; higher Gulf freight rates may help earnings"}
+      ]
+    },
+    {
+      "id": "pvt-banks-rates",
+      "type": "policy",
+      "title": "Private banks gaining on state banks as rates rise",
+      "fact": "With interest rates going up in India, large private banks are closing the gap with state-run banks, as their lower-cost deposits and loans that reprice quickly help them more when rates climb.",
+      "short": "Big private banks may earn a little more on their loans while rates are rising.",
+      "long": "If rates keep rising for long, bad loans may grow, which would hurt all banks.",
+      "conf": "low",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/newsletters/2026-12-07/india-private-banks-narrow-gap-with-state-lenders-as-rates-rise", "date": "2026-12-07"}],
+      "impacts": [
+        {"chain": "banks", "node": "hdfcbank", "kind": "direct_up", "size": "small", "why": "Large private bank with many floating-rate loans"},
+        {"chain": "banks", "node": "icicibank", "kind": "direct_up", "size": "small", "why": "Large private bank with many floating-rate loans"},
+        {"chain": "banks", "node": "kotakbank", "kind": "direct_up", "size": "small", "why": "Private bank with a large share of low-cost deposits"}
+      ]
+    },
+    {
+      "id": "china-politburo",
+      "type": "global",
+      "title": "China's leaders promise support for growth and the stock market",
+      "fact": "China's top leaders (the Politburo) said they will keep money and budget policy supportive and keep a system to steady the stock market.",
+      "short": "More Chinese support may lift demand for steel and metals, which can help world metal prices.",
+      "long": "If China builds more, steel prices may rise in Asia, which helps Indian steel makers.",
+      "conf": "low",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-07/china-affirms-monetary-fiscal-policy-stances-stock-market-stabilization-mechanism-politburo", "date": "2026-12-07"}],
+      "impacts": [
+        {"chain": "steel", "node": "tatasteel", "kind": "direct_up", "size": "small", "why": "Steel prices in Asia follow Chinese demand"},
+        {"chain": "steel", "node": "jswsteel", "kind": "direct_up", "size": "small", "why": "Steel prices in Asia follow Chinese demand"}
+      ]
+    },
+    {
+      "id": "fed-ecb-dec",
+      "type": "global",
+      "title": "Fed expected to raise rates on 9 Dec; Europe and UK on 17 Dec",
+      "fact": "The US Fed is expected to raise rates by 0.25 points on Wednesday 9 Dec. The European Central Bank and the Bank of England decide on 17 Dec, and Japan may follow on 18 Dec.",
+      "short": "Higher US rates can pull foreign money out of Indian shares for a while.",
+      "long": "A stronger dollar may weaken the rupee, which helps exporters like IT companies but makes imports costlier.",
+      "conf": "medium",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-05/fed-bank-of-canada-to-kick-off-year-end-round-of-rate-hikes", "date": "2026-12-05"}],
+      "impacts": []
+    },
+    {
+      "id": "tax-treaty-pe",
+      "type": "policy",
+      "title": "India eases a tax rule for foreign private-equity investors",
+      "fact": "India clarified a tax rule in a way that gives relief to foreign private-equity investors, after the Tiger Global case had worried them about taxes on past deals.",
+      "short": "Clearer tax rules may make foreign funds more willing to invest in Indian companies.",
+      "long": "More foreign money in private deals may help startups and new listings over time.",
+      "conf": "low",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-04/india-eases-tax-rule-in-relief-to-tiger-global-pe-investments", "date": "2026-12-04"}],
+      "impacts": []
+    }
+  ],
+  "mail": {"bloomberg": 4, "screener": 0},
+  "sum": {
+    "up": [
+      {"news": "fujairah-tankers", "p": "Three tankers were attacked near Fujairah. Indian tanker owners like Great Eastern Shipping and SCI may earn higher freight rates."},
+      {"news": "pvt-banks-rates", "p": "Rising rates may help big private banks like HDFC Bank, ICICI Bank and Kotak earn more on loans."},
+      {"news": "china-politburo", "p": "China promised more support. Steel makers like Tata Steel and JSW Steel may gain if Asian steel prices rise."}
+    ],
+    "down": []
+  }
+}
