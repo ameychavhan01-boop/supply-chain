@@ -266,9 +266,99 @@ function menuMini(on) { if (on && (Date.now() - quietT < 700 || menuKeep())) ret
 // after any tap (pages re-draw on click), open the menu again if we are now on one of those main pages
 document.addEventListener("click", function () { setTimeout(function () { if (menuKeep()) document.body.classList.remove("tabsMini"); }, 60); }, true);
 tabStar.onclick = function () { tapSound(); menuQuiet(); menuMini(false); };
-document.addEventListener("pointerdown", function (ev) { if (ev.target.closest && ev.target.closest("#tabs,#tabStar")) return; menuMini(true); }, true);
-document.addEventListener("scroll", function (ev) { if (ev.target && ev.target.closest && ev.target.closest("#tabs")) return; menuMini(true); }, true);
+document.addEventListener("pointerdown", function (ev) { if (ev.target.closest && ev.target.closest("#tabs,#tabStar,#sideNav")) return; menuMini(true); }, true);
+document.addEventListener("scroll", function (ev) { if (ev.target && ev.target.closest && ev.target.closest("#tabs,#sideNav")) return; menuMini(true); if (typeof SN !== "undefined") SN.close(); }, true);
 document.addEventListener("wheel", function () { menuMini(true); }, { capture: true, passive: true });
+
+/* ================= GLASS SIDE MENU (Amey, 8 Dec 2026) =================
+   The ★ now sits at the BOTTOM-LEFT. Tap it = a frosted-glass rail rises upward from the star (icons only).
+   The small round arrow at its top widens it into a full glass panel (names, sections, folders that open/close,
+   counters, sound switch). Tap an item = that page opens and the menu closes. Tap outside / ★ again / Esc = close.
+   The bottom menu itself is unchanged (it still shows on the main pages of All chains, Learn, Data, Watchlist, Settings). */
+var SN = (function () {
+  var nav = document.createElement("nav"); nav.id = "sideNav"; nav.setAttribute("aria-label", "Menu"); document.body.appendChild(nav);
+  ST.set.sn = ST.set.sn || { wide: false, open: { data: true } };
+  var S = ST.set.sn, q = "";
+  function hashGo(h) { location.hash = h; route(); }
+  function dsId(kind, src) { var d = (window.SC_DATASETS || []).filter(function (x) { return x.kind === kind && (!src || x.src === src); })[0]; return d ? d.id : null; }
+  function bbCount() { var d = (window.SC_DATASETS || []).filter(function (x) { return x.id === "news-bloomberg"; })[0]; var c = d && d.chunks && d.chunks[d.chunks.length - 1]; return c ? c.n : 0; }
+  // [key, label, icon, action, badge?, dot?]
+  function items() {
+    var top = dsId("top"), all = dsId("all"), rep = dsId("report");
+    return [
+      { sec: "Main" },
+      { k: "home", n: "Home", i: "home", go: function () { showTab("home"); } },
+      { k: "world", n: "World map", i: "globe", go: function () { showTab("world"); } },
+      { k: "chains", n: "All chains", i: "link", go: function () { showTab("chains", false); } },
+      { sec: "Study" },
+      { k: "learn", n: "Learn", i: "learn", go: function () { showTab("learn"); }, kids: [
+        ["Learn home", function () { showTab("learn"); }],
+        ["Books", function () { hashGo("learn=books"); }],
+        ["Company case studies", function () { hashGo("learn=stories"); }],
+        ["Valuation lab", function () { hashGo("learn=valuation"); }],
+        ["Real company practice", function () { hashGo("learn=realq"); }],
+        ["Terms", function () { hashGo("learn=terms"); }]] },
+      { sec: "Research" },
+      { k: "data", n: "Data", i: "table", go: function () { showTab("data"); }, kids: [
+        ["EQC", function () { showTab("eqc"); }, null, true],
+        top && ["Top Companies", function () { hashGo("data=" + top); }],
+        all && ["All listed companies", function () { hashGo("data=" + all); }],
+        rep && ["Reports", function () { hashGo("data=" + rep); }],
+        ["Bloomberg", function () { hashGo("data=news-bloomberg"); }, bbCount() || null],
+        ["Screener", function () { hashGo("data=news-screener"); }]].filter(Boolean) },
+      { k: "watch", n: "Watchlist", i: "star", go: function () { showTab("watch"); }, badge: (ST.watch || []).length || null },
+      { k: "settings", n: "Settings", i: "gear", go: function () { showTab("settings"); } }
+    ];
+  }
+  function cur() { var t = curTab === "eqc" ? "data" : curTab; return t; }
+  function render() {
+    var L = items(), i = 0, wide = !!S.wide, ql = q.trim().toLowerCase();
+    var h = '<div class="snIn">' +
+      '<div class="snHead"><span class="snLogo">EQ</span><span class="snT"><b>Research Platform</b><small>Amey\'s workspace</small></span></div>' +
+      '<label class="snI snSearch" style="--i:' + (i++) + '">' + icon("search") + (wide ? '<input id="snQ" type="search" autocomplete="off" placeholder="Jump to…" value="' + esc(q) + '">' : "") + '<span class="snTip">Search</span></label>';
+    if (ql) { // search: every page and sub-page whose name matches
+      var hits = []; L.forEach(function (it) { if (it.sec) return; if (it.n.toLowerCase().indexOf(ql) >= 0) hits.push([it.n, it.go, it.i]); (it.kids || []).forEach(function (c) { if (c[0].toLowerCase().indexOf(ql) >= 0) hits.push([c[0], c[1], it.i]); }); });
+      h += '<div class="snSec">Results</div>' + (hits.length ? hits.map(function (x, j) { return '<button class="snI" data-h="' + j + '" style="--i:' + (i++) + '">' + icon(x[2]) + '<span class="snL">' + esc(x[0]) + "</span></button>"; }).join("") : '<p class="snNo">Nothing found</p>');
+      SN._hits = hits;
+    } else {
+      L.forEach(function (it) {
+        if (it.sec) { h += '<div class="snSec" style="--i:' + (i++) + '"><span>' + it.sec + "</span></div>"; return; }
+        var on = cur() === it.k, op = !!(S.open && S.open[it.k]);
+        h += '<div class="snRow' + (on ? " on" : "") + '"><button class="snI' + (on ? " on" : "") + '" data-k="' + it.k + '" style="--i:' + (i++) + '">' + icon(it.i) +
+          '<span class="snL">' + it.n + "</span>" + (it.badge ? '<em class="snB">' + it.badge + "</em>" : "") + (it.kids && wide ? "" : "") + '<span class="snTip">' + it.n + (it.badge ? " · " + it.badge : "") + "</span></button>" +
+          (it.kids ? '<button class="snFold' + (op ? " op" : "") + '" data-f="' + it.k + '" aria-label="Show more">' + icon("back") + "</button>" : "") + "</div>";
+        if (it.kids) h += '<div class="snSub' + (op && wide ? " op" : "") + '"><div>' + it.kids.map(function (c, j) {
+          return '<button class="snK" data-k="' + it.k + '" data-j="' + j + '"><i' + (c[3] ? ' class="lv"' : "") + "></i><span>" + esc(c[0]) + "</span>" + (c[2] ? '<em class="snB">' + c[2] + "</em>" : "") + "</button>"; }).join("") + "</div></div>";
+      });
+      h += '<div class="snLine"></div><div class="snI snSw" style="--i:' + (i++) + '">' + icon("sound") + '<span class="snL">Sound effects</span><button class="snTg' + (ST.set.sound ? " on" : "") + '" id="snSnd" role="switch" aria-checked="' + !!ST.set.sound + '" aria-label="Sound effects"><i></i></button><span class="snTip">Sound ' + (ST.set.sound ? "on" : "off") + "</span></div>";
+    }
+    h += '<div class="snFoot" style="--i:' + (i++) + '"><span class="snAv">A</span><span class="snT"><b>Amey</b><small>Research Platform</small></span></div></div>' + '<button class="snWide" id="snWide" aria-label="' + (wide ? "Make smaller" : "Make wider") + '">' + icon("back") + "</button>";
+    nav.innerHTML = h; nav.classList.toggle("wide", wide);
+    var all = items().filter(function (x) { return !x.sec; }), by = {}; all.forEach(function (x) { by[x.k] = x; });
+    $$(".snI[data-k]", nav).forEach(function (b) { b.onclick = function () { pick(by[b.dataset.k].go); }; });
+    $$(".snK", nav).forEach(function (b) { b.onclick = function () { pick(by[b.dataset.k].kids[+b.dataset.j][1]); }; });
+    $$(".snI[data-h]", nav).forEach(function (b) { b.onclick = function () { pick(SN._hits[+b.dataset.h][1]); }; });
+    $$(".snFold", nav).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); tapSound(); var k = b.dataset.f;
+      if (!S.wide) { S.wide = true; S.open[k] = true; keep(); render(); return; }
+      S.open[k] = !S.open[k]; keep(); b.classList.toggle("op", S.open[k]); b.parentNode.nextElementSibling.classList.toggle("op", S.open[k]); }; });
+    $("#snWide").onclick = function (e) { e.stopPropagation(); tapSound(); S.wide = !S.wide; if (!S.wide) q = ""; keep(); render(); };
+    $(".snSw", nav) && ($(".snSw", nav).onclick = function () { if (S.wide) return; ST.set.sound = !ST.set.sound; keep(); if (ST.set.sound) tapSound(); render(); });
+    var sw = $("#snSnd"); if (sw) sw.onclick = function (e) { e.stopPropagation(); ST.set.sound = !ST.set.sound; keep(); if (ST.set.sound) tapSound(); sw.classList.toggle("on", !!ST.set.sound); sw.setAttribute("aria-checked", !!ST.set.sound); };
+    var se = $(".snSearch", nav); se.onclick = function () { if (!S.wide) { S.wide = true; keep(); render(); setTimeout(function () { var x = $("#snQ"); if (x) x.focus(); }, 380); } };
+    var qi = $("#snQ"); if (qi) qi.oninput = function () { q = qi.value; var p = qi.selectionStart; render(); var n = $("#snQ"); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) {} } };
+    // touch: a quick label pops beside the icon while the finger is down (only when the rail is narrow)
+    $$(".snI", nav).forEach(function (b) { b.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" && !S.wide) { b.classList.add("tip"); setTimeout(function () { b.classList.remove("tip"); }, 700); } }); });
+  }
+  function keep() { save(); }
+  function pick(fn) { tapSound(); close(); setTimeout(function () { fn(); document.body.classList.add("tabsMini"); }, 120); }
+  function open() { if (document.body.classList.contains("snOpen")) return; q = ""; render(); void nav.offsetWidth; document.body.classList.add("snOpen"); }
+  function close() { document.body.classList.remove("snOpen"); }
+  function toggle() { document.body.classList.contains("snOpen") ? close() : open(); }
+  document.addEventListener("pointerdown", function (e) { if (!document.body.classList.contains("snOpen")) return; if (e.target.closest && e.target.closest("#sideNav,#tabStar")) return; close(); }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  return { open: open, close: close, toggle: toggle, render: render };
+})();
+tabStar.onclick = function () { tapSound(); menuQuiet(); SN.toggle(); };
 
 /* ================= CLEAN VIEW (round globe button) ================= */
 function onMapScreen() { return !$("#world").classList.contains("hide") || !$("#chainView").classList.contains("hide"); }
