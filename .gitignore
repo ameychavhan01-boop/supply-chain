@@ -1,3 +1,6 @@
 # Screener CSV exports must never be committed (public repo). Keep them in Drive.
 *.csv
 __pycache__/
+
+# film2 build tools (linked locally, never committed)
+app-source/src/film2/node_modules

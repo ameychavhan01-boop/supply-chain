@@ -129,10 +129,11 @@ function closeSide() { side.classList.remove("open"); document.body.classList.re
    The other themes, Light mode and Swiss colour sets were removed from Settings; their CSS is still in style.css, unused. */
 var THEME = { bg: "#000000", accent: "#B9F12F", ink: "#0B0B0B" };
 function lum(hex) { var h = hex.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255; return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
-function FUT() { return !!(ST && ST.set && ST.set.chLook === "future"); } // Settings › Chains look: "classic" (default) or "future"
+function FUT() { return !!(ST && ST.set && (ST.set.chLook === "future" || ST.set.chLook === "future2")); } // Settings › Chains look: "classic" (default), "future" (Futuristic 1) or "future2" (Futuristic 2)
+function F2() { return !!(ST && ST.set && ST.set.chLook === "future2"); } // Futuristic 2 = the dot film for All chains (inside a chain it is the same as Futuristic 1)
 function applyTheme(home) {
   var d = document.documentElement; home = home === undefined ? typeof curTab !== "undefined" && curTab === "home" : !!home;
-  d.classList.remove("light"); d.classList.add("th-lime"); d.classList.toggle("skin-swiss", home); d.classList.toggle("swp-lime", home); d.classList.toggle("ch-fut", FUT());
+  d.classList.remove("light"); d.classList.add("th-lime"); d.classList.toggle("skin-swiss", home); d.classList.toggle("swp-lime", home); d.classList.toggle("ch-fut", FUT()); d.classList.toggle("ch-f2", F2());
   var r = d.style; r.setProperty("--bg", THEME.bg); r.setProperty("--accent", THEME.accent); r.setProperty("--accent-ink", THEME.ink);
   var mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", THEME.bg);
 }
@@ -887,7 +888,9 @@ var W = (function () {
 
 /* ================= ALL CHAINS ================= */
 function renderChains() {
-  $("#chainsList").classList.toggle("cfOn", FUT());
+  $("#chainsList").classList.toggle("cfOn", FUT() && !F2()); $("#chainsList").classList.toggle("f2On", F2());
+  if (F2()) { CF2.render(); return; }
+  CF2.destroy();
   if (FUT()) { CF.render(); return; }
   var groups = {}; CL.forEach(function (c) { (groups[c.group] = groups[c.group] || []).push(c); });
   var h = '<div class="row" style="justify-content:space-between;margin-top:8px"><div><h1>All chains</h1><div class="muted">Tap a chain to see who makes what, who depends on whom.</div></div><button class="btn" id="cmpBtn">' + icon("compare") + "Compare</button></div>";
@@ -1176,6 +1179,58 @@ var CF = (function () {
     $$("[data-j]", o).forEach(function (b) { b.onclick = function () { jump(+b.dataset.j, true); close(); }; });
   }
   api.render = render;
+  return api;
+})();
+
+/* ================= ALL CHAINS — FUTURISTIC 2: the dot film (Amey, 8 Dec 2026) =================
+   film2.js (made from app-source/src/film2, three.js) is loaded only when this look opens. One swipe = the next chain;
+   every chain is its own dotted 3D scene. Coming back from a chain, the dots gather into the chain you left. */
+var CF2 = (function () {
+  var api = { last: 0 }, film = null, loading = false;
+  function chains() { return CL.filter(function (c) { return c.ready && D[c.id]; }); }
+  function data() { return chains().map(function (c) { var ch = D[c.id]; return { id: c.id, name: c.name, group: c.group, n: ch.nodes.length, lv: ch.levels.length, wk: (ch.weak || []).length }; }); }
+  function load(cb) {
+    if (window.FILM2) return cb();
+    if (loading) return; loading = true;
+    var sc = document.createElement("script"); sc.src = "film2.js"; sc.async = true;
+    sc.onload = function () { loading = false; cb(); };
+    sc.onerror = function () { loading = false; msg("The film could not load. Open the app once with internet, then it works offline."); };
+    document.head.appendChild(sc);
+  }
+  function msg(t) { var s = $("#chainsList"); s.innerHTML = '<div class="f2Fail"><p>' + esc(t) + '</p><button class="btn" id="f2Retry">Try again</button></div>'; $("#f2Retry").onclick = function () { render(); }; }
+  function visible() { return F2() && !$("#chains").classList.contains("hide") && !$("#cfIndex"); }
+  function render() {
+    var s = $("#chainsList");
+    if (film && film.ok && s.querySelector(".f2")) { film.replay(api.last); return; } // back from a chain: same film, the dots gather again
+    destroy(); s.innerHTML = ""; s.scrollTop = 0;
+    load(function () {
+      if (!F2() || film || $("#chains").classList.contains("hide")) return;
+      var L = data();
+      film = window.FILM2.mount(s, {
+        chains: L, start: Math.min(L.length, api.last || 0),
+        intro: { k: "Supply chain network", t: ["All ", "chains"], nums: [[L.length, "chains"]] },
+        hint: "ontouchstart" in window ? "Swipe up" : "Scroll", indexLabel: "All " + L.length, goLabel: "Open this chain",
+        noGL: "This look needs a newer browser. Choose Futuristic 1 in Settings.", lost: "The film paused to save memory.",
+        visible: visible,
+        onOpen: function (id) { var i = 0; L.forEach(function (c, k) { if (c.id === id) i = k + 1; }); api.last = i; tapSound(); openChain(id); },
+        onChange: function (i) { api.last = i; },
+        onTurn: function (i) { tone(330 + i * 9, 0.18, 0.012); whoosh(0.35, 400, 1400, 0.012); },
+        onIndex: index, onReload: function () { film = null; render(); }
+      });
+      if (!film.ok) film = null;
+    });
+  }
+  function destroy() { if (film) { try { film.destroy(); } catch (e) { } film = null; } }
+  function index() {
+    var L = chains(); if ($("#cfIndex")) return;
+    var o = document.createElement("div"); o.id = "cfIndex";
+    o.innerHTML = '<button class="iconbtn" id="cfIxX">' + icon("x") + '</button><div class="cfIxG">' + L.map(function (c, i) { return '<button data-j="' + (i + 1) + '" style="--c:' + gcol(c.group) + ";--k:" + i + '"><i>' + z2(i + 1) + "</i><b>" + esc(c.name) + "</b><span>" + esc(c.group) + "</span></button>"; }).join("") + "</div>";
+    $("#chains").appendChild(o); requestAnimationFrame(function () { o.classList.add("on"); }); tapSound();
+    function close(after) { o.classList.remove("on"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); if (after) after(); }, 300); }
+    $("#cfIxX", o).onclick = function () { close(); };
+    $$("[data-j]", o).forEach(function (b) { b.onclick = function () { var j = +b.dataset.j; close(function () { if (film) film.go(j); }); }; });
+  }
+  api.render = render; api.destroy = destroy; api.index = index;
   return api;
 })();
 
@@ -1821,7 +1876,7 @@ function renderSettings() {
   var s = ST.set;
   var h = '<h1>Settings</h1><div id="savedBox"></div><h2>General</h2><div class="card">' +
     '<div class="setRow"><div><b>Sound effects</b><div class="muted small">Taps and domino falls</div></div><button class="toggle ' + (s.sound ? "on" : "") + '" id="tSnd"></button></div>' +
-    '<div class="setRow"><div><b>Chains look</b><div class="muted small">Changes only the chains section</div></div><div class="seg" id="chLk"><button data-lk="classic" class="' + (s.chLook !== "future" ? "on" : "") + '">Classic</button><button data-lk="future" class="' + (s.chLook === "future" ? "on" : "") + '">Futuristic</button></div></div></div>' +
+    '<div class="setRow"><div><b>Chains look</b><div class="muted small">Changes only the chains section</div></div><div class="seg" id="chLk"><button data-lk="classic" class="' + (!FUT() ? "on" : "") + '">Classic</button><button data-lk="future" class="' + (s.chLook === "future" ? "on" : "") + '">Futuristic 1</button><button data-lk="future2" class="' + (s.chLook === "future2" ? "on" : "") + '">Futuristic 2</button></div></div></div>' +
     '<h2>Backup</h2><div class="card"><div class="setRow"><div><b>Back up now</b><div class="muted small">Saves notes, stars, folders and risk spots as a file. Reminder every Sunday 2:00 PM.<br>Last backup: ' + (ST.lastBackup ? fmtTime(ST.lastBackup) : "never") + '</div></div><button class="btn acc" id="bkNow">' + icon("down") + 'Back up</button></div>' +
     '<div class="setRow"><div><b>Restore from backup</b><div class="muted small">Pick a backup file from Files</div></div><label class="btn">' + icon("up") + 'Restore<input type="file" id="bkFile" accept=".json,application/json" class="hide"></label></div></div>' +
     '<h2>Data updates</h2><div class="card"><div class="setRow"><div><b>Data version</b><div class="muted small">' + esc(window.SC_DATA_VERSION) + " · Monthly reminder to refresh numbers with Claude</div></div><span class=\"pill a\">" + Math.max(0, 30 - Math.floor((Date.now() - ST.lastUpdateAck) / 864e5)) + ' days left</span></div>' +
@@ -1833,7 +1888,7 @@ function renderSettings() {
   var b = $("#settingsBody"); b.innerHTML = h;
   renderSaved(); // Saved now lives at the top of Settings
   $("#tSnd").onclick = function () { s.sound = !s.sound; save(); renderSettings(); tapSound(); };
-  $$("[data-lk]", b).forEach(function (x) { x.onclick = function () { if (s.chLook === x.dataset.lk || (x.dataset.lk === "classic" && !FUT())) return; s.chLook = x.dataset.lk; save(); applyTheme(); renderSettings(); tapSound(); toast(x.dataset.lk === "future" ? "Chains look: Futuristic" : "Chains look: Classic"); }; });
+  $$("[data-lk]", b).forEach(function (x) { x.onclick = function () { if (s.chLook === x.dataset.lk || (x.dataset.lk === "classic" && !FUT())) return; s.chLook = x.dataset.lk; save(); applyTheme(); renderSettings(); tapSound(); toast("Chains look: " + ({ classic: "Classic", future: "Futuristic 1", future2: "Futuristic 2" })[x.dataset.lk]); }; });
   $("#bkNow").onclick = backupNow;
   $("#bkFile").onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { try { var d = JSON.parse(r.result); if (!d.stars) throw 0; var keepSet = ST.set; ST = d; ST.set = d.set || keepSet; save(); applyTheme(); renderSettings(); toast("Backup restored"); } catch (e) { toast("Not a valid backup file"); } }; r.readAsText(f); };
   $("#cpMsg").onclick = function () { copyText(UPDATE_MSG); };
