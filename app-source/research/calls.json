@@ -363,5 +363,95 @@
    }
   ],
   "m1": []
+ },
+ {
+  "date": "2026-12-08",
+  "prDate": "2026-12-08",
+  "nifty": 25935.35,
+  "up": [
+   {
+    "t": "HDFCBANK",
+    "px": 870.9
+   },
+   {
+    "t": "BHARATFORG",
+    "px": 1967.2
+   },
+   {
+    "t": "SBIN",
+    "px": 1123
+   },
+   {
+    "t": "APLAPOLLO",
+    "px": 1568.2
+   },
+   {
+    "t": "TATASTEEL",
+    "px": 165.6
+   },
+   {
+    "t": "ANGELONE",
+    "px": 388.35
+   },
+   {
+    "t": "GESHIP",
+    "px": 1656.2
+   },
+   {
+    "t": "SCI",
+    "px": 247.68
+   },
+   {
+    "t": "JSWSTEEL",
+    "px": 1353.3
+   },
+   {
+    "t": "ICICIBANK",
+    "px": 1666.5
+   }
+  ],
+  "down": [
+   {
+    "t": "LICHSGFIN",
+    "px": 603.75
+   },
+   {
+    "t": "PNBHOUSING",
+    "px": 1142.5
+   },
+   {
+    "t": "BAJAJHFL",
+    "px": 77.94
+   },
+   {
+    "t": "DLF",
+    "px": 803.55
+   },
+   {
+    "t": "AADHARHFC",
+    "px": 422.6
+   },
+   {
+    "t": "LODHA",
+    "px": 1198
+   },
+   {
+    "t": "BAJFINANCE",
+    "px": 1080.5
+   },
+   {
+    "t": "ESCORTS",
+    "px": 2567.3
+   },
+   {
+    "t": "M&M",
+    "px": 3403.2
+   },
+   {
+    "t": "GODREJPROP",
+    "px": 1873.1
+   }
+  ],
+  "m1": []
  }
 ]

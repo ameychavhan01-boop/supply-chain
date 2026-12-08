@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-08",
+  "updated": "2026-12-08T20:40:00+05:30",
+  "note": "Prices from NSE (Nifty 50 closed 25,935.35, up 0.05%; India VIX down 3.5%). TradingView did not connect, so world prices are left out tonight. No new Drive files. FII/DII numbers for today were not found, so they are left out.",
+  "market": {},
+  "next": [{"d": "9 Dec", "t": "US Fed rate decision"}, {"d": "14 Dec", "t": "India retail inflation (November)"}],
+  "nextSrc": {"name": "Bloomberg — central banks' year-end decisions", "url": "https://www.bloomberg.com/news/articles/2026-12-05/fed-bank-of-canada-to-kick-off-year-end-round-of-rate-hikes", "date": "2026-12-05"},
+  "news": [
+    {
+      "id": "bharatforge-fighter",
+      "type": "company",
+      "title": "Bharat Forge-led group wins work on India's stealth fighter prototypes",
+      "fact": "A group led by Bharat Forge won a contract to develop prototypes for India's own fifth-generation stealth fighter, according to people aware of the matter.",
+      "short": "A long, high-value defence project may add to Bharat Forge's defence order book.",
+      "long": "If the prototypes succeed, later production orders may be much bigger, but that is years away.",
+      "conf": "medium",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-07/bharat-forge-led-group-wins-bid-to-make-india-fighter-jet-models", "date": "2026-12-07"}],
+      "impacts": [
+        {"chain": "defence", "node": "bharatforg", "kind": "direct_up", "size": "medium", "why": "Leads the group that won the stealth fighter prototype work"}
+      ]
+    },
+    {
+      "id": "godrej-mumbai-sales",
+      "type": "company",
+      "title": "Godrej Properties sells ₹2,300 crore of Mumbai homes on launch day",
+      "fact": "Godrej Properties sold homes worth ₹2,300 crore in Mumbai on the first day of a new project launch.",
+      "short": "Strong launch-day sales suggest home demand is holding up in Mumbai despite higher loan rates.",
+      "long": "If rates keep rising, later launches may sell more slowly.",
+      "conf": "medium",
+      "sources": [{"name": "Bloomberg — Markets Daily India", "url": "https://www.bloomberg.com/news/newsletters/2026-12-08/india-stock-rally-fuels-record-leveraged-bets-by-retail-traders", "date": "2026-12-08"}],
+      "impacts": [
+        {"chain": "construction", "node": "godrejprop", "kind": "direct_up", "size": "medium", "why": "Big launch-day home sales in Mumbai"}
+      ]
+    },
+    {
+      "id": "food-costs-rates",
+      "type": "economy",
+      "title": "Home meal costs up 11% as food prices and loan rates both rise",
+      "fact": "Crisil says the cost of a home-cooked thali rose 11% from a year ago in November. Winter crop sowing was 8.6% behind last year as of 27 Nov. The RBI has raised rates by 0.75 points in total, and some economists expect up to 0.50 more.",
+      "short": "Costlier staples like rice, pulses and edible oil may squeeze food companies' margins.",
+      "long": "If households cut back, rural spending on packaged foods may slow into early 2027.",
+      "conf": "low",
+      "sources": [{"name": "Bloomberg — India Edition", "url": "https://www.bloomberg.com/news/newsletters/2026-12-08/india-s-households-face-double-whammy-of-high-food-prices-rising-interest-rates", "date": "2026-12-08"}],
+      "impacts": [
+        {"chain": "food", "node": "britannia", "kind": "direct_down", "size": "small", "why": "Buys farm goods and edible oil; higher costs may cut margins"},
+        {"chain": "food", "node": "hul", "kind": "direct_down", "size": "small", "why": "Household budgets squeezed by food prices and loan payments"}
+      ]
+    },
+    {
+      "id": "margin-loans-record",
+      "type": "flows",
+      "title": "Retail traders' margin loans hit a record ₹1.59 lakh crore",
+      "fact": "Money borrowed from brokers to buy shares reached a record ₹1.59 lakh crore last week, according to IndiaMTF.com data. The Nifty is up over 14% this quarter.",
+      "short": "More margin lending may lift interest income for brokers.",
+      "long": "If the market falls sharply, forced selling by borrowed traders may make the fall worse.",
+      "conf": "low",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-07/india-s-stock-margin-loans-hit-record-as-retail-confidence-soars", "date": "2026-12-07"}],
+      "impacts": [
+        {"chain": "banks", "node": "angelone", "kind": "direct_up", "size": "small", "why": "Earns interest on margin loans to traders"}
+      ]
+    },
+    {
+      "id": "rbi-rupee-unwind",
+      "type": "policy",
+      "title": "RBI starts cutting back its rupee support after the currency's rebound",
+      "fact": "The RBI has begun to unwind its large interventions in the currency market after the rupee rose sharply last month.",
+      "short": "Less RBI support may let the rupee move more freely in both directions.",
+      "long": "A steadier rupee helps importers plan costs; a stronger one hurts exporters a little.",
+      "conf": "medium",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-08/rbi-said-to-reduce-offshore-currency-defense-after-rupee-rally", "date": "2026-12-08"}],
+      "impacts": []
+    },
+    {
+      "id": "nvidia-ai-jitters",
+      "type": "global",
+      "title": "Nvidia's four-day fall wipes over $620 billion; AI shares on edge",
+      "fact": "Nvidia fell for four days in a row, erasing more than $620 billion in market value, before bouncing 2.4% in early US trade on Tuesday. India has little exposure to AI stocks.",
+      "short": "Foreign investors may keep favouring India while AI-heavy markets are shaky.",
+      "long": "A deeper global tech selloff could still hit Indian IT shares.",
+      "conf": "low",
+      "sources": [{"name": "Bloomberg — Markets Daily", "url": "https://www.bloomberg.com/news/newsletters/2026-12-08/cybersecurity-stocks-are-a-rare-haven-in-tech-selloff", "date": "2026-12-08"}],
+      "impacts": []
+    }
+  ],
+  "mail": {"bloomberg": 5, "screener": 1},
+  "sum": {
+    "up": [
+      {"news": "bharatforge-fighter", "p": "A Bharat Forge-led group won work on India's stealth fighter prototypes."},
+      {"news": "godrej-mumbai-sales", "p": "Godrej Properties sold ₹2,300 crore of Mumbai homes on launch day."},
+      {"news": "margin-loans-record", "p": "Record margin loans may lift interest income for brokers like Angel One."}
+    ],
+    "down": [
+      {"news": "food-costs-rates", "p": "Food prices are up about 11% in a year. Food makers like Britannia and HUL may see costs rise and households spend less."}
+    ]
+  }
+}
