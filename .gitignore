@@ -4,3 +4,7 @@ __pycache__/
 
 # film2 build tools (linked locally, never committed)
 app-source/src/film2/node_modules
+
+# Technicals chart data is PRIVATE (stays on Amey's iPad) — never commit it
+*.eqt
+clean.json

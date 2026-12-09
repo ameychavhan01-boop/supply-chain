@@ -83,6 +83,7 @@ var P = {
   routes: '<path d="M4 18c4-10 12-10 16 0"/><path d="M17 15l3 3 1-4"/>',
   note: '<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h6"/>',
   check: '<path d="M5 12l5 5 9-10"/>',
+  candle: '<path d="M7 3v4M7 17v4M17 5v4M17 15v4"/><rect x="5" y="7" width="4" height="10" rx="1"/><rect x="15" y="9" width="4" height="6" rx="1"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
   warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'
 };
@@ -140,7 +141,7 @@ function applyTheme(home) {
 applyTheme(false);
 
 /* ---------------- Tabs & routing ---------------- */
-var TABS = [["home", "Home", "home"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["watch", "Watchlist", "star"], ["settings", "Settings", "gear"]];
+var TABS = [["home", "Home", "home"], ["world", "World map", "globe"], ["chains", "All chains", "link"], ["learn", "Learn", "learn"], ["data", "Data", "table"], ["watch", "Watchlist", "star"], ["tech", "Technicals", "candle"], ["settings", "Settings", "gear"]];
 var curTab = "home";
 $("#tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + icon(t[2]) + t[1] + "</button>"; }).join("");
 $$("#tabs button").forEach(function (b) { b.onclick = function () { tapSound(); showTab(b.dataset.t); }; });
@@ -235,7 +236,7 @@ function showTab(t, keepChain) {
   curTab = t; closeSide(); if (typeof SCR !== "undefined") SCR.close();
   $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === (t === "eqc" ? (window.EQ_FROM === "home" ? "home" : "data") : t)); });
   if (typeof LQ !== "undefined" && LQ) LQ.sync();
-  ["home", "eqc", "world", "chains", "chainView", "learn", "data", "watch", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
+  ["home", "eqc", "world", "chains", "chainView", "learn", "data", "watch", "tech", "saved", "settings"].forEach(function (s) { $("#" + s).classList.add("hide"); });
   menuQuiet(); document.body.classList.toggle("onHome", t === "home"); document.body.classList.toggle("inChain", t === "chains"); applyTheme(t === "home");
   if (t === "chains" && CV.chain && keepChain !== false) { $("#chainView").classList.remove("hide"); setTimeout(CV.resize, 30); CV.flows(); }
   else { $("#" + t).classList.remove("hide"); }
@@ -246,6 +247,7 @@ function showTab(t, keepChain) {
   if (t === "learn") LN.render();
   if (t === "data") DT.render();
   if (t === "watch") WL.render();
+  if (t === "tech") TC.render();
   if (t === "settings") renderSettings();
   if (t === "world") setTimeout(W.resize, 30);
   updClean();
@@ -308,6 +310,7 @@ var SN = (function () {
         ["Bloomberg", function () { hashGo("data=news-bloomberg"); }, bbCount() || null],
         ["Screener", function () { hashGo("data=news-screener"); }]].filter(Boolean) },
       { k: "watch", n: "Watchlist", i: "star", go: function () { showTab("watch"); }, badge: (ST.watch || []).length || null },
+      { k: "tech", n: "Technicals", i: "candle", go: function () { showTab("tech"); } },
       { k: "settings", n: "Settings", i: "gear", go: function () { showTab("settings"); } }
     ];
   }
@@ -2284,7 +2287,8 @@ LOCK.start();
 function route() {
   var h = location.hash.replace(/^#/, ""), q = {}; h.split("&").forEach(function (p) { var kv = p.split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); });
   if (q.chain && D[q.chain]) { openChain(q.chain, q.node || null); return; }
-  if (h === "home" || h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "watch" || h === "saved" || h === "settings") { showTab(h); return; }
+  if (h === "home" || h === "eqc" || h === "chains" || h === "learn" || h === "data" || h === "watch" || h === "tech" || h === "saved" || h === "settings") { showTab(h); return; }
+  if (q.tech) { TC.open(q.tech); return; }
   if (q.learn === "dyk") { showTab("learn"); LN.dyk(); return; }
   if (q.data) { showTab("data"); var dm = (window.SC_DATASETS || []).filter(function (x) { return x.id === q.data; })[0]; if (dm && dm.kind === "companies") CO.open(q.data, q.co); else if (dm && dm.kind === "all") AL.open(q.data, q.co); else if (dm && dm.kind === "report") RP.open(q.data, q.co); else if (dm && dm.kind === "top") TP.open(q.data, q.co); else DT.open(q.data, q.co); return; }
   if (q.learn === "screener") { showTab("learn"); SCR.render(q.type); return; }
