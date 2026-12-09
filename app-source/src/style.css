@@ -2700,8 +2700,20 @@ body.clean #sideNav{display:none}
   .tcLB svg{width:16px;height:16px}
   .tcHd{gap:8px;padding:10px 12px 4px}
   .tcTf{margin-left:auto}
+  .tcTf button{min-width:40px;padding:0 8px}
+  .tcSw{gap:6px;padding-left:10px}
   .tcNm{order:3;flex:1 1 100%}
   .tcNmT b{white-space:normal}
   .tcPx b{font-size:18px}
 }
-@media (prefers-reduced-motion:reduce){.tcSide{transition:none}}
+.tcSw{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 5px 0 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:650;color:var(--text);transition:transform .12s}
+.tcSw:active{transform:scale(.96)}
+.tcSw i{position:relative;display:block;width:40px;height:26px;border-radius:999px;background:rgba(255,255,255,.18);transition:background .22s ease}
+.tcSw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#F5F5F2;box-shadow:0 1px 3px rgba(0,0,0,.45);transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .22s}
+.tcSw.on i{background:var(--accent)}
+.tcSw.on i::after{transform:translateX(14px);background:#0B0B0B}
+.tcG{padding:10px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tcRd .tcDv{flex-basis:100%;font-weight:650}
+.tcRules{margin:0 0 6px;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.55}
+.tcRules li{margin:4px 0}.tcRules b{color:var(--text)}
+@media (prefers-reduced-motion:reduce){.tcSide{transition:none}.tcSw i,.tcSw i::after{transition:none}}

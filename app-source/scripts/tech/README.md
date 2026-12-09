@@ -18,3 +18,14 @@ The candles come from Zerodha and live ONLY on Amey's iPad (IndexedDB `eqTech`).
 Notes: Zerodha's F&O stock candles ended at 3:10–3:15 PM from 9 Sep to 4 Dec 2026 and run to 3:25 PM from 7 Dec
 (indices always to 3:25 PM). 8 Nov 2026 = Diwali Muhurat session (2:20 PM onward). Prices are not adjusted for splits/bonus.
 F&O list = 218 stocks as of 8 Dec 2026 + Nifty 50 (256265) + Nifty Bank (260105).
+
+## Check the RSI switch lines (divergences, ◆ key levels, zones) — after ANY change to tech.js
+The app's rules live in `src/tech/tech.js` (`divs`, `srm`, `lvl`). Independent Python versions: `divcheck.py`
+(bar-by-bar copy of the standard TradingView RSI Divergence rule: RSI 14, pivots 5 left / 5 right, 5–60 candles
+between swings, regular + hidden, first 120 candles skipped) and `srcheck.py` (zones + ◆ key-level count).
+1. `python3 refall.py <scratchpad>/clean.json <scratchpad>/ref.json`
+2. `node appall.js <scratchpad>/clean.json <scratchpad>/app.json`
+3. `python3 cmpall.py <scratchpad>/app.json <scratchpad>/ref.json` → must say `mismatches: 0`
+   (9 Dec 2026: 36,805 divergences, 9,641 ◆, 1,223 zones, 0 mismatches.)
+Tie rule (chosen, documented): a pivot must be strictly beyond the 5 bars on its LEFT and beyond-or-equal the 5 on
+its RIGHT (= the first of two exactly equal RSI values counts). About 1 in 100 swings has such an exact tie.
