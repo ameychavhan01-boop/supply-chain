@@ -453,5 +453,95 @@
    }
   ],
   "m1": []
+ },
+ {
+  "date": "2026-12-09",
+  "prDate": "2026-12-09",
+  "nifty": 25963.35,
+  "up": [
+   {
+    "t": "HDFCBANK",
+    "px": 866.5
+   },
+   {
+    "t": "BHARATFORG",
+    "px": 1888.5
+   },
+   {
+    "t": "SBIN",
+    "px": 1132.5
+   },
+   {
+    "t": "APLAPOLLO",
+    "px": 1615.2
+   },
+   {
+    "t": "TATASTEEL",
+    "px": 163.75
+   },
+   {
+    "t": "ABB",
+    "px": 7291
+   },
+   {
+    "t": "SIEMENS",
+    "px": 3680
+   },
+   {
+    "t": "KPRMILL",
+    "px": 1233.6
+   },
+   {
+    "t": "WELSPUNLIV",
+    "px": 291.9
+   },
+   {
+    "t": "ANGELONE",
+    "px": 389
+   }
+  ],
+  "down": [
+   {
+    "t": "LICHSGFIN",
+    "px": 590.3
+   },
+   {
+    "t": "PNBHOUSING",
+    "px": 1140
+   },
+   {
+    "t": "BAJAJHFL",
+    "px": 78.01
+   },
+   {
+    "t": "DLF",
+    "px": 788
+   },
+   {
+    "t": "AADHARHFC",
+    "px": 419.55
+   },
+   {
+    "t": "LODHA",
+    "px": 1187.5
+   },
+   {
+    "t": "BAJFINANCE",
+    "px": 1090.9
+   },
+   {
+    "t": "ADANIPOWER",
+    "px": 185.7
+   },
+   {
+    "t": "ESCORTS",
+    "px": 2563.8
+   },
+   {
+    "t": "M&M",
+    "px": 3366
+   }
+  ],
+  "m1": []
  }
 ]
