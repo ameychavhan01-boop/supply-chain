@@ -1,0 +1,185 @@
+{
+ "date": "2026-12-10",
+ "updated": "2026-12-10T20:45:00+05:30",
+ "note": "Prices from NSE (Nifty 50 closed 25,719.45, down 0.94%; Nifty IT down 1.85%, Nifty Metal down 1.62%). TradingView needs to be signed in again, so world prices are left out tonight. No new Drive files. No new Screener email today. FII/DII numbers for today were not found, so they are left out.",
+ "market": {},
+ "next": [
+  {
+   "d": "14 Dec",
+   "t": "India retail inflation (November)"
+  },
+  {
+   "d": "17 Dec",
+   "t": "ECB and Bank of England rate decisions"
+  }
+ ],
+ "nextSrc": {
+  "name": "Bloomberg — central banks' year-end decisions",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-05/fed-bank-of-canada-to-kick-off-year-end-round-of-rate-hikes",
+  "date": "2026-12-05"
+ },
+ "news": [
+  {
+   "id": "sail-ofs",
+   "type": "company",
+   "title": "Government to sell up to 7% of SAIL at a floor of ₹148",
+   "fact": "The government will sell 3.5% of SAIL, with an option to sell another 3.5%, at a floor price of ₹148 a share. SAIL closed at ₹158.74 today, down 2.16%.",
+   "short": "A big share sale at a price below the market often pulls the share towards the floor price for a few days.",
+   "long": "Once the sale is over, the extra supply of shares is gone, so the effect usually fades.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (10 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-10/forecasters-improve-india-rupee-outlook-to-94-per-dollar-by-end-march",
+     "date": "2026-12-10"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "steel",
+     "node": "sail",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Government selling shares at ₹148, below today's price"
+    }
+   ]
+  },
+  {
+   "id": "coalindia-solar",
+   "type": "company",
+   "title": "Coal India wins an ₹8,000 crore solar + battery project in Rajasthan",
+   "fact": "Coal India won a solar power and battery storage project in Rajasthan worth about ₹8,000 crore (80 billion rupees).",
+   "short": "A large new order adds to Coal India's clean-energy business beyond coal.",
+   "long": "It helps Coal India spread its business away from coal over the years.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (10 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-10/forecasters-improve-india-rupee-outlook-to-94-per-dollar-by-end-march",
+     "date": "2026-12-10"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "power",
+     "node": "coalindia",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Won a big solar + battery project"
+    }
+   ]
+  },
+  {
+   "id": "life-insurers-nov",
+   "type": "sector",
+   "title": "Life insurers' new individual business fell about 5% in November",
+   "fact": "Emkay says new business from individual life policies fell about 5% from a year earlier in November. Private insurers fell 7%, LIC grew 2%. SBI Life and ICICI Prudential Life fell; HDFC Life and Axis Max Life grew a little. Emkay still expects 9–10% growth for the full year.",
+   "short": "A weak month can weigh on insurers whose sales fell.",
+   "long": "Part of the fall is because last year had strong sales after a GST cut, so it may not last.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (10 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-10/forecasters-improve-india-rupee-outlook-to-94-per-dollar-by-end-march",
+     "date": "2026-12-10"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "banks",
+     "node": "sbilife",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Individual new business fell in November (Emkay)"
+    },
+    {
+     "chain": "banks",
+     "node": "icicilife",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Individual new business fell in November (Emkay)"
+    }
+   ]
+  },
+  {
+   "id": "gold-loan-cut",
+   "type": "sector",
+   "title": "Yes Securities trims gold-loan growth forecasts after gold's fall",
+   "fact": "Yes Securities cut its loan growth forecasts for gold-loan lenders for FY27 and FY28 by 1–2 points because gold prices have fallen. It did not cut its ratings and does not expect a repeat of the 2013–2017 trouble.",
+   "short": "Lower gold prices mean smaller loans per gram of gold, so gold lenders may grow slower.",
+   "long": "If gold recovers, the worry goes away.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (10 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-10/forecasters-improve-india-rupee-outlook-to-94-per-dollar-by-end-march",
+     "date": "2026-12-10"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "banks",
+     "node": "muthootfin",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Gold-loan growth forecasts cut after gold's fall"
+    },
+    {
+     "chain": "banks",
+     "node": "manappuram",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Gold-loan growth forecasts cut after gold's fall"
+    }
+   ]
+  },
+  {
+   "id": "fed-hike-dec",
+   "type": "macro",
+   "title": "US Fed raises rates to 4–4.25% and signals two more hikes in 2027",
+   "fact": "The US Federal Reserve raised its rate by 0.25 point, all members agreeing, and signalled about 0.50 point more in 2027. Forecasters now see the rupee at 94 per dollar by end-March, better than 96.50 a month ago.",
+   "short": "Higher US rates can pull some foreign money away from markets like India.",
+   "long": "A steadier rupee and cheaper oil help India, so the effect is mixed.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Fed raises rates",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-09/fed-raises-rates-projects-two-additional-hikes-in-2027",
+     "date": "2026-12-09"
+    },
+    {
+     "name": "Bloomberg — Markets Daily India (10 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-10/forecasters-improve-india-rupee-outlook-to-94-per-dollar-by-end-march",
+     "date": "2026-12-10"
+    }
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {
+  "bloomberg": 2,
+  "screener": 0
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "coalindia-solar",
+    "p": "Coal India won a ₹8,000 crore solar + battery project in Rajasthan."
+   }
+  ],
+  "down": [
+   {
+    "news": "sail-ofs",
+    "p": "The government will sell up to 7% of SAIL at ₹148 a share, below today's price."
+   },
+   {
+    "news": "life-insurers-nov",
+    "p": "Life insurers sold fewer new policies in November; SBI Life and ICICI Prudential Life fell."
+   },
+   {
+    "news": "gold-loan-cut",
+    "p": "Gold's fall may slow gold-loan lenders like Muthoot Finance and Manappuram."
+   }
+  ]
+ }
+}
