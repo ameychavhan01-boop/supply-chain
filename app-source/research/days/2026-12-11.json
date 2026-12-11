@@ -1,0 +1,201 @@
+{
+ "date": "2026-12-11",
+ "updated": "2026-12-11T20:50:00+05:30",
+ "note": "Prices from NSE (Nifty 50 closed 25,921.80, up 0.79%; Nifty Auto up 1.64%, Nifty Bank up 1.07%, Nifty IT down 0.88%). TradingView needs to be signed in again, so world prices are left out tonight. No new Drive files. FII/DII numbers for today were not found, so they are left out. PI Industries (−15.3%) and Patanjali Foods (−15.5%) fell sharply today; the reason was not in today's sources, so it is not added.",
+ "market": {},
+ "next": [
+  {
+   "d": "14 Dec",
+   "t": "India retail inflation (November)"
+  },
+  {
+   "d": "17 Dec",
+   "t": "ECB and Bank of England rate decisions"
+  }
+ ],
+ "nextSrc": {
+  "name": "Bloomberg — central banks' year-end decisions",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-05/fed-bank-of-canada-to-kick-off-year-end-round-of-rate-hikes",
+  "date": "2026-12-05"
+ },
+ "news": [
+  {
+   "id": "oil-slide-dec11",
+   "type": "commodity",
+   "title": "Oil falls about 5% to its lowest since August",
+   "fact": "US crude fell about 5% to around $77.6 a barrel on strong supply and hopes that Israel's new prime minister may change the course of the Iran war. The IEA also cut its global oil supply estimates.",
+   "short": "Cheaper crude lowers costs for Indian fuel retailers like BPCL, HPCL and IOC; it lowers the price ONGC gets for its oil.",
+   "long": "If supply worries return (the IEA sees less supply from war-hit areas), prices could rise again.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — oil market news (11 Dec)",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-10/latest-oil-market-news-and-analysis-for-dec-11",
+     "date": "2026-12-11"
+    },
+    {
+     "name": "Bloomberg — IEA cuts oil supply estimates",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-11/iea-cuts-estimates-for-global-oil-supply-on-mideast-russia-wars",
+     "date": "2026-12-11"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "oil",
+     "node": "bpcl",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Lower crude cost for a fuel retailer"
+    },
+    {
+     "chain": "oil",
+     "node": "hpcl",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Lower crude cost for a fuel retailer"
+    },
+    {
+     "chain": "oil",
+     "node": "ioc",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Lower crude cost for a fuel retailer"
+    },
+    {
+     "chain": "oil",
+     "node": "ongc",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Lower price for the crude it sells"
+    }
+   ]
+  },
+  {
+   "id": "quick-commerce-truce",
+   "type": "sector",
+   "title": "Swiggy and Eternal rise as the quick-commerce fight cools",
+   "fact": "Swiggy and Eternal were heading for their best week in over four months as competition in quick commerce eases. Swiggy plans job cuts and to close Instamart in 10 smaller cities to cut losses; Eternal hit a record high. Swiggy closed up 12.67% today.",
+   "short": "Less price-cutting can help both firms lose less money and earn more.",
+   "long": "Rising food and restaurant costs remain a risk for their food-delivery business.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Swiggy, Eternal shares",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-09/swiggy-eternal-shares-quick-commerce-fight",
+     "date": "2026-12-09"
+    },
+    {
+     "name": "Bloomberg — Markets Daily India (11 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-11/india-mutual-fund-investors-turn-to-gold-amid-november-stock-rally",
+     "date": "2026-12-11"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "consumer",
+     "node": "swiggy",
+     "kind": "direct_up",
+     "size": "medium",
+     "why": "Competition easing; cutting loss-making cities"
+    },
+    {
+     "chain": "consumer",
+     "node": "eternal",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Competition in quick commerce easing"
+    }
+   ]
+  },
+  {
+   "id": "carborundum-sic",
+   "type": "company",
+   "title": "Carborundum Universal teams up with Infineon on a $141 million SiC wafer plant",
+   "fact": "Carborundum Universal is partnering with Germany's Infineon on a silicon carbide (SiC) wafer factory worth about $141 million. Its share closed up 5.19% today.",
+   "short": "A new chip-material business with a big global partner can add growth.",
+   "long": "The plant must be built and run well before it adds profit.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (11 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-11/india-mutual-fund-investors-turn-to-gold-amid-november-stock-rally",
+     "date": "2026-12-11"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "machinery",
+     "node": "carboruniv",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "New SiC wafer plant with Infineon"
+    }
+   ]
+  },
+  {
+   "id": "reliance-kg-settle",
+   "type": "company",
+   "title": "Reliance to pay the government about $1.8 billion to end the KG basin gas dispute",
+   "fact": "Reliance Industries agreed to pay India's government about $1.8 billion to settle a gas dispute over the KG basin that has run for about ten years.",
+   "short": "A one-time cost, but it removes a long-running legal worry.",
+   "long": "No ongoing effect expected once paid.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Reliance KG basin settlement",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-11/reliance-to-pay-india-govt-1-77b-to-settle-kg-basin-case",
+     "date": "2026-12-11"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "mf-flows-nov",
+   "type": "flows",
+   "title": "Stock fund inflows drop; gold ETFs draw the most in 10 months",
+   "fact": "In November investors took a net ₹3,520 crore out of large-cap funds and ₹2,240 crore out of thematic funds as the Nifty rallied over 13%. Gold ETFs pulled in about ₹9,076 crore. The dollar also had its biggest jump since May 2025, which can weigh on the rupee.",
+   "short": "Less fresh money from mutual funds and a stronger dollar can make the market more shaky.",
+   "long": "Bloomberg Intelligence notes many investors used the rally to exit after weak two-year returns, so it may be a one-off.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — India stock fund inflows",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-10/india-stock-fund-inflows-sink-to-multi-year-low-in-november",
+     "date": "2026-12-10"
+    },
+    {
+     "name": "Bloomberg — Markets Daily India (11 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-11/india-mutual-fund-investors-turn-to-gold-amid-november-stock-rally",
+     "date": "2026-12-11"
+    }
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {
+  "bloomberg": 5,
+  "screener": 1
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "oil-slide-dec11",
+    "p": "Oil fell about 5%. Fuel sellers like BPCL, HPCL and IOC pay less for crude."
+   },
+   {
+    "news": "quick-commerce-truce",
+    "p": "Quick-commerce price war is cooling. Swiggy and Eternal may lose less money."
+   },
+   {
+    "news": "carborundum-sic",
+    "p": "Carborundum Universal is building a silicon carbide wafer plant with Infineon."
+   }
+  ],
+  "down": [
+   {
+    "news": "oil-slide-dec11",
+    "p": "Cheaper oil means ONGC gets less for the crude it sells."
+   }
+  ]
+ }
+}

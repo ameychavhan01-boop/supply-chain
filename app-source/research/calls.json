@@ -633,5 +633,99 @@
    }
   ],
   "m1": []
+ },
+ {
+  "date": "2026-12-11",
+  "prDate": "2026-12-11",
+  "nifty": 25921.8,
+  "up": [
+   {
+    "t": "SWIGGY",
+    "px": 217.23
+   },
+   {
+    "t": "BHARATFORG",
+    "px": 1902
+   },
+   {
+    "t": "HDFCBANK",
+    "px": 867.65
+   },
+   {
+    "t": "IOC",
+    "px": 146.87
+   },
+   {
+    "t": "BPCL",
+    "px": 305
+   },
+   {
+    "t": "HINDPETRO",
+    "px": 393.5
+   },
+   {
+    "t": "ETERNAL",
+    "px": 408
+   },
+   {
+    "t": "CARBORUNIV",
+    "px": 1088.9
+   },
+   {
+    "t": "COALINDIA",
+    "px": 389.55
+   },
+   {
+    "t": "SBIN",
+    "px": 1141
+   },
+   {
+    "t": "GODREJPROP",
+    "px": 1850.3
+   }
+  ],
+  "down": [
+   {
+    "t": "LICHSGFIN",
+    "px": 574
+   },
+   {
+    "t": "PNBHOUSING",
+    "px": 1130.5
+   },
+   {
+    "t": "BAJAJHFL",
+    "px": 77
+   },
+   {
+    "t": "ONGC",
+    "px": 219.29
+   },
+   {
+    "t": "SAIL",
+    "px": 156.9
+   },
+   {
+    "t": "DLF",
+    "px": 798.8
+   },
+   {
+    "t": "AADHARHFC",
+    "px": 419.35
+   },
+   {
+    "t": "LODHA",
+    "px": 1205.7
+   },
+   {
+    "t": "BAJFINANCE",
+    "px": 1096
+   },
+   {
+    "t": "ESCORTS",
+    "px": 2574
+   }
+  ],
+  "m1": []
  }
 ]

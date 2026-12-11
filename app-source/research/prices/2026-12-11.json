@@ -1,0 +1,4507 @@
+{
+"date": "2026-12-11",
+"source": "NSE (official bhavcopy)",
+"nifty": 25921.8,
+"rows": [
+{
+"nse": "RELIANCE",
+"close": 1284.7,
+"chg": 0.46,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BHARTIARTL",
+"close": 2024.0,
+"chg": 1.2,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HDFCBANK",
+"close": 867.65,
+"chg": 1.6,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ICICIBANK",
+"close": 1674.0,
+"chg": 0.84,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SBIN",
+"close": 1141.0,
+"chg": 0.93,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TCS",
+"close": 2646.6,
+"chg": -0.88,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BAJFINANCE",
+"close": 1096.0,
+"chg": 2.11,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LT",
+"close": 4163.5,
+"chg": 1.23,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LICI",
+"close": 406.75,
+"chg": 0.36,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KOTAKBANK",
+"close": 520.5,
+"chg": 2.06,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HINDUNILVR",
+"close": 2198.8,
+"chg": -0.95,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "INFY",
+"close": 1204.0,
+"chg": -1.95,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SUNPHARMA",
+"close": 1927.0,
+"chg": 0.47,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ADANIPORTS",
+"close": 1872.6,
+"chg": -0.54,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MARUTI",
+"close": 13750.0,
+"chg": 0.67,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "M&M",
+"close": 3480.0,
+"chg": 2.17,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AXISBANK",
+"close": 1467.5,
+"chg": 3.05,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TITAN",
+"close": 4811.8,
+"chg": -0.04,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ADANIPOWER",
+"close": 188.49,
+"chg": -0.53,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ITC",
+"close": 305.5,
+"chg": 1.46,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ULTRACEMCO",
+"close": 12200.0,
+"chg": -0.12,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HCLTECH",
+"close": 1536.1,
+"chg": -1.31,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ADANIENT",
+"close": 2475.4,
+"chg": -1.48,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ETERNAL",
+"close": 408.0,
+"chg": 0.33,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JSWSTEEL",
+"close": 1307.2,
+"chg": -0.59,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HAL",
+"close": 5484.5,
+"chg": 0.17,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NTPC",
+"close": 318.2,
+"chg": 1.48,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BAJAJFINSV",
+"close": 1865.0,
+"chg": 1.61,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DIVISLAB",
+"close": 12721.0,
+"chg": -0.09,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BAJAJ-AUTO",
+"close": 10450.0,
+"chg": 2.2,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BEL",
+"close": 421.0,
+"chg": 0.41,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ONGC",
+"close": 219.29,
+"chg": -0.95,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NESTLEIND",
+"close": 1287.7,
+"chg": 0.38,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ASIANPAINT",
+"close": 2616.6,
+"chg": 1.71,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "POWERGRID",
+"close": 265.45,
+"chg": 0.59,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "COALINDIA",
+"close": 389.55,
+"chg": 0.95,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SHRIRAMFIN",
+"close": 905.85,
+"chg": 0.65,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ADANIGREEN",
+"close": 1158.0,
+"chg": -2.28,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "EICHERMOT",
+"close": 8301.0,
+"chg": 0.59,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HINDZINC",
+"close": 540.95,
+"chg": -0.01,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DMART",
+"close": 3535.0,
+"chg": -0.08,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TVSMOTOR",
+"close": 4480.0,
+"chg": 3.7,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "INDIGO",
+"close": 5820.0,
+"chg": 2.75,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GRASIM",
+"close": 3156.3,
+"chg": -0.47,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IOC",
+"close": 146.87,
+"chg": 0.69,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TATASTEEL",
+"close": 161.3,
+"chg": -0.53,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HINDALCO",
+"close": 905.45,
+"chg": -0.54,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DLF",
+"close": 798.8,
+"chg": 1.31,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "WIPRO",
+"close": 197.74,
+"chg": -1.14,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TORNTPHARM",
+"close": 4988.0,
+"chg": 0.48,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SBILIFE",
+"close": 1787.0,
+"chg": -0.14,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ADANIENSOL",
+"close": 1324.0,
+"chg": -0.29,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MOTHERSON",
+"close": 169.25,
+"chg": 2.58,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HYUNDAI",
+"close": 1942.0,
+"chg": -0.89,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TECHM",
+"close": 955.5,
+"chg": 0.81,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PNB",
+"close": 150.95,
+"chg": -0.15,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TRENT",
+"close": 3225.0,
+"chg": -0.64,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TMCV",
+"close": 426.4,
+"chg": 2.35,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SOLARINDS",
+"close": 20025.0,
+"chg": -0.4,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PIDILITIND",
+"close": 1638.0,
+"chg": 2.39,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "UNIONBANK",
+"close": 213.34,
+"chg": -0.27,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CHOLAFIN",
+"close": 1782.7,
+"chg": 0.89,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BSE",
+"close": 4085.0,
+"chg": 1.14,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JIOFIN",
+"close": 213.1,
+"chg": 0.21,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TATACAP",
+"close": 338.1,
+"chg": -0.32,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ABB",
+"close": 7343.0,
+"chg": -1.02,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ICICIAMC",
+"close": 2889.4,
+"chg": 1.1,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BHEL",
+"close": 433.75,
+"chg": 1.04,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "VBL",
+"close": 418.0,
+"chg": -0.88,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BOSCHLTD",
+"close": 56900.0,
+"chg": 0.14,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BANKBARODA",
+"close": 300.75,
+"chg": 2.02,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "VAML",
+"close": 371.95,
+"chg": -1.77,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GROWW",
+"close": 236.11,
+"chg": 0.86,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "POWERINDIA",
+"close": 30450.0,
+"chg": -3.49,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "APOLLOHOSP",
+"close": 9360.0,
+"chg": 0.92,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BPCL",
+"close": 305.0,
+"chg": 3.11,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IDEA",
+"close": 11.73,
+"chg": -0.68,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "INDHOTEL",
+"close": 920.25,
+"chg": 1.81,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BAJAJHLDNG",
+"close": 12175.0,
+"chg": 2.89,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LAURUSLABS",
+"close": 2724.0,
+"chg": -0.58,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SIEMENS",
+"close": 3630.7,
+"chg": -1.07,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "INDIANB",
+"close": 928.35,
+"chg": 0.15,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LTM",
+"close": 4435.0,
+"chg": -1.0,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HDFCLIFE",
+"close": 591.85,
+"chg": 1.91,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CGPOWER",
+"close": 785.1,
+"chg": -2.34,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LENSKART",
+"close": 716.15,
+"chg": 0.22,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GAIL",
+"close": 201.72,
+"chg": 0.17,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LODHA",
+"close": 1205.7,
+"chg": 2.71,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CANBK",
+"close": 136.0,
+"chg": 0.15,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LGEINDIA",
+"close": 1757.3,
+"chg": 1.25,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ZYDUSLIFE",
+"close": 1254.9,
+"chg": 0.47,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MARICO",
+"close": 952.8,
+"chg": 1.52,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MEESHO",
+"close": 265.6,
+"chg": 0.32,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BRITANNIA",
+"close": 4959.0,
+"chg": 1.31,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JINDALSTEL",
+"close": 1109.0,
+"chg": -1.19,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DRREDDY",
+"close": 1367.8,
+"chg": -3.47,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HDFCAMC",
+"close": 2682.5,
+"chg": 0.15,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ABCAPITAL",
+"close": 414.0,
+"chg": 1.15,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CIPLA",
+"close": 1496.0,
+"chg": 0.27,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CUMMINSIND",
+"close": 4251.0,
+"chg": 0.55,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TATACONSUM",
+"close": 1146.1,
+"chg": 1.25,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "POLYCAB",
+"close": 7428.0,
+"chg": -0.3,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PAYTM",
+"close": 1705.0,
+"chg": 0.07,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HEROMOTOCO",
+"close": 5502.5,
+"chg": 1.73,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GMRAIRPORT",
+"close": 96.32,
+"chg": -1.14,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MANKIND",
+"close": 2744.4,
+"chg": 0.38,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "UNITDSPR",
+"close": 1422.8,
+"chg": -1.19,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GVT&D",
+"close": 4156.0,
+"chg": -4.04,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PFC",
+"close": 317.05,
+"chg": -0.63,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MAXHEALTH",
+"close": 1081.9,
+"chg": 1.68,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ENRIN",
+"close": 3409.0,
+"chg": -0.15,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IRFC",
+"close": 79.96,
+"chg": 0.52,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TATAPOWER",
+"close": 328.3,
+"chg": 0.78,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PERSISTENT",
+"close": 6361.0,
+"chg": 1.09,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AUROPHARMA",
+"close": 1901.2,
+"chg": 1.92,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NYKAA",
+"close": 376.5,
+"chg": 1.73,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MUTHOOTFIN",
+"close": 2491.0,
+"chg": -2.97,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "INDUSTOWER",
+"close": 375.0,
+"chg": 0.27,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AMBUJACEM",
+"close": 366.15,
+"chg": 0.65,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LLOYDSME",
+"close": 1581.1,
+"chg": -3.03,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TMPV",
+"close": 266.65,
+"chg": 3.35,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "COFORGE",
+"close": 2269.0,
+"chg": 1.52,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GODREJCP",
+"close": 896.55,
+"chg": 0.51,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ASHOKLEY",
+"close": 152.3,
+"chg": 2.32,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JSWENERGY",
+"close": 493.75,
+"chg": 3.23,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "VEDL",
+"close": 233.99,
+"chg": -1.38,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MCX",
+"close": 4106.5,
+"chg": 0.16,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SHREECEM",
+"close": 24130.0,
+"chg": 1.2,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LUPIN",
+"close": 2080.0,
+"chg": -0.85,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "FEDERALBNK",
+"close": 345.9,
+"chg": -1.73,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ICICIGI",
+"close": 1680.0,
+"chg": 0.6,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IDBI",
+"close": 75.63,
+"chg": -0.49,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "OFSS",
+"close": 9444.5,
+"chg": -1.93,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BHARATFORG",
+"close": 1902.0,
+"chg": 0.4,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JSWINFRA",
+"close": 331.85,
+"chg": 0.84,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DIXON",
+"close": 12421.0,
+"chg": -1.03,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HINDPETRO",
+"close": 393.5,
+"chg": 2.26,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PHOENIXLTD",
+"close": 2295.8,
+"chg": 1.58,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BHARTIHEXA",
+"close": 1504.9,
+"chg": -0.35,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ATHERENERG",
+"close": 2022.0,
+"chg": -0.64,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "UNOMINDA",
+"close": 1436.0,
+"chg": 1.7,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RECLTD",
+"close": 288.2,
+"chg": -0.88,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NAUKRI",
+"close": 1275.0,
+"chg": -0.62,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NHPC",
+"close": 77.06,
+"chg": -1.21,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MAHABANK",
+"close": 107.16,
+"chg": 1.63,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "INDUSINDBK",
+"close": 974.75,
+"chg": 0.5,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GLENMARK",
+"close": 3019.6,
+"chg": 0.99,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MOTILALOFS",
+"close": 1295.4,
+"chg": 0.97,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SRF",
+"close": 2680.0,
+"chg": -0.3,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HAVELLS",
+"close": 1100.0,
+"chg": 0.88,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AUBANK",
+"close": 955.1,
+"chg": 0.43,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IDFCFIRSTB",
+"close": 83.83,
+"chg": 0.41,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PRESTIGE",
+"close": 1759.0,
+"chg": -0.06,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MAZDOCK",
+"close": 1918.0,
+"chg": 0.24,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BANKINDIA",
+"close": 179.1,
+"chg": 0.36,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DABUR",
+"close": 401.25,
+"chg": 0.91,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NTPCGREEN",
+"close": 81.2,
+"chg": -0.15,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ASTERDM",
+"close": 793.55,
+"chg": 2.38,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "WAAREEENER",
+"close": 2379.3,
+"chg": -0.2,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "OIL",
+"close": 427.0,
+"chg": -0.47,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LTF",
+"close": 268.2,
+"chg": 1.46,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "OBEROIRLTY",
+"close": 1888.0,
+"chg": 1.13,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ICICILIFE",
+"close": 458.0,
+"chg": 0.7,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KALYANKJIL",
+"close": 689.4,
+"chg": -2.98,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BAJAJHFL",
+"close": 77.0,
+"chg": -1.16,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SAIL",
+"close": 156.9,
+"chg": -1.16,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NAM-INDIA",
+"close": 1015.0,
+"chg": 1.3,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RADICO",
+"close": 4650.4,
+"chg": -0.63,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RBLBANK",
+"close": 416.0,
+"chg": 0.86,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "FORTIS",
+"close": 868.6,
+"chg": -0.96,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ALKEM",
+"close": 5120.0,
+"chg": 0.42,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ATGL",
+"close": 538.1,
+"chg": -0.29,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TORNTPOWER",
+"close": 1184.2,
+"chg": 0.6,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IOB",
+"close": 31.12,
+"chg": -2.35,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JSL",
+"close": 699.8,
+"chg": 1.16,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "APARINDS",
+"close": 14730.0,
+"chg": -3.55,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LINDEINDIA",
+"close": 6402.0,
+"chg": -0.38,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NMDC",
+"close": 66.77,
+"chg": 0.09,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GICRE",
+"close": 336.45,
+"chg": 0.43,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "COROMANDEL",
+"close": 1993.5,
+"chg": -1.72,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BIOCON",
+"close": 406.8,
+"chg": 1.37,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GODREJPROP",
+"close": 1850.3,
+"chg": 1.46,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "WELCORP",
+"close": 2202.6,
+"chg": -4.27,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SCHAEFFLER",
+"close": 3675.1,
+"chg": -0.4,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "YESBANK",
+"close": 18.06,
+"chg": -0.06,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ABBOTINDIA",
+"close": 27345.0,
+"chg": -0.49,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SONACOMS",
+"close": 982.6,
+"chg": 0.87,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MRF",
+"close": 129535.0,
+"chg": 0.9,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NATIONALUM",
+"close": 296.3,
+"chg": -1.59,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SBICARD",
+"close": 561.9,
+"chg": 0.91,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GLAND",
+"close": 3320.5,
+"chg": -1.42,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ANTHEM",
+"close": 1022.0,
+"chg": -0.35,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BERGEPAINT",
+"close": 439.35,
+"chg": -0.35,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "FLUOROCHEM",
+"close": 5667.6,
+"chg": 2.36,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NAVINFLUOR",
+"close": 11406.0,
+"chg": -0.38,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "360ONE",
+"close": 1260.0,
+"chg": -0.32,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "POLICYBZR",
+"close": 1231.7,
+"chg": 0.42,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CPPLUS",
+"close": 4309.3,
+"chg": -2.48,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MFSL",
+"close": 1376.2,
+"chg": -0.43,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TATACOMM",
+"close": 1734.4,
+"chg": -0.25,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PETRONET",
+"close": 345.0,
+"chg": -0.14,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SUZLON",
+"close": 34.0,
+"chg": -1.13,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SWIGGY",
+"close": 217.23,
+"chg": 12.67,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CUPID",
+"close": 465.2,
+"chg": -1.04,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "FACT",
+"close": 778.9,
+"chg": -1.09,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "COLPAL",
+"close": 1726.4,
+"chg": 0.8,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SUNDARMFIN",
+"close": 4241.3,
+"chg": -0.15,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MPHASIS",
+"close": 2401.0,
+"chg": -2.36,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HDBFS",
+"close": 516.45,
+"chg": -1.1,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "UPL",
+"close": 543.4,
+"chg": -1.11,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PIRAMALFIN",
+"close": 1795.6,
+"chg": -1.4,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AIIL",
+"close": 534.8,
+"chg": 0.01,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "APLAPOLLO",
+"close": 1597.1,
+"chg": -0.99,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IPCALAB",
+"close": 1813.8,
+"chg": 0.3,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GLAXO",
+"close": 2884.8,
+"chg": 1.13,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "POONAWALLA",
+"close": 508.1,
+"chg": 1.18,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BALKRISIND",
+"close": 2357.0,
+"chg": 2.1,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LTTS",
+"close": 4449.4,
+"chg": -2.08,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PATANJALI",
+"close": 333.5,
+"chg": -15.47,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "VMM",
+"close": 83.03,
+"chg": -1.39,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AEGISLOG",
+"close": 1398.2,
+"chg": 1.15,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "EMCURE",
+"close": 2173.6,
+"chg": -1.56,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TIINDIA",
+"close": 2142.1,
+"chg": -2.19,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JKCEMENT",
+"close": 5031.5,
+"chg": -0.93,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AJANTPHARM",
+"close": 3306.1,
+"chg": -0.3,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KPRMILL",
+"close": 1241.2,
+"chg": -0.34,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PWL",
+"close": 145.78,
+"chg": -0.24,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NH",
+"close": 2103.4,
+"chg": 0.67,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MEDANTA",
+"close": 1481.6,
+"chg": -0.74,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "VOLTAS",
+"close": 1233.9,
+"chg": 0.34,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SUPREMEIND",
+"close": 3053.0,
+"chg": -0.23,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "M&MFIN",
+"close": 275.55,
+"chg": 1.47,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "EMBASSY",
+"close": 432.05,
+"chg": 1.26,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HINDCOPPER",
+"close": 397.55,
+"chg": -0.39,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ANANDRATHI",
+"close": 2440.0,
+"chg": 0.12,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PTCIL",
+"close": 24950.0,
+"chg": 2.19,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RVNL",
+"close": 187.25,
+"chg": -0.5,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SAILIFE",
+"close": 2014.2,
+"chg": -0.87,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ITCHOTELS",
+"close": 202.66,
+"chg": 0.0,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BDL",
+"close": 1142.8,
+"chg": 0.78,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IREDA",
+"close": 118.03,
+"chg": -2.03,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KARURVYSYA",
+"close": 325.75,
+"chg": -3.09,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PREMIERENE",
+"close": 815.5,
+"chg": -2.54,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BLUESTARCO",
+"close": 1755.0,
+"chg": 0.11,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KEI",
+"close": 3765.0,
+"chg": 0.37,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GODREJIND",
+"close": 1054.4,
+"chg": -1.64,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ENDURANCE",
+"close": 2757.8,
+"chg": 3.48,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BAGMANE",
+"close": 107.81,
+"chg": 0.58,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IRCTC",
+"close": 441.4,
+"chg": 0.47,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SHYAMMETL",
+"close": 1350.3,
+"chg": 0.19,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "WOCKPHARMA",
+"close": 2333.9,
+"chg": -1.79,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DELHIVERY",
+"close": 467.0,
+"chg": 0.59,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LALPATHLAB",
+"close": 1999.5,
+"chg": -0.69,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "EXIDEIND",
+"close": 388.35,
+"chg": -1.03,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PAGEIND",
+"close": 31475.0,
+"chg": -0.16,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KIMS",
+"close": 751.2,
+"chg": 0.0,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LICHSGFIN",
+"close": 574.0,
+"chg": -0.26,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "STARHEALTH",
+"close": 605.7,
+"chg": -1.66,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "UBL",
+"close": 1304.6,
+"chg": 0.19,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ASTRAL",
+"close": 1221.2,
+"chg": -0.63,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CONCOR",
+"close": 404.55,
+"chg": -0.22,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NUVAMA",
+"close": 1760.1,
+"chg": 1.75,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "THERMAX",
+"close": 2673.6,
+"chg": -0.75,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ACUTAAS",
+"close": 4250.0,
+"chg": -0.63,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HUDCO",
+"close": 149.98,
+"chg": 0.33,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AIAENG",
+"close": 3107.2,
+"chg": -1.51,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PPLPHARMA",
+"close": 259.82,
+"chg": 1.23,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NLCINDIA",
+"close": 224.02,
+"chg": -1.2,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AEGISVOPAK",
+"close": 312.2,
+"chg": -0.45,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "UCOBANK",
+"close": 24.37,
+"chg": -0.73,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ANGELONE",
+"close": 387.7,
+"chg": 0.31,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PNBHOUSING",
+"close": 1130.5,
+"chg": 1.08,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MRPL",
+"close": 156.09,
+"chg": -2.45,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CRAFTSMAN",
+"close": 13606.0,
+"chg": 6.81,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "STLTECH",
+"close": 584.9,
+"chg": -4.99,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CENTRALBK",
+"close": 35.6,
+"chg": -0.81,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ASAHIINDIA",
+"close": 1222.1,
+"chg": 1.13,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TATAINVEST",
+"close": 627.9,
+"chg": -1.08,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HEXT",
+"close": 487.65,
+"chg": -1.08,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CRISIL",
+"close": 3874.3,
+"chg": -0.17,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DALBHARAT",
+"close": 1400.0,
+"chg": 0.0,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CDSL",
+"close": 1391.2,
+"chg": -2.98,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ACMESOLAR",
+"close": 402.1,
+"chg": 0.64,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GABRIEL",
+"close": 1460.9,
+"chg": 0.1,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SANSERA",
+"close": 5404.1,
+"chg": 0.76,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SYRMA",
+"close": 1637.5,
+"chg": 0.07,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TATATECH",
+"close": 688.95,
+"chg": -1.4,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "URBANCO",
+"close": 189.83,
+"chg": 1.51,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "COCHINSHIP",
+"close": 1124.5,
+"chg": -1.01,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HSCL",
+"close": 599.9,
+"chg": -0.59,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JUBLFOOD",
+"close": 415.0,
+"chg": 2.46,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BANDHANBNK",
+"close": 157.51,
+"chg": 0.51,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RUBICON",
+"close": 1979.8,
+"chg": -0.37,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MSUMI",
+"close": 41.12,
+"chg": 2.19,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IKS",
+"close": 1569.8,
+"chg": -0.56,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ESCORTS",
+"close": 2574.0,
+"chg": -0.21,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HFCL",
+"close": 182.55,
+"chg": -1.75,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GODFRYPHLP",
+"close": 1740.6,
+"chg": 0.14,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ABSLAMC",
+"close": 895.4,
+"chg": 1.18,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SUNTV",
+"close": 600.0,
+"chg": -2.49,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "APOLLOTYRE",
+"close": 456.8,
+"chg": 4.84,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ITI",
+"close": 254.2,
+"chg": -1.61,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BIRET",
+"close": 314.27,
+"chg": -0.3,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CEMPRO",
+"close": 1250.5,
+"chg": 1.67,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "FORCEMOT",
+"close": 24620.0,
+"chg": 1.67,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NEULANDLAB",
+"close": 21985.0,
+"chg": 2.66,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HONAUT",
+"close": 28895.0,
+"chg": -0.24,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IIFL",
+"close": 539.45,
+"chg": 1.09,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "REDINGTON",
+"close": 310.8,
+"chg": -2.05,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "WELSPUNLIV",
+"close": 283.5,
+"chg": -2.56,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CHOLAHLDNG",
+"close": 1422.0,
+"chg": 2.39,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MANAPPURAM",
+"close": 265.2,
+"chg": -0.11,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KIRLOSENG",
+"close": 1636.7,
+"chg": -3.61,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NIACL",
+"close": 145.87,
+"chg": -0.46,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ZFCVINDIA",
+"close": 2067.6,
+"chg": 0.04,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CUB",
+"close": 205.2,
+"chg": -2.33,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AMBER",
+"close": 6804.5,
+"chg": 0.36,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SCHNEIDER",
+"close": 1114.8,
+"chg": -2.38,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NETWEB",
+"close": 4372.1,
+"chg": -0.39,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PIIND",
+"close": 1348.1,
+"chg": -15.27,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TATAELXSI",
+"close": 3915.0,
+"chg": -2.95,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JYOTICNC",
+"close": 1193.8,
+"chg": 2.45,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DATAPATTNS",
+"close": 4693.0,
+"chg": 2.31,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ACC",
+"close": 1185.9,
+"chg": 0.88,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AFFLE",
+"close": 1558.0,
+"chg": -2.04,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GILLETTE",
+"close": 7383.0,
+"chg": -0.27,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TIMKEN",
+"close": 2988.9,
+"chg": 0.06,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GRSE",
+"close": 2223.0,
+"chg": -1.0,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BELRISE",
+"close": 234.55,
+"chg": -0.32,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GRANULES",
+"close": 826.65,
+"chg": -1.47,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ABDL",
+"close": 819.7,
+"chg": -1.19,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KPIL",
+"close": 1303.4,
+"chg": -1.25,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CGCL",
+"close": 247.25,
+"chg": 3.03,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GESHIP",
+"close": 1582.9,
+"chg": -2.53,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AWL",
+"close": 162.1,
+"chg": -1.18,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SJVN",
+"close": 52.98,
+"chg": -1.65,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SAGILITY",
+"close": 44.67,
+"chg": 0.09,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CHENNPETRO",
+"close": 1174.8,
+"chg": -1.62,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IGL",
+"close": 151.15,
+"chg": -0.56,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HBLENGINE",
+"close": 745.3,
+"chg": -0.39,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AETHER",
+"close": 1925.9,
+"chg": 0.24,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IRB",
+"close": 16.06,
+"chg": -2.55,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NBCC",
+"close": 73.95,
+"chg": -0.07,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "EIHOTEL",
+"close": 363.15,
+"chg": 1.91,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DEEPAKNTR",
+"close": 1606.5,
+"chg": 1.16,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RRKABEL",
+"close": 1639.1,
+"chg": -2.34,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "FSL",
+"close": 295.35,
+"chg": 0.34,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SHRIPISTON",
+"close": 4337.9,
+"chg": 1.64,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TDPOWERSYS",
+"close": 654.45,
+"chg": -0.98,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RAMCOCEM",
+"close": 784.0,
+"chg": 1.73,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "INOXINDIA",
+"close": 2339.0,
+"chg": 1.55,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BRIGADE",
+"close": 593.25,
+"chg": -1.63,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KAYNES",
+"close": 2696.6,
+"chg": -0.86,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KAJARIACER",
+"close": 1124.6,
+"chg": -1.64,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CASTROLIND",
+"close": 193.49,
+"chg": 0.76,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IGIL",
+"close": 474.6,
+"chg": 2.57,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CARBORUNIV",
+"close": 1088.9,
+"chg": 5.19,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PINELABS",
+"close": 165.9,
+"chg": -0.03,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PFOCUS",
+"close": 242.79,
+"chg": 4.94,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ONESOURCE",
+"close": 1411.7,
+"chg": -0.54,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AADHARHFC",
+"close": 419.35,
+"chg": -1.36,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "EMAMILTD",
+"close": 407.8,
+"chg": 0.48,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "COHANCE",
+"close": 573.15,
+"chg": 0.47,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "EMMVEE",
+"close": 260.8,
+"chg": 1.2,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "FINCABLES",
+"close": 1194.3,
+"chg": -0.53,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CAMS",
+"close": 728.2,
+"chg": -0.86,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SYNGENE",
+"close": 443.3,
+"chg": -2.83,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DEEPAKFERT",
+"close": 1459.8,
+"chg": 0.63,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TENNIND",
+"close": 495.7,
+"chg": 1.68,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HONASA",
+"close": 526.35,
+"chg": -3.5,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MTARTECH",
+"close": 7118.5,
+"chg": -0.94,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MINDACORP",
+"close": 723.8,
+"chg": 2.04,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ELGIEQUIP",
+"close": 563.05,
+"chg": -1.63,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JSWCEMENT",
+"close": 124.65,
+"chg": 0.24,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PGEL",
+"close": 550.2,
+"chg": 0.51,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TBOTEK",
+"close": 1519.8,
+"chg": -0.64,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ENGINERSIN",
+"close": 307.1,
+"chg": -1.33,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SUMICHEM",
+"close": 353.9,
+"chg": 1.71,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BEML",
+"close": 2354.0,
+"chg": -2.34,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CESC",
+"close": 124.82,
+"chg": 0.28,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PVRINOX",
+"close": 1646.9,
+"chg": -1.79,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CHOICEIN",
+"close": 769.4,
+"chg": 0.41,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TATACHEM",
+"close": 705.9,
+"chg": -0.18,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "POLYMED",
+"close": 1548.9,
+"chg": 0.23,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AARTIIND",
+"close": 443.5,
+"chg": -1.58,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "VIJAYA",
+"close": 1611.6,
+"chg": 1.9,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "J&KBANK",
+"close": 143.89,
+"chg": 0.26,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KFINTECH",
+"close": 986.9,
+"chg": 0.72,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SARDAEN",
+"close": 445.4,
+"chg": -0.29,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "OLAELEC",
+"close": 33.38,
+"chg": -1.27,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ANANTRAJ",
+"close": 448.4,
+"chg": -1.3,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IFCI",
+"close": 54.73,
+"chg": -0.94,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NATCOPHARM",
+"close": 808.9,
+"chg": -0.44,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CREDITACC",
+"close": 961.4,
+"chg": 0.91,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SAMMAANCAP",
+"close": 128.86,
+"chg": 1.79,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NAVA",
+"close": 542.9,
+"chg": 0.43,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CAPLIPOINT",
+"close": 2076.0,
+"chg": 1.11,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GRAPHITE",
+"close": 816.55,
+"chg": -0.3,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JINDALSAW",
+"close": 235.96,
+"chg": 2.35,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ZENTEC",
+"close": 1993.9,
+"chg": -2.27,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "VTL",
+"close": 526.2,
+"chg": -2.08,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BBOX",
+"close": 1076.1,
+"chg": -4.44,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ANURAS",
+"close": 1425.4,
+"chg": 0.93,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GMDCLTD",
+"close": 437.05,
+"chg": -0.94,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ATUL",
+"close": 5054.0,
+"chg": 0.62,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ZYDUSWELL",
+"close": 430.05,
+"chg": -2.52,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CHAMBLFERT",
+"close": 348.3,
+"chg": -1.72,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AZAD",
+"close": 2707.0,
+"chg": -0.48,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DEVYANI",
+"close": 128.29,
+"chg": 2.7,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LTFOODS",
+"close": 416.3,
+"chg": -0.06,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CLEANMAX",
+"close": 1270.9,
+"chg": -0.21,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GPIL",
+"close": 213.13,
+"chg": 0.15,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PARADEEP",
+"close": 137.91,
+"chg": -0.68,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TRITURBINE",
+"close": 460.05,
+"chg": -0.71,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KPITTECH",
+"close": 558.5,
+"chg": -3.09,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ECLERX",
+"close": 1561.6,
+"chg": -0.72,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ACE",
+"close": 1329.2,
+"chg": -0.65,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PRIVISCL",
+"close": 3876.9,
+"chg": 0.0,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CEATLTD",
+"close": 3715.5,
+"chg": 4.07,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CROMPTON",
+"close": 202.72,
+"chg": 4.97,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "FRACTAL",
+"close": 851.4,
+"chg": -0.28,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ABREL",
+"close": 1222.1,
+"chg": 0.34,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BHARATCOAL",
+"close": 29.88,
+"chg": -0.57,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CIEINDIA",
+"close": 392.5,
+"chg": 0.27,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RKFORGE",
+"close": 839.35,
+"chg": 1.69,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "USHAMART",
+"close": 439.0,
+"chg": -0.89,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SOBHA",
+"close": 1300.5,
+"chg": 0.49,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ARE&M",
+"close": 716.2,
+"chg": 0.34,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CMPDI",
+"close": 194.67,
+"chg": -2.09,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "VEDPOWER",
+"close": 34.2,
+"chg": -0.38,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GALLANTT",
+"close": 559.85,
+"chg": 0.14,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BALRAMCHIN",
+"close": 691.55,
+"chg": -0.84,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "DOMS",
+"close": 2319.5,
+"chg": 3.2,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CYIENT",
+"close": 1438.4,
+"chg": 2.04,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RAINBOW",
+"close": 1310.3,
+"chg": -1.66,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NUVOCO",
+"close": 362.65,
+"chg": 2.39,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CARTRADE",
+"close": 2566.4,
+"chg": -2.14,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "FIVESTAR",
+"close": 355.85,
+"chg": -3.54,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CCL",
+"close": 978.85,
+"chg": -1.43,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KIRLOSBROS",
+"close": 1601.2,
+"chg": 1.06,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SIGNATURE",
+"close": 873.8,
+"chg": -2.4,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ZENSARTECH",
+"close": 587.75,
+"chg": -0.89,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SCI",
+"close": 244.88,
+"chg": -1.62,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CANHLIFE",
+"close": 126.12,
+"chg": -1.58,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TRIDENT",
+"close": 26.71,
+"chg": -4.27,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "THANGAMAYL",
+"close": 3654.7,
+"chg": -0.05,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TEGA",
+"close": 1587.7,
+"chg": -1.03,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "EIDPARRY",
+"close": 653.0,
+"chg": 0.52,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CONCORDBIO",
+"close": 594.9,
+"chg": 1.92,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JBMA",
+"close": 466.4,
+"chg": -0.02,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NSLNISP",
+"close": 36.65,
+"chg": 0.11,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "VOGL",
+"close": 28.93,
+"chg": -0.34,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KSB",
+"close": 636.25,
+"chg": -1.96,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "GRAVITA",
+"close": 1494.5,
+"chg": 0.34,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MGL",
+"close": 1079.1,
+"chg": 1.32,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "UTIAMC",
+"close": 837.55,
+"chg": -0.79,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HOMEFIRST",
+"close": 929.25,
+"chg": 1.32,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JKTYRE",
+"close": 386.55,
+"chg": 2.36,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CANFINHOME",
+"close": 764.2,
+"chg": -0.05,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TECHNOE",
+"close": 943.4,
+"chg": 1.87,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JMFINANCIL",
+"close": 109.79,
+"chg": 1.49,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "PCBL",
+"close": 269.5,
+"chg": -0.74,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "WHIRLPOOL",
+"close": 816.9,
+"chg": 0.18,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IRCON",
+"close": 107.28,
+"chg": -0.69,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "LEMONTREE",
+"close": 124.12,
+"chg": 0.44,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "INDIACEM",
+"close": 283.6,
+"chg": -0.84,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ELECON",
+"close": 437.85,
+"chg": -0.5,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "IEX",
+"close": 110.6,
+"chg": -1.85,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TITAGARH",
+"close": 723.4,
+"chg": -0.23,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JAINREC",
+"close": 283.55,
+"chg": 0.64,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "APTUS",
+"close": 169.85,
+"chg": -0.69,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AVANTIFEED",
+"close": 718.95,
+"chg": -1.01,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "INDIAMART",
+"close": 1513.6,
+"chg": -0.15,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "INOXWIND",
+"close": 50.41,
+"chg": -0.49,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "VISL",
+"close": 23.21,
+"chg": -1.11,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BLS",
+"close": 236.97,
+"chg": 1.08,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JPPOWER",
+"close": 12.52,
+"chg": -2.42,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RITES",
+"close": 179.99,
+"chg": -1.45,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JUBLINGREA",
+"close": 579.65,
+"chg": -2.67,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "FIRSTCRY",
+"close": 160.93,
+"chg": -0.41,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TARIL",
+"close": 289.9,
+"chg": -0.94,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AAVAS",
+"close": 1106.1,
+"chg": -1.3,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "HEGAM",
+"close": 362.25,
+"chg": -1.7,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BSOFT",
+"close": 289.55,
+"chg": -1.85,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "OLECTRA",
+"close": 1009.45,
+"chg": 0.84,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "INTELLECT",
+"close": 551.1,
+"chg": -2.41,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "NCC",
+"close": 120.53,
+"chg": -1.85,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "AFCONS",
+"close": 216.16,
+"chg": -0.72,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "BATAINDIA",
+"close": 606.6,
+"chg": 1.28,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "JWL",
+"close": 202.64,
+"chg": -1.16,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RAILTEL",
+"close": 242.97,
+"chg": 0.01,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "KEC",
+"close": 311.55,
+"chg": -2.11,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "MMTC",
+"close": 52.03,
+"chg": -2.42,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "CLEAN",
+"close": 661.1,
+"chg": -0.93,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RHIM",
+"close": 347.8,
+"chg": 0.45,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "SWANCORP",
+"close": 269.01,
+"chg": 3.25,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TEJASNET",
+"close": 407.65,
+"chg": -0.49,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "RPOWER",
+"close": 16.46,
+"chg": -0.9,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "ZEEL",
+"close": 67.62,
+"chg": -0.07,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+},
+{
+"nse": "TTML",
+"close": 32.18,
+"chg": -0.06,
+"p1m": null,
+"p3m": null,
+"p6m": null,
+"vs200": null
+}
+]
+}
