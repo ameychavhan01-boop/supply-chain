@@ -1399,7 +1399,7 @@ mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;b
 .mwQA{margin-bottom:20px;border-radius:20px;transition:box-shadow .4s,background .4s}
 .mwQA.flash{background:color-mix(in srgb,var(--accent) 10%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 50%,transparent)}
 .mwQ{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;max-width:86%}
-.mwQ p{margin:0;padding:10px 15px;border-radius:4px 18px 18px 18px;background:var(--panel2);font-weight:600;font-size:calc(var(--fs) * .86);line-height:1.45}
+.mwQ p{margin:0;padding:10px 15px;border-radius:4px 18px 18px 18px;background:rgba(185,241,47,.08);border:1px solid rgba(185,241,47,.18);font-weight:600;font-size:calc(var(--fs) * .86);line-height:1.45}
 .mwA{display:flex;gap:10px;align-items:flex-start;justify-content:flex-end;position:relative}
 .mwA>.mwAv{order:2}
 .mwAB{position:relative;max-width:92%;padding:14px 44px 6px 18px;border-radius:18px 4px 18px 18px;background:var(--panel);border:1px solid var(--line)}

@@ -45,7 +45,7 @@ os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
 for f in os.listdir(os.path.join(OUT, "data")):
     if f.endswith(".bin") and f not in BINS: os.remove(os.path.join(OUT, "data", f))
 for f in BINS: shutil.copyfile(os.path.join(DS, f), os.path.join(OUT, "data", f))
-sw = """const C='supply-chain-v96';
+sw = """const C='supply-chain-v97';
 const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-512.png','./chip3d.js','./oil3d.js','./power3d.js','./film2.js','./oswald-500.woff2','./oswald-600.woff2'""" + "".join(",'./data/" + f + "'" for f in BINS if not f.endswith("-full.bin")) + """];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
