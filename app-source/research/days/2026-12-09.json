@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-09",
+  "updated": "2026-12-09T20:40:00+05:30",
+  "note": "Prices from NSE (Nifty 50 closed 25,963.35, up 0.11%; Nifty IT up 1.41%). TradingView needs to be signed in again, so world prices are left out tonight. No new Drive files. No new Screener email today. FII/DII numbers for today were not found, so they are left out.",
+  "market": {},
+  "next": [{"d": "14 Dec", "t": "India retail inflation (November)"}, {"d": "17 Dec", "t": "ECB and Bank of England rate decisions"}],
+  "nextSrc": {"name": "Bloomberg — central banks' year-end decisions", "url": "https://www.bloomberg.com/news/articles/2026-12-05/fed-bank-of-canada-to-kick-off-year-end-round-of-rate-hikes", "date": "2026-12-05"},
+  "news": [
+    {
+      "id": "gqg-adanipower-exit",
+      "type": "flows",
+      "title": "GQG sells most of its Adani Power stake for about $1.1 billion",
+      "fact": "GQG Partners, one of the Adani Group's biggest foreign backers, sold most of its Adani Power shares in deals worth about $1.1 billion. Adani Power is up about 31% this year.",
+      "short": "A big long-term holder leaving can weigh on a share for a while, as the market absorbs the sold shares.",
+      "long": "Other investors are still buying into power demand, so the effect may fade.",
+      "conf": "medium",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-08/gqg-dumps-most-of-its-adani-power-shares-in-1-35-billion-india-sale", "date": "2026-12-08"}],
+      "impacts": [
+        {"chain": "power", "node": "adanipower", "kind": "direct_down", "size": "small", "why": "A major foreign investor sold most of its stake"}
+      ]
+    },
+    {
+      "id": "capex-pickup",
+      "type": "economy",
+      "title": "Private investment in India is picking up",
+      "fact": "Siemens India's orders rose about 38% in July–September. Investment (gross fixed capital formation) grew in double digits for a third straight quarter, reaching 36.1% of GDP. S&P Global found capex at 194 big Indian companies rose 40% in the last three years versus the three before.",
+      "short": "More factory and grid spending may bring more orders to equipment makers.",
+      "long": "If the spending spreads to more sectors, order books may stay strong into 2027.",
+      "conf": "medium",
+      "sources": [
+        {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-08/siemens-india-investment-cycle-capex-spending", "date": "2026-12-08"},
+        {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-09/india-companies-cash-invest-sp-global-ratings", "date": "2026-12-09"}
+      ],
+      "impacts": [
+        {"chain": "power", "node": "siemens", "kind": "direct_up", "size": "small", "why": "Orders up about 38%; gains from factory and grid spending"},
+        {"chain": "power", "node": "abb", "kind": "direct_up", "size": "small", "why": "Sells automation and electrical gear that new factories need"}
+      ]
+    },
+    {
+      "id": "india-us-trade-deal",
+      "type": "policy",
+      "title": "India and US aim to finish trade talks within days",
+      "fact": "India and the US are trying to wrap up their trade negotiations in the next few days, a diplomat said.",
+      "short": "A deal may cut US tariffs on Indian goods, helping exporters such as textile makers.",
+      "long": "Lower tariffs may let Indian textile firms win back US orders lost to Chinese suppliers.",
+      "conf": "low",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-08/india-us-seek-to-wrap-up-trade-talks-in-days-diplomat-says", "date": "2026-12-08"}],
+      "impacts": [
+        {"chain": "textile", "node": "kprmill", "kind": "direct_up", "size": "small", "why": "Exports garments; lower US tariffs may help orders"},
+        {"chain": "textile", "node": "welspunliv", "kind": "direct_up", "size": "small", "why": "Big home-textile exporter to US retailers"}
+      ]
+    },
+    {
+      "id": "qip-rush",
+      "type": "flows",
+      "title": "Indian companies raise over ₹1 lakh crore via QIPs this year",
+      "fact": "51 companies have raised more than ₹1 lakh crore through share sales to institutions (QIPs) in 2026, above ₹72,600 crore in 2025. Cholamandalam may raise up to ₹5,000 crore next week.",
+      "short": "Many new shares coming to market may soak up some investor money.",
+      "long": "Companies raising money now may spend it on growth, but existing holders get diluted.",
+      "conf": "low",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-08/cholamandalam-is-said-to-plan-540-million-share-sale-next-week", "date": "2026-12-08"}],
+      "impacts": []
+    },
+    {
+      "id": "iran-fuel-blockade",
+      "type": "conflict",
+      "title": "Iran shuts down for a 'holiday' to save fuel under US blockade",
+      "fact": "Iran declared a national holiday to conserve fuel as a US blockade squeezes supplies. US Treasury Secretary Bessent warned of a strong response if Tehran hits back.",
+      "short": "More tension in the Gulf may keep oil prices and shipping costs high.",
+      "long": "If Iran retaliates near the Strait of Hormuz, oil supply to India may be at risk.",
+      "conf": "low",
+      "sources": [{"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-08/iran-declares-national-holiday-to-save-fuel-under-us-blockade", "date": "2026-12-08"}],
+      "impacts": []
+    }
+  ],
+  "mail": {"bloomberg": 3, "screener": 0},
+  "sum": {
+    "up": [
+      {"news": "capex-pickup", "p": "Private investment is picking up; Siemens India's orders rose about 38%. Equipment makers like Siemens and ABB may get more orders."},
+      {"news": "india-us-trade-deal", "p": "India and the US may finish trade talks within days. Textile exporters like KPR Mill and Welspun Living may gain."}
+    ],
+    "down": [
+      {"news": "gqg-adanipower-exit", "p": "GQG sold most of its Adani Power stake for about $1.1 billion."}
+    ]
+  }
+}

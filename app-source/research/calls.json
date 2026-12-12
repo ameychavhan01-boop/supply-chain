@@ -453,5 +453,279 @@
    }
   ],
   "m1": []
+ },
+ {
+  "date": "2026-12-09",
+  "prDate": "2026-12-09",
+  "nifty": 25963.35,
+  "up": [
+   {
+    "t": "HDFCBANK",
+    "px": 866.5
+   },
+   {
+    "t": "BHARATFORG",
+    "px": 1888.5
+   },
+   {
+    "t": "SBIN",
+    "px": 1132.5
+   },
+   {
+    "t": "APLAPOLLO",
+    "px": 1615.2
+   },
+   {
+    "t": "TATASTEEL",
+    "px": 163.75
+   },
+   {
+    "t": "ABB",
+    "px": 7291
+   },
+   {
+    "t": "SIEMENS",
+    "px": 3680
+   },
+   {
+    "t": "KPRMILL",
+    "px": 1233.6
+   },
+   {
+    "t": "WELSPUNLIV",
+    "px": 291.9
+   },
+   {
+    "t": "ANGELONE",
+    "px": 389
+   }
+  ],
+  "down": [
+   {
+    "t": "LICHSGFIN",
+    "px": 590.3
+   },
+   {
+    "t": "PNBHOUSING",
+    "px": 1140
+   },
+   {
+    "t": "BAJAJHFL",
+    "px": 78.01
+   },
+   {
+    "t": "DLF",
+    "px": 788
+   },
+   {
+    "t": "AADHARHFC",
+    "px": 419.55
+   },
+   {
+    "t": "LODHA",
+    "px": 1187.5
+   },
+   {
+    "t": "BAJFINANCE",
+    "px": 1090.9
+   },
+   {
+    "t": "ADANIPOWER",
+    "px": 185.7
+   },
+   {
+    "t": "ESCORTS",
+    "px": 2563.8
+   },
+   {
+    "t": "M&M",
+    "px": 3366
+   }
+  ],
+  "m1": []
+ },
+ {
+  "date": "2026-12-10",
+  "prDate": "2026-12-10",
+  "nifty": 25719.45,
+  "up": [
+   {
+    "t": "HDFCBANK",
+    "px": 854
+   },
+   {
+    "t": "BHARATFORG",
+    "px": 1894.5
+   },
+   {
+    "t": "SBIN",
+    "px": 1130.5
+   },
+   {
+    "t": "APLAPOLLO",
+    "px": 1613
+   },
+   {
+    "t": "TATASTEEL",
+    "px": 162.16
+   },
+   {
+    "t": "COALINDIA",
+    "px": 385.9
+   },
+   {
+    "t": "ABB",
+    "px": 7419
+   },
+   {
+    "t": "SIEMENS",
+    "px": 3670
+   },
+   {
+    "t": "KPRMILL",
+    "px": 1245.4
+   },
+   {
+    "t": "WELSPUNLIV",
+    "px": 290.95
+   }
+  ],
+  "down": [
+   {
+    "t": "LICHSGFIN",
+    "px": 575.5
+   },
+   {
+    "t": "PNBHOUSING",
+    "px": 1118.4
+   },
+   {
+    "t": "BAJAJHFL",
+    "px": 77.9
+   },
+   {
+    "t": "DLF",
+    "px": 788.5
+   },
+   {
+    "t": "AADHARHFC",
+    "px": 425.15
+   },
+   {
+    "t": "LODHA",
+    "px": 1173.9
+   },
+   {
+    "t": "SAIL",
+    "px": 158.74
+   },
+   {
+    "t": "BAJFINANCE",
+    "px": 1073.4
+   },
+   {
+    "t": "ADANIPOWER",
+    "px": 189.5
+   },
+   {
+    "t": "ESCORTS",
+    "px": 2579.3
+   }
+  ],
+  "m1": []
+ },
+ {
+  "date": "2026-12-11",
+  "prDate": "2026-12-11",
+  "nifty": 25921.8,
+  "up": [
+   {
+    "t": "SWIGGY",
+    "px": 217.23
+   },
+   {
+    "t": "BHARATFORG",
+    "px": 1902
+   },
+   {
+    "t": "HDFCBANK",
+    "px": 867.65
+   },
+   {
+    "t": "IOC",
+    "px": 146.87
+   },
+   {
+    "t": "BPCL",
+    "px": 305
+   },
+   {
+    "t": "HINDPETRO",
+    "px": 393.5
+   },
+   {
+    "t": "ETERNAL",
+    "px": 408
+   },
+   {
+    "t": "CARBORUNIV",
+    "px": 1088.9
+   },
+   {
+    "t": "COALINDIA",
+    "px": 389.55
+   },
+   {
+    "t": "SBIN",
+    "px": 1141
+   },
+   {
+    "t": "GODREJPROP",
+    "px": 1850.3
+   }
+  ],
+  "down": [
+   {
+    "t": "LICHSGFIN",
+    "px": 574
+   },
+   {
+    "t": "PNBHOUSING",
+    "px": 1130.5
+   },
+   {
+    "t": "BAJAJHFL",
+    "px": 77
+   },
+   {
+    "t": "ONGC",
+    "px": 219.29
+   },
+   {
+    "t": "SAIL",
+    "px": 156.9
+   },
+   {
+    "t": "DLF",
+    "px": 798.8
+   },
+   {
+    "t": "AADHARHFC",
+    "px": 419.35
+   },
+   {
+    "t": "LODHA",
+    "px": 1205.7
+   },
+   {
+    "t": "BAJFINANCE",
+    "px": 1096
+   },
+   {
+    "t": "ESCORTS",
+    "px": 2574
+   }
+  ],
+  "m1": []
  }
 ]
