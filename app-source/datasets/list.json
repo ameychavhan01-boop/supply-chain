@@ -302,6 +302,15 @@
   "count": 24
  },
  {
+  "id": "book-hedge-fund-market-wizards",
+  "kind": "book",
+  "order": 99,
+  "title": "Hedge Fund Market Wizards",
+  "date": "15 Dec 2026",
+  "file": "data/book-hedge-fund-market-wizards.bin",
+  "count": 15
+ },
+ {
   "id": "deep-2026-12",
   "kind": "deep",
   "order": 99,

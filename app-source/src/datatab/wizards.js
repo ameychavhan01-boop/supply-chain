@@ -5,9 +5,14 @@
    State in ST.learn.mw = {fs, think, last:{c,q}, pos:{c:q}, hl:[{c,q,p}]}.
    Book 2 (Amey, 14 Dec 2026): "The New Market Wizards" (locked file book-new-market-wizards, scripts/data/mkbook_nmw.py,
    chapter ids start with "n-") is merged into the SAME screen: Traders show two groups (one per book), search and
-   highlights cover both. Interviews may have "after" (Schwager's closing comments) and footnotes (fn). */
+   highlights cover both. Interviews may have "after" (Schwager's closing comments) and footnotes (fn).
+   Book 3 (Amey, 15 Dec 2026): "Hedge Fund Market Wizards" (book-hedge-fund-market-wizards, scripts/data/mkbook_hfmw.py,
+   ids "h-"; answer paragraphs may be note = the author's italic explanation, nar = the author's narration; text may hold
+   ^{63} / _{W} = raised / lowered characters). BOOK PICKER: the pill above the tabs opens a list "All books" + each book;
+   the choice (ST.learn.mw.book, "" = all) filters Traders, Ask, Highlights, Book notes, the hero numbers and "Next". */
 var MW = (function () {
-  var B = null, IDS = ["book-market-wizards", "book-new-market-wizards"];
+  var B = null, IDS = ["book-market-wizards", "book-new-market-wizards", "book-hedge-fund-market-wizards"];
+  var YEAR = { "Market Wizards": 1989, "The New Market Wizards": 1992, "Hedge Fund Market Wizards": 2012 };
   ST.learn = ST.learn || {}; ST.learn.mw = ST.learn.mw || { fs: 18, think: false, pos: {}, hl: [] };
   var S = ST.learn.mw, tab = "traders";
   function body() { return $("#learnBody"); }
@@ -19,7 +24,7 @@ var MW = (function () {
   function load() {
     if (B) return Promise.resolve(B); var M = metas(); if (!M.length) return Promise.resolve(null);
     return Promise.all(M.map(one)).then(function (bs) { // both books on one screen
-      var b0 = bs[0]; B = { title: b0.title, sub: b0.sub, author: b0.author, books: bs.map(function (b) { return b.title; }), parts: [], front: [], back: [] };
+      var b0 = bs[0]; B = { title: b0.title, sub: b0.sub, author: b0.author, books: bs.map(function (b) { return b.title; }), meta: bs.map(function (b) { return { title: b.title, sub: b.sub, year: YEAR[b.title] }; }), parts: [], front: [], back: [] };
       bs.forEach(function (b, k) {
         function tag(c) { c.bk = b.title; return c; }
         b.parts.forEach(function (p) { p.ch.forEach(tag); B.parts.push(Object.assign({}, p, { bk: b.title, first: p === b.parts[0] })); });
@@ -28,9 +33,15 @@ var MW = (function () {
       return B;
     });
   }
-  function all() { return B.front.concat([].concat.apply([], B.parts.map(function (p) { return p.ch; }))).concat(B.back); }
-  function byId(id) { return all().filter(function (c) { return c.id === id; })[0]; }
-  function ivs() { return [].concat.apply([], B.parts.map(function (p) { return p.ch.filter(function (c) { return c.kind === "iv"; }); })); }
+  function sel() { return S.book && B.books.indexOf(S.book) >= 0 ? S.book : ""; }          // "" = all books
+  function inSel(c) { return !sel() || c.bk === sel(); }
+  function parts() { return B.parts.filter(function (p) { return !sel() || p.bk === sel(); }); }
+  function everything() { return B.front.concat([].concat.apply([], B.parts.map(function (p) { return p.ch; }))).concat(B.back); }
+  function all() { return everything().filter(inSel).sort(function (a, b) { return B.books.indexOf(a.bk) - B.books.indexOf(b.bk); }); }
+  function byId(id) { return everything().filter(function (c) { return c.id === id; })[0]; }
+  function ivs() { return [].concat.apply([], parts().map(function (p) { return p.ch.filter(function (c) { return c.kind === "iv"; }); })); }
+  function fmt(t) { return esc(t).replace(/\^\{([^}]{1,8})\}/g, "<sup>$1</sup>").replace(/_\{([^}]{1,8})\}/g, "<sub>$1</sub>"); }   // 10^{63}, P_{W}
+  function cls(a) { return [a.li ? "li" : "", a.fn ? "fn" : "", a.note ? "note" : "", a.nar ? "nar" : ""].join(" ").trim(); }
   function mono(n) { var w = n.replace(/^Dr\.\s*/, "").replace(/,?\s*Jr\.?$/, "").split(/\s+/); return (w[0][0] + w[w.length - 1][0]).toUpperCase(); }
   function sur(n) { var w = n.replace(/,?\s*Jr\.?$/, "").split(/\s+/); return w[w.length - 1]; }
   function mins(w) { return Math.max(1, Math.round(w / 230)) + " min"; }
@@ -45,12 +56,23 @@ var MW = (function () {
   function home() {
     var I = ivs(), nq = I.reduce(function (s, c) { return s + c.qa.length; }, 0);
     var h = '<div class="scroll lnScroll mwWrap" id="mwHome"><button class="btn" id="mwBk">' + icon("back") + "Learn</button>" +
-      '<header class="mwHero"><div class="mwHK">' + esc(B.author) + '</div><h1>' + esc(B.title) + "</h1><p>" + esc(B.books.length > 1 ? B.books.join(" · ") : B.sub) + '</p><div class="mwStats"><span><b>' + I.length + "</b>traders</span><span><b>" + nq.toLocaleString("en-IN") + "</b>questions</span><span><b>" + B.books.length + "</b>" + (B.books.length > 1 ? "books" : "book") + "</span><span><b>" + S.hl.length + "</b>highlights</span></div></header>";
-    var lc = S.last && byId(S.last.c);
+      '<header class="mwHero"><div class="mwHK">' + esc(B.author) + "</div><h1>" + esc(sel() || B.title) + "</h1><p>" + esc(sel() ? (B.meta.filter(function (m) { return m.title === sel(); })[0].sub + " · " + YEAR[sel()]) : B.books.length > 1 ? B.books.length + " books in one place" : B.sub) + '</p><div class="mwStats"><span><b>' + I.length + "</b>traders</span><span><b>" + nq.toLocaleString("en-IN") + "</b>questions</span><span><b>" + (sel() ? parts().length + "</b>parts" : B.books.length + "</b>" + (B.books.length > 1 ? "books" : "book")) + "</span><span><b>" + S.hl.filter(function (x) { var c = byId(x.c); return c && inSel(c); }).length + "</b>highlights</span></div></header>" +
+      (B.books.length > 1 ? '<div class="mwPick"><button class="mwPickB" id="mwPickB" aria-expanded="false">' + icon("list") + "<span><small>Showing</small><b>" + esc(sel() || "All books") + '</b></span><i class="mwChev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></button><div class="mwPickL" id="mwPickL" role="listbox">' +
+        [{ title: "", label: "All books", line: B.books.length + " books · " + everything().filter(function (c) { return c.kind === "iv"; }).length + " traders" }].concat(B.meta.map(function (m) {
+          var I2 = B.parts.filter(function (p) { return p.bk === m.title; }).reduce(function (a, p) { return a.concat(p.ch.filter(function (c) { return c.kind === "iv"; })); }, []);
+          return { title: m.title, label: m.title, line: (m.year ? m.year + " · " : "") + I2.length + " traders · " + I2.reduce(function (a, c) { return a + c.qa.length; }, 0).toLocaleString("en-IN") + " questions" }; }))
+        .map(function (o, k) { return '<button class="mwPickI' + (o.title === sel() ? " on" : "") + '" data-book="' + esc(o.title) + '" role="option" aria-selected="' + (o.title === sel()) + '"><span class="mwPickN">' + (k ? k : icon("star")) + "</span><span><b>" + esc(o.label) + "</b><small>" + esc(o.line) + "</small></span>" + (o.title === sel() ? icon("check") : "") + "</button>"; }).join("") + "</div></div>" : "");
+    var lc = S.last && byId(S.last.c); if (lc && !inSel(lc)) lc = null;
     if (lc) h += '<button class="ltCont" id="mwCont"><span class="ltContK">Continue the conversation</span><b>' + esc(nm(lc)) + "</b><small>" + (lc.kind === "iv" ? "Question " + (Math.min(S.last.q || 0, lc.qa.length - 1) + 1) + " of " + lc.qa.length : "Reading") + "</small>" + icon("back") + "</button>";
     h += '<div class="mwTabs">' + [["traders", "Traders"], ["ask", "Ask the wizards"], ["hl", "My highlights"], ["notes", "Book notes"]].map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + "</button>"; }).join("") + '</div><div id="mwPane"></div></div>';
     body().innerHTML = h;
     $("#mwBk").onclick = function () { tapSound(); if (typeof BK !== "undefined") BK.render(); else LN.home(); };
+    var pb = $("#mwPickB"), pl = $("#mwPickL");
+    if (pb) {
+      pb.onclick = function (e) { e.stopPropagation(); tapSound(); var on = !pl.classList.contains("open"); pl.classList.toggle("open", on); pb.setAttribute("aria-expanded", on); };
+      $$("[data-book]", pl).forEach(function (b) { b.onclick = function () { tapSound(); S.book = b.dataset.book; save(); home(); }; });
+      document.addEventListener("click", function cl(e) { if (!document.body.contains(pl)) { document.removeEventListener("click", cl); return; } if (!pl.contains(e.target) && e.target !== pb) { pl.classList.remove("open"); pb.setAttribute("aria-expanded", "false"); } });
+    }
     if (lc) $("#mwCont").onclick = function () { tapSound(); open(lc.id, S.last.q); };
     $$("[data-tab]", body()).forEach(function (b) { b.onclick = function () { tapSound(); tab = b.dataset.tab; $$("[data-tab]", body()).forEach(function (x) { x.classList.toggle("on", x === b); }); pane(); }; });
     pane();
@@ -58,13 +80,13 @@ var MW = (function () {
   function pane() {
     var p = $("#mwPane"), h = "";
     if (tab === "traders") {
-      h = B.parts.map(function (pt) {
-        return (pt.first && B.books.length > 1 ? '<div class="mwBkH"><span>' + esc(pt.bk) + "</span></div>" : "") + '<section class="mwPart"><div class="mwPN"><span>Part ' + pt.n + "</span><h2>" + esc(pt.title) + '</h2></div><div class="mwGrid">' + pt.ch.map(card).join("") + "</div></section>"; }).join("");
+      h = parts().map(function (pt) {
+        return (pt.first && B.books.length > 1 && !sel() ? '<div class="mwBkH"><span>' + esc(pt.bk) + "</span></div>" : "") + '<section class="mwPart"><div class="mwPN"><span>Part ' + pt.n + "</span><h2>" + esc(pt.title) + '</h2></div><div class="mwGrid">' + pt.ch.map(card).join("") + "</div></section>"; }).join("");
     } else if (tab === "notes") {
       var lastBk = null;
-      h = '<div class="mwNotes">' + B.front.concat(B.back).sort(function (a, b) { return B.books.indexOf(a.bk) - B.books.indexOf(b.bk); }).map(function (c) { var hd = B.books.length > 1 && c.bk !== lastBk ? '<div class="mwBkH sm"><span>' + esc(c.bk) + "</span></div>" : ""; lastBk = c.bk; return hd + '<button class="ltRow" data-open="' + c.id + '"><span class="ltT"><b>' + esc(nm(c)) + "</b><small>" + mins(c.words) + " read</small></span>" + icon("back") + "</button>"; }).join("") + "</div>";
+      h = '<div class="mwNotes">' + B.front.concat(B.back).filter(inSel).sort(function (a, b) { return B.books.indexOf(a.bk) - B.books.indexOf(b.bk); }).map(function (c) { var hd = B.books.length > 1 && !sel() && c.bk !== lastBk ? '<div class="mwBkH sm"><span>' + esc(c.bk) + "</span></div>" : ""; lastBk = c.bk; return hd + '<button class="ltRow" data-open="' + c.id + '"><span class="ltT"><b>' + esc(nm(c)) + "</b><small>" + mins(c.words) + " read</small></span>" + icon("back") + "</button>"; }).join("") + "</div>";
     } else if (tab === "hl") {
-      var H = S.hl.slice().reverse().map(function (x) { var c = byId(x.c); if (!c || !c.qa || !c.qa[x.q]) return ""; var a = c.qa[x.q].a[x.p] || c.qa[x.q].a[0];
+      var H = S.hl.slice().reverse().map(function (x) { var c = byId(x.c); if (!c || !c.qa || !c.qa[x.q] || !inSel(c)) return ""; var a = c.qa[x.q].a[x.p] || c.qa[x.q].a[0];
         return '<div class="mwHl"><button class="mwHlT" data-open="' + c.id + '" data-q="' + x.q + '"><span class="mwAv sm">' + mono(c.name) + "</span><b>" + esc(c.name) + "</b><small>" + esc(c.qa[x.q].q) + '</small></button><p>' + esc(a.x) + '</p><button class="mwHlX" data-del="' + x.c + "|" + x.q + "|" + x.p + '">Remove</button></div>'; }).join("");
       h = H || '<div class="ltEmpty">' + starIcon(false) + "<b>No highlights yet</b><p>Tap the star on any answer to keep it here.</p></div>";
     } else {
@@ -105,16 +127,16 @@ var MW = (function () {
     var h;
     if (c.kind === "iv") {
       h = '<div class="mwChat" id="mwArt" style="--fs:' + S.fs + 'px"><header class="mwTop"><span class="mwAv big">' + mono(c.name) + '</span><div class="ltKick">In conversation with</div><h1>' + esc(c.name) + "</h1><p>" + esc(c.sub) + '</p><div class="ltMeta">' + c.qa.length + " questions · " + mins(c.words) + " read</div></header>" +
-        (c.intro.length ? '<details class="mwIntro"' + (S.pos[id] ? "" : " open") + '><summary><b>Before the interview</b><small>' + esc(B.author) + " sets the scene</small></summary>" + c.intro.map(function (p) { return p.h ? "<h3>" + esc(p.x) + "</h3>" : '<p class="' + (p.fn ? "fn" : "") + '">' + esc(p.x) + "</p>"; }).join("") + "</details>" : "") +
+        (c.intro.length ? '<details class="mwIntro"' + (S.pos[id] ? "" : " open") + '><summary><b>Before the interview</b><small>' + esc(B.author) + " sets the scene</small></summary>" + c.intro.map(function (p) { return p.h ? "<h3>" + fmt(p.x) + "</h3>" : '<p class="' + cls(p) + '">' + fmt(p.x) + "</p>"; }).join("") + "</details>" : "") +
         c.qa.map(function (x, qi) {
-          return '<div class="mwQA' + (S.think ? " thk" : "") + '" id="mwq' + qi + '" data-qi="' + qi + '"><div class="mwQ"><span class="mwAv sm jw">JS</span><p>' + esc(x.q) + '</p></div><div class="mwA"><span class="mwAv sm">' + mono(c.name) + '</span><div class="mwAB">' +
-            x.a.map(function (a, pi) { return a.h ? "<h3>" + esc(a.x) + "</h3>" : '<p class="' + (a.li ? "li" : "") + (a.fn ? " fn" : "") + (isHl(id, qi, pi) ? " hl" : "") + '" data-p="' + pi + '">' + esc(a.x) + "</p>"; }).join("") +
+          return '<div class="mwQA' + (S.think ? " thk" : "") + '" id="mwq' + qi + '" data-qi="' + qi + '"><div class="mwQ"><span class="mwAv sm jw">JS</span><p>' + fmt(x.q) + '</p></div><div class="mwA"><span class="mwAv sm">' + mono(c.name) + '</span><div class="mwAB">' +
+            x.a.map(function (a, pi) { return a.h ? "<h3>" + fmt(a.x) + "</h3>" : '<p class="' + cls(a) + (isHl(id, qi, pi) ? " hl" : "") + '" data-p="' + pi + '">' + fmt(a.x) + "</p>"; }).join("") +
             '<button class="mwStar' + (x.a.some(function (a, pi) { return isHl(id, qi, pi); }) ? " on" : "") + '" aria-label="Highlight">' + starIcon(x.a.some(function (a, pi) { return isHl(id, qi, pi); })) + "</button></div>" +
             '<button class="mwReveal">Tap to see ' + esc(sur(c.name)) + "'s answer</button></div></div>"; }).join("") +
-        (c.after && c.after.length ? '<section class="mwAfter"><div class="mwAfK">After the interview</div><small>' + esc(B.author) + "'s closing thoughts</small>" + c.after.map(function (p) { return p.h ? "<h3>" + esc(p.x) + "</h3>" : '<p class="' + (p.fn ? "fn" : "") + '">' + esc(p.x) + "</p>"; }).join("") + "</section>" : "");
+        (c.after && c.after.length ? '<section class="mwAfter"><div class="mwAfK">After the interview</div><small>' + esc(B.author) + "'s closing thoughts</small>" + c.after.map(function (p) { return p.h ? "<h3>" + fmt(p.x) + "</h3>" : '<p class="' + cls(p) + '">' + fmt(p.x) + "</p>"; }).join("") + "</section>" : "");
     } else {
       h = '<article class="ltArt mwEss" id="mwArt" style="--fs:' + (S.fs + 1) + 'px"><div class="ltKick">' + esc(c.bk || "Market Wizards") + ' · Book notes</div><h1>' + esc(nm(c)) + '</h1><div class="ltMeta">' + mins(c.words) + " read</div>" +
-        c.paras.map(function (p) { return p.h ? "<h2>" + esc(p.x) + "</h2>" : '<p class="' + (p.li ? "li" : "") + (p.fn ? " fn" : "") + '">' + esc(p.x) + "</p>"; }).join("");
+        c.paras.map(function (p) { return p.h ? "<h2>" + fmt(p.x) + "</h2>" : '<p class="' + cls(p) + '">' + fmt(p.x) + "</p>"; }).join("");
     }
     var nx = L[i + 1];
     h += nx ? '<button class="ltNextC" id="mwNextC"><small>Next · ' + (nx.kind === "iv" ? "interview" : "chapter") + "</small><b>" + esc(nm(nx)) + "</b>" + (nx.kind === "iv" ? "<span class=\"muted\">" + esc(nx.sub) + "</span>" : "") + "</button>" : '<div class="ltEnd">You have reached the end of the book.</div>';
