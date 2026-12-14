@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-12",
+ "updated": "2026-12-12T20:35:00+05:30",
+ "note": "Saturday: markets closed, so prices are the 11 Dec close and no new Nifty or FII/DII row. No new Drive files. No Screener email. TradingView still needs to be signed in again.",
+ "market": {},
+ "next": [
+  {
+   "d": "14 Dec",
+   "t": "India retail inflation (November)"
+  },
+  {
+   "d": "17 Dec",
+   "t": "ECB and Bank of England rate decisions"
+  }
+ ],
+ "nextSrc": {
+  "name": "Bloomberg — central banks' year-end decisions",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-05/fed-bank-of-canada-to-kick-off-year-end-round-of-rate-hikes",
+  "date": "2026-12-05"
+ },
+ "news": [
+  {
+   "id": "grid-battery-boom",
+   "type": "sector",
+   "title": "Grid battery storage expected to grow about tenfold by 2036",
+   "fact": "BloombergNEF expects the market for big grid batteries to grow about tenfold between 2025 and 2036. Over the past decade EV batteries became about 60% more energy-dense and about 75% cheaper.",
+   "short": "Cheaper batteries and fast-growing storage demand can mean more orders for battery makers that supply grid storage.",
+   "long": "This is a global forecast; how much Indian makers win depends on local projects and competition from China.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg Green — battery innovation",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-12/battery-innovation-is-now-coming-from-data-centers-robots",
+     "date": "2026-12-12"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "ev",
+     "node": "exide",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Grid battery storage market expected to grow fast"
+    },
+    {
+     "chain": "ev",
+     "node": "amararaja",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Grid battery storage market expected to grow fast"
+    }
+   ]
+  },
+  {
+   "id": "memory-chip-cars",
+   "type": "sector",
+   "title": "Pricier memory chips may raise car costs next year",
+   "fact": "Bloomberg Opinion says AI data centres are pushing up memory-chip prices, which could add about $200 to the cost of building a normal car and about $350 for an electric car next year. Volkswagen plans to design its own chips with partners.",
+   "short": "Higher chip costs can squeeze carmakers' margins if they cannot raise prices.",
+   "long": "The estimate is for carmakers in general (mainly Europe); the effect on Indian carmakers is not known.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg Opinion — AI chip inflation and carmakers",
+     "url": "https://www.bloomberg.com/opinion/articles/2026-12-11/ai-chip-inflation-is-eu-auto-industry-s-next-shock",
+     "date": "2026-12-11"
+    },
+    {
+     "name": "Bloomberg — VW pushes into chip design",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-11/vw-pushes-into-chip-design-in-global-race-for-car-computing",
+     "date": "2026-12-11"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "ecb-hike-view",
+   "type": "macro",
+   "title": "Economists expect the ECB to raise rates to 2.75% next week",
+   "fact": "Economists now see the European Central Bank lifting its rate to 2.75% next week and to 3% in March. European shares had their steepest one-day drop since March on 11 Dec, on AI funding worries and higher US rate expectations.",
+   "short": "Higher rates in the US and Europe can make foreign investors more careful about markets like India.",
+   "long": "If inflation cools, the hikes may stop sooner.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — ECB hike predictions",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-11/economists-extend-ecb-hike-predictions-into-2027-on-price-risks",
+     "date": "2026-12-11"
+    },
+    {
+     "name": "Bloomberg — European stocks fall",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-11/european-stocks-fall-most-in-three-weeks-on-mounting-ai-fears",
+     "date": "2026-12-11"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "us-23h-trading",
+   "type": "markets",
+   "title": "Major US stock exchanges move to 23-hour trading days",
+   "fact": "The big US stock exchanges are moving to trading 23 hours a day, leaving only one hour when markets are closed.",
+   "short": "US share prices will move during Indian market hours, so US news may affect Indian stocks faster.",
+   "long": "Background change; no direct effect on any company here.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg Weekend (12 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-12/in-japan-robot-kids-are-joining-the-family",
+     "date": "2026-12-12"
+    }
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {
+  "bloomberg": 3,
+  "screener": 0
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "grid-battery-boom",
+    "p": "Big grid batteries are expected to grow about 10 times by 2036. Battery makers like Exide and Amara Raja may get more demand."
+   }
+  ],
+  "down": []
+ }
+}
