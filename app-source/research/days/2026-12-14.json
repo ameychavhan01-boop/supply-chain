@@ -1,0 +1,188 @@
+{
+ "date": "2026-12-14",
+ "updated": "2026-12-14T20:45:00+05:30",
+ "note": "Prices from NSE (Nifty 50 closed 25,931.50, up 0.04%; Nifty Pharma up 1.32%, Nifty Realty up 1.46%, Nifty IT down 0.74%, Nifty FMCG down 0.71%). TradingView needs to be signed in again, so world prices are left out. No new Drive files. No new Screener email. FII/DII numbers for today were not found, so they are left out.",
+ "market": {},
+ "next": [
+  {
+   "d": "17 Dec",
+   "t": "ECB and Bank of England rate decisions"
+  },
+  {
+   "d": "18 Dec",
+   "t": "Bank of Japan rate decision"
+  }
+ ],
+ "nextSrc": {
+  "name": "Bloomberg — ECB, BoE, BoJ rate hikes expected",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-12/ecb-boe-boj-rate-hikes-to-complete-g-7-sweep-in-finale-of-2026",
+  "date": "2026-12-12"
+ },
+ "news": [
+  {
+   "id": "cpi-nov-617",
+   "type": "macro",
+   "title": "India's inflation rises to 6.17% in November; trade deficit at a record",
+   "fact": "Retail inflation was 6.17% in November, above the RBI's 2–6% band for a second month, after its big rate hike earlier this month. The November trade deficit was the largest ever as gold imports jumped in the wedding season.",
+   "short": "High inflation keeps the chance of more RBI rate hikes alive, which can weigh on lenders and rate-sensitive shares.",
+   "long": "If food and fuel prices cool, inflation may ease back into the band.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — India inflation quickens",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-inflation-quickens-to-6-17-after-jumbo-rbi-hike",
+     "date": "2026-12-14"
+    },
+    {
+     "name": "Bloomberg — India trade deficit record",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-november-trade-deficit-hits-record-high-as-imports-surge",
+     "date": "2026-12-14"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "canada-us-trade",
+   "type": "trade",
+   "title": "India–Canada trade deal agreed; Trump says US–India deal is near",
+   "fact": "India and Canada finished talks on a trade deal that will cut or remove tariffs on more than 95% of goods; it is due to be signed in 2027 after legal review. Trump said the US and India are close to a trade agreement.",
+   "short": "Lower Canadian import duties may help Indian textile, gems, leather and auto-parts exporters.",
+   "long": "Gains depend on the final texts and on approval in both countries.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Canada, India trade and defence pacts",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-12/carney-modi-agree-to-trade-and-defense-pacts-in-canada-india-reset",
+     "date": "2026-12-12"
+    },
+    {
+     "name": "Bloomberg — Trump says US-India nearing deal",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-14/trump-says-us-india-nearing-trade-agreement-ahead-of-g20",
+     "date": "2026-12-14"
+    },
+    {
+     "name": "Bloomberg — Markets Daily India (14 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-14/india-stocks-in-focus-as-canada-trade-pact-us-talks-fuel-optimism",
+     "date": "2026-12-14"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "textile",
+     "node": "kprmill",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Lower tariffs from the Canada deal; US deal may be near"
+    },
+    {
+     "chain": "textile",
+     "node": "welspunliv",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Lower tariffs from the Canada deal; US deal may be near"
+    }
+   ]
+  },
+  {
+   "id": "coalindia-blast",
+   "type": "company",
+   "title": "Explosion at a Coal India mine traps about 45 workers",
+   "fact": "An explosion at the Chinakuri No. 3 colliery near Asansol, West Bengal, on Sunday evening killed at least one worker and trapped about 45 underground. Coal India closed down 0.46% today.",
+   "short": "Output at the mine may stop for a while, and safety checks could follow.",
+   "long": "One mine is a small part of Coal India's total output.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Indian coal mine explosion",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-14/indian-coal-mine-explosion-traps-about-40-workers-underground",
+     "date": "2026-12-14"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "power",
+     "node": "coalindia",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Mine explosion; work at the mine may stop"
+    }
+   ]
+  },
+  {
+   "id": "maruti-supplier-fire",
+   "type": "company",
+   "title": "Maruti Suzuki says a supplier fire may disrupt Haryana production",
+   "fact": "Maruti Suzuki said a fire at a supplier's plant could disrupt its car production in Haryana. Maruti closed down 0.69% today.",
+   "short": "Fewer cars made for some days can mean lower sales this month.",
+   "long": "Effect usually fades once the supplier restarts or another supplier steps in.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (14 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-14/india-stocks-in-focus-as-canada-trade-pact-us-talks-fuel-optimism",
+     "date": "2026-12-14"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "cars",
+     "node": "maruti",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Supplier fire may disrupt production"
+    }
+   ]
+  },
+  {
+   "id": "indigo-outage",
+   "type": "company",
+   "title": "IndiGo cancels about 12% of Monday flights after a Microsoft outage",
+   "fact": "IndiGo restored its computer systems after a Microsoft services outage but had to cancel about 12% of scheduled flights on Monday. Its share closed down 1.34%.",
+   "short": "Cancelled flights mean lost revenue and refunds for a day.",
+   "long": "A one-day outage usually has little lasting effect.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — IndiGo cancels flights",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-indigo-cancels-flights-amid-microsoft-services-outage",
+     "date": "2026-12-14"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "oil",
+     "node": "indigo",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Flights cancelled after a tech outage"
+    }
+   ]
+  }
+ ],
+ "mail": {
+  "bloomberg": 6,
+  "screener": 0
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "canada-us-trade",
+    "p": "India–Canada trade deal is agreed and a US deal may be near. Textile exporters like KPR Mill and Welspun Living may gain."
+   }
+  ],
+  "down": [
+   {
+    "news": "coalindia-blast",
+    "p": "An explosion at a Coal India mine trapped about 45 workers."
+   },
+   {
+    "news": "maruti-supplier-fire",
+    "p": "A fire at a supplier may disrupt Maruti's car production in Haryana."
+   },
+   {
+    "news": "indigo-outage",
+    "p": "IndiGo cancelled about 12% of Monday flights after a Microsoft outage."
+   }
+  ]
+ }
+}

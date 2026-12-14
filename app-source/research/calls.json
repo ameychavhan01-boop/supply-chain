@@ -817,5 +817,95 @@
    }
   ],
   "m1": []
+ },
+ {
+  "date": "2026-12-14",
+  "prDate": "2026-12-14",
+  "nifty": 25931.5,
+  "up": [
+   {
+    "t": "SWIGGY",
+    "px": 204.21
+   },
+   {
+    "t": "KPRMILL",
+    "px": 1249
+   },
+   {
+    "t": "WELSPUNLIV",
+    "px": 284.6
+   },
+   {
+    "t": "BHARATFORG",
+    "px": 1914.9
+   },
+   {
+    "t": "GODREJPROP",
+    "px": 1911
+   },
+   {
+    "t": "IOC",
+    "px": 145.98
+   },
+   {
+    "t": "ETERNAL",
+    "px": 405.3
+   },
+   {
+    "t": "BPCL",
+    "px": 300.6
+   },
+   {
+    "t": "HINDPETRO",
+    "px": 389.95
+   },
+   {
+    "t": "CARBORUNIV",
+    "px": 1093.8
+   }
+  ],
+  "down": [
+   {
+    "t": "MARUTI",
+    "px": 13655
+   },
+   {
+    "t": "ONGC",
+    "px": 220
+   },
+   {
+    "t": "SAIL",
+    "px": 155.95
+   },
+   {
+    "t": "INDIGO",
+    "px": 5742
+   },
+   {
+    "t": "ICICILIFE",
+    "px": 464
+   },
+   {
+    "t": "SBILIFE",
+    "px": 1774
+   },
+   {
+    "t": "MUTHOOTFIN",
+    "px": 2476.6
+   },
+   {
+    "t": "MANAPPURAM",
+    "px": 260
+   },
+   {
+    "t": "HINDUNILVR",
+    "px": 2184.8
+   },
+   {
+    "t": "BRITANNIA",
+    "px": 4898
+   }
+  ],
+  "m1": []
  }
 ]
