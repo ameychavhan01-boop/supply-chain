@@ -1,0 +1,52 @@
+{
+ "_note": "Checked by reading each place in the PDF (14 Dec 2026). page = PDF page, text = start of the PDF line.",
+ "bold_answer": [
+  [
+   36,
+   "I tried to read everything I could"
+  ],
+  [
+   134,
+   "Certainly, I now feel that it should be"
+  ],
+  [
+   188,
+   "We have a twenty-four-hour operation"
+  ]
+ ],
+ "question": [
+  [
+   281,
+   "Typically, how much money did you give"
+  ],
+  [
+   316,
+   "After spending years surrounded by people"
+  ]
+ ],
+ "split": [
+  [
+   372,
+   "Implied volatility seems better to me.",
+   "Conceptually or empirically?"
+  ]
+ ],
+ "after_start": [
+  [
+   224,
+   "According to Druckenmiller, superior"
+  ],
+  [
+   264,
+   "At the core, the quality of open-mindedness"
+  ],
+  [
+   325,
+   "Certainly one of the primary common char"
+  ],
+  [
+   0,
+   "According to Krausz, the major factors"
+  ]
+ ]
+}

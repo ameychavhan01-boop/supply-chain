@@ -2717,3 +2717,13 @@ body.clean #sideNav{display:none}
 .tcRules{margin:0 0 6px;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.55}
 .tcRules li{margin:4px 0}.tcRules b{color:var(--text)}
 @media (prefers-reduced-motion:reduce){.tcSide{transition:none}.tcSw i,.tcSw i::after{transition:none}}
+
+/* Market Wizards: two books on one screen (14 Dec 2026) */
+.mwBkH{display:flex;align-items:center;gap:12px;margin:26px 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.mwBkH::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.mwBkH.sm{margin:16px 0 4px}
+.mwChat p.fn,.mwEss p.fn,.mwAfter p.fn,.mwIntro p.fn{font-size:.82em;color:var(--muted);border-left:2px solid var(--line);padding-left:10px}
+.mwAfter{margin:30px 0 10px;padding:18px 20px;border-radius:18px;background:var(--panel2);border:1px solid var(--line)}
+.mwAfter .mwAfK{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.mwAfter>small{display:block;color:var(--muted);margin:2px 0 10px}
+.mwAfter p{font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-size:var(--fs);line-height:1.65;margin:0 0 .85em}
