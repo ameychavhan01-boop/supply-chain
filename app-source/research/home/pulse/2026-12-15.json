@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-15",
+ "time": "8:05 PM IST",
+ "idx": {
+  "NSE:NIFTY": 25900.6,
+  "NSE:BANKNIFTY": 64081.75,
+  "NSE:CNXIT": 33867.05,
+  "NSE:CNXAUTO": 28906.65,
+  "NSE:CNXPHARMA": 30997.65,
+  "NSE:CNXFMCG": 48576.3,
+  "NSE:CNXMETAL": 11640.1,
+  "NSE:CNXENERGY": 36348.45,
+  "NSE:CNXREALTY": 954.3
+ },
+ "nifty": {
+  "close": 25900.6,
+  "chg": -0.12
+ },
+ "niftyVal": {
+  "pe": 21.1,
+  "pb": 3.18,
+  "divYield": 1.32
+ },
+ "vix": {
+  "close": 14.25,
+  "chg": -4.83
+ },
+ "by": {
+  "nifty": "NSE",
+  "vix": "NSE",
+  "idx": "NSE"
+ },
+ "source": "NSE"
+}

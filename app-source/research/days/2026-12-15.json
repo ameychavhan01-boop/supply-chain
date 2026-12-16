@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-15",
+ "updated": "2026-12-16T08:10:00+05:30",
+ "note": "Prices from NSE (Nifty 50 closed 25,900.60, down 0.12%; Nifty Pharma up 1.22%, Nifty Auto up 0.81%, Nifty Energy down 0.84%; India VIX 14.25). This update was made on the morning of 16 Dec because the 15 Dec evening run was cut off. Big moves without a confirmed reason: GAIL down 7.08%, Patanjali Foods down 6.91% — causes not found, so left out. TradingView needs to be signed in again, so world prices are left out. No new Drive files. FII/DII numbers not found.",
+ "market": {},
+ "next": [
+  {
+   "d": "17 Dec",
+   "t": "ECB and Bank of England rate decisions"
+  },
+  {
+   "d": "18 Dec",
+   "t": "Bank of Japan rate decision"
+  }
+ ],
+ "nextSrc": {
+  "name": "Bloomberg — ECB, BoE, BoJ rate hikes expected",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-12/ecb-boe-boj-rate-hikes-to-complete-g-7-sweep-in-finale-of-2026",
+  "date": "2026-12-12"
+ },
+ "news": [
+  {
+   "id": "india-us-pact",
+   "type": "trade",
+   "title": "India and the US sign a trade agreement",
+   "fact": "India and the US signed a trade pact at the G20. India's fact sheet says the US gives lower tariffs on car parts, removes duty on some generic medicines and drug ingredients and on aircraft parts, and gives easier access for textiles, gems, toys and leather; dairy and farm goods stay protected. India's minister said the 500 billion dollar US purchase figure is an intention, not a promise.",
+   "short": "Lower US duties may help Indian generic drug makers, auto-parts makers and textile exporters.",
+   "long": "The real gain depends on the final legal text and when the cuts start.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Trump to sign India trade deal",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-14/trump-tells-g20-leaders-he-ll-sign-trade-agreement-with-india",
+     "date": "2026-12-14"
+    },
+    {
+     "name": "Bloomberg — Goyal: US purchases an intention, not a pledge",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-15/india-commerce-minister-piyush-goyal-us-purchases-intention-not-pledge",
+     "date": "2026-12-15"
+    },
+    {
+     "name": "Bloomberg — Pharma, jewellery exporters seen gaining",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-15/pharma-jewelry-exporters-seen-gaining-from-india-us-trade-deal",
+     "date": "2026-12-15"
+    },
+    {
+     "name": "Bloomberg — Markets Daily India (15 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-15/us-india-trade-pact-signed-as-inflation-keeps-rbi-under-pressure",
+     "date": "2026-12-15"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "pharma",
+     "node": "sunpharma",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "US tariff cuts in the India–US trade pact: no duty on some generics"
+    },
+    {
+     "chain": "pharma",
+     "node": "cipla",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "US tariff cuts in the India–US trade pact: no duty on some generics"
+    },
+    {
+     "chain": "pharma",
+     "node": "drreddy",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "US tariff cuts in the India–US trade pact: no duty on some generics"
+    },
+    {
+     "chain": "pharma",
+     "node": "lupin",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "US tariff cuts in the India–US trade pact: no duty on some generics"
+    },
+    {
+     "chain": "cars",
+     "node": "motherson",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "US tariff cuts in the India–US trade pact: lower duty on car parts"
+    },
+    {
+     "chain": "cars",
+     "node": "sonacoms",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "US tariff cuts in the India–US trade pact: lower duty on car parts"
+    },
+    {
+     "chain": "textile",
+     "node": "welspunliv",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "US tariff cuts in the India–US trade pact: easier access for textiles"
+    }
+   ]
+  },
+  {
+   "id": "qatar-lng-petronet",
+   "type": "company",
+   "title": "QatarEnergy cuts 2027 LNG supply to Petronet by a third",
+   "fact": "QatarEnergy will supply about one third less LNG to Petronet LNG, India's biggest gas importer, in 2027. Petronet shares fell 4.9% on 15 Dec.",
+   "short": "Less contracted gas may mean lower volumes at Petronet's terminals and costlier spot buying.",
+   "long": "Petronet may try to replace the gas from other sellers.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — QatarEnergy cuts LNG supply to top Indian buyer",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-14/qatarenergy-cuts-2027-lng-supply-to-top-indian-buyer-by-a-third",
+     "date": "2026-12-14"
+    },
+    {
+     "name": "Bloomberg — Markets Daily India (15 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-15/us-india-trade-pact-signed-as-inflation-keeps-rbi-under-pressure",
+     "date": "2026-12-15"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "oil",
+     "node": "petronet",
+     "kind": "direct_down",
+     "size": "medium",
+     "why": "QatarEnergy cuts 2027 LNG supply by a third"
+    }
+   ]
+  },
+  {
+   "id": "ultratech-capacity",
+   "type": "company",
+   "title": "UltraTech plans ₹13,780 crore cement expansion",
+   "fact": "UltraTech Cement (Aditya Birla group) plans about ₹13,780 crore of new capacity as competition with Adani's cement business grows.",
+   "short": "More capacity supports UltraTech's growth but adds supply in a competitive market.",
+   "long": "Effect on prices depends on demand from housing and roads.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Birla plans 1.5 billion dollar cement boost",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-14/birla-plans-1-5-billion-cement-boost-as-adani-fight-intensifies",
+     "date": "2026-12-14"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "gqg-gmr-sale",
+   "type": "company",
+   "title": "GQG sells 118 million GMR Airports shares",
+   "fact": "GQG Partners sold about 118 million shares of GMR Airports at ₹93 each in a block deal. GMR Airports shares still rose 0.99% on 15 Dec.",
+   "short": "A big holder selling can weigh on a share for a short time.",
+   "long": "The sale does not change GMR Airports' business.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (15 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-15/us-india-trade-pact-signed-as-inflation-keeps-rbi-under-pressure",
+     "date": "2026-12-15"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "us-ppi-fed",
+   "type": "macro",
+   "title": "US core producer prices up 4.9%; Fed official wants more hikes",
+   "fact": "US producer prices without food and energy rose 0.4% in November and 4.9% from a year ago. New York Fed's John Williams said more rate hikes are needed.",
+   "short": "Higher US rates can pull foreign money out of Indian shares.",
+   "long": "If US inflation cools, the pressure for more hikes may fade.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — US producer prices advance",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-15/key-gauge-of-us-producer-prices-advances-at-firm-pace",
+     "date": "2026-12-15"
+    },
+    {
+     "name": "Bloomberg — Fed's Williams says more tightening needed",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-15/fed-s-williams-says-more-tightening-needed-to-curb-inflation",
+     "date": "2026-12-15"
+    }
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {
+  "bloomberg": 2,
+  "screener": 0
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "india-us-pact",
+    "p": "India and the US signed a trade pact. Generic drug makers (Sun Pharma, Cipla, Dr Reddy's, Lupin), auto-parts makers (Motherson, Sona BLW) and Welspun Living may gain from lower US duties."
+   }
+  ],
+  "down": [
+   {
+    "news": "qatar-lng-petronet",
+    "p": "QatarEnergy will send Petronet LNG a third less gas in 2027."
+   }
+  ]
+ }
+}

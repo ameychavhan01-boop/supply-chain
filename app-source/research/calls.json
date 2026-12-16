@@ -907,5 +907,95 @@
    }
   ],
   "m1": []
+ },
+ {
+  "date": "2026-12-15",
+  "prDate": "2026-12-15",
+  "nifty": 25900.6,
+  "up": [
+   {
+    "t": "WELSPUNLIV",
+    "px": 291.1
+   },
+   {
+    "t": "SWIGGY",
+    "px": 216.02
+   },
+   {
+    "t": "KPRMILL",
+    "px": 1237.8
+   },
+   {
+    "t": "BHARATFORG",
+    "px": 1975
+   },
+   {
+    "t": "GODREJPROP",
+    "px": 1908.1
+   },
+   {
+    "t": "MOTHERSON",
+    "px": 169
+   },
+   {
+    "t": "SONACOMS",
+    "px": 999
+   },
+   {
+    "t": "LUPIN",
+    "px": 2100.1
+   },
+   {
+    "t": "SUNPHARMA",
+    "px": 2042.6
+   },
+   {
+    "t": "CIPLA",
+    "px": 1523
+   }
+  ],
+  "down": [
+   {
+    "t": "PETRONET",
+    "px": 330.9
+   },
+   {
+    "t": "MARUTI",
+    "px": 13653
+   },
+   {
+    "t": "ONGC",
+    "px": 218
+   },
+   {
+    "t": "SAIL",
+    "px": 155.99
+   },
+   {
+    "t": "INDIGO",
+    "px": 5793
+   },
+   {
+    "t": "ICICILIFE",
+    "px": 463.5
+   },
+   {
+    "t": "SBILIFE",
+    "px": 1813
+   },
+   {
+    "t": "MUTHOOTFIN",
+    "px": 2494.9
+   },
+   {
+    "t": "MANAPPURAM",
+    "px": 255.25
+   },
+   {
+    "t": "HINDUNILVR",
+    "px": 2180
+   }
+  ],
+  "m1": []
  }
 ]
