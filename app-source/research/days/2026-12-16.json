@@ -1,0 +1,185 @@
+{
+ "date": "2026-12-16",
+ "updated": "2026-12-17T08:20:00+05:30",
+ "note": "Prices from NSE (Nifty 50 closed 25,666.70, down 0.90%; Nifty IT down 2.71%, Nifty Bank down 1.30%, Nifty Auto down 1.27%; India VIX 14.58). This update was made on the morning of 17 Dec because the 16 Dec evening run did not start on time. Big moves without a confirmed reason: Bank of Maharashtra down 9.03%, Bank of India down 6.36%, Union Bank down 4.84%, SBI down 4.06%, Syngene down 8.09%, Data Patterns up 8.70% — causes not found, so left out. TradingView needs to be signed in again, so world prices are left out. No new Drive files. FII/DII numbers not found.",
+ "market": {},
+ "next": [
+  {
+   "d": "17 Dec",
+   "t": "ECB and Bank of England rate decisions"
+  },
+  {
+   "d": "18 Dec",
+   "t": "Bank of Japan rate decision"
+  }
+ ],
+ "nextSrc": {
+  "name": "Bloomberg — ECB, BoE, BoJ rate hikes expected",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-12/ecb-boe-boj-rate-hikes-to-complete-g-7-sweep-in-finale-of-2026",
+  "date": "2026-12-12"
+ },
+ "news": [
+  {
+   "id": "deposit-cost-midbanks",
+   "type": "sector",
+   "title": "Mid-sized banks may feel the pinch of higher deposit rates",
+   "fact": "The RBI has raised its policy rate by 0.75 points since October. JM Financial says retail fixed-deposit rates are up only about 0.11 points on average, but rates on large deposits are rising faster, mainly at mid-sized private banks and small finance banks.",
+   "short": "As old deposits renew at higher rates, profit margins at mid-sized private and small finance banks may shrink.",
+   "long": "Banks with spare cash and room to lend are better placed.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (16 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-16/india-s-100-million-plus-ipos-shine-as-nifty-struggles",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "Bloomberg — RBI delivers bigger-than-forecast hike",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-04/india-s-rbi-delivers-bigger-than-forecast-half-point-hike",
+     "date": "2026-12-04"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "banks",
+     "node": "idfcfirstb",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "JM Financial: big-deposit rates rising faster at mid-sized banks after RBI hikes"
+    },
+    {
+     "chain": "banks",
+     "node": "rblbank",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "JM Financial: big-deposit rates rising faster at mid-sized banks after RBI hikes"
+    },
+    {
+     "chain": "banks",
+     "node": "aubank",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "JM Financial: big-deposit rates rising faster at mid-sized banks after RBI hikes"
+    },
+    {
+     "chain": "banks",
+     "node": "bandhanbnk",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "JM Financial: big-deposit rates rising faster at mid-sized banks after RBI hikes"
+    }
+   ]
+  },
+  {
+   "id": "maruti-price-rise",
+   "type": "company",
+   "title": "Maruti Suzuki to raise prices by up to ₹30,000",
+   "fact": "Maruti Suzuki said it will raise prices of some models by as much as ₹30,000.",
+   "short": "Higher prices may help Maruti cover rising costs, but can slow demand a little.",
+   "long": "The effect depends on how buyers react in January.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (16 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-16/india-s-100-million-plus-ipos-shine-as-nifty-struggles",
+     "date": "2026-12-16"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "cars",
+     "node": "maruti",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Price rise of up to ₹30,000 may protect margins"
+    }
+   ]
+  },
+  {
+   "id": "pay-commission-8th",
+   "type": "macro",
+   "title": "8th Pay Commission may lift government salaries and city spending",
+   "fact": "The 8th Pay Commission report is due by May 2027 for about 48.5 lakh central employees and 68.7 lakh pensioners, likely applying from January 2026. Morgan Stanley sees an extra cost of 0.3–0.5% of GDP in FY28.",
+   "short": "Higher pay and arrears have in the past lifted city purchases of vehicles and home appliances.",
+   "long": "It may also strain the government's budget.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — India salary review may stall fiscal repair",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-16/india-salary-review-may-stall-fiscal-repair-morgan-stanley-says",
+     "date": "2026-12-16"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "pmi-dec-7m-high",
+   "type": "macro",
+   "title": "India's private sector grows at fastest pace in seven months",
+   "fact": "Business activity in India's private sector expanded at its fastest pace in seven months in December on strong demand.",
+   "short": "Strong demand is a good sign for company sales.",
+   "long": "Higher inflation and rates may still slow things later.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — India's private sector accelerates in December",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-16/india-s-private-sector-accelerates-in-december-on-strong-demand",
+     "date": "2026-12-16"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "futures-costliest",
+   "type": "market",
+   "title": "India is now the costliest market for index futures",
+   "fact": "Since a new levy in April, traders in India pay about 558 dollars in taxes and fees per 1 million dollars of index futures traded, versus about 2 dollars in the US.",
+   "short": "High costs may keep futures trading volumes lower.",
+   "long": "This levy has been in place since April, so it is not new.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — India tax squeezes traders in costliest futures market",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-16/india-tax-squeezes-traders-in-world-s-costliest-stock-futures-market",
+     "date": "2026-12-16"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "coal-mine-toll-18",
+   "type": "event",
+   "title": "Coal mine blast death toll rises to 18",
+   "fact": "Ten more bodies were found in an underground coal mine in eastern India hit by an explosion, taking the death toll to 18.",
+   "short": "Safety checks after such accidents can slow mining in the area.",
+   "long": "Rescue work is still going on.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — India coal mine death toll rises",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-16/india-coal-mine-death-toll-rises-as-rescuers-battle-toxic-gases",
+     "date": "2026-12-16"
+    }
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {
+  "bloomberg": 3,
+  "screener": 0
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "maruti-price-rise",
+    "p": "Maruti Suzuki will raise some car prices by up to ₹30,000, which may help cover costs."
+   }
+  ],
+  "down": [
+   {
+    "news": "deposit-cost-midbanks",
+    "p": "Deposit costs are rising faster at mid-sized banks like IDFC First, RBL, AU and Bandhan, which may squeeze their margins."
+   }
+  ]
+ }
+}
