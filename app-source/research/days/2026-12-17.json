@@ -1,0 +1,185 @@
+{
+ "date": "2026-12-17",
+ "updated": "2026-12-17T20:40:00+05:30",
+ "note": "Prices from NSE (Nifty 50 closed 25,660.25, down 0.03%; Nifty Pharma up 1.37%, Nifty Energy up 0.78%, Nifty IT down 2.10%; India VIX 14.16). Big moves without a confirmed reason: Inox India up 12.67%, BLS International up 12.94%, Zydus Lifesciences up 6.41% — causes not found, so left out. TradingView needs to be signed in again, so world prices are left out. No new Drive files. No new Screener email. FII/DII numbers not found.",
+ "market": {},
+ "next": [
+  {
+   "d": "18 Dec",
+   "t": "Bank of Japan rate decision"
+  },
+  {
+   "d": "18 Dec",
+   "t": "Accenture results (watched by Indian IT)"
+  }
+ ],
+ "nextSrc": {
+  "name": "Bloomberg — India tech's widest lead in Asia faces Accenture test",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-17/india-tech-s-widest-lead-in-asia-since-2000-faces-accenture-test",
+  "date": "2026-12-17"
+ },
+ "news": [
+  {
+   "id": "drought-psu-banks",
+   "type": "sector",
+   "title": "Drought worries hit state-run bank shares",
+   "fact": "A gauge of state-run banks fell more than 6% this week on worries that dry conditions in key farm states could raise bad loans. Maharashtra announced farm-loan relief, including waivers and a pause on loan recovery. ICICI Securities sees Bank of Maharashtra and Canara Bank as most exposed to farm-loan stress in Maharashtra and Karnataka.",
+   "short": "More bad farm loans may hurt profits at state-run banks with big farm-loan books.",
+   "long": "Good rain next season or government support could ease the stress.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (17 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-17/drought-risks-hit-india-bank-stocks-as-nifty-s-record-bid-stalls",
+     "date": "2026-12-17"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "banks",
+     "node": "mahabank",
+     "kind": "direct_down",
+     "size": "medium",
+     "why": "Most exposed to Maharashtra farm-loan stress (ICICI Securities)"
+    },
+    {
+     "chain": "banks",
+     "node": "canbk",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Exposed to farm-loan stress in Karnataka (ICICI Securities)"
+    }
+   ]
+  },
+  {
+   "id": "eu-india-signed",
+   "type": "trade",
+   "title": "India and the EU sign their trade agreement",
+   "fact": "India and the European Union signed the trade agreement they reached earlier this year.",
+   "short": "Lower EU duties may help Indian textile and clothing exporters over time.",
+   "long": "Gains depend on when the tariff cuts start.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — EU and India sign trade agreement",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-16/eu-and-india-sign-trade-agreement-in-shift-away-from-trump",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "Bloomberg — Markets Daily India (17 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-17/drought-risks-hit-india-bank-stocks-as-nifty-s-record-bid-stalls",
+     "date": "2026-12-17"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "textile",
+     "node": "kprmill",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "EU trade deal signed; easier access for textiles"
+    },
+    {
+     "chain": "textile",
+     "node": "welspunliv",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "EU trade deal signed; easier access for home textiles"
+    }
+   ]
+  },
+  {
+   "id": "glp1-india-api",
+   "type": "sector",
+   "title": "Indian drug-ingredient makers gain from weight-loss drug boom",
+   "fact": "Bloomberg reports Indian firms such as Laurus Labs and Divi's Laboratories are gaining from demand linked to weight-loss (GLP-1) drugs. On 17 Dec Laurus rose 3.12% and Divi's 1.05%.",
+   "short": "More orders for weight-loss drug ingredients may lift sales at these makers.",
+   "long": "Prices for these drugs may fall as more makers enter.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Indian firms gain on weight-loss drug frenzy",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-17/glp-1-bonanza-india-weight-loss-drug-supply-chain-winners-laurus-divi-labs",
+     "date": "2026-12-17"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "pharma",
+     "node": "laurus",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Weight-loss drug ingredient demand"
+    },
+    {
+     "chain": "pharma",
+     "node": "divislab",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Weight-loss drug ingredient demand"
+    }
+   ]
+  },
+  {
+   "id": "bank-cash-shortfall",
+   "type": "macro",
+   "title": "Banks face a cash shortfall as RBI raises rates",
+   "fact": "Indian banks had a cash shortfall of ₹42,100 crore on 15 Dec, against a surplus of over ₹30,000 crore at end-November, as companies paid advance tax.",
+   "short": "If the shortage lasts, banks may pay more for deposits and charge borrowers more.",
+   "long": "Advance-tax outflows usually reverse within weeks.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (17 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-17/drought-risks-hit-india-bank-stocks-as-nifty-s-record-bid-stalls",
+     "date": "2026-12-17"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "coal-mine-toll-33",
+   "type": "event",
+   "title": "Coal mine death toll rises to 33; Asian coal at 3-year high",
+   "fact": "The death toll at the Indian coal mine hit by an explosion rose to 33, the country's worst mining accident in decades. Separately, Asian benchmark coal prices rose above 160 dollars a ton, the highest since September 2023.",
+   "short": "Fears of a wider safety crackdown could slow coal output, while higher world coal prices raise costs for importers.",
+   "long": "Rescue work continues.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — India mine toll climbs to 33",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-17/india-mine-toll-climbs-to-33-as-rescuers-push-deeper-underground",
+     "date": "2026-12-17"
+    },
+    {
+     "name": "Bloomberg — Asian coal hits three-year high",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-16/asian-coal-hits-three-year-high-as-china-cold-snap-boosts-demand",
+     "date": "2026-12-16"
+    }
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {
+  "bloomberg": 4,
+  "screener": 0
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "eu-india-signed",
+    "p": "India and the EU signed their trade deal, which may help textile exporters like KPR Mill and Welspun Living."
+   },
+   {
+    "news": "glp1-india-api",
+    "p": "Laurus Labs and Divi's may gain from demand for weight-loss drug ingredients."
+   }
+  ],
+  "down": [
+   {
+    "news": "drought-psu-banks",
+    "p": "Drought may raise bad farm loans; Bank of Maharashtra and Canara Bank look most exposed."
+   }
+  ]
+ }
+}
