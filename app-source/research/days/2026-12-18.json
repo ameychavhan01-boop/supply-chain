@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-18",
+ "updated": "2026-12-18 8:01 PM IST",
+ "note": "Prices from NSE (TradingView not connected, so world prices left out). No new Drive files since 4 Dec, so FII/DII and bulk deals are left out. Choice International had a 1:1 bonus today (ex-date 18 Dec), so its older prices were halved; its -49% is not a real fall. Big moves with no known cause (Waaree, Premier Energies, Phoenix down; Piramal Finance up) are left out.",
+ "market": {},
+ "next": [],
+ "news": [
+  {"id":"pharma-best-2026","type":"sector","title":"Pharma is India's best sector of 2026",
+   "fact":"The Nifty Pharma index is up about 37% this year while the Nifty 50 is down about 2%, helped by demand for weight-loss drug (GLP-1) ingredients. Suppliers such as Neuland Labs and Granules are among the gainers; Laurus Labs and Divi's have about doubled.",
+   "short":"Firms making ingredients for weight-loss drugs may keep getting orders.",
+   "long":"After a big rise, prices already expect a lot; any slowdown in weight-loss drug demand or price cuts may hit these shares.",
+   "conf":"medium",
+   "sources":[{"name":"Bloomberg — Markets Daily India (18 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-18/india-pharma-stocks-outshine-market-in-2026-on-weight-loss-drug-boom","date":"2026-12-18"}],
+   "impacts":[{"chain":"pharma","node":"granules","kind":"direct_up","size":"small","why":"Named as a weight-loss drug supply-chain gainer"},{"chain":"pharma","node":"neulandlab","kind":"direct_up","size":"small","why":"Named as a weight-loss drug supply-chain gainer"}]},
+  {"id":"bse-fee-align","type":"company","title":"BSE matches NSE on options fees",
+   "fact":"BSE said it will align its options trading fees with NSE. BSE shares closed 9.21% higher on 18 Dec.",
+   "short":"Same fees as NSE may help BSE keep its options volumes.",
+   "long":"Lower fees may also mean less money per trade; volumes must stay strong.",
+   "conf":"medium",
+   "sources":[{"name":"Bloomberg — Markets Daily India (18 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-18/india-pharma-stocks-outshine-market-in-2026-on-weight-loss-drug-boom","date":"2026-12-18"}],
+   "impacts":[{"chain":"banks","node":"bse","kind":"direct_up","size":"small","why":"Fee change may help keep options trading on BSE"}]},
+  {"id":"tata-pv-price-jan","type":"company","title":"Tata Motors cars to cost more from January",
+   "fact":"Tata Motors Passenger Vehicles will raise car prices by up to Rs 35,000 from January, a day after Maruti announced its own rise.",
+   "short":"Higher prices may protect profit margins as costs rise.",
+   "long":"If buyers hold back, sales in January may slow.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — Markets Daily India (18 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-18/india-pharma-stocks-outshine-market-in-2026-on-weight-loss-drug-boom","date":"2026-12-18"}],
+   "impacts":[{"chain":"cars","node":"tatamotors","kind":"direct_up","size":"small","why":"Price rise may protect margins"}]},
+  {"id":"growth-2027-slow","type":"macro","title":"Economists see India's growth slowing in 2027",
+   "fact":"Nomura expects India's growth to slow to 6.8% in 2027 and the RBI to pause with its rate at 6%. Morgan Stanley instead expects two more hikes, to 6.5%.",
+   "short":"Slower growth may weigh on bank loans and company profits.",
+   "long":"Economists disagree on rates, so this is only a possibility.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — India's growth engine set to lose steam in 2027","url":"https://www.bloomberg.com/news/newsletters/2026-12-18/india-s-growth-engine-is-set-to-lose-steam-in-2027-say-economists","date":"2026-12-18"}],
+   "impacts":[]},
+  {"id":"boj-hike-15","type":"world","title":"Bank of Japan raises rates to 1.5%",
+   "fact":"The Bank of Japan raised its key rate to 1.5%, ending 2026 with its most rate hikes in a year since 1989.",
+   "short":"Higher Japan rates may pull some global money away from markets like India.",
+   "long":"The move was expected, so the effect may be small.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — BOJ raises rates","url":"https://www.bloomberg.com/news/articles/2026-12-18/boj-raises-rates-capping-2026-with-most-hikes-since-1989","date":"2026-12-18"}],
+   "impacts":[]},
+  {"id":"coal-mine-toll-42","type":"event","title":"Asansol coal mine blast toll rises to 42",
+   "fact":"The death toll from the coal mine blast near Asansol, India's worst in years, has risen to 42.",
+   "short":"Safety checks at mines may tighten.",
+   "long":"Coal supply effects so far are not known.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — After Asansol coal mine blast","url":"https://www.bloomberg.com/news/features/2026-12-17/after-asansol-coal-mine-blast-india-s-worst-in-years-families-hope-for-miracle","date":"2026-12-17"}],
+   "impacts":[]}
+ ],
+ "mail": {"bloomberg": 3, "screener": 0},
+ "sum": {
+  "up": [
+   {"news":"pharma-best-2026","p":"Pharma was 2026's best sector; weight-loss drug suppliers like Granules and Neuland Labs may keep gaining."},
+   {"news":"bse-fee-align","p":"BSE matched NSE's options fees, which may help it keep trading volumes."},
+   {"news":"tata-pv-price-jan","p":"Tata Motors will raise car prices in January, which may protect margins."}
+  ],
+  "down": [
+   {"news":"growth-2027-slow","p":"Economists see growth slowing in 2027, which may weigh on loans and profits."}
+  ]
+ }
+}
