@@ -1267,5 +1267,91 @@
    }
   ],
   "m1": []
+ },
+ {
+  "date": "2026-12-19",
+  "prDate": "2026-12-18",
+  "nifty": 25728.55,
+  "up": [
+   {
+    "t": "WELSPUNLIV",
+    "px": 290.9
+   },
+   {
+    "t": "KPRMILL",
+    "px": 1258.9
+   },
+   {
+    "t": "BSE",
+    "px": 4317.1
+   },
+   {
+    "t": "GRANULES",
+    "px": 872.05
+   },
+   {
+    "t": "NEULANDLAB",
+    "px": 23045
+   },
+   {
+    "t": "MOTHERSON",
+    "px": 166.17
+   },
+   {
+    "t": "SONACOMS",
+    "px": 984.2
+   },
+   {
+    "t": "LUPIN",
+    "px": 2285
+   },
+   {
+    "t": "SUNPHARMA",
+    "px": 2170.8
+   },
+   {
+    "t": "CIPLA",
+    "px": 1589.5
+   }
+  ],
+  "down": [
+   {
+    "t": "MAHABANK",
+    "px": 94
+   },
+   {
+    "t": "PETRONET",
+    "px": 340.05
+   },
+   {
+    "t": "CANBK",
+    "px": 129.55
+   },
+   {
+    "t": "COALINDIA",
+    "px": 388.15
+   },
+   {
+    "t": "BANDHANBNK",
+    "px": 154.38
+   },
+   {
+    "t": "IDFCFIRSTB",
+    "px": 81.47
+   },
+   {
+    "t": "RBLBANK",
+    "px": 418.25
+   },
+   {
+    "t": "AUBANK",
+    "px": 958.3
+   },
+   {
+    "t": "INDIGO",
+    "px": 5582
+   }
+  ],
+  "m1": []
  }
 ]

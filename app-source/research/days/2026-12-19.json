@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-19",
+ "updated": "2026-12-19 8:01 PM IST",
+ "note": "Saturday: markets closed, so prices are the 18 Dec close and no new Nifty or FII/DII row. No new Drive files. No Screener email. TradingView still needs to be signed in again. Few news emails today (weekend).",
+ "market": {},
+ "next": [],
+ "news": [
+  {"id":"hormuz-insurance-up","type":"world","title":"Ship insurance near Hormuz gets costlier",
+   "fact":"War-risk insurance for ships passing the Strait of Hormuz rose after a new wave of attacks, Bloomberg reported on 18 Dec.",
+   "short":"Higher shipping costs on this route may raise the cost of India's oil and gas imports.",
+   "long":"If the attacks stop, insurance costs may fall back.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — Hormuz war insurance costs rise","url":"https://www.bloomberg.com/news/articles/2026-12-18/hormuz-war-insurance-costs-rise-after-latest-wave-of-attacks","date":"2026-12-18"}],
+   "impacts":[]},
+  {"id":"india-ipo-fee-squeeze","type":"sector","title":"India's record IPO year pays bankers less",
+   "fact":"India had record share sales in 2026, but big issuers pushed down underwriting fees, so bankers' total fee income is also falling, Bloomberg reported on 18 Dec.",
+   "short":"Investment-banking income may stay under pressure even if IPOs stay busy.",
+   "long":"More deals next year could make up for lower fees per deal.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — Fee squeeze in India's IPO boom","url":"https://www.bloomberg.com/news/articles/2026-12-18/fee-squeeze-leaves-bankers-with-little-to-cheer-india-ipo-boom","date":"2026-12-18"}],
+   "impacts":[]},
+  {"id":"global-hikes-2027","type":"macro","title":"Global rate hikes may continue into 2027",
+   "fact":"The Bank of Japan raised rates on 18 Dec after hikes by the ECB and the US Fed. An ECB member and the New York Fed's John Williams both said rates may need to rise further.",
+   "short":"Higher rates abroad may make foreign investors more careful about markets like India.",
+   "long":"If inflation cools, central banks may stop sooner.",
+   "conf":"medium",
+   "sources":[{"name":"Bloomberg — Central banks end 2026 treading carefully","url":"https://www.bloomberg.com/news/articles/2026-12-18/central-banks-end-2026-treading-carefully-as-2027-risks-stack-up","date":"2026-12-18"},{"name":"Bloomberg — Fed's Williams says rates likely have to move higher","url":"https://www.bloomberg.com/news/articles/2026-12-18/fed-s-williams-says-interest-rates-likely-have-to-move-higher","date":"2026-12-18"}],
+   "impacts":[]}
+ ],
+ "mail": {"bloomberg": 2, "screener": 0},
+ "sum": {"up": [], "down": [
+   {"news":"global-hikes-2027","p":"More rate hikes abroad may make foreign investors careful about India."},
+   {"news":"hormuz-insurance-up","p":"Costlier shipping near Hormuz may raise India's oil import costs."}
+ ]}
+}
