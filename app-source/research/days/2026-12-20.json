@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-20",
+ "updated": "2026-12-21 7:45 AM IST (Sunday run done late)",
+ "note": "Sunday: markets closed, so prices are the 18 Dec close and no new Nifty or FII/DII row. This update was done late on Monday morning because the scheduled run was missed. No new Drive files. No Screener email. TradingView still needs to be signed in again.",
+ "market": {},
+ "next": [],
+ "news": [
+  {"id":"us-senate-chip-curbs","type":"world","title":"US Senate passes chip export limits on China",
+   "fact":"The US Senate passed a bill to limit China's access to advanced AI chips and chip-making equipment. The House must still pass it before it reaches President Trump.",
+   "short":"Tighter US chip rules may shift some chip supply chains away from China over time.",
+   "long":"The bill is not law yet; the House may change or delay it.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — Chip export controls pass US Senate","url":"https://www.bloomberg.com/news/articles/2026-12-20/chips-export-controls-pass-us-senate-head-to-house-for-votes","date":"2026-12-20"}],
+   "impacts":[]},
+  {"id":"china-stocks-lag-2026","type":"world","title":"China stocks lag in 2026 despite big-bank forecasts",
+   "fact":"JPMorgan, Goldman Sachs and Morgan Stanley expected Chinese stocks to rise up to 20% in 2026, but China lagged global markets. Shorting China ranked among the most crowded trades in a Bank of America survey for a second month.",
+   "short":"Weak interest in China may keep some global emerging-market money looking at other markets such as India.",
+   "long":"The same banks expect China to gain next year, which could pull money back.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — Wall Street's China stock bets go awry","url":"https://www.bloomberg.com/news/articles/2026-12-20/wall-street-s-china-stock-bets-go-awry-after-20-market-rout","date":"2026-12-20"}],
+   "impacts":[]}
+ ],
+ "mail": {"bloomberg": 3, "screener": 0},
+ "sum": {"up": [], "down": []}
+}
