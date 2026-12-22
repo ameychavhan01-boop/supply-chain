@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-22",
+ "updated": "2026-12-22 8:01 PM IST",
+ "note": "Prices from NSE. Nifty 50 fell 0.38%; Pharma +0.75%, IT +0.09%. TradingView not connected, so world prices left out. No new Drive files, so FII/DII and bulk deals are left out. Big moves with no confirmed cause (SJVN +20%, Shipping Corp +12.9%, Capri Global -16.5%) are left out.",
+ "market": {},
+ "next": [],
+ "news": [
+  {"id":"bank-cash-crunch-dec22","type":"macro","title":"Bank cash shortage deepens",
+   "fact":"India's banking system cash deficit widened to about ₹2.7 lakh crore, the worst since January 2025, as the government holds back spending. It may worsen as companies pay GST. The RBI is adding short-term cash to keep overnight rates in check.",
+   "short":"Tight cash may raise banks' short-term borrowing costs and slow loan growth for a while.",
+   "long":"RBI cash injections or more government spending could ease it quickly.",
+   "conf":"medium",
+   "sources":[{"name":"Bloomberg — Markets Daily India (22 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-22/india-banking-cash-crunch-deepens-as-government-spending-slows","date":"2026-12-22"}],
+   "impacts":[]},
+  {"id":"lupin-vortioxetine","type":"company","title":"Lupin gets US approval for generic vortioxetine",
+   "fact":"Lupin received US regulatory approval for its generic version of the antidepressant vortioxetine.",
+   "short":"A new US generic may add to Lupin's US sales.",
+   "long":"Other generic makers may also launch, which can cut prices.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — Markets Daily India (22 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-22/india-banking-cash-crunch-deepens-as-government-spending-slows","date":"2026-12-22"}],
+   "impacts":[{"chain":"pharma","node":"lupin","kind":"direct_up","size":"small","why":"New US generic approval"}]},
+  {"id":"beml-defence-order","type":"company","title":"BEML wins ₹284 crore defence order",
+   "fact":"BEML won an order worth about ₹284 crore (2.84 billion rupees) from the defence ministry for high-mobility vehicles.",
+   "short":"New orders may add to BEML's revenue.",
+   "long":"The order is small compared with BEML's total business.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — Markets Daily India (22 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-22/india-banking-cash-crunch-deepens-as-government-spending-slows","date":"2026-12-22"}],
+   "impacts":[{"chain":"defence","node":"beml","kind":"direct_up","size":"small","why":"Defence vehicle order"}]},
+  {"id":"jsw-bengal-ev","type":"company","title":"JSW plans up to ₹25,000 crore in West Bengal",
+   "fact":"West Bengal's chief minister shared a letter in which Sajjan Jindal outlined plans to invest up to ₹25,000 crore in the state, mainly in EV manufacturing, industrial parks and townships. A JSW spokesperson broadly confirmed the plans.",
+   "short":"More car-making capacity may add competition for existing carmakers over time.",
+   "long":"Big investment plans are often slower or smaller in practice.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — Jindal plans $2.7 billion investment in West Bengal","url":"https://www.bloomberg.com/news/articles/2026-12-22/india-tycoon-jindal-plans-2-7-billion-investment-in-west-bengal","date":"2026-12-22"}],
+   "impacts":[]},
+  {"id":"china-chip-countermeasures","type":"world","title":"China vows to hit back at US chip curbs",
+   "fact":"After the US House passed new AI chip export curbs 331-0, China's Commerce Ministry said it will take countermeasures. Options reported include tightening rare-earth exports.",
+   "short":"Tighter rare-earth supply may raise costs for makers of magnets, EVs and electronics, including in India.",
+   "long":"The curbs still need President Trump's signature; China may hold back.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — China commerce ministry on US chip curbs","url":"https://www.bloomberg.com/news/articles/2026-12-22/china-commerce-ministry-us-ai-overwatch-chip-curbs-countermeasures-sovereignty","date":"2026-12-22"}],
+   "impacts":[]}
+ ],
+ "mail": {"bloomberg": 14, "screener": 0},
+ "sum": {
+  "up": [
+   {"news":"lupin-vortioxetine","p":"Lupin got US approval for a new generic medicine."},
+   {"news":"beml-defence-order","p":"BEML won a ₹284 crore defence order."}
+  ],
+  "down": [
+   {"news":"bank-cash-crunch-dec22","p":"Banks are short of cash (about ₹2.7 lakh crore), which may raise their borrowing costs."},
+   {"news":"china-chip-countermeasures","p":"China may limit rare earths in reply to US chip curbs."}
+  ]
+ }
+}

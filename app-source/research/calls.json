@@ -1529,5 +1529,95 @@
    }
   ],
   "m1": []
+ },
+ {
+  "date": "2026-12-22",
+  "prDate": "2026-12-22",
+  "nifty": 25465.2,
+  "up": [
+   {
+    "t": "WELSPUNLIV",
+    "px": 261.2
+   },
+   {
+    "t": "LUPIN",
+    "px": 2145
+   },
+   {
+    "t": "BSE",
+    "px": 4285.9
+   },
+   {
+    "t": "GRANULES",
+    "px": 855.3
+   },
+   {
+    "t": "NEULANDLAB",
+    "px": 22725
+   },
+   {
+    "t": "KPRMILL",
+    "px": 1224.3
+   },
+   {
+    "t": "MOTHERSON",
+    "px": 164.22
+   },
+   {
+    "t": "SONACOMS",
+    "px": 965.95
+   },
+   {
+    "t": "SUNPHARMA",
+    "px": 2150
+   },
+   {
+    "t": "CIPLA",
+    "px": 1513.4
+   }
+  ],
+  "down": [
+   {
+    "t": "WAAREEENER",
+    "px": 1923.5
+   },
+   {
+    "t": "PREMIERENE",
+    "px": 697.25
+   },
+   {
+    "t": "MAHABANK",
+    "px": 84.37
+   },
+   {
+    "t": "PETRONET",
+    "px": 337.5
+   },
+   {
+    "t": "PNB",
+    "px": 141.73
+   },
+   {
+    "t": "BANKBARODA",
+    "px": 290.3
+   },
+   {
+    "t": "UNIONBANK",
+    "px": 193.7
+   },
+   {
+    "t": "SBIN",
+    "px": 1086.2
+   },
+   {
+    "t": "ADANIENT",
+    "px": 2268.3
+   },
+   {
+    "t": "CANBK",
+    "px": 123.85
+   }
+  ],
+  "m1": []
  }
 ]
