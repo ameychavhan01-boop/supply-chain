@@ -5,50 +5,190 @@
  "market": {},
  "next": [],
  "news": [
-  {"id":"psu-bank-fdi-bill","type":"policy","title":"PSU bank foreign-limit bill faces opposition",
-   "fact":"A bill would raise the foreign investment limit in state-run banks to 49% from 20%, per a Bloomberg report. On 21 Dec, the Indian Express reported the bill may go to a parliamentary committee; Congress opposes it. The bill is not yet tabled. Nifty PSU Bank fell 4.3% that day.",
-   "short":"A delay may cool hopes of more foreign money in state-run banks.",
-   "long":"If the bill passes later, the earlier hopes may come back.",
-   "conf":"medium",
-   "sources":[{"name":"Bloomberg — India Edition (21 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-21/modi-s-push-for-more-foreign-capital-in-state-banks-faces-opposition","date":"2026-12-21"},{"name":"Indian Express — banking bill may go to committee","url":"https://indianexpress.com/article/india/parliament-session-christmas-eve-holiday-denied-banking-corporate-governance-reforms-bill-2026-11014782/lite/","date":"2026-12-21"}],
-   "impacts":[{"chain":"banks","node":"sbi","kind":"direct_down","size":"small","why":"Foreign-limit hopes may be delayed"},{"chain":"banks","node":"pnb","kind":"direct_down","size":"small","why":"Foreign-limit hopes may be delayed"},{"chain":"banks","node":"bankbaroda","kind":"direct_down","size":"small","why":"Foreign-limit hopes may be delayed"},{"chain":"banks","node":"unionbank","kind":"direct_down","size":"small","why":"Foreign-limit hopes may be delayed"}]},
-  {"id":"solar-overcapacity","type":"sector","title":"Solar makers fall on overcapacity fears",
-   "fact":"JM Financial expects India's solar cell capacity to jump 80% to 90 GW by June 2027, already pushing prices down. The government also paused new applications for its rooftop solar subsidy scheme.",
-   "short":"Too much capacity may cut prices and profit margins for solar cell and panel makers.",
-   "long":"Strong demand from big solar projects could absorb some of the new supply.",
-   "conf":"medium",
-   "sources":[{"name":"Bloomberg — Markets Daily India (21 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-21/india-solar-stocks-lose-shine-as-overcapacity-fears-mount","date":"2026-12-21"},{"name":"PIB — rooftop solar scheme update","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419","date":"2026-12-17"}],
-   "impacts":[{"chain":"solar","node":"waaree","kind":"direct_down","size":"medium","why":"Cell overcapacity may cut prices"},{"chain":"solar","node":"premier","kind":"direct_down","size":"medium","why":"Cell overcapacity may cut prices"}]},
-  {"id":"gqg-adani-sale","type":"company","title":"GQG said to sell $1 billion of Adani flagship shares",
-   "fact":"GQG Partners is said to have sold about $1 billion of shares in the Adani group's flagship company, Bloomberg reported on 21 Dec. Adani Enterprises closed 5.03% lower that day.",
-   "short":"A big holder selling may weigh on the share in the short term.",
-   "long":"If other investors take up the shares, the effect may fade.",
-   "conf":"medium",
-   "sources":[{"name":"Bloomberg — GQG said to offload Adani flagship shares","url":"https://www.bloomberg.com/news/articles/2026-12-21/gqg-said-to-offload-1-billion-of-adani-flagship-shares","date":"2026-12-21"}],
-   "impacts":[{"chain":"power","node":"adanient","kind":"direct_down","size":"small","why":"Large shareholder sale"}]},
-  {"id":"bpcl-tax-order","type":"company","title":"BPCL gets a ₹3,310 crore tax order",
-   "fact":"BPCL received a tax order with an estimated financial impact of about ₹3,310 crore (33.1 billion rupees).",
-   "short":"A large tax demand may hit profit if it is not overturned.",
-   "long":"Companies often appeal such orders; the final amount may be lower.",
-   "conf":"low",
-   "sources":[{"name":"Bloomberg — Markets Daily India (21 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-21/india-solar-stocks-lose-shine-as-overcapacity-fears-mount","date":"2026-12-21"}],
-   "impacts":[{"chain":"oil","node":"bpcl","kind":"direct_down","size":"small","why":"Tax order of about ₹3,310 crore"}]},
-  {"id":"kotak-rbi-stakes","type":"company","title":"RBI lets Kotak buy stakes in IndusInd and Ujjivan",
-   "fact":"Kotak Mahindra Bank received RBI approval to buy up to 9.99% each in IndusInd Bank and Ujjivan Small Finance Bank.",
-   "short":"A large bank as a shareholder may support confidence in IndusInd.",
-   "long":"Approval does not mean Kotak will buy the full amount.",
-   "conf":"low",
-   "sources":[{"name":"Bloomberg — Markets Daily India (21 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-21/india-solar-stocks-lose-shine-as-overcapacity-fears-mount","date":"2026-12-21"}],
-   "impacts":[]}
+  {
+   "id": "psu-bank-fdi-bill",
+   "type": "policy",
+   "title": "PSU bank foreign-limit bill faces opposition",
+   "fact": "A bill would raise the foreign investment limit in state-run banks to 49% from 20%, per a Bloomberg report. On 21 Dec, the Indian Express reported the bill may go to a parliamentary committee; Congress opposes it. The bill is not yet tabled. Nifty PSU Bank fell 4.3% that day.",
+   "short": "A delay may cool hopes of more foreign money in state-run banks.",
+   "long": "If the bill passes later, the earlier hopes may come back.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — India Edition (21 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/modi-s-push-for-more-foreign-capital-in-state-banks-faces-opposition",
+     "date": "2026-12-21"
+    },
+    {
+     "name": "Indian Express — banking bill may go to committee",
+     "url": "https://indianexpress.com/article/india/parliament-session-christmas-eve-holiday-denied-banking-corporate-governance-reforms-bill-2026-11014782/lite/",
+     "date": "2026-12-21"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "banks",
+     "node": "sbi",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Foreign-limit hopes may be delayed"
+    },
+    {
+     "chain": "banks",
+     "node": "pnb",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Foreign-limit hopes may be delayed"
+    },
+    {
+     "chain": "banks",
+     "node": "bankbaroda",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Foreign-limit hopes may be delayed"
+    },
+    {
+     "chain": "banks",
+     "node": "unionbank",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Foreign-limit hopes may be delayed"
+    }
+   ]
+  },
+  {
+   "id": "solar-overcapacity",
+   "type": "sector",
+   "title": "Solar makers fall on overcapacity fears",
+   "fact": "JM Financial expects India's solar cell capacity to jump 80% to 90 GW by June 2027, already pushing prices down. The government also paused new applications for its rooftop solar subsidy scheme.",
+   "short": "Too much capacity may cut prices and profit margins for solar cell and panel makers.",
+   "long": "Strong demand from big solar projects could absorb some of the new supply.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (21 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/india-solar-stocks-lose-shine-as-overcapacity-fears-mount",
+     "date": "2026-12-21"
+    },
+    {
+     "name": "PIB — rooftop solar scheme update",
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419",
+     "date": "2026-12-17"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "solar",
+     "node": "waaree",
+     "kind": "direct_down",
+     "size": "medium",
+     "why": "Cell overcapacity may cut prices"
+    },
+    {
+     "chain": "solar",
+     "node": "premier",
+     "kind": "direct_down",
+     "size": "medium",
+     "why": "Cell overcapacity may cut prices"
+    }
+   ]
+  },
+  {
+   "id": "gqg-adani-sale",
+   "type": "company",
+   "title": "GQG sold $725 million of Adani Enterprises shares",
+   "fact": "GQG Partners sold Adani Enterprises shares worth $725 million, per an exchange filing (first reported as about $1 billion). Adani Enterprises closed 5.03% lower on 21 Dec.",
+   "short": "A big holder selling may weigh on the share in the short term.",
+   "long": "If other investors take up the shares, the effect may fade.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — GQG said to offload Adani flagship shares",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-21/gqg-said-to-offload-1-billion-of-adani-flagship-shares",
+     "date": "2026-12-21"
+    },
+    {
+     "name": "Bloomberg — Markets Daily India (22 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/india-banking-cash-crunch-deepens-as-government-spending-slows",
+     "date": "2026-12-22"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "power",
+     "node": "adanient",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Large shareholder sale"
+    }
+   ]
+  },
+  {
+   "id": "bpcl-tax-order",
+   "type": "company",
+   "title": "BPCL gets a ₹3,310 crore tax order",
+   "fact": "BPCL received a tax order with an estimated financial impact of about ₹3,310 crore (33.1 billion rupees).",
+   "short": "A large tax demand may hit profit if it is not overturned.",
+   "long": "Companies often appeal such orders; the final amount may be lower.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (21 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/india-solar-stocks-lose-shine-as-overcapacity-fears-mount",
+     "date": "2026-12-21"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "oil",
+     "node": "bpcl",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Tax order of about ₹3,310 crore"
+    }
+   ]
+  },
+  {
+   "id": "kotak-rbi-stakes",
+   "type": "company",
+   "title": "RBI lets Kotak buy stakes in IndusInd and Ujjivan",
+   "fact": "Kotak Mahindra Bank received RBI approval to buy up to 9.99% each in IndusInd Bank and Ujjivan Small Finance Bank.",
+   "short": "A large bank as a shareholder may support confidence in IndusInd.",
+   "long": "Approval does not mean Kotak will buy the full amount.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (21 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/india-solar-stocks-lose-shine-as-overcapacity-fears-mount",
+     "date": "2026-12-21"
+    }
+   ],
+   "impacts": []
+  }
  ],
- "mail": {"bloomberg": 16, "screener": 0},
+ "mail": {
+  "bloomberg": 16,
+  "screener": 0
+ },
  "sum": {
   "up": [],
   "down": [
-   {"news":"psu-bank-fdi-bill","p":"The PSU bank foreign-limit bill may be delayed; SBI, PNB, Bank of Baroda and Union Bank may feel it."},
-   {"news":"solar-overcapacity","p":"Too much solar cell capacity may hurt Waaree and Premier Energies."},
-   {"news":"gqg-adani-sale","p":"GQG reportedly sold about $1 billion of Adani Enterprises shares."},
-   {"news":"bpcl-tax-order","p":"BPCL got a ₹3,310 crore tax order."}
+   {
+    "news": "psu-bank-fdi-bill",
+    "p": "The PSU bank foreign-limit bill may be delayed; SBI, PNB, Bank of Baroda and Union Bank may feel it."
+   },
+   {
+    "news": "solar-overcapacity",
+    "p": "Too much solar cell capacity may hurt Waaree and Premier Energies."
+   },
+   {
+    "news": "gqg-adani-sale",
+    "p": "GQG sold $725 million of Adani Enterprises shares (exchange filing)."
+   },
+   {
+    "news": "bpcl-tax-order",
+    "p": "BPCL got a ₹3,310 crore tax order."
+   }
   ]
  }
 }
