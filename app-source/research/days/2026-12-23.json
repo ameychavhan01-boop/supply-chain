@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-23",
+ "updated": "2026-12-23 8:01 PM IST",
+ "note": "Prices from NSE. Nifty 50 rose 0.24%; Auto +0.97%, IT -1.28%. Bosch had a 3:1 bonus and a 10-to-2 face-value split (ex-date 23 Dec), so its older prices were adjusted; its -94% on screens is not a real fall. TradingView not connected, so world prices left out. No new Drive files, so FII/DII and bulk deals are left out. Big moves with no confirmed cause (JBM Auto +20%, Olectra +14.8%, Capri Global +13.4%) are left out.",
+ "market": {},
+ "next": [],
+ "news": [
+  {"id":"rupee-oil-dec23","type":"macro","title":"Rupee falls for a 5th day as oil rises",
+   "fact":"The rupee weakened for a fifth straight day on 22 Dec, its longest losing run in over three months, as oil prices rebounded and foreign buying of Indian shares slowed. Brent crude rose 3.7% to about $93.95 a barrel as attacks on tankers near the Strait of Hormuz increased.",
+   "short":"Costlier oil and a weaker rupee may raise fuel costs for airlines and other big oil users.",
+   "long":"If oil falls back or foreign money returns, the rupee may steady.",
+   "conf":"medium",
+   "sources":[{"name":"Bloomberg — Markets Daily India (23 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-23/india-rupee-extends-slide-as-oil-rebounds-inflows-slow","date":"2026-12-23"},{"name":"Bloomberg — Oil market news (22 Dec)","url":"https://www.bloomberg.com/news/articles/2026-12-21/latest-oil-market-news-and-analysis-for-dec-22","date":"2026-12-22"}],
+   "impacts":[{"chain":"transport","node":"indigo","kind":"direct_down","size":"small","why":"Jet fuel cost may rise with oil and a weaker rupee"}]},
+  {"id":"maruti-supplier-fire","type":"company","title":"Supplier fire to cut Maruti output by about 35,000 cars",
+   "fact":"Maruti Suzuki said a fire at a supplier's plant will reduce its production by about 35,000 vehicles in the current financial year. Maruti shares closed 1.28% lower on 23 Dec.",
+   "short":"Fewer cars made may mean lower sales this year.",
+   "long":"Maruti may recover some output later if the supplier restarts quickly.",
+   "conf":"medium",
+   "sources":[{"name":"Bloomberg — Markets Daily India (23 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-23/india-rupee-extends-slide-as-oil-rebounds-inflows-slow","date":"2026-12-23"}],
+   "impacts":[{"chain":"cars","node":"maruti","kind":"direct_down","size":"small","why":"About 35,000 fewer vehicles this financial year"}]},
+  {"id":"bel-order-dec23","type":"company","title":"BEL wins ₹440 crore government contract",
+   "fact":"Bharat Electronics secured a contract worth about ₹440 crore (4.4 billion rupees) from the Indian government.",
+   "short":"New orders may add to BEL's revenue.",
+   "long":"The order is small compared with BEL's total order book.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — Markets Daily India (23 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-23/india-rupee-extends-slide-as-oil-rebounds-inflows-slow","date":"2026-12-23"}],
+   "impacts":[{"chain":"defence","node":"bel","kind":"direct_up","size":"small","why":"Government contract"}]},
+  {"id":"sebi-fpi-disclosure","type":"policy","title":"SEBI scraps extra disclosure rule for foreign investors",
+   "fact":"SEBI decided on 22 Dec to withdraw its 2023 rule requiring some foreign portfolio investors to disclose their ultimate owners in detail, relying instead on declarations by promoters and acquirers.",
+   "short":"Less paperwork may make India slightly easier for foreign funds to invest in.",
+   "long":"Foreign flows depend more on global rates and returns than on this rule.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — India eases disclosure rules for FPIs","url":"https://www.bloomberg.com/news/articles/2026-12-22/india-eases-disclosure-rules-for-foreign-portfolio-investors","date":"2026-12-22"},{"name":"SEBI — Key decisions of board meeting (22 Dec)","url":"https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html","date":"2026-12-22"}],
+   "impacts":[]},
+  {"id":"paint-demand-motilal","type":"sector","title":"Paint sales strong despite price rises, says Motilal",
+   "fact":"Motilal Oswal says paint sales by value grew about 25% in October and 20% in November, even after makers raised prices 15–17% since April.",
+   "short":"Strong demand may support paint makers' sales.",
+   "long":"Gross margins may stay below last year for a while, the brokerage said.",
+   "conf":"low",
+   "sources":[{"name":"Bloomberg — Markets Daily India (23 Dec)","url":"https://www.bloomberg.com/news/newsletters/2026-12-23/india-rupee-extends-slide-as-oil-rebounds-inflows-slow","date":"2026-12-23"}],
+   "impacts":[]}
+ ],
+ "mail": {"bloomberg": 14, "screener": 0},
+ "sum": {
+  "up": [
+   {"news":"bel-order-dec23","p":"BEL won a ₹440 crore government contract."},
+   {"news":"paint-demand-motilal","p":"Paint sales grew about 20–25% in Oct–Nov even after price rises."}
+  ],
+  "down": [
+   {"news":"maruti-supplier-fire","p":"A supplier fire may cut Maruti's output by about 35,000 cars this year."},
+   {"news":"rupee-oil-dec23","p":"Costlier oil and a weaker rupee may raise fuel costs for IndiGo."}
+  ]
+ }
+}
