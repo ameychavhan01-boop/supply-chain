@@ -1709,5 +1709,95 @@
    }
   ],
   "m1": []
+ },
+ {
+  "date": "2026-12-24",
+  "prDate": "2026-12-24",
+  "nifty": 25280.4,
+  "up": [
+   {
+    "t": "BSE",
+    "px": 4251
+   },
+   {
+    "t": "BEL",
+    "px": 412.4
+   },
+   {
+    "t": "GRANULES",
+    "px": 844.6
+   },
+   {
+    "t": "NEULANDLAB",
+    "px": 23675
+   },
+   {
+    "t": "KPRMILL",
+    "px": 1231.8
+   },
+   {
+    "t": "WELSPUNLIV",
+    "px": 266.9
+   },
+   {
+    "t": "TVSMOTOR",
+    "px": 4240
+   },
+   {
+    "t": "SONACOMS",
+    "px": 973.95
+   },
+   {
+    "t": "ATHERENERG",
+    "px": 2160.6
+   },
+   {
+    "t": "LUPIN",
+    "px": 2122.8
+   }
+  ],
+  "down": [
+   {
+    "t": "WAAREEENER",
+    "px": 1924
+   },
+   {
+    "t": "PREMIERENE",
+    "px": 703.35
+   },
+   {
+    "t": "MAHABANK",
+    "px": 88.49
+   },
+   {
+    "t": "MARUTI",
+    "px": 13231
+   },
+   {
+    "t": "INDIGO",
+    "px": 5300
+   },
+   {
+    "t": "PNB",
+    "px": 142.49
+   },
+   {
+    "t": "SBIN",
+    "px": 1092
+   },
+   {
+    "t": "BANKBARODA",
+    "px": 294.5
+   },
+   {
+    "t": "UNIONBANK",
+    "px": 196.44
+   },
+   {
+    "t": "ADANIENT",
+    "px": 2286.8
+   }
+  ],
+  "m1": []
  }
 ]

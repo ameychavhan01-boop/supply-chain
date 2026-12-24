@@ -1,0 +1,175 @@
+{
+ "date": "2026-12-24",
+ "updated": "2026-12-24 8:01 PM IST",
+ "note": "Prices from NSE. Nifty 50 fell 0.96%; IT -2.38%, FMCG -2.09%, Realty -1.94%, Auto -1.63%, Bank flat. Divi's Labs shows +110% in NSE's quote because of a wrong previous close; our store shows it flat, so that number was corrected. TradingView not connected, so world prices left out. No new Drive files, so FII/DII and bulk deals are left out. Big moves with no confirmed cause (Bosch -11.3%, SJVN -8%, Jubilant Ingrevia +14.9%, GMDC +7.5%) are left out.",
+ "market": {},
+ "next": [],
+ "news": [
+  {
+   "id": "it-cyber-budgets-dec24",
+   "type": "sector",
+   "title": "Cyber attacks may slow IT project spending",
+   "fact": "ICICI Securities said a rise in cyber attacks may make companies move tech budgets to security and delay new projects, a worry for Indian software exporters. Nifty IT fell 2.38% on 24 Dec (NSE).",
+   "short": "IT service companies may see slower new deals.",
+   "long": "The brokerage's view adds to already weak client spending on non-essential projects. This is an opinion, not reported results.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (24 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-24/india-stock-turnover-trails-record-as-retail-investors-stay-wary",
+     "date": "2026-12-24"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "it",
+     "node": "infy",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Clients may delay new projects"
+    },
+    {
+     "chain": "it",
+     "node": "techm",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Clients may delay new projects"
+    },
+    {
+     "chain": "it",
+     "node": "coforge",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Clients may delay new projects"
+    },
+    {
+     "chain": "it",
+     "node": "mphasis",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Clients may delay new projects"
+    }
+   ]
+  },
+  {
+   "id": "us-china-truce-dec24",
+   "type": "world",
+   "title": "US-China trade truce extended to 10 July 2027",
+   "fact": "The US and China extended their trade truce by six months. The US keeps its freeze on high tariffs and China holds off on rare-earth export curbs and buys more US farm goods.",
+   "short": "Rare-earth magnet supply from China may stay open for now.",
+   "long": "China still threatened to hit back over new US chip export curbs, so risk remains. Indian users of Chinese magnets (two-wheelers, EV parts) may face less supply worry for six months.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Morning Briefing Europe (24 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-24/us-china-extend-trade-truce-as-chip-tensions-persist",
+     "date": "2026-12-24"
+    },
+    {
+     "name": "Bloomberg — Supply Lines (24 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-24/us-china-trade-truce",
+     "date": "2026-12-24"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "rare",
+     "node": "sonacoms",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Rare-earth curbs on hold for six months"
+    },
+    {
+     "chain": "rare",
+     "node": "tvsmotor",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Rare-earth curbs on hold for six months"
+    },
+    {
+     "chain": "rare",
+     "node": "ather",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Rare-earth curbs on hold for six months"
+    }
+   ]
+  },
+  {
+   "id": "bel-orders-dec24",
+   "type": "company",
+   "title": "BEL wins orders worth ₹1,035 crore",
+   "fact": "Bharat Electronics secured orders worth 10.35 billion rupees (about ₹1,035 crore).",
+   "short": "New orders may add to BEL's revenue.",
+   "long": "This follows a ₹440 crore contract reported on 23 Dec. The shares still fell 2.7% on 24 Dec with the wider market.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (24 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-24/india-stock-turnover-trails-record-as-retail-investors-stay-wary",
+     "date": "2026-12-24"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "defence",
+     "node": "bel",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "New orders"
+    }
+   ]
+  },
+  {
+   "id": "sebi-sme-ipo-dec24",
+   "type": "policy",
+   "title": "SEBI makes small-company IPOs easier for retail investors",
+   "fact": "SEBI halved the minimum SME IPO investment to ₹1 lakh and allowed single shares to trade after listing. SME IPO fundraising fell 11% in the six months to September 2026 (PRIME Database).",
+   "short": "More small IPOs may list in 2027.",
+   "long": "Whether this brings more SME listings depends on investors coming back to a segment where selling has often been hard.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (24 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-24/india-stock-turnover-trails-record-as-retail-investors-stay-wary",
+     "date": "2026-12-24"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "banks",
+     "node": "bse",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Runs an SME listing platform"
+    }
+   ]
+  }
+ ],
+ "mail": {
+  "bloomberg": 24,
+  "screener": 0
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "bel-orders-dec24",
+    "p": "BEL won new orders worth about ₹1,035 crore."
+   },
+   {
+    "news": "us-china-truce-dec24",
+    "p": "China holds off rare-earth curbs for six more months, easing magnet supply worries."
+   },
+   {
+    "news": "sebi-sme-ipo-dec24",
+    "p": "SEBI made small-company IPOs cheaper for retail investors."
+   }
+  ],
+  "down": [
+   {
+    "news": "it-cyber-budgets-dec24",
+    "p": "Cyber attacks may make clients delay new IT projects."
+   }
+  ]
+ }
+}
