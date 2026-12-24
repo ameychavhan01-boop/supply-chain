@@ -31,8 +31,8 @@
   "src": "bloomberg",
   "title": "Bloomberg",
   "order": 2,
-  "count": 349,
-  "last": 1798078301,
+  "count": 359,
+  "last": 1798121471,
   "chunks": [
    {
     "f": "data/news-bloomberg-20261203-2010.bin",
@@ -261,10 +261,16 @@
     "a": 1798035066,
     "b": 1798078301,
     "n": 10
+   },
+   {
+    "f": "data/news-bloomberg-20261224-1941.bin",
+    "a": 1798078301,
+    "b": 1798121471,
+    "n": 10
    }
   ],
-  "checked": 1798078301,
-  "date": "24 Dec 2026, 7:41 AM"
+  "checked": 1798121471,
+  "date": "24 Dec 2026, 7:41 PM"
  },
  {
   "id": "news-screener",
