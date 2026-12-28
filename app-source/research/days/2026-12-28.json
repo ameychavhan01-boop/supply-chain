@@ -1,0 +1,166 @@
+{
+ "date": "2026-12-28",
+ "updated": "2026-12-28 8:01 PM IST",
+ "note": "Prices from NSE. Nifty 50 rose 0.44%; Bank +0.66%, IT +0.92%, Realty +0.91%, Metal -0.22%. TradingView not connected, so world prices left out. No new Drive files, so FII/DII and bulk deals are left out. Big moves with no confirmed cause (Tenneco Clean Air +14.6%, Cupid -7.8%, Cyient -5%, JBM Auto -5.2%, Endurance +5%) are left out.",
+ "market": {},
+ "next": [],
+ "news": [
+  {
+   "id": "smbc-yesbank-dec28",
+   "type": "company",
+   "title": "Sumitomo Mitsui to take control of Yes Bank",
+   "fact": "Japan's Sumitomo Mitsui plans to buy a controlling stake in Yes Bank and will put at least $4.9 billion into a planned capital raise. Yes Bank shares rose 7.7% on 28 Dec (NSE).",
+   "short": "More capital and a strong foreign owner may help Yes Bank grow.",
+   "long": "A new share issue can also lower each existing share's part of the bank. Approvals are still needed.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — India Edition (28 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-28/india-banks-brace-for-a-new-era-of-ai-powered-cyberattacks",
+     "date": "2026-12-28"
+    },
+    {
+     "name": "Bloomberg — Sumitomo Mitsui set to acquire controlling stake in Yes Bank",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-27/sumitomo-mitsui-set-to-acquire-controlling-stake-in-yes-bank",
+     "date": "2026-12-27"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "banks",
+     "node": "yesbank",
+     "kind": "direct_up",
+     "size": "medium",
+     "why": "New controlling owner adds capital"
+    }
+   ]
+  },
+  {
+   "id": "bank-cyber-dec28",
+   "type": "sector",
+   "title": "Three more Indian banks hit by cyber incidents",
+   "fact": "Axis Bank detected a cyber incident, Bank of India stopped fund transfers after a suspected data breach, and CSB Bank paused some digital services. Nearly a dozen Indian banks have faced such issues this quarter; money was taken from some corporate accounts at Bank of Maharashtra.",
+   "short": "Hit banks may lose some business and spend more on security.",
+   "long": "Most banks have not reported money losses. Kotak plans to double the share of its tech budget for cyber security.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (28 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-28/india-nifty-seeks-to-defy-history-for-11th-straight-year-of-gains",
+     "date": "2026-12-28"
+    },
+    {
+     "name": "Bloomberg — India Edition (28 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-28/india-banks-brace-for-a-new-era-of-ai-powered-cyberattacks",
+     "date": "2026-12-28"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "banks",
+     "node": "axisbank",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Cyber incident reported"
+    },
+    {
+     "chain": "banks",
+     "node": "bankindia",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Cyber incident reported"
+    },
+    {
+     "chain": "banks",
+     "node": "mahabank",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Cyber incident reported"
+    }
+   ]
+  },
+  {
+   "id": "bank-margins-antique-dec28",
+   "type": "sector",
+   "title": "Mid-sized banks may face margin squeeze: Antique",
+   "fact": "Antique says the bank cash crunch may last till March; loans are growing 20.3% a year against 16.8% for deposits, so banks pay more for money.",
+   "short": "Mid-sized lenders that rely on big deposits may earn less.",
+   "long": "This is a brokerage view. Antique named ICICI Bank, HDFC Bank and SBI among its preferred banks.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (28 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-28/india-nifty-seeks-to-defy-history-for-11th-straight-year-of-gains",
+     "date": "2026-12-28"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "banks",
+     "node": "bankindia",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Higher cost of deposits"
+    }
+   ]
+  },
+  {
+   "id": "it-demand-motilal-dec28",
+   "type": "sector",
+   "title": "IT demand stays weak in December quarter: Motilal Oswal",
+   "fact": "Motilal Oswal sees weak demand for non-essential tech spending in the December quarter and few small projects coming back; a strong rupee may hurt margins.",
+   "short": "IT service companies may report slow growth.",
+   "long": "The brokerage also said big negative surprises look less likely. Nifty IT rose 0.9% on 28 Dec (NSE).",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (28 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-28/india-nifty-seeks-to-defy-history-for-11th-straight-year-of-gains",
+     "date": "2026-12-28"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "it",
+     "node": "infy",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Weak client spending"
+    },
+    {
+     "chain": "it",
+     "node": "techm",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Weak client spending"
+    }
+   ]
+  }
+ ],
+ "mail": {
+  "bloomberg": 8,
+  "screener": 0
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "smbc-yesbank-dec28",
+    "p": "Japan's Sumitomo Mitsui plans to take control of Yes Bank with at least $4.9 billion."
+   }
+  ],
+  "down": [
+   {
+    "news": "bank-cyber-dec28",
+    "p": "Axis Bank, Bank of India and others reported cyber incidents."
+   },
+   {
+    "news": "bank-margins-antique-dec28",
+    "p": "Costlier deposits may squeeze mid-sized banks' margins."
+   },
+   {
+    "news": "it-demand-motilal-dec28",
+    "p": "IT clients are still spending slowly."
+   }
+  ]
+ }
+}
