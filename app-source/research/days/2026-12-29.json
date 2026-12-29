@@ -1,0 +1,137 @@
+{
+ "date": "2026-12-29",
+ "updated": "2026-12-29 8:01 PM IST",
+ "note": "Prices from NSE. Nifty 50 fell 0.46%; Bank -0.86%, PSU Bank -1.49%, Defence -1.95%, Pharma +0.54%. TradingView not connected, so world prices left out. No new Drive files, so FII/DII and bulk deals are left out. Big moves with no confirmed cause (Inox Wind -8.2%, Emami +6.3%, Fractal +6.2%, HUDCO +5.6%, Kaynes -5.1%, HAL -3.4%, BEL -3.3%) are left out.",
+ "market": {},
+ "next": [],
+ "news": [
+  {
+   "id": "iip-nov-dec29",
+   "type": "macro",
+   "title": "Factory output grew only 2.8% in November",
+   "fact": "India's industrial output rose 2.8% from a year earlier in November, well below the 5.1% median estimate. The rupee fell for an eighth straight session, its longest losing run since May.",
+   "short": "Slower factory growth and a weak rupee may weigh on Indian shares.",
+   "long": "Nifty 50 fell 0.46% on 29 Dec (NSE), led by banks and PSU stocks.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (29 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-29/nifty-likely-to-be-sideways-till-march-emkay-says",
+     "date": "2026-12-29"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "tyre-margins-dec29",
+   "type": "sector",
+   "title": "Tyre makers' margins may shrink 3–3.5 points in FY27: India Ratings",
+   "fact": "India Ratings expects tyre makers' operating margins to fall 3.0–3.5 percentage points in FY27 from 13–14%, as raw material costs rise faster than prices.",
+   "short": "Tyre makers may earn less per tyre.",
+   "long": "Price rises only partly cover higher costs; bigger capex and working-capital needs add pressure.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (29 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-29/nifty-likely-to-be-sideways-till-march-emkay-says",
+     "date": "2026-12-29"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "cars",
+     "node": "apollotyre",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Raw material costs rising"
+    },
+    {
+     "chain": "cars",
+     "node": "ceatltd",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Raw material costs rising"
+    },
+    {
+     "chain": "cars",
+     "node": "jktyre",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Raw material costs rising"
+    }
+   ]
+  },
+  {
+   "id": "auto-sales-dec29",
+   "type": "sector",
+   "title": "Vehicle retail sales up 19% in first 23 days of December: Choice",
+   "fact": "Retail vehicle sales rose 19% in the first 23 days of December from a year earlier, led by two-wheelers, then cars; tractor sales fell sharply on poor rainfall.",
+   "short": "Two-wheeler makers may see strong December numbers.",
+   "long": "Choice expects replacement demand, new launches and EV adoption to support sales for the rest of the year.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (29 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-29/nifty-likely-to-be-sideways-till-march-emkay-says",
+     "date": "2026-12-29"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "cars",
+     "node": "tvsmotor",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Two-wheelers led December sales"
+    }
+   ]
+  },
+  {
+   "id": "cement-patchy-dec29",
+   "type": "sector",
+   "title": "Cement demand recovery patchy: Elara",
+   "fact": "Elara says winter disruption, water shortages and weak real estate are weighing on cement sales; slow infrastructure work has forced steep discounts, and price hikes of ₹5–10 a bag may not hold until late January.",
+   "short": "Cement makers may see weak prices for some weeks.",
+   "long": "Gujarat, Odisha and parts of the south are doing better.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (29 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-29/nifty-likely-to-be-sideways-till-march-emkay-says",
+     "date": "2026-12-29"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "cement",
+     "node": "indiacem",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Weak cement prices"
+    }
+   ]
+  }
+ ],
+ "mail": {
+  "bloomberg": 7,
+  "screener": 1
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "auto-sales-dec29",
+    "p": "Two-wheelers led a 19% rise in December vehicle sales."
+   }
+  ],
+  "down": [
+   {
+    "news": "tyre-margins-dec29",
+    "p": "Costlier raw materials may cut tyre makers' margins."
+   },
+   {
+    "news": "cement-patchy-dec29",
+    "p": "Weak cement demand has forced price discounts."
+   }
+  ]
+ }
+}
