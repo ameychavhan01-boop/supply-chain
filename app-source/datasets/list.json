@@ -31,8 +31,8 @@
   "src": "bloomberg",
   "title": "Bloomberg",
   "order": 2,
-  "count": 380,
-  "last": 1798467067,
+  "count": 385,
+  "last": 1798510262,
   "chunks": [
    {
     "f": "data/news-bloomberg-20261203-2010.bin",
@@ -285,10 +285,16 @@
     "a": 1798423846,
     "b": 1798467067,
     "n": 10
+   },
+   {
+    "f": "data/news-bloomberg-20261229-0741.bin",
+    "a": 1798467067,
+    "b": 1798510262,
+    "n": 5
    }
   ],
-  "checked": 1798467067,
-  "date": "28 Dec 2026, 7:41 PM"
+  "checked": 1798510262,
+  "date": "29 Dec 2026, 7:41 AM"
  },
  {
   "id": "news-screener",
@@ -297,7 +303,7 @@
   "title": "Screener",
   "order": 3,
   "count": 23,
-  "last": 1798423846,
+  "last": 1798510262,
   "chunks": [
    {
     "f": "data/news-screener-20261203-2010.bin",
@@ -318,8 +324,8 @@
     "n": 2
    }
   ],
-  "checked": 1798423846,
-  "date": "28 Dec 2026, 7:40 AM"
+  "checked": 1798510262,
+  "date": "29 Dec 2026, 7:41 AM"
  },
  {
   "id": "report-mbh-2026-12",
