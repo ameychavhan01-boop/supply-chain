@@ -1,0 +1,168 @@
+{
+ "date": "2026-12-30",
+ "updated": "2026-12-30T20:15:00+05:30",
+ "note": "Prices from NSE. Nifty 50 fell 0.78% to 25,078.65; Metal -2.24%, FMCG -1.81%, Smallcap 100 -1.94%, Capital Goods -2.71%. TradingView not connected, so world prices left out. No new Drive files, so FII/DII and bulk deals are left out. Divi's Labs left out (NSE quote looked wrong). Big moves with no confirmed cause (Patanjali Foods -23.1%, Laurus Labs -8.4%, Adani Total Gas -8.2%, Kaynes -9.9%, RailTel -9.8%, IIFL -9.5%, BSE -6.3%) are left out.",
+ "market": {},
+ "next": [],
+ "news": [
+  {
+   "id": "yesbank-smbc-deal-dec30",
+   "type": "company",
+   "title": "SMBC agrees to take control of Yes Bank in $5.7 billion deal",
+   "fact": "Japan's Sumitomo Mitsui Banking Corp agreed to buy a controlling stake in Yes Bank in a deal worth $5.7 billion.",
+   "short": "A big foreign bank will control Yes Bank.",
+   "long": "A strong owner may bring capital and trust; the deal still needs approvals.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — India Edition (30 Dec)",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-30/sumitomo-mitsui-to-take-control-of-yes-bank-in-5-7-billion-deal",
+     "date": "2026-12-30"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "banks",
+     "node": "yesbank",
+     "kind": "direct_up",
+     "size": "medium",
+     "why": "New controlling owner SMBC"
+    }
+   ]
+  },
+  {
+   "id": "rupee-streak-dec30",
+   "type": "macro",
+   "title": "Rupee falls for 10th day, longest losing run in 25 years",
+   "fact": "The rupee fell against the dollar for a 10th straight day on 30 Dec as foreign inflows slowed; India's two biggest state-run refiners are again buying all their dollars in the open market.",
+   "short": "A weaker rupee makes imported oil cost more.",
+   "long": "Oil refiners pay for crude in dollars, so a weaker rupee raises their costs if fuel prices are not raised.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — India Edition (30 Dec)",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-30/rupee-eyes-worst-run-in-25-years-as-refiners-resume-dollar-buys",
+     "date": "2026-12-30"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "oil",
+     "node": "ioc",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Crude bought in dollars"
+    },
+    {
+     "chain": "oil",
+     "node": "bpcl",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Crude bought in dollars"
+    },
+    {
+     "chain": "oil",
+     "node": "hpcl",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Crude bought in dollars"
+    }
+   ]
+  },
+  {
+   "id": "durables-output-dec30",
+   "type": "macro",
+   "title": "Consumer durables output fell nearly 16% from October",
+   "fact": "Brokerage Ashika says November output of consumer durables fell nearly 16% from October, the steepest monthly fall on record in this data series; durables and non-durables both shrank from a year earlier.",
+   "short": "Fewer fridges, ACs and appliances were made.",
+   "long": "Weak factory output may point to slower demand for home appliances.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (30 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-30/pharma-leads-india-s-2026-winners-as-it-takes-a-hit",
+     "date": "2026-12-30"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "consumer",
+     "node": "voltas",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Appliance output falling"
+    },
+    {
+     "chain": "consumer",
+     "node": "whirlpool",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Appliance output falling"
+    },
+    {
+     "chain": "consumer",
+     "node": "crompton",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Appliance output falling"
+    }
+   ]
+  },
+  {
+   "id": "cupid-fno-dec30",
+   "type": "company",
+   "title": "Cupid shares fall 23% on first day of F&O trading",
+   "fact": "Cupid Ltd fell as much as 26% on 30 Dec (closed −23% on NSE) after derivatives began, letting traders bet against the stock; about $1.4 billion of value was wiped out.",
+   "short": "New F&O let traders bet against Cupid.",
+   "long": "Cupid is not in our supply chains, so no chain effect is shown.",
+   "conf": "high",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily (30 Dec)",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-30/cupid-stock-plunges-26-as-india-derivatives-debut-spurs-bearish-bets",
+     "date": "2026-12-30"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "it-2026-loser-dec30",
+   "type": "sector",
+   "title": "Nifty IT fell 16% in 2026, the worst sector",
+   "fact": "Bloomberg says the Nifty IT index fell 16% this year on weak tech spending and worries that AI may hurt outsourcing; pharma, healthcare and exchanges were among the winners.",
+   "short": "IT had a weak year; pharma did well.",
+   "long": "A look back at the year; it does not change any company's business today.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (30 Dec)",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-30/investors-seek-new-winners-in-india-as-blue-chip-bets-unravel",
+     "date": "2026-12-30"
+    }
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {
+  "bloomberg": 10,
+  "screener": 0
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "yesbank-smbc-deal-dec30",
+    "p": "Japan's SMBC agreed to take control of Yes Bank."
+   }
+  ],
+  "down": [
+   {
+    "news": "rupee-streak-dec30",
+    "p": "A weak rupee may raise oil refiners' costs."
+   },
+   {
+    "news": "durables-output-dec30",
+    "p": "Appliance output fell sharply in November."
+   }
+  ]
+ }
+}
