@@ -1,0 +1,162 @@
+{
+ "date": "2026-12-31",
+ "updated": "2026-12-31T20:15:00+05:30",
+ "note": "Prices from NSE. Nifty 50 rose 0.92% to 25,309.9 on the last trading day of 2026; Metal +2.15%, Realty +1.98%, Auto +1.46%, Pharma -1.05%. TradingView not connected, so world prices left out. No new Drive files, so FII/DII and bulk deals are left out. Divi's Labs left out (NSE quote looked wrong again). Big moves with no confirmed cause (Cupid -32.2%, Patanjali Foods +11.2%, Polycab +8.2%, KEI +7.6%, Capri Global +8.2%) are left out.",
+ "market": {},
+ "next": [],
+ "news": [
+  {
+   "id": "oil-iran-dec31",
+   "type": "macro",
+   "title": "Oil jumps about 6% on reports of new US strikes on Iran",
+   "fact": "US crude rose about 5.9% to around $81 a barrel on 31 Dec after reports that the US is weighing a fresh round of major strikes on Iran.",
+   "short": "Costlier oil raises costs for Indian refiners.",
+   "long": "India imports most of its oil, so a jump in crude may squeeze fuel retailers' margins if pump prices stay the same.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily (31 Dec)",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-31/trump-weighs-fresh-round-of-major-strikes-on-iran-nyt-says",
+     "date": "2026-12-31"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "oil",
+     "node": "ioc",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Crude cost jump"
+    },
+    {
+     "chain": "oil",
+     "node": "bpcl",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Crude cost jump"
+    },
+    {
+     "chain": "oil",
+     "node": "hpcl",
+     "kind": "direct_down",
+     "size": "small",
+     "why": "Crude cost jump"
+    }
+   ]
+  },
+  {
+   "id": "copper-tariff-dec31",
+   "type": "macro",
+   "title": "US puts 15% tariff on refined copper; copper jumps up to 9%",
+   "fact": "The US announced a 15% tariff on refined copper imports from 1 Jan; copper prices rose as much as 9% on 31 Dec.",
+   "short": "Higher copper prices may help copper miners.",
+   "long": "Hindustan Copper mines copper in India and sells at prices linked to world prices.",
+   "conf": "low",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily (31 Dec)",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-31/us-to-impose-15-tariff-on-refined-copper-imports-from-jan-1",
+     "date": "2026-12-31"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "steel",
+     "node": "hindcopper",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "Copper price jump"
+    }
+   ]
+  },
+  {
+   "id": "ather-plant-dec31",
+   "type": "company",
+   "title": "Ather starts trial production at its Auric plant in Maharashtra",
+   "fact": "EV scooter maker Ather Energy began trial production at its new Auric plant in Maharashtra.",
+   "short": "Ather's new factory is starting up.",
+   "long": "More capacity may let Ather make more scooters once full production starts.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (31 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-31/india-rupee-posts-longest-losing-streak-in-25-years-on-dollar-demand",
+     "date": "2026-12-31"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "rare",
+     "node": "ather",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "New plant trial production"
+    }
+   ]
+  },
+  {
+   "id": "bhel-odisha-dec31",
+   "type": "company",
+   "title": "BHEL to go ahead with Odisha Power Generation order",
+   "fact": "BHEL will proceed with an order worth ₹100–150 crore from Odisha Power Generation.",
+   "short": "A small new order for BHEL.",
+   "long": "The order is small next to BHEL's size, so the effect may be limited.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (31 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-31/india-rupee-posts-longest-losing-streak-in-25-years-on-dollar-demand",
+     "date": "2026-12-31"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "power",
+     "node": "bhel",
+     "kind": "direct_up",
+     "size": "small",
+     "why": "New power plant order"
+    }
+   ]
+  },
+  {
+   "id": "nifty-streak-dec31",
+   "type": "market",
+   "title": "Nifty set to end its 10-year run of yearly gains",
+   "fact": "Before the last session of 2026 the Nifty 50 needed about a 4% jump to end the year flat; it lost over 4% in December. Goldman Sachs, Macquarie and Societe Generale forecast double-digit returns for 2027.",
+   "short": "2026 was a down year for the Nifty.",
+   "long": "A look back at the year and banks' outlooks; it does not change any company's business.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Markets Daily India (31 Dec)",
+     "url": "https://www.bloomberg.com/news/newsletters/2026-12-31/india-rupee-posts-longest-losing-streak-in-25-years-on-dollar-demand",
+     "date": "2026-12-31"
+    }
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {
+  "bloomberg": 9,
+  "screener": 0
+ },
+ "sum": {
+  "up": [
+   {
+    "news": "copper-tariff-dec31",
+    "p": "Copper prices jumped after a new US tariff."
+   },
+   {
+    "news": "ather-plant-dec31",
+    "p": "Ather started trial runs at its new plant."
+   }
+  ],
+  "down": [
+   {
+    "news": "oil-iran-dec31",
+    "p": "A jump in oil may raise refiners' costs."
+   }
+  ]
+ }
+}
