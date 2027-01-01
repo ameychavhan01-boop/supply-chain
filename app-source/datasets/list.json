@@ -32,7 +32,7 @@
   "title": "Bloomberg",
   "order": 2,
   "count": 430,
-  "last": 1798769472,
+  "last": 1798812649,
   "chunks": [
    {
     "f": "data/news-bloomberg-20261203-2010.bin",
@@ -329,8 +329,8 @@
     "n": 6
    }
   ],
-  "checked": 1798769472,
-  "date": "1 Jan 2027, 7:41 AM"
+  "checked": 1798812649,
+  "date": "1 Jan 2027, 7:40 PM"
  },
  {
   "id": "news-screener",
