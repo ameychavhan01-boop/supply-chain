@@ -1,0 +1,81 @@
+{
+ "date": "2027-01-01",
+ "updated": "2027-01-01T20:15:00+05:30",
+ "note": "Prices from NSE. Nifty 50 fell 0.14% to 25,275.5 on the first trading day of 2027; Realty -0.97%, Metal -0.80%, IT -0.65%, Auto +0.51%. Few fresh news items because Bloomberg newsletters are on a New Year break. TradingView not connected, so world prices left out. No new Drive files, so FII/DII and bulk deals are left out. Big moves with no confirmed cause (Affle +9.4%, Delhivery -7.3%, Swiggy -6.9%, Patanjali Foods +6.7%, BEML +6.2%, Eicher +4.3%) are left out.",
+ "market": {},
+ "next": [],
+ "news": [
+  {
+   "id": "petronet-fm-jan01",
+   "type": "company",
+   "title": "Petronet renews force majeure as Qatar LNG supply stays unclear",
+   "fact": "Petronet LNG renewed its force majeure notice because QatarEnergy has not said what LNG cargoes it will load from January, as attacks on ships near the Strait of Hormuz increase.",
+   "short": "India's biggest LNG importer may get less gas.",
+   "long": "Less LNG from Qatar may mean lower volumes for Petronet and less gas for city gas and fertilizer firms that buy from it.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Evening Briefing Europe (31 Dec)",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-31/petronet-renews-force-majeure-as-qatar-lng-supplies-uncertain",
+     "date": "2026-12-31"
+    }
+   ],
+   "impacts": [
+    {
+     "chain": "oil",
+     "node": "petronet",
+     "kind": "direct_down",
+     "size": "medium",
+     "why": "Qatar LNG supply unclear"
+    }
+   ]
+  },
+  {
+   "id": "dollar-high-jan01",
+   "type": "macro",
+   "title": "Dollar reaches its highest level since March 2025",
+   "fact": "The US dollar extended its rally to its highest level since March 2025 on 31 Dec, as the US 10-year yield ended 2026 at 5.21%.",
+   "short": "A strong dollar adds pressure on the rupee.",
+   "long": "This is a world-market move; no single Indian company is linked here.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Evening Briefing Americas (31 Dec)",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-31/dollar-extends-rally-to-reach-highest-level-since-march-2025",
+     "date": "2026-12-31"
+    }
+   ],
+   "impacts": []
+  },
+  {
+   "id": "us-yearend-jan01",
+   "type": "market",
+   "title": "US stocks have their worst last day of a year since 2015",
+   "fact": "US stocks fell on 31 Dec as copper jumped on new US tariffs and oil rose 5.6% to $81 on reports of possible new strikes on Iran.",
+   "short": "Global mood was weak at the year end.",
+   "long": "A world-market move; Indian markets opened 2027 almost flat.",
+   "conf": "medium",
+   "sources": [
+    {
+     "name": "Bloomberg — Evening Briefing Americas (31 Dec)",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-31/us-futures-slump-as-surging-copper-oil-reignite-inflation-fears",
+     "date": "2026-12-31"
+    }
+   ],
+   "impacts": []
+  }
+ ],
+ "mail": {
+  "bloomberg": 2,
+  "screener": 0
+ },
+ "sum": {
+  "up": [],
+  "down": [
+   {
+    "news": "petronet-fm-jan01",
+    "p": "Qatar has not confirmed January LNG cargoes for Petronet."
+   }
+  ]
+ }
+}
