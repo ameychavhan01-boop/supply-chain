@@ -32,7 +32,7 @@
   "title": "Bloomberg",
   "order": 2,
   "count": 430,
-  "last": 1798812649,
+  "last": 1798855867,
   "chunks": [
    {
     "f": "data/news-bloomberg-20261203-2010.bin",
@@ -329,8 +329,8 @@
     "n": 6
    }
   ],
-  "checked": 1798812649,
-  "date": "1 Jan 2027, 7:40 PM"
+  "checked": 1798855867,
+  "date": "2 Jan 2027, 7:41 AM"
  },
  {
   "id": "news-screener",
@@ -339,7 +339,7 @@
   "title": "Screener",
   "order": 3,
   "count": 23,
-  "last": 1798769472,
+  "last": 1798855867,
   "chunks": [
    {
     "f": "data/news-screener-20261203-2010.bin",
@@ -360,8 +360,8 @@
     "n": 2
    }
   ],
-  "checked": 1798769472,
-  "date": "1 Jan 2027, 7:41 AM"
+  "checked": 1798855867,
+  "date": "2 Jan 2027, 7:41 AM"
  },
  {
   "id": "report-mbh-2026-12",
